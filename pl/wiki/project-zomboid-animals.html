@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interaktywne wiki zwierząt Project Zomboid Build 42.23.0: 30 zwierząt, geny ras, choroby, kalkulatory wagi, wzrostu i rozrodu.">
+<title>CrocProPlayer: PZ B42.23.0 Zwierzęta (Vanilla): hodowla i waga</title>
+<link rel="icon" type="image/png" href="../../assets/croc-logo.png">
+<style>
+  /* ===========================
+     DESIGN TOKENS & THEME
+     =========================== */
+  :root {
+    --bg: #0f1311;
+    --bg-elev: #161b18;
+    --bg-card: #1c221f;
+    --bg-hover: #242c28;
+    --border: #2d3832;
+    --border-strong: #3e4d45;
+    --text: #e4ebe6;
+    --text-muted: #98a89f;
+    --text-dim: #6e7d75;
+
+    --accent: #7ea37d;
+    --accent-bright: #9ec49d;
+    --accent-bg: rgba(126, 163, 125, 0.14);
+
+    --best-bg: rgba(52, 211, 153, 0.16);
+    --best-fg: #6ee7b7;
+    --best-bd: rgba(52, 211, 153, 0.35);
+
+    --in-bg: rgba(96, 165, 250, 0.15);
+    --in-fg: #93c5fd;
+    --in-bd: rgba(96, 165, 250, 0.32);
+
+    --poor-bg: rgba(251, 191, 36, 0.16);
+    --poor-fg: #fcd34d;
+    --poor-bd: rgba(251, 191, 36, 0.35);
+
+    --out-bg: rgba(148, 163, 184, 0.10);
+    --out-fg: #94a3b8;
+    --out-bd: rgba(148, 163, 184, 0.22);
+
+    --bad-bg: rgba(248, 113, 113, 0.15);
+    --bad-fg: #fca5a5;
+    --bad-bd: rgba(248, 113, 113, 0.34);
+
+    --purple-bg: rgba(167, 139, 250, 0.14);
+    --purple-fg: #c4b5fd;
+    --purple-bd: rgba(167, 139, 250, 0.32);
+
+    --radius: 8px;
+    --radius-sm: 5px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===========================
+     HEADER & STICKY NAV
+     =========================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(15, 19, 17, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 16px 0 16px;
+  }
+
+  /* ===========================
+     CREATOR PROMO BAR (SHINE)
+     =========================== */
+  .promo-bar {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    border-radius: var(--radius);
+    background: linear-gradient(110deg, #171422 0%, #1c2420 48%, #16202a 100%);
+    border: 1px solid rgba(158, 196, 157, 0.32);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .promo-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      transparent 100%
+    );
+    transform: skewX(-22deg);
+    animation: promo-shine 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes promo-shine {
+    0%, 70% { left: -120%; }
+    100%    { left: 180%; }
+  }
+
+  .promo-copy {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  .promo-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(126, 163, 125, 0.2);
+    border: 1px solid rgba(158, 196, 157, 0.45);
+    color: var(--accent-bright);
+  }
+
+  .promo-copy strong { color: #f4f7f5; }
+  .promo-copy span.muted { color: var(--text-muted); }
+
+  .promo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    z-index: 1;
+  }
+
+  .promo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+
+  .promo-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+  }
+
+  .promo-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .promo-btn.twitch {
+    background: linear-gradient(135deg, #9146ff, #6f2ed6);
+    color: #fff;
+    border: 1px solid rgba(196, 165, 255, 0.4);
+    box-shadow: 0 2px 10px rgba(145, 70, 255, 0.28);
+  }
+
+  .promo-btn.steam {
+    background: linear-gradient(135deg, #2a475e, #1b2838);
+    color: #c7d5e0;
+    border: 1px solid rgba(102, 192, 244, 0.4);
+    box-shadow: 0 2px 10px rgba(102, 192, 244, 0.18);
+  }
+
+  .promo-btn.steam:hover {
+    color: #fff;
+    border-color: rgba(102, 192, 244, 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .promo-bar::after { animation: none; display: none; }
+  }
+
+  .brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-bg);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .brand .sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .pill.accent {
+    background: var(--accent-bg);
+    border-color: rgba(126, 163, 125, 0.4);
+    color: var(--accent-bright);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .tab-btn.active {
+    color: var(--accent-bright);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ===========================
+     LAYOUT & PANELS
+     =========================== */
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 16px 48px 16px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .card-desc {
+    margin: 4px 0 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .stat-value {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ===========================
+     CONTROLS & FILTERS
+     =========================== */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .input, .select {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 7px 11px;
+    font-size: 13px;
+    font-family: var(--sans);
+    outline: none;
+  }
+
+  .input:focus, .select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(126, 163, 125, 0.2);
+  }
+
+  .search-input {
+    min-width: 220px;
+    flex: 1 1 240px;
+    max-width: 360px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .chip {
+    appearance: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .chip.active {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent-bright);
+  }
+
+  .btn {
+    appearance: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+  }
+
+  /* ===========================
+     TABLES
+     =========================== */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: var(--bg-elev);
+  }
+
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    user-select: none;
+  }
+
+  th.sortable { cursor: pointer; }
+  th.sortable:hover { color: var(--text); background: var(--bg-hover); }
+
+  .sort-arrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    margin-left: 4px;
+    color: var(--text-dim);
+  }
+
+  th.sort-asc .sort-arrow,
+  th.sort-desc .sort-arrow {
+    color: var(--accent-bright);
+  }
+
+  tbody tr.clickable { cursor: pointer; }
+  tbody tr:hover { background: var(--bg-hover); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .num {
+    font-family: var(--mono);
+    text-align: right;
+  }
+
+  .mono { font-family: var(--mono); }
+
+  /* ===========================
+     BADGES & BANNERS
+     =========================== */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    line-height: 1.3;
+  }
+
+  .b-best   { background: var(--best-bg); color: var(--best-fg); border-color: var(--best-bd); }
+  .b-in     { background: var(--in-bg); color: var(--in-fg); border-color: var(--in-bd); }
+  .b-poor   { background: var(--poor-bg); color: var(--poor-fg); border-color: var(--poor-bd); }
+  .b-bad    { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
+  .b-out    { background: var(--out-bg); color: var(--out-fg); border-color: var(--out-bd); }
+  .b-purple { background: var(--purple-bg); color: var(--purple-fg); border-color: var(--purple-bd); }
+  .b-none   { color: var(--text-dim); font-family: var(--mono); }
+
+  .info-banner {
+    background: var(--accent-bg);
+    border: 1px solid rgba(126, 163, 125, 0.35);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+
+  .warning-banner {
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    color: #fecaca;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+
+  /* ===========================
+     KALKULATORY
+     =========================== */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 120px;
+    flex: 1 1 140px;
+  }
+
+  .field label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* ===========================
+     WIKI ACCORDION
+     =========================== */
+  .wiki-item {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .wiki-head {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-card);
+    border: none;
+    color: var(--text);
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wiki-head:hover { background: var(--bg-hover); }
+
+  .wiki-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: #d6dfd9;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .wiki-item.open .wiki-body { display: block; }
+  .wiki-item.open .wiki-chev { transform: rotate(90deg); }
+  .wiki-chev { transition: transform 0.15s; color: var(--text-muted); font-family: var(--mono); }
+
+  .wiki-body code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #e2e8f0;
+  }
+
+  .wiki-body ul { margin: 6px 0 10px 18px; padding: 0; }
+  .wiki-body li { margin-bottom: 4px; }
+  .wiki-body p { margin: 0 0 10px 0; }
+  .wiki-body p:last-child { margin-bottom: 0; }
+
+  mark.hl {
+    background: rgba(251, 191, 36, 0.32);
+    color: #fef3c7;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  /* ===========================
+     MODAL DRAWER
+     =========================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .modal-header h2 { margin: 0; font-size: 18px; }
+  .modal-body { padding: 16px 18px; }
+
+  .close-btn {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .close-btn:hover { color: var(--text); background: var(--bg-hover); }
+
+  .gene-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+</style>
+<link rel="stylesheet" href="../../assets/wiki-nav.css">
+</head>
+<body>
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../project-zomboid.html">← Project Zomboid</a>
+<a href="../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<a href="../../wiki/project-zomboid-animals.html" hreflang="en" lang="en">EN</a> <span aria-current="true" lang="pl">PL</span>
+</nav>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Darmowe wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Transmisje Project Zomboid Build 42, szczegółowe testy i własne mody w Steam Workshop.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Oglądaj na Twitchu
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          Mody PZ w Workshopie
+        </a>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐄</div>
+        <div>
+          <h1>Project Zomboid — Zwierzęta vanilla: hodowla i waga</h1>
+          <div class="sub">Genetyka, matematyka wagi, mutacje, ciąża, jaja, zaburzenia i zegary sandboxa</div>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill accent">Build 42.23.0 (bda9fe80f6)</span>
+        <span class="pill">30 zwierząt</span>
+        <span class="pill">Czysty vanilla HTML/JS</span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Główne sekcje">
+      <button class="tab-btn active" data-tab="animals" role="tab">1. Wszystkie 30 zwierząt</button>
+      <button class="tab-btn" data-tab="genes" role="tab">2. Wymuszone geny ras i zaburzenia</button>
+      <button class="tab-btn" data-tab="calc" role="tab">3. Kalkulatory wagi, wzrostu i rozrodu</button>
+      <button class="tab-btn" data-tab="wiki" role="tab">4. Wiki i mechaniki</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===========================
+       TAB 1: WSZYSTKIE 30 ZWIERZĄT
+       =========================== -->
+  <section id="view-animals" class="view active">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">Typy zwierząt</div><div class="stat-value">30</div><div class="stat-sub">w 10 gatunkach</div></div>
+      <div class="stat-box"><div class="stat-label">Wyświetlanie wagi</div><div class="stat-value">Poz. 5+</div><div class="stat-sub">Hodowla albo cheat; ≤1 = gramy</div></div>
+      <div class="stat-box"><div class="stat-label">Rzuty mutacji</div><div class="stat-value">4</div><div class="stat-sub">na nowy allel po wyborze</div></div>
+      <div class="stat-box"><div class="stat-label">Aktywne zaburzenia</div><div class="stat-value">18</div><div class="stat-sub">9 kolejnych wczytanych, ale nieużywanych</div></div>
+      <div class="stat-box"><div class="stat-label">Rasy sezonowe</div><div class="stat-value">wrz–sty</div><div class="stat-sub">Locha/owca (matka)/tryk; indyczka: maj składa jaja</div></div>
+      <div class="stat-box"><div class="stat-label">Wiek: Apokalipsa</div><div class="stat-value">×1 / dzień</div><div class="stat-sub">zapisana wartość 4 (Normalny = ×5)</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Wszystkie 30 zwierząt vanilla</h2>
+          <p class="card-desc">Kliknij nagłówek kolumny, aby sortować. Kliknij dowolny wiersz, aby zobaczyć geny gatunku, wymuszone rasy i uwagi. Bazowe kg są przed allelem <code>maxWeight</code> i <code>skinny</code>.</p>
+        </div>
+        <span class="pill" id="animals-count">30 / 30 widocznych</span>
+      </div>
+
+      <div class="controls-bar">
+        <input id="animal-search" class="input search-input" type="search" placeholder="Szukaj zwierzęcia, gatunku, ID lub sezonu…">
+        <button id="animal-reset" class="btn">Wyczyść filtry</button>
+      </div>
+
+      <div class="chips" id="animal-chips">
+        <button class="chip active" data-filter="all">Wszystkie (30)</button>
+        <button class="chip" data-filter="adultF">Samice (rozpłodowe)</button>
+        <button class="chip" data-filter="adultM">Samce</button>
+        <button class="chip" data-filter="young">Młode / niemowlęta</button>
+        <button class="chip" data-filter="egg">Znoszące jaja</button>
+        <button class="chip" data-filter="season">Ma sezon krycia lub znoszenia</button>
+        <button class="chip" data-filter="pen">Ma min. wielkość zagrody</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="animals-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-key="species">Gatunek <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="name">Zwierzę <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="id">Id <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="young">Młode <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="wMin">Min kg <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="wMax">Max kg <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="size">Rozmiar <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="stage">Etap d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="breedsAt">Rozród od <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="litter">Miot <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="pregnant">Ciąża d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="gap">Przerwa d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="pen">Zagroda <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="season">Sezon <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="old">Starość d <span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="animals-tbody"></tbody>
+        </table>
+      </div>
+      <p class="card-desc" style="margin-top:8px;">
+        <strong>Uwaga:</strong> Wynik ciąży poniżej 8 jest podnoszony do 8 po mnożniku sandboxa (np. 1 dzień łani staje się 8). Indyczki nie mają miesięcy krycia — maj to bramka lęgu, gdy Sezon rozrodu jest włączony.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 2: WYMUSZONE GENY RAS I ZABURZENIA
+       =========================== -->
+  <section id="view-genes" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Wymuszone geny ras</h2>
+          <p class="card-desc">Nakładane tylko na zwierzęta <strong>wygenerowane</strong> (oba allele zaczynają jako dominujące, potem mutują). Przy narodzinach kopiowane są aktualne allele rodziców. Kliknij nagłówki, aby sortować.</p>
+        </div>
+        <input id="breed-search" class="input" type="search" placeholder="Filtruj rasę lub gen…" style="max-width:260px;">
+      </div>
+      <div class="table-wrap">
+        <table id="breed-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-bkey="breed">Rasa <span class="sort-arrow"></span></th>
+              <th class="sortable" data-bkey="gene">Gen <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-bkey="min">Min <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-bkey="max">Max <span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="breed-tbody"></tbody>
+        </table>
+      </div>
+      <p class="card-desc" style="margin-top:8px;">
+        <strong>Rasy bez wymuszonych genów:</strong> Leghorn, Rhode Island Red, White-Tailed, Gray raccoon (szop szary), Meleagris (używają standardowych zakresów gatunku).
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Katalog zaburzeń</h2>
+          <p class="card-desc">Aktywne, gdy oba allele jednego genu mają ten sam zapis zaburzenia, albo gdy zostają po odrzuconym losowym genomie przy porodzie lub wykluciu.</p>
+        </div>
+        <input id="disorder-search" class="input" type="search" placeholder="Filtruj zaburzenie lub efekt…" style="max-width:260px;">
+      </div>
+      <div class="table-wrap">
+        <table id="disorder-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-dkey="name">Zapisana nazwa <span class="sort-arrow"></span></th>
+              <th class="sortable" data-dkey="status">Status <span class="sort-arrow"></span></th>
+              <th class="sortable" data-dkey="effect">Co robi kod <span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="disorder-tbody"></tbody>
+        </table>
+      </div>
+      <div class="warning-banner" style="margin-top:12px; margin-bottom:0;">
+        <strong>Wczytane, ale nigdy nieporównywane przez żadną klasę zwierzęcia:</strong> <code>growSlow</code>, <code>bully</code>, <code>weak</code>, <code>bony</code>, <code>slowWalking</code>, <code>brave</code>, <code>idiot</code>, <code>feeble</code>, <code>blind</code>. Gen <code>aggressiveness</code> jest też w genomie każdego gatunku i nie ma żadnych porównań.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Listy genów gatunków i domyślne zakresy</h2>
+      </div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr><th>Gatunek</th><th>Geny w genomie</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kura</strong></td><td>ageToGrow, aggressiveness, eggSize, fertility, hungerResistance, lifeExpectancy, maxSize, maxWeight, meatRatio, resistance, strength, stress, thirstResistance</td></tr>
+            <tr><td><strong>Indyk</strong></td><td>Lista kury oraz <code>eggClutch</code> (bez <code>maxMilk</code>)</td></tr>
+            <tr><td><strong>Krowa / Mysz / Szczur / Świnia / Królik</strong></td><td>ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxMilk, maxSize, maxWeight, meatRatio, milkInc, resistance, strength, stress, thirstResistance</td></tr>
+            <tr><td><strong>Jeleń / Szop</strong></td><td>Lista krowy bez <code>maxMilk</code> i <code>milkInc</code></td></tr>
+            <tr><td><strong>Owca</strong></td><td>Lista krowy oraz <code>maxWool</code> i <code>woolInc</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Gen</th><th class="num">Min</th><th class="num">Max</th><th>Wymuszony zakres?</th></tr></thead>
+          <tbody>
+            <tr><td><code>maxSize</code></td><td class="num">0.85</td><td class="num">0.95</td><td><span class="badge b-best">Tak</span></td></tr>
+            <tr><td><code>maxWeight</code></td><td class="num">0.5</td><td class="num">0.8</td><td><span class="badge b-out">Nie (15% losowo 0–1)</span></td></tr>
+            <tr><td><code>ageToGrow</code></td><td class="num">0.5</td><td class="num">0.8</td><td><span class="badge b-best">Tak</span></td></tr>
+            <tr><td><code>maxWool</code></td><td class="num">0.5</td><td class="num">0.8</td><td><span class="badge b-best">Tak</span></td></tr>
+            <tr><td><code>meatRatio</code></td><td class="num">0.8</td><td class="num">1.0</td><td><span class="badge b-out">Nie (15% losowo 0–1)</span></td></tr>
+            <tr><td><code>fertility</code></td><td class="num">0.75</td><td class="num">0.95</td><td><span class="badge b-out">Nie (15% losowo 0–1)</span></td></tr>
+            <tr><td><code>lifeExpectancy</code></td><td class="num">0.5</td><td class="num">0.8</td><td><span class="badge b-out">Nie (15% losowo 0–1)</span></td></tr>
+            <tr><td><code>eggClutch</code></td><td class="num">0.65</td><td class="num">0.95</td><td><span class="badge b-out">Nie (15% losowo 0–1)</span></td></tr>
+            <tr><td><code>maxMilk</code> i niewymienione</td><td class="num">0.2</td><td class="num">0.6</td><td><span class="badge b-out">Nie (15% losowo 0–1)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 3: KALKULATORY
+       =========================== -->
+  <section id="view-calc" class="view">
+    <div class="calc-grid">
+      <!-- Kalkulator wagi i etapu -->
+      <div class="card">
+        <h2 class="card-title">Kalkulator wagi i etapu</h2>
+        <p class="card-desc" style="margin-bottom:12px;"><code>min/max = baza × allel maxWeight</code> (<code>skinny</code> dzieli bazy przez 3). Długość etapu = <code>floor(stageDays × (1.25 − ageToGrow / 4))</code>.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="wc-animal">Zwierzę</label>
+            <select id="wc-animal" class="select"></select>
+          </div>
+          <div class="field" style="max-width:130px;">
+            <label for="wc-mw">Allel maxWeight</label>
+            <input id="wc-mw" class="input mono" type="number" step="0.01" min="0.05" max="2" value="0.60">
+          </div>
+          <div class="field" style="max-width:130px;">
+            <label for="wc-atg">Allel ageToGrow</label>
+            <input id="wc-atg" class="input mono" type="number" step="0.01" min="0.05" max="2" value="0.65">
+          </div>
+        </div>
+        <div class="form-row" style="align-items:center;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer;"><input type="checkbox" id="wc-skinny"> zaburzenie <code>skinny</code> (÷3 wagi bazowej)</label>
+          <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer;"><input type="checkbox" id="wc-smallpen"> Mała zagroda (&lt; minEnclosureSize, krok ÷8)</label>
+        </div>
+        <div id="wc-out"></div>
+      </div>
+
+      <!-- Kalkulator szansy zapłodnienia -->
+      <div class="card">
+        <h2 class="card-title">Kalkulator szansy zapłodnienia</h2>
+        <p class="card-desc" style="margin-bottom:12px;">Sukces, gdy <code>Rand.Next(100) &lt;= (F_factor × M_factor × 100)</code>. <code>poorfertility</code> ustawia czynnik na <strong>1.0</strong> (wyżej niż normalne 0.75–0.95!).</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="cc-ffert">Allel płodności matki</label>
+            <input id="cc-ffert" class="input mono" type="number" step="0.01" min="0" max="2" value="0.85">
+          </div>
+          <div class="field">
+            <label for="cc-fdis">Zaburzenie matki</label>
+            <select id="cc-fdis" class="select">
+              <option value="none">Brak</option>
+              <option value="poor">poorfertility — słaba płodność (= 1.0)</option>
+              <option value="fertile">fertile — płodny (= 100)</option>
+              <option value="sterile">sterile — bezpłodny (= 0)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cc-fger">% starości matki</label>
+            <input id="cc-fger" class="input mono" type="number" step="5" min="0" max="100" value="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="cc-mfert">Allel płodności ojca</label>
+            <input id="cc-mfert" class="input mono" type="number" step="0.01" min="0" max="2" value="0.85">
+          </div>
+          <div class="field">
+            <label for="cc-mdis">Zaburzenie ojca</label>
+            <select id="cc-mdis" class="select">
+              <option value="none">Brak</option>
+              <option value="poor">poorfertility — słaba płodność (= 1.0)</option>
+              <option value="fertile">fertile — płodny (= 100)</option>
+              <option value="sterile">sterile — bezpłodny (= 0)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cc-mger">% starości ojca</label>
+            <input id="cc-mger" class="input mono" type="number" step="5" min="0" max="100" value="0">
+          </div>
+        </div>
+        <div id="cc-out"></div>
+      </div>
+    </div>
+
+    <!-- Zegary sandboxa i wartości presetów -->
+    <div class="card">
+      <h2 class="card-title">Zegary sandboxa i wartości presetów</h2>
+      <p class="card-desc" style="margin-bottom:12px;">W każdym presecie jedna prawdziwa północ to 1 krok wagi i 1 dzień ciąży. Tylko wiek, próg wieku rozrodczego i wiek starczy podążają za mnożnikiem starzenia.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Preset</th>
+              <th>Starzenie (zapis / tempo)</th>
+              <th>Czas ciąży</th>
+              <th>Wylęg jaj</th>
+              <th>Sezon rozrodu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Apokalipsa (Apocalypse)</strong></td><td class="mono">4 (×1 wiek/dzień)</td><td class="mono">4 (×1)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">Włączony</span></td></tr>
+            <tr><td><strong>Wyginięcie (Extinction)</strong></td><td class="mono">4 (×1 wiek/dzień)</td><td class="mono">4 (×1)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">Włączony</span></td></tr>
+            <tr><td><strong>Narastanie (Rising)</strong></td><td class="mono">4 (×1 wiek/dzień)</td><td class="mono">3 (×0.7)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">Włączony</span></td></tr>
+            <tr><td><strong>Wybuch (Outbreak)</strong></td><td class="mono">3 (Normalny, ×5 wiek/dzień)</td><td class="mono">3 (×0.7)</td><td class="mono">3 (×0.7)</td><td><span class="badge b-out">Wyłączony</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 4: WIKI I MECHANIKI
+       =========================== -->
+  <section id="view-wiki" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Przeszukiwalne wiki i mechaniki</h2>
+          <p class="card-desc">Każda mechanika, błąd i notatka ze źródeł Lua/Java z Build 42.23.0 (<code>bda9fe80f6</code>).</p>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input id="wiki-search" class="input" type="search" placeholder="Szukaj w wiki (np. addBaby, eggGenome, skinny, maj)…">
+          <button id="wiki-expand" class="btn">Rozwiń wszystko</button>
+          <button id="wiki-collapse" class="btn">Zwiń wszystko</button>
+        </div>
+      </div>
+      <div id="wiki-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===========================
+     MODAL SZCZEGÓŁÓW ZWIERZĘCIA
+     =========================== -->
+<div class="modal-backdrop" id="animal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="modal-title">Zwierzę</h2>
+        <div class="sub mono" id="modal-id" style="font-size:12px; color:var(--text-muted);"></div>
+      </div>
+      <button class="close-btn" id="modal-close" aria-label="Zamknij okno">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ===========================
+     DATA: WSZYSTKIE 30 ZWIERZĄT
+     =========================== */
+  // [species, name, id, role, young, wMin, wMax, size, stage, breedsAt, litter, pregnant, gap, pen, season, old, note]
+  const RAW_ANIMALS = [
+    ["Chicken","Chick","chick","young","",0.05,0.2,"0.9–1",126,null,"",null,null,20,"",null,"Becomes hen or cockerel after 126 days."],
+    ["Chicken","Hen","hen","adultF","chick",2,5,"0.8–1.1",360,2,"egg",null,null,40,"",4320,"eggsPerDay = 1. Hatch time 504h (21d ×1). Spawns at minAge 126."],
+    ["Chicken","Cockerel","cockerel","adultM","chick",2.5,6,"0.8–1.1",360,126,"",null,null,null,"",4320,"Breeding field 7×18 = 126."],
+
+    ["Cow","Calf","cowcalf","young","",60,350,"0.9–1.2",180,null,"",null,null,40,"",null,"Calf stage is 6×30 = 180 days (comment says 360)."],
+    ["Cow","Cow","cow","adultF","cowcalf",360,950,"0.9–1.1",360,360,"1",280,70,80,"",4320,"Pregnancy (9×30)+10 = 280 days. Gap 70 days."],
+    ["Cow","Bull","bull","adultM","cowcalf",360,1300,"0.9–1.1",360,300,"",null,null,null,"",4320,"Breeding field 10×30 = 300."],
+
+    ["Pig","Piglet","piglet","young","",15,110,"0.85–1.2",140,null,"",null,null,20,"",null,"Stage is 20×7 = 140 days."],
+    ["Pig","Sow","sow","adultF","piglet",115,350,"0.85–1.15",140,210,"5–10",120,7,40,"Sep–Jan",1800,"Breeding age 210 is above 140-day spawn age."],
+    ["Pig","Boar","boar","adultM","piglet",115,350,"0.85–1.15",360,210,"",null,null,null,"",1800,"Stage 12×30 = 360."],
+
+    ["Sheep","Lamb","lamb","young","",20,70,"1–1.5",180,null,"",null,null,20,"",null,"Stage weights in Lua are unused."],
+    ["Sheep","Ewe","ewe","adultF","lamb",60,120,"1–1.3",360,210,"1",147,84,40,"Sep–Jan",3600,"Base 60–120 kg (unused stage table says 250–700). Gap 3×4×7 = 84."],
+    ["Sheep","Ram","ram","adultM","lamb",80,200,"1–1.3",360,180,"",null,null,null,"Sep–Jan",3600,"Stores Sep–Jan, though conception checks the female."],
+
+    ["Deer","Fawn","fawn","young","",15,100,"0.85–1.2",60,null,"",null,null,null,"",null,"No pen field."],
+    ["Deer","Doe","doe","adultF","fawn",110,200,"0.85–1.2",60,10,"1",1,null,null,"",570,"Pregnancy defined as 1 day, floored up to 8 by getPregnantPeriod."],
+    ["Deer","Buck","buck","adultM","fawn",110,200,"0.85–1.2",60,10,"",null,null,null,"",570,"Spawned adult starts at fawn stage (60)."],
+
+    ["Rabbit","Baby Rabbit (Kitten)","rabkitten","young","",1,2,"1–1.2",120,null,"",null,null,null,"",null,"1.00 kg displays as 1000 g (≤1 shown in grams)."],
+    ["Rabbit","Female Rabbit (Doe)","rabdoe","adultF","rabkitten",2,7,"1–1.2",60,180,"3–7",43,20,null,"",570,"Stage weights 0.1–0.5 are unused."],
+    ["Rabbit","Male Rabbit (Buck)","rabbuck","adultM","rabkitten",2,7,"1–1.2",60,180,"",null,null,null,"",570,"Breeding age 6×30 = 180."],
+
+    ["Raccoon","Baby Raccoon (Kit)","raccoonkit","young","",1,8,"0.5–0.9",60,null,"",null,null,40,"",null,"All raccoons use pen 40."],
+    ["Raccoon","Female Raccoon (Sow)","raccoonsow","adultF","raccoonkit",9,14,"0.9–1.2",60,60,"1",35,7,40,"",570,"One kit."],
+    ["Raccoon","Male Raccoon (Boar)","raccoonboar","adultM","raccoonkit",10,15,"0.9–1.2",60,60,"",null,null,40,"",570,"Breeding age equals kit stage (60)."],
+
+    ["Rat","Rat Pup","ratbaby","young","",0.1,0.3,"0.4–0.7",60,null,"",null,null,20,"",null,"All rats use pen 20."],
+    ["Rat","Female Rat (Doe)","ratfemale","adultF","ratbaby",0.3,0.5,"0.7–1",60,60,"2–10",23,5,20,"",570,"Litter 2 through 10."],
+    ["Rat","Male Rat (Buck)","rat","adultM","ratbaby",0.4,0.7,"0.7–1",60,60,"",null,null,20,"",570,"Breeding age 60."],
+
+    ["Mouse","Mouse Pup","mousepups","young","",0.02,0.08,"0.4–0.7",60,null,"",null,null,20,"",null,"Displays in grams."],
+    ["Mouse","Female Mouse (Doe)","mousefemale","adultF","mousepups",0.05,0.1,"0.7–1",60,60,"5–9",20,5,20,"",570,"Litter 5 through 9."],
+    ["Mouse","Male Mouse (Buck)","mouse","adultM","",0.08,0.12,"0.7–1",60,60,"",20,null,20,"",570,"Defines pregnantPeriod 20 (never used since male cannot conceive)."],
+
+    ["Turkey","Poult","turkeypoult","young","",0.05,0.3,"0.9–1",126,null,"",null,null,20,"Apr",null,"Stores Apr season and has no babyType."],
+    ["Turkey","Hen","turkeyhen","adultF","turkeypoult",4,9,"0.8–1.1",360,126,"egg",null,null,40,"May lay",4320,"Hatch time 672h (28d ×1; comment says 21d). Clutch = floor(17 × eggClutch)."],
+    ["Turkey","Tom","gobblers","adultM","turkeypoult",8,12,"0.8–1.1",360,126,"",null,null,null,"Apr",4320,"Tom season is Apr only; pregnancy check does not read him."]
+  ];
+
+  const ANIMALS = RAW_ANIMALS.map(r => ({
+    species: r[0], name: r[1], id: r[2], role: r[3], young: r[4],
+    wMin: r[5], wMax: r[6], size: r[7], stage: r[8], breedsAt: r[9],
+    litter: r[10], pregnant: r[11], gap: r[12], pen: r[13], season: r[14],
+    old: r[15], note: r[16]
+  }));
+
+  const ANIMAL_BY_ID = Object.fromEntries(ANIMALS.map(a => [a.id, a]));
+
+  const PL_SPECIES = {
+    "Chicken": "Kura",
+    "Cow": "Krowa",
+    "Pig": "Świnia",
+    "Sheep": "Owca",
+    "Deer": "Jeleń",
+    "Rabbit": "Królik",
+    "Raccoon": "Szop",
+    "Rat": "Szczur",
+    "Mouse": "Mysz",
+    "Turkey": "Indyk",
+  };
+  const PL_NAMES = {
+    "chick": "Pisklę",
+    "hen": "Kura (nioska)",
+    "cockerel": "Kogut",
+    "cowcalf": "Cielę",
+    "cow": "Krowa",
+    "bull": "Byk",
+    "piglet": "Prosię",
+    "sow": "Locha",
+    "boar": "Knur",
+    "lamb": "Jagnię",
+    "ewe": "Owca (matka)",
+    "ram": "Tryk",
+    "fawn": "Jelonek",
+    "doe": "Łania",
+    "buck": "Byk jelenia",
+    "rabkitten": "Króliczek (Kitten)",
+    "rabdoe": "Królica (Doe)",
+    "rabbuck": "Królik (samiec, Buck)",
+    "raccoonkit": "Młody szop (Kit)",
+    "raccoonsow": "Szopica (Sow)",
+    "raccoonboar": "Szop (samiec, Boar)",
+    "ratbaby": "Młody szczur (Rat Pup)",
+    "ratfemale": "Szczurzyca (Doe)",
+    "rat": "Szczur (samiec, Buck)",
+    "mousepups": "Młoda mysz (Mouse Pup)",
+    "mousefemale": "Mysz (samica, Doe)",
+    "mouse": "Mysz (samiec, Buck)",
+    "turkeypoult": "Indyczę (Poult)",
+    "turkeyhen": "Indyczka (Hen)",
+    "gobblers": "Indyk (samiec, Tom)",
+  };
+  const PL_SEASON = {
+    "Sep–Jan": "wrz–sty",
+    "Apr": "kwi",
+    "May lay": "maj: składa jaja",
+  };
+  const PL_NOTES = {
+    "chick": "Po 126 dniach staje się kurą nioską albo kogutem.",
+    "hen": "eggsPerDay = 1. Czas wylęgu 504 h (21 d ×1). Pojawia się od minAge 126.",
+    "cockerel": "Pole rozrodu 7×18 = 126.",
+    "cowcalf": "Etap cielęcia to 6×30 = 180 dni (komentarz mówi 360).",
+    "cow": "Ciąża (9×30)+10 = 280 dni. Przerwa 70 dni.",
+    "bull": "Pole rozrodu 10×30 = 300.",
+    "piglet": "Etap to 20×7 = 140 dni.",
+    "sow": "Wiek rozrodczy 210 jest wyższy niż wiek pojawienia się po 140 dniach.",
+    "boar": "Etap 12×30 = 360.",
+    "lamb": "Wagi etapów w Lua są nieużywane.",
+    "ewe": "Baza 60–120 kg (nieużywana tabela etapów mówi 250–700). Przerwa 3×4×7 = 84.",
+    "ram": "Zapisuje wrz–sty, choć zapłodnienie sprawdza samicę.",
+    "fawn": "Brak pola zagrody.",
+    "doe": "Ciąża zdefiniowana jako 1 dzień, podnoszona do 8 przez getPregnantPeriod.",
+    "buck": "Dorosły przy pojawieniu zaczyna na etapie jelonka (60).",
+    "rabkitten": "1.00 kg wyświetla się jako 1000 g (≤1 pokazywane w gramach).",
+    "rabdoe": "Wagi etapu 0.1–0.5 są nieużywane.",
+    "rabbuck": "Wiek rozrodczy 6×30 = 180.",
+    "raccoonkit": "Wszystkie szopy mają zagrodę 40.",
+    "raccoonsow": "Jeden młody.",
+    "raccoonboar": "Wiek rozrodczy równa się etapowi młodego (60).",
+    "ratbaby": "Wszystkie szczury mają zagrodę 20.",
+    "ratfemale": "Miot od 2 do 10.",
+    "rat": "Wiek rozrodczy 60.",
+    "mousepups": "Wyświetlanie w gramach.",
+    "mousefemale": "Miot od 5 do 9.",
+    "mouse": "Definiuje pregnantPeriod 20 (nigdy nieużywane, bo samiec nie może zajść w ciążę).",
+    "turkeypoult": "Zapisuje sezon kwi i nie ma babyType.",
+    "turkeyhen": "Czas wylęgu 672 h (28 d ×1; komentarz mówi 21 d). Lęg = floor(17 × eggClutch).",
+    "gobblers": "Sezon indyka (samca) to tylko kwi; sprawdzenie ciąży go nie czyta.",
+  };
+  const PL_BREED = {
+    "Appalachian, Cottontail, Swamp": "Appalachian, Cottontail (królik bawełniany), Swamp (bagienny)",
+    "Deer mouse, Golden, White mouse": "Deer mouse (mysz zaroślowa), Golden (złota), White mouse (biała mysz)",
+    "Gray rat, White rat": "Gray rat (szczur szary), White rat (szczur biały)",
+  };
+  const PL_EFFECT = {
+    "skinny": "Dzieli wagę minimalną i maksymalną przez 3, potem stosuje się allel maxWeight.",
+    "dwarf": "Dzieli rozmiar przez 1.5 u młodego i przez 2.2 w pozostałych przypadkach. Połowi bazę wieku starczego. Nie zmienia wagi.",
+    "poorlife": "Dzieli bazę wieku starczego przez 3.",
+    "dieatbirth": "Żywy poród (addBaby) ustawia zdrowie na 0. Wylęg jaja tego nie robi.",
+    "poorfertility": "Ustawia czynnik zapłodnienia tego rodzica na 1.0 (wyżej niż normalne 0.75–0.95).",
+    "fertile": "Ustawia czynnik zapłodnienia tego rodzica na 100.",
+    "sterile": "Ustawia czynnik zapłodnienia tego rodzica na 0 (rzut 0 i tak się udaje = 1/100).",
+    "highthirst": "Mnoży utratę pragnienia przez 10.",
+    "gluttonous": "Mnoży utratę głodu przez 10.",
+    "highstress": "Przyrost stresu jest dzielony przez 10; spadek stresu jest mnożony przez 10 (odwrotnie niż w komentarzu).",
+    "smalleggs": "Traktuje gen wielkości jaja jako 0.1.",
+    "noeggs": "addEgg nie znosi nic.",
+    "nomilk": "Mleko jest na siłę wyłączone.",
+    "nowool": "Ustawiana ilość wełny jest wymuszana na 0.",
+    "poormilk": "Przyrost mleka jest mnożony przez 0.2.",
+    "poorwool": "Przyrost wełny jest mnożony przez 0.2.",
+    "fidget": "Porównywane przez zachowanie zwierzęcia.",
+    "craven": "Porównywane przez zachowanie zwierzęcia.",
+    "growSlow, bully, weak, bony, slowWalking, brave, idiot, feeble, blind": "Wczytane z Lua, ale żadna klasa zwierzęcia ich nie porównuje.",
+  };
+  const sp = s => PL_SPECIES[s] ?? s;
+  const nm = a => PL_NAMES[a.id] ?? a.name;
+  const se = s => (s && PL_SEASON[s]) || s;
+  const nt = a => PL_NOTES[a.id] ?? a.note;
+  const br = s => PL_BREED[s] ?? s;
+  const ef = x => PL_EFFECT[x.name] ?? x.effect;
+  const stLabel = s => s === "Active" ? "Aktywne" : s === "Unused" ? "Nieużywane" : s;
+  const litterLabel = v => v === "egg" ? "jajo" : v;
+
+
+  const SPECIES_GENES = {
+    Chicken: "ageToGrow, aggressiveness, eggSize, fertility, hungerResistance, lifeExpectancy, maxSize, maxWeight, meatRatio, resistance, strength, stress, thirstResistance",
+    Turkey: "ageToGrow, aggressiveness, eggClutch, eggSize, fertility, hungerResistance, lifeExpectancy, maxSize, maxWeight, meatRatio, resistance, strength, stress, thirstResistance",
+    Cow: "ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxMilk, maxSize, maxWeight, meatRatio, milkInc, resistance, strength, stress, thirstResistance",
+    Deer: "ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxSize, maxWeight, meatRatio, resistance, strength, stress, thirstResistance",
+    Raccoon: "ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxSize, maxWeight, meatRatio, resistance, strength, stress, thirstResistance",
+    Mouse: "ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxMilk, maxSize, maxWeight, meatRatio, milkInc, resistance, strength, stress, thirstResistance",
+    Rat: "ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxMilk, maxSize, maxWeight, meatRatio, milkInc, resistance, strength, stress, thirstResistance",
+    Pig: "ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxMilk, maxSize, maxWeight, meatRatio, milkInc, resistance, strength, stress, thirstResistance",
+    Rabbit: "ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxMilk, maxSize, maxWeight, meatRatio, milkInc, resistance, strength, stress, thirstResistance",
+    Sheep: "ageToGrow, aggressiveness, fertility, hungerResistance, lifeExpectancy, maxMilk, maxSize, maxWeight, maxWool, meatRatio, milkInc, resistance, strength, stress, thirstResistance, woolInc"
+  };
+
+  /* ===========================
+     DATA: WYMUSZONE GENY RAS
+     =========================== */
+  const BREED_GENES = [
+    { breed: "Angus", gene: "maxWeight", min: 0.45, max: 0.65 },
+    { breed: "Angus", gene: "maxMilk", min: 0.05, max: 0.2 },
+    { breed: "Angus", gene: "meatRatio", min: 0.75, max: 0.95 },
+    { breed: "Holstein", gene: "maxWeight", min: 0.6, max: 0.8 },
+    { breed: "Holstein", gene: "maxMilk", min: 0.6, max: 0.75 },
+    { breed: "Holstein", gene: "meatRatio", min: 0.35, max: 0.55 },
+    { breed: "Simmental", gene: "maxWeight", min: 0.5, max: 0.7 },
+    { breed: "Simmental", gene: "maxMilk", min: 0.3, max: 0.5 },
+    { breed: "Simmental", gene: "meatRatio", min: 0.55, max: 0.75 },
+    { breed: "Suffolk", gene: "maxWeight", min: 0.55, max: 0.75 },
+    { breed: "Suffolk", gene: "maxMilk", min: 0.05, max: 0.2 },
+    { breed: "Suffolk", gene: "maxWool", min: 0.2, max: 0.5 },
+    { breed: "Suffolk", gene: "woolInc", min: 0.2, max: 0.5 },
+    { breed: "Suffolk", gene: "meatRatio", min: 0.75, max: 0.95 },
+    { breed: "Rambouillet", gene: "maxMilk", min: 0.05, max: 0.2 },
+    { breed: "Rambouillet", gene: "maxWool", min: 0.7, max: 0.85 },
+    { breed: "Rambouillet", gene: "woolInc", min: 0.6, max: 0.85 },
+    { breed: "Rambouillet", gene: "meatRatio", min: 0.3, max: 0.6 },
+    { breed: "East Friesian", gene: "maxMilk", min: 0.65, max: 0.85 },
+    { breed: "East Friesian", gene: "maxWool", min: 0.2, max: 0.5 },
+    { breed: "East Friesian", gene: "woolInc", min: 0.2, max: 0.5 },
+    { breed: "East Friesian", gene: "meatRatio", min: 0.3, max: 0.6 },
+    { breed: "American Landrace", gene: "maxMilk", min: 0.75, max: 0.95 },
+    { breed: "American Landrace", gene: "meatRatio", min: 0.5, max: 0.8 },
+    { breed: "Large Black", gene: "maxMilk", min: 0.75, max: 0.95 },
+    { breed: "Large Black", gene: "meatRatio", min: 0.5, max: 0.8 },
+    { breed: "Appalachian, Cottontail, Swamp", gene: "maxMilk", min: 0.75, max: 0.95 },
+    { breed: "Deer mouse, Golden, White mouse", gene: "maxMilk", min: 0.75, max: 0.95 },
+    { breed: "Gray rat, White rat", gene: "maxMilk", min: 0.75, max: 0.95 }
+  ];
+
+  /* ===========================
+     DATA: ZABURZENIA
+     =========================== */
+  const DISORDERS = [
+    { name: "skinny", status: "Active", effect: "Divides minimum and maximum weight by 3, then the maxWeight allele applies." },
+    { name: "dwarf", status: "Active", effect: "Divides size by 1.5 on a baby and by 2.2 otherwise. Halves geriatric age base. Does not change weight." },
+    { name: "poorlife", status: "Active", effect: "Divides the geriatric age base by 3." },
+    { name: "dieatbirth", status: "Active", effect: "Live birth (addBaby) sets health to 0. Egg hatch does not." },
+    { name: "poorfertility", status: "Active", effect: "Sets that parent's conception factor to 1.0 (higher than normal 0.75–0.95)." },
+    { name: "fertile", status: "Active", effect: "Sets that parent's conception factor to 100." },
+    { name: "sterile", status: "Active", effect: "Sets that parent's conception factor to 0 (roll 0 still succeeds = 1/100)." },
+    { name: "highthirst", status: "Active", effect: "Multiplies thirst loss by 10." },
+    { name: "gluttonous", status: "Active", effect: "Multiplies hunger loss by 10." },
+    { name: "highstress", status: "Active", effect: "Stress gain is divided by 10; stress loss is multiplied by 10 (inverted vs comment)." },
+    { name: "smalleggs", status: "Active", effect: "Treats the egg-size gene as 0.1." },
+    { name: "noeggs", status: "Active", effect: "addEgg lays nothing." },
+    { name: "nomilk", status: "Active", effect: "Milk is forced off." },
+    { name: "nowool", status: "Active", effect: "Wool quantity being set is forced to 0." },
+    { name: "poormilk", status: "Active", effect: "Milk increase is multiplied by 0.2." },
+    { name: "poorwool", status: "Active", effect: "Wool increase is multiplied by 0.2." },
+    { name: "fidget", status: "Active", effect: "Compared by animal behavior." },
+    { name: "craven", status: "Active", effect: "Compared by animal behavior." },
+    { name: "growSlow, bully, weak, bony, slowWalking, brave, idiot, feeble, blind", status: "Unused", effect: "Loaded from Lua but no animal class compares them." }
+  ];
+
+  /* ===========================
+     WIKI CONTENT
+     =========================== */
+  const WIKI_SECTIONS = [
+    {
+      title: "Co naprawdę dostaje młode (odrzucony genom i odziedziczona mapa)",
+      body: `
+        <p>Krycie zapisuje na matce referencję do całej mapy genów ojca (jeśli jego geny zmienią się przed porodem lub zniesieniem, młode widzi późniejszą mapę). Brakująca lub pusta mapa ojca jest zastępowana mapą matki.</p>
+        <ul>
+          <li>Żywy poród to <code>addBaby</code>. Jaja kopiują geny w chwili zniesienia do <code>Food.eggGenome</code>; wylęg czyta tę zapisaną mapę.</li>
+          <li>Obie ścieżki tworzą nowe zwierzę (losują genom, sprawdzają zaburzenia i losują wagę), potem <strong>wyrzucają ten losowy genom</strong> i wstawiają odziedziczoną mapę.</li>
+          <li>Zaburzenia są sprawdzane ponownie — skoro sprawdzenie tylko <em>dodaje</em> i nigdy nie usuwa, zaburzenie z odrzuconego genomu może zostać na młodym.</li>
+          <li><code>addBaby</code> ponownie ustawia rozmiar (kończy na 0.1 zaciśniętym do odziedziczonego zakresu rozmiaru). Wylęg tego nie robi, więc pisklęta zachowują rozmiar odrzuconego genomu.</li>
+          <li>Waga <strong>nie</strong> jest losowana drugi raz.</li>
+          <li>Typ młodego to <code>babyType</code> matki, a nazwa rasy to rasa matki. Wymuszone zakresy rasy <strong>nie</strong> są nakładane ponownie przy narodzinach.</li>
+        </ul>
+`
+    },
+    {
+      title: "Jak wybierany jest jeden allel i tabela dominacji",
+      body: `
+        <p>Od każdego rodzica kopiowany jest losowo jeden allel (<code>Rand.NextBool(2)</code>). Jeśli jeden jest dominujący, a drugi recesywny, używany jest dominujący. Dwa dominujące albo dwa recesywne wybiera <code>Rand.Next(2)</code>. Mutacje lecą <strong>po</strong> tym wyborze, więc odwrócenie dominacji wpływa dopiero na kolejne pokolenie.</p>
+        <p>U nowo wygenerowanych zwierząt dominacja jest losowana przez <code>Rand.Next(100)</code> (0–99) &gt; próg zależny od odległości od 0.5:</p>
+        <ul>
+          <li>&gt;0.45: próg 90 (9% dom) | &gt;0.40: 80 (19%) | &gt;0.30: 75 (24%) | &gt;0.20: 60 (39%) | &gt;0.15: 50 (49%) | &gt;0.10: 40 (59%) | ≤0.10: 30 (69%).</li>
+          <li>Allele wymuszonej rasy pomijają ten rzut i zaczynają jako dominujące (nadal mutują później).</li>
+          <li><code>trueRatioValue</code> (w komentarzach o kompromisie mleko/mięso u Holstein) nigdy nie jest czytane przez funkcje wagi, mięsa, mleka ani wełny — wszystkie czytają <code>currentValue</code>.</li>
+        </ul>
+`
+    },
+    {
+      title: "Mutacje (4 osobne rzuty na nowy allel)",
+      body: `
+        <p>Każdy nowy allel rzuca <code>Rand.Next(100)</code> (0–99). Zmiana zachodzi, gdy rzut ≤ próg:</p>
+        <ul>
+          <li><strong>11% (0–10):</strong> ±0.05 (po równo).</li>
+          <li><strong>6% (0–5):</strong> +0.2 (nakłada się na krok 0.05).</li>
+          <li><strong>6% (0–5):</strong> odwrócenie flagi dominacji.</li>
+          <li><strong>3% (0–2):</strong> jeśli jeszcze nie ma zaburzenia, kopiuje losowe zaburzenie z wczytanej listy.</li>
+          <li><strong>3% (0–2):</strong> potem czyści zaburzenie (także to właśnie przypisane).</li>
+        </ul>
+        <p>Wartości ≤0.05 są podnoszone do 0.05. Nie ma górnego limitu. Nazwy zaburzeń są zamieniane na małe litery przy wczytaniu (np. <code>dieAtBirth</code> → <code>dieatbirth</code>).</p>
+`
+    },
+    {
+      title: "Liczba wagi, wzrost o północy i nadrabianie po wyładowaniu",
+      body: `
+        <p><code>getMinWeight</code> / <code>getMaxWeight</code> = <code>baza × użyty allel maxWeight</code>. <code>skinny</code> dzieli bazy przez 3 przed mnożeniem. <code>dwarf</code> nie wpływa na wagę.</p>
+        <ul>
+          <li><code>setWeight</code> zaciska do podłogi i sufitu bieżącego genu. U wczytanego młodego pierwsza północ zaciska odrzuconą wagę i dodaje jeden krok.</li>
+          <li>Gdy zwierzę jest poza wczytaniem i czas jest nadrabiany, pętla kończy się wywołaniem <code>init</code>, które przelicza wagę z odziedziczonego genu i bieżącego wieku (oraz resetuje rozmiar do 0.1 zaciśniętego).</li>
+          <li>Krok o północy: <code>(max − min) / stageDays × health</code>. Zdrowie startuje od 1.0 (bez górnego limitu). Mała zagroda (rozmiar strefy &lt; <code>minEnclosureSize</code>) dzieli kroki rozmiaru i wagi przez 8.</li>
+          <li>Głód: co godzinę, dopóki głód &gt; 0.8, odejmij <code>waga / 800</code> i zaciśnij.</li>
+          <li><code>ageToGrow</code> rozciąga długość etapu: <code>floor(stageDays × (1.25 − gen / 4))</code>.</li>
+        </ul>
+`
+    },
+    {
+      title: "Dwa zegary, ciąża i poronienie ze stresu",
+      body: `
+        <ul>
+          <li>Mnożnik starzenia w sandboxie mnoży tylko wiek — <strong>nie</strong> krok wagi ani tik ciąży. Zapisane wartości: 1 = bardzo szybko (90 d/dzień), 2 = szybko (10 d/dzień), 3 = normalnie (5 d/dzień), 4/5/6/inne = 1 d/dzień.</li>
+          <li><code>pregnantTime</code> rośnie o 1 na każdą prawdziwą północ. <code>getPregnantPeriod</code> mnoży przez sandbox Czas ciąży (1=×0.01, 2=×0.2, 3=×0.7, 4=×1, 5=×2, 6=×3) i wszystko poniżej 8 podnosi do 8.</li>
+          <li>Wielkość miotu = <code>Rand.Next(minBaby, maxBaby + 1)</code>. Zdrowie &lt; 0.5 mnoży liczbę przez <code>floor(health)</code> (0.4 = 0 młodych).</li>
+          <li>Stres &gt; 80 rzuca <code>Rand.NextBool(50)</code> przy każdym wczytanym tiku — prawie natychmiastowe poronienie, jeśli zostaje wysoko. Nadrabianie czasu poza wczytaniem nie wykonuje tego rzutu.</li>
+        </ul>
+`
+    },
+    {
+      title: "Jaja, miesiąc znoszenia indyka i sezony krycia",
+      body: `
+        <ul>
+          <li><code>setTimeToHatch</code> mnoży godziny przez sandbox Wylęg jaj (1=×0.1, 2=×0.5, 3=×0.7, 4=×1, 5=×2.5, 6=×10). Kura = 504 h (21 d), indyk = 672 h (28 d; komentarz mówi 21 d).</li>
+          <li>Indyczki nie mają miesięcy krycia. Przy włączonym Sezonie rozrodu znoszą tylko w <strong>maju</strong> (May) — jeden lęg <code>floor(17 × eggClutch)</code>.</li>
+          <li><code>isInMatingSeason</code> wyklucza miesiąc końcowy: locha, owca (matka) i tryk zapisują 9 i 2 → <strong>od września do stycznia</strong> (luty jest już poza sezonem).</li>
+          <li>Ciąża sprawdza sezon tylko <strong>samicy</strong>.</li>
+        </ul>
+`
+    },
+    {
+      title: "Źródła (Build 42.23.0 — bda9fe80f6)",
+      body: `
+        <ul>
+          <li><code>media/lua/shared/Definitions/animal/AnimalGenomeDefinitions.lua</code> oraz 10 plików definicji gatunków.</li>
+          <li><code>media/lua/client/ISUI/Animal/ISAnimalUI.lua</code>, <code>IG_UI.json</code>, <code>Sandbox.json</code> oraz presety <code>Sandbox/*.lua</code>.</li>
+          <li><code>projectzomboid.jar</code>: <code>AnimalGene</code>, <code>AnimalDefinitions</code>, <code>AnimalGenomeDefinitions</code>, <code>IsoAnimal</code>, <code>AnimalData</code>, <code>Food</code>.</li>
+        </ul>
+`
+    },
+  ];
+
+  /* ===========================
+     STATE
+     =========================== */
+  let aSort = { key: "species", dir: 1 };
+  let aFilter = "all";
+  let aQuery = "";
+
+  let bSort = { key: "breed", dir: 1 };
+  let bQuery = "";
+
+  let dSort = { key: "status", dir: 1 };
+  let dQuery = "";
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[ch]));
+
+  const fmtW = w => w <= 1 ? `${Math.round(w * 1000)} g` : `${w.toFixed(w < 10 ? 2 : 1)} kg`;
+
+  /* ===========================
+     TABS
+     =========================== */
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  /* ===========================
+     TAB 1: WSZYSTKIE 30 ZWIERZĄT
+     =========================== */
+  function matchAnimal(a) {
+    if (aFilter === "adultF" && a.role !== "adultF") return false;
+    if (aFilter === "adultM" && a.role !== "adultM") return false;
+    if (aFilter === "young" && a.role !== "young") return false;
+    if (aFilter === "egg" && a.litter !== "egg") return false;
+    if (aFilter === "season" && !a.season) return false;
+    if (aFilter === "pen" && !a.pen) return false;
+    if (aQuery) {
+      const q = aQuery.toLowerCase();
+      if (!`${a.species} ${sp(a.species)} ${a.name} ${nm(a)} ${a.id} ${a.season} ${se(a.season)} ${a.note} ${nt(a)}`.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }
+
+  function renderAnimals() {
+    const list = ANIMALS.filter(matchAnimal);
+    list.sort((a, b) => {
+      const k = aSort.key;
+      let va = a[k], vb = b[k];
+      if (["breedsAt","pregnant","gap","pen","old"].includes(k)) { va = va ?? -1; vb = vb ?? -1; }
+      if (typeof va === "number" && typeof vb === "number") return (va - vb) * aSort.dir;
+      return String(va || "").localeCompare(String(vb || "")) * aSort.dir;
+    });
+
+    document.getElementById("animals-count").textContent = `${list.length} / 30 widocznych`;
+    document.querySelectorAll("#animals-table th.sortable").forEach(th => {
+      th.classList.remove("sort-asc", "sort-desc");
+      const ar = th.querySelector(".sort-arrow");
+      if (th.dataset.key === aSort.key) {
+        th.classList.add(aSort.dir === 1 ? "sort-asc" : "sort-desc");
+        ar.textContent = aSort.dir === 1 ? "▲" : "▼";
+      } else ar.textContent = "↕";
+    });
+
+    const tbody = document.getElementById("animals-tbody");
+    tbody.innerHTML = list.map(a => `
+      <tr class="clickable" data-id="${esc(a.id)}">
+        <td>${esc(sp(a.species))}</td>
+        <td><strong>${esc(nm(a))}</strong></td>
+        <td class="mono" style="color:var(--text-muted);">${esc(a.id)}</td>
+        <td class="mono">${a.young ? esc(a.young) : `<span class="b-none">—</span>`}</td>
+        <td class="num">${a.wMin}</td>
+        <td class="num">${a.wMax}</td>
+        <td class="mono">${esc(a.size)}</td>
+        <td class="num">${a.stage}</td>
+        <td class="num">${a.breedsAt !== null ? a.breedsAt : `<span class="b-none">—</span>`}</td>
+        <td>${a.litter === "egg" ? `<span class="badge b-poor">${litterLabel(a.litter)}</span>` : a.litter ? `<span class="mono">${esc(a.litter)}</span>` : `<span class="b-none">—</span>`}</td>
+        <td class="num">${a.pregnant !== null ? a.pregnant : `<span class="b-none">—</span>`}</td>
+        <td class="num">${a.gap !== null ? a.gap : `<span class="b-none">—</span>`}</td>
+        <td class="num">${a.pen !== null ? a.pen : `<span class="b-none">—</span>`}</td>
+        <td>${a.season ? `<span class="badge b-in">${esc(se(a.season))}</span>` : `<span class="b-none">—</span>`}</td>
+        <td class="num">${a.old !== null ? a.old : `<span class="b-none">—</span>`}</td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll("tr").forEach(tr => tr.addEventListener("click", () => openAnimalModal(tr.dataset.id)));
+  }
+
+  document.querySelectorAll("#animals-table th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.key;
+      aSort = aSort.key === k ? { key: k, dir: aSort.dir * -1 } : { key: k, dir: 1 };
+      renderAnimals();
+    });
+  });
+  document.getElementById("animal-search").addEventListener("input", e => { aQuery = e.target.value.trim(); renderAnimals(); });
+  document.getElementById("animal-chips").addEventListener("click", e => {
+    const btn = e.target.closest(".chip"); if (!btn) return;
+    document.querySelectorAll("#animal-chips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    aFilter = btn.dataset.filter;
+    renderAnimals();
+  });
+  document.getElementById("animal-reset").addEventListener("click", () => {
+    aFilter = "all"; aQuery = ""; aSort = { key: "species", dir: 1 };
+    document.getElementById("animal-search").value = "";
+    document.querySelectorAll("#animal-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "all"));
+    renderAnimals();
+  });
+
+  /* ===========================
+     MODAL SZCZEGÓŁÓW ZWIERZĘCIA
+     =========================== */
+  function openAnimalModal(id) {
+    const a = ANIMAL_BY_ID[id]; if (!a) return;
+    document.getElementById("modal-title").textContent = `${nm(a)} (${sp(a.species)})`;
+    document.getElementById("modal-id").textContent = `Wewnętrzne ID: ${a.id}`;
+    const genes = (SPECIES_GENES[a.species] || "").split(", ").filter(Boolean);
+    document.getElementById("modal-body").innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+        <span class="pill accent">Waga bazowa: ${a.wMin}–${a.wMax} kg</span>
+        <span class="pill">Rozmiar: ${a.size}</span>
+        <span class="pill">Etap: ${a.stage} d</span>
+        ${a.breedsAt !== null ? `<span class="pill">Rozród od: ${a.breedsAt} d</span>` : ""}
+        ${a.litter ? `<span class="badge b-in">Miot: ${esc(litterLabel(a.litter))}</span>` : ""}
+        ${a.pregnant !== null ? `<span class="badge b-poor">Ciąża: ${a.pregnant} d</span>` : ""}
+        ${a.gap !== null ? `<span class="pill">Przerwa: ${a.gap} d</span>` : ""}
+        ${a.pen !== null ? `<span class="pill">Min. zagroda: ${a.pen} kafelków</span>` : ""}
+        ${a.season ? `<span class="badge b-best">Sezon: ${esc(se(a.season))}</span>` : ""}
+        ${a.old !== null ? `<span class="pill">Baza starości: ${a.old} d</span>` : ""}
+      </div>
+      ${a.note ? `<div class="info-banner">${esc(nt(a))}</div>` : ""}
+      <h4 style="margin:10px 0 6px 0; font-size:12.5px; color:var(--text-muted); text-transform:uppercase;">Genom gatunku (${genes.length} genów)</h4>
+      <div class="gene-tags">${genes.map(g => `<span class="badge b-purple mono">${esc(g)}</span>`).join("")}</div>
+    `;
+    document.getElementById("animal-modal").classList.add("open");
+  }
+  document.getElementById("modal-close").addEventListener("click", () => document.getElementById("animal-modal").classList.remove("open"));
+  document.getElementById("animal-modal").addEventListener("click", e => { if (e.target.id === "animal-modal") document.getElementById("animal-modal").classList.remove("open"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("animal-modal").classList.remove("open"); });
+
+  /* ===========================
+     TAB 2: RASY I ZABURZENIA
+     =========================== */
+  function renderBreeds() {
+    const q = bQuery.toLowerCase();
+    const list = BREED_GENES.filter(x => !q || `${x.breed} ${br(x.breed)} ${x.gene}`.toLowerCase().includes(q));
+    list.sort((a, b) => {
+      const k = bSort.key;
+      if (k === "min" || k === "max") return (a[k] - b[k]) * bSort.dir;
+      return a[k].localeCompare(b[k]) * bSort.dir;
+    });
+    document.querySelectorAll("#breed-table th.sortable").forEach(th => {
+      th.classList.remove("sort-asc", "sort-desc");
+      const ar = th.querySelector(".sort-arrow");
+      if (th.dataset.bkey === bSort.key) {
+        th.classList.add(bSort.dir === 1 ? "sort-asc" : "sort-desc");
+        ar.textContent = bSort.dir === 1 ? "▲" : "▼";
+      } else ar.textContent = "↕";
+    });
+    document.getElementById("breed-tbody").innerHTML = list.map(x => `
+      <tr>
+        <td><strong>${esc(br(x.breed))}</strong></td>
+        <td><code>${esc(x.gene)}</code></td>
+        <td class="num">${x.min}</td>
+        <td class="num">${x.max}</td>
+      </tr>
+    `).join("");
+  }
+  document.querySelectorAll("#breed-table th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.bkey;
+      bSort = bSort.key === k ? { key: k, dir: bSort.dir * -1 } : { key: k, dir: 1 };
+      renderBreeds();
+    });
+  });
+  document.getElementById("breed-search").addEventListener("input", e => { bQuery = e.target.value.trim(); renderBreeds(); });
+
+  function renderDisorders() {
+    const q = dQuery.toLowerCase();
+    const list = DISORDERS.filter(x => !q || `${x.name} ${x.status} ${stLabel(x.status)} ${x.effect} ${ef(x)}`.toLowerCase().includes(q));
+    list.sort((a, b) => a[dSort.key].localeCompare(b[dSort.key]) * dSort.dir);
+    document.querySelectorAll("#disorder-table th.sortable").forEach(th => {
+      th.classList.remove("sort-asc", "sort-desc");
+      const ar = th.querySelector(".sort-arrow");
+      if (th.dataset.dkey === dSort.key) {
+        th.classList.add(dSort.dir === 1 ? "sort-asc" : "sort-desc");
+        ar.textContent = dSort.dir === 1 ? "▲" : "▼";
+      } else ar.textContent = "↕";
+    });
+    document.getElementById("disorder-tbody").innerHTML = list.map(x => `
+      <tr>
+        <td><code>${esc(x.name)}</code></td>
+        <td><span class="badge ${x.status === "Active" ? "b-best" : "b-bad"}">${esc(stLabel(x.status))}</span></td>
+        <td style="white-space:normal;">${esc(ef(x))}</td>
+      </tr>
+    `).join("");
+  }
+  document.querySelectorAll("#disorder-table th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.dkey;
+      dSort = dSort.key === k ? { key: k, dir: dSort.dir * -1 } : { key: k, dir: 1 };
+      renderDisorders();
+    });
+  });
+  document.getElementById("disorder-search").addEventListener("input", e => { dQuery = e.target.value.trim(); renderDisorders(); });
+
+  /* ===========================
+     TAB 3: KALKULATORY
+     =========================== */
+  function initCalcs() {
+    const sel = document.getElementById("wc-animal");
+    sel.innerHTML = ANIMALS.map(a => `<option value="${esc(a.id)}">${esc(nm(a))} (${a.wMin}–${a.wMax} kg)</option>`).join("");
+    sel.value = "cow";
+
+    const updateWeight = () => {
+      const a = ANIMAL_BY_ID[sel.value];
+      const mw = Math.max(0.05, Number(document.getElementById("wc-mw").value) || 0.6);
+      const atg = Math.max(0.05, Number(document.getElementById("wc-atg").value) || 0.65);
+      const skinny = document.getElementById("wc-skinny").checked;
+      const smallPen = document.getElementById("wc-smallpen").checked;
+
+      const baseMin = skinny ? a.wMin / 3 : a.wMin;
+      const baseMax = skinny ? a.wMax / 3 : a.wMax;
+      const realMin = baseMin * mw;
+      const realMax = baseMax * mw;
+      const stageLen = Math.floor(a.stage * (1.25 - atg / 4));
+      let step = stageLen > 0 ? (realMax - realMin) / stageLen : 0;
+      if (smallPen && a.pen) step /= 8;
+
+      document.getElementById("wc-out").innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="stat-box"><div class="stat-label">Minimum rzeczywiste (panel)</div><div class="stat-value" style="font-size:17px;">${fmtW(realMin)}</div></div>
+          <div class="stat-box"><div class="stat-label">Maksimum rzeczywiste (panel)</div><div class="stat-value" style="font-size:17px; color:var(--best-fg);">${fmtW(realMax)}</div></div>
+          <div class="stat-box"><div class="stat-label">Efektywna długość etapu</div><div class="stat-value" style="font-size:17px;">${stageLen} d</div></div>
+          <div class="stat-box"><div class="stat-label">Krok wagi o północy</div><div class="stat-value" style="font-size:17px;">${fmtW(step)}/d</div></div>
+        </div>
+      `;
+    };
+    ["wc-animal","wc-mw","wc-atg","wc-skinny","wc-smallpen"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateWeight);
+      document.getElementById(id).addEventListener("change", updateWeight);
+    });
+    updateWeight();
+
+    const updateConcept = () => {
+      const factor = (val, dis, gerPct) => {
+        let f = Number(val) || 0;
+        if (dis === "sterile") f = 0;
+        else if (dis === "fertile") f = 100;
+        else if (dis === "poor") f = 1.0;
+        return f * (1 - Math.max(0, Math.min(100, Number(gerPct) || 0)) / 100);
+      };
+      const ff = factor(document.getElementById("cc-ffert").value, document.getElementById("cc-fdis").value, document.getElementById("cc-fger").value);
+      const mf = factor(document.getElementById("cc-mfert").value, document.getElementById("cc-mdis").value, document.getElementById("cc-mger").value);
+      const product = ff * mf * 100;
+      const winCount = Math.min(100, Math.floor(product) + 1); // 0..99 inclusive of <= product
+      document.getElementById("cc-out").innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="stat-box"><div class="stat-label">Cel rzutu (Rand 0–99 ≤)</div><div class="stat-value" style="font-size:17px;">${product.toFixed(1)}</div></div>
+          <div class="stat-box"><div class="stat-label">Szansa sukcesu</div><div class="stat-value" style="font-size:17px; color:var(--best-fg);">${winCount}% (${winCount}/100)</div></div>
+        </div>
+        <p class="card-desc" style="margin-top:8px;">Nawet przy iloczynie <code>0.0</code> (sterile) rzut <code>0</code> nadal się udaje (1/100).</p>
+      `;
+    };
+    ["cc-ffert","cc-fdis","cc-fger","cc-mfert","cc-mdis","cc-mger"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateConcept);
+      document.getElementById(id).addEventListener("change", updateConcept);
+    });
+    updateConcept();
+  }
+
+  /* ===========================
+     TAB 4: WIKI I MECHANIKI
+     =========================== */
+  function highlightText(html, q) {
+    if (!q) return html;
+    const safeQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`(${safeQ})`, "gi");
+    return html.replace(/(>[^<]+<)/g, seg => seg.replace(re, `<mark class="hl">$1</mark>`));
+  }
+
+  function renderWiki(q = "") {
+    const query = q.trim().toLowerCase();
+    const list = document.getElementById("wiki-list");
+    const matches = WIKI_SECTIONS.filter(s => !query || (s.title + " " + s.body.replace(/<[^>]+>/g, " ")).toLowerCase().includes(query));
+    if (!matches.length) {
+      list.innerHTML = `<div class="info-banner">Żadna sekcja wiki nie pasuje do „<strong>${esc(q)}</strong>”.</div>`;
+      return;
+    }
+    list.innerHTML = matches.map((s, i) => `
+      <div class="wiki-item ${query || i === 0 ? "open" : ""}">
+        <button class="wiki-head" type="button"><span>${esc(s.title)}</span><span class="wiki-chev">▸</span></button>
+        <div class="wiki-body">${highlightText(s.body, q.trim())}</div>
+      </div>
+    `).join("");
+    list.querySelectorAll(".wiki-head").forEach(btn => btn.addEventListener("click", () => btn.parentElement.classList.toggle("open")));
+  }
+
+  document.getElementById("wiki-search").addEventListener("input", e => renderWiki(e.target.value));
+  document.getElementById("wiki-expand").addEventListener("click", () => document.querySelectorAll("#wiki-list .wiki-item").forEach(el => el.classList.add("open")));
+  document.getElementById("wiki-collapse").addEventListener("click", () => document.querySelectorAll("#wiki-list .wiki-item").forEach(el => el.classList.remove("open")));
+
+  /* ===========================
+     BOOTSTRAP
+     =========================== */
+  renderAnimals();
+  renderBreeds();
+  renderDisorders();
+  initCalcs();
+  renderWiki();
+})();
+</script>
+<nav class="croc-bar croc-bar-end" aria-label="Linki Croc">
+<a href="../project-zomboid.html">← Project Zomboid</a>
+<a href="../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
+</body>
+</html>

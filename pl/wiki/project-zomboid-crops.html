@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interaktywne wiki upraw Project Zomboid Build 42.23.0: 55 upraw, ochrona przed szkodnikami, kalendarz sadzenia, planer sąsiedztwa i kalkulator wzrostu.">
+<title>PZ B42.23.0: Uprawy (Vanilla): kompendium i planer</title>
+<link rel="icon" type="image/png" href="../../assets/croc-logo.png">
+<style>
+  /* ===========================
+     DESIGN TOKENS & THEME
+     =========================== */
+  :root {
+    --bg: #0f1311;
+    --bg-elev: #161b18;
+    --bg-card: #1c221f;
+    --bg-hover: #242c28;
+    --border: #2d3832;
+    --border-strong: #3e4d45;
+    --text: #e4ebe6;
+    --text-muted: #98a89f;
+    --text-dim: #6e7d75;
+
+    --accent: #7ea37d;       /* muted sage/olive */
+    --accent-bright: #9ec49d;
+    --accent-bg: rgba(126, 163, 125, 0.14);
+
+    --best-bg: rgba(52, 211, 153, 0.16);
+    --best-fg: #6ee7b7;
+    --best-bd: rgba(52, 211, 153, 0.35);
+
+    --in-bg: rgba(96, 165, 250, 0.15);
+    --in-fg: #93c5fd;
+    --in-bd: rgba(96, 165, 250, 0.32);
+
+    --poor-bg: rgba(251, 191, 36, 0.16);
+    --poor-fg: #fcd34d;
+    --poor-bd: rgba(251, 191, 36, 0.35);
+
+    --out-bg: rgba(148, 163, 184, 0.10);
+    --out-fg: #94a3b8;
+    --out-bd: rgba(148, 163, 184, 0.22);
+
+    --bad-bg: rgba(248, 113, 113, 0.15);
+    --bad-fg: #fca5a5;
+    --bad-bd: rgba(248, 113, 113, 0.34);
+
+    --aphid: #a7f3d0;
+    --fly: #bae6fd;
+    --slug: #fde68a;
+    --self-slug: #fed7aa;
+    --cold: #7dd3fc;
+
+    --radius: 8px;
+    --radius-sm: 5px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===========================
+     HEADER & STICKY NAV
+     =========================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(15, 19, 17, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 16px 0 16px;
+  }
+
+  /* ===========================
+     CREATOR PROMO BAR (SHINE)
+     =========================== */
+  .promo-bar {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    border-radius: var(--radius);
+    background: linear-gradient(110deg, #171422 0%, #1c2420 48%, #16202a 100%);
+    border: 1px solid rgba(158, 196, 157, 0.32);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .promo-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      transparent 100%
+    );
+    transform: skewX(-22deg);
+    animation: promo-shine 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes promo-shine {
+    0%, 70% { left: -120%; }
+    100%    { left: 180%; }
+  }
+
+  .promo-copy {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  .promo-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(126, 163, 125, 0.2);
+    border: 1px solid rgba(158, 196, 157, 0.45);
+    color: var(--accent-bright);
+  }
+
+  .promo-copy strong {
+    color: #f4f7f5;
+  }
+
+  .promo-copy span.muted {
+    color: var(--text-muted);
+  }
+
+  .promo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    z-index: 1;
+  }
+
+  .promo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+
+  .promo-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+  }
+
+  .promo-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .promo-btn.twitch {
+    background: linear-gradient(135deg, #9146ff, #6f2ed6);
+    color: #fff;
+    border: 1px solid rgba(196, 165, 255, 0.4);
+    box-shadow: 0 2px 10px rgba(145, 70, 255, 0.28);
+  }
+
+  .promo-btn.steam {
+    background: linear-gradient(135deg, #2a475e, #1b2838);
+    color: #c7d5e0;
+    border: 1px solid rgba(102, 192, 244, 0.4);
+    box-shadow: 0 2px 10px rgba(102, 192, 244, 0.18);
+  }
+
+  .promo-btn.steam:hover {
+    color: #fff;
+    border-color: rgba(102, 192, 244, 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .promo-bar::after { animation: none; display: none; }
+  }
+
+  .brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-bg);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .brand .sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .pill.accent {
+    background: var(--accent-bg);
+    border-color: rgba(126, 163, 125, 0.4);
+    color: var(--accent-bright);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .tab-btn.active {
+    color: var(--accent-bright);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ===========================
+     LAYOUT & PANELS
+     =========================== */
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 16px 48px 16px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .card-desc {
+    margin: 4px 0 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .stat-value {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ===========================
+     CONTROLS & FILTERS
+     =========================== */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .input, .select {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 7px 11px;
+    font-size: 13px;
+    font-family: var(--sans);
+    outline: none;
+  }
+
+  .input:focus, .select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(126, 163, 125, 0.2);
+  }
+
+  .search-input {
+    min-width: 220px;
+    flex: 1 1 240px;
+    max-width: 360px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .chip {
+    appearance: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .chip.active {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent-bright);
+  }
+
+  .btn {
+    appearance: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+  }
+
+  .btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent-bright);
+  }
+
+  .btn.primary:hover {
+    background: rgba(126, 163, 125, 0.25);
+  }
+
+  /* ===========================
+     TABLES
+     =========================== */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: var(--bg-elev);
+  }
+
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    user-select: none;
+  }
+
+  th.sortable { cursor: pointer; }
+  th.sortable:hover { color: var(--text); background: var(--bg-hover); }
+
+  .sort-arrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    margin-left: 4px;
+    color: var(--text-dim);
+  }
+
+  th.sort-asc .sort-arrow,
+  th.sort-desc .sort-arrow {
+    color: var(--accent-bright);
+  }
+
+  tbody tr.clickable { cursor: pointer; }
+  tbody tr:hover { background: var(--bg-hover); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .num {
+    font-family: var(--mono);
+    text-align: right;
+  }
+
+  .mono { font-family: var(--mono); }
+
+  /* ===========================
+     BADGES
+     =========================== */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    line-height: 1.3;
+  }
+
+  .b-shield { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.3); }
+  .b-fly    { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
+  .b-slug   { background: rgba(251, 191, 36, 0.14); color: #fde68a; border-color: rgba(251, 191, 36, 0.3); }
+  .b-self   { background: rgba(251, 146, 60, 0.14); color: #fdba74; border-color: rgba(251, 146, 60, 0.3); }
+  .b-cold   { background: rgba(125, 211, 252, 0.12); color: #bae6fd; border-color: rgba(125, 211, 252, 0.28); }
+  .b-cheat  { background: rgba(167, 139, 250, 0.12); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.28); }
+  .b-none   { color: var(--text-dim); font-family: var(--mono); }
+
+  .cal-cell {
+    text-align: center;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 5px 6px;
+    border-radius: 3px;
+  }
+
+  .cal-Best { background: var(--best-bg); color: var(--best-fg); border: 1px solid var(--best-bd); }
+  .cal-In   { background: var(--in-bg);   color: var(--in-fg);   border: 1px solid var(--in-bd); }
+  .cal-Poor { background: var(--poor-bg); color: var(--poor-fg); border: 1px solid var(--poor-bd); }
+  .cal-Out  { background: var(--out-bg);  color: var(--out-fg);  border: 1px solid var(--out-bd); }
+  .cal-Bad  { background: var(--bad-bg);  color: var(--bad-fg);  border: 1px solid var(--bad-bd); }
+
+  /* ===========================
+     COMPANION SHIELD PLANNER
+     =========================== */
+  .planner-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 1.3fr) minmax(260px, 0.9fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .planner-layout { grid-template-columns: 1fr; }
+  }
+
+  .grid-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .grid-3x3 { gap: 6px; }
+  }
+
+  .plot-tile {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 10px;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: border-color 0.15s;
+  }
+
+  .plot-tile.covered-all {
+    border-color: rgba(52, 211, 153, 0.65);
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.2);
+  }
+
+  .plot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .plot-coord {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .phase-toggle {
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: var(--text-muted);
+    user-select: none;
+  }
+
+  .phase-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+  .plot-shields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .shield-dot {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-dim);
+  }
+
+  .shield-dot.on-aphid { background: var(--best-bg); color: var(--best-fg); border-color: var(--best-bd); }
+  .shield-dot.on-fly   { background: var(--in-bg);   color: var(--in-fg);   border-color: var(--in-bd); }
+  .shield-dot.on-slug  { background: var(--poor-bg); color: var(--poor-fg); border-color: var(--poor-bd); }
+  .shield-dot.on-self  { background: rgba(251, 146, 60, 0.16); color: #fdba74; border-color: rgba(251, 146, 60, 0.35); }
+
+  .warning-banner {
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    color: #fecaca;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+
+  .info-banner {
+    background: var(--accent-bg);
+    border: 1px solid rgba(126, 163, 125, 0.35);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+
+  /* ===========================
+     MONTH GUIDE
+     =========================== */
+  .month-pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .month-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    padding: 7px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .month-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .month-btn.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent-bright); }
+
+  .sow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .sow-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+
+  .sow-box h4 {
+    margin: 0 0 8px 0;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .sow-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  /* ===========================
+     CALCULATORS
+     =========================== */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 120px;
+    flex: 1 1 140px;
+  }
+
+  .field label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* ===========================
+     WIKI ACCORDION
+     =========================== */
+  .wiki-item {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .wiki-head {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-card);
+    border: none;
+    color: var(--text);
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wiki-head:hover { background: var(--bg-hover); }
+
+  .wiki-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: #d6dfd9;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .wiki-item.open .wiki-body { display: block; }
+  .wiki-item.open .wiki-chev { transform: rotate(90deg); }
+  .wiki-chev { transition: transform 0.15s; color: var(--text-muted); font-family: var(--mono); }
+
+  .wiki-body code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #e2e8f0;
+  }
+
+  .wiki-body ul { margin: 6px 0 10px 18px; padding: 0; }
+  .wiki-body li { margin-bottom: 4px; }
+  .wiki-body p { margin: 0 0 10px 0; }
+  .wiki-body p:last-child { margin-bottom: 0; }
+
+  mark.hl {
+    background: rgba(251, 191, 36, 0.32);
+    color: #fef3c7;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  /* ===========================
+     MODAL DRAWER
+     =========================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .modal-header h2 { margin: 0; font-size: 18px; }
+  .modal-body { padding: 16px 18px; }
+
+  .close-btn {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .close-btn:hover { color: var(--text); background: var(--bg-hover); }
+
+  .cal-strip {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    margin: 10px 0 14px 0;
+  }
+
+  @media (max-width: 640px) {
+    .cal-strip { grid-template-columns: repeat(6, 1fr); }
+  }
+
+  .cal-strip-box {
+    text-align: center;
+    padding: 6px 2px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .cal-strip-box .m { display: block; opacity: 0.85; font-size: 10px; }
+</style>
+<link rel="stylesheet" href="../../assets/wiki-nav.css">
+</head>
+<body>
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../project-zomboid.html">← Project Zomboid</a>
+<a href="../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<a href="../../wiki/project-zomboid-crops.html" hreflang="en" lang="en">EN</a> <span aria-current="true" lang="pl">PL</span>
+</nav>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Darmowe wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Streamy Project Zomboid Build 42, testy mechanik i własne mody w Steam Workshop.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Oglądaj na Twitchu
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          Mody PZ w Workshopie
+        </a>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌱</div>
+        <div>
+          <h1>Project Zomboid — Uprawy (Vanilla): kompendium</h1>
+          <div class="sub">Szkodniki, osłony sąsiadów, harmonogram wzrostu i sezony sadzenia</div>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill accent">Build 42.23.0</span>
+        <span class="pill">55 upraw</span>
+        <span class="pill">Czysty HTML/JS (vanilla)</span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Główne sekcje">
+      <button class="tab-btn active" data-tab="crops" role="tab">1. Wszystkie 55 upraw</button>
+      <button class="tab-btn" data-tab="planner" role="tab">2. Planer osłon sąsiednich</button>
+      <button class="tab-btn" data-tab="calendar" role="tab">3. Kalendarz sadzenia</button>
+      <button class="tab-btn" data-tab="calc" role="tab">4. Kalkulator wzrostu i szkodników</button>
+      <button class="tab-btn" data-tab="wiki" role="tab">5. Wiki i mechaniki</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===========================
+       TAB 1: ALL 55 CROPS
+       =========================== -->
+  <section id="view-crops" class="view active">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">Uprawy łącznie</div><div class="stat-value">55</div><div class="stat-sub">z właściwościami rolnictwa</div></div>
+      <div class="stat-box"><div class="stat-label">Osłony przed mszycami</div><div class="stat-value">9</div><div class="stat-sub">3×3 od fazy 3</div></div>
+      <div class="stat-box"><div class="stat-label">Osłony przed muchami</div><div class="stat-value">5</div><div class="stat-sub">3×3 od fazy 3</div></div>
+      <div class="stat-box"><div class="stat-label">Osłony przed ślimakami</div><div class="stat-value">2</div><div class="stat-sub">trawa cytrynowa i rozmaryn</div></div>
+      <div class="stat-box"><div class="stat-label">Odporność na ślimaki (sam)</div><div class="stat-value">12</div><div class="stat-sub">tylko własne pole, faza 1+</div></div>
+      <div class="stat-box"><div class="stat-label">Odporne na chłód</div><div class="stat-value">9</div><div class="stat-sub">bez klątwy zimy i ≤10°C</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Wszystkie 55 upraw vanilla</h2>
+          <p class="card-desc">Kliknij nagłówek kolumny, aby sortować. Kliknij wiersz uprawy, aby zobaczyć kalendarz 12 miesięcy, dokładny harmonogram faz i flagi tylko dla cheata.</p>
+        </div>
+        <span class="pill" id="crops-count">55 / 55 pokazano</span>
+      </div>
+
+      <div class="controls-bar">
+        <input id="crop-search" class="input search-input" type="search" placeholder="Szukaj nazwy, ID lub flagi cheata…">
+        <button id="crop-reset" class="btn">Wyczyść filtry</button>
+      </div>
+
+      <div class="chips" id="crop-chips">
+        <button class="chip active" data-filter="all">Wszystkie (55)</button>
+        <button class="chip" data-filter="aphid">Osłona: mszyce (9)</button>
+        <button class="chip" data-filter="fly">Osłona: muchy (5)</button>
+        <button class="chip" data-filter="slugShield">Osłona: ślimaki (2)</button>
+        <button class="chip" data-filter="slugSelf">Odporność na ślimaki (12)</button>
+        <button class="chip" data-filter="cold">Odporne na chłód (9)</button>
+        <button class="chip" data-filter="regrow">Odrastanie</button>
+        <button class="chip" data-filter="customRot">Własny czas gnicia (*)</button>
+        <button class="chip" data-filter="cheat">Ma flagi tylko dla cheata</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="crops-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-key="name">Uprawa <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="id">Id <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="aphids">Mszyce <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="flies">Muchy <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="slugs">Ślimaki <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="cheat">Tylko cheat <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="stage">Faza (godz.) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="stages">Fazy <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="days">Dni <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="rot">Gnicie (godz.) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="after">Po cięciu <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="cold">Chłód <span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="crops-tbody"></tbody>
+        </table>
+      </div>
+      <p class="card-desc" style="margin-top:8px;">
+        <strong>*</strong> Własny czas gnicia ustawiony wprost na uprawie (nie połowa fazy zaokrąglona w dół): brokuły, kalafior, rzodkiewka, szpinak, burak cukrowy, tytoń.
+        Odporność własna zaczyna się w fazie 1; osłona sąsiadów 3×3 włącza się w fazie 3.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 2: COMPANION SHIELD PLANNER
+       =========================== -->
+  <section id="view-planner" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Planer osłon sąsiednich 3×3</h2>
+          <p class="card-desc">To samo piętro, przekątne wliczone — ścian <strong>nie</strong> sprawdza <code>getObjectsAdjacentTo</code>. Przełącz „Faza 3+” na każdym polu, aby zasymulować włączenie osłon sąsiadów.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn primary" data-preset="rosemary">Układ: rozmaryn na środku</button>
+          <button class="btn" data-preset="lemonMarigold">Układ: trawa cytrynowa + aksamitka</button>
+          <button class="btn" data-preset="onionSage">Układ: cebula + szałwia</button>
+          <button class="btn" data-preset="clear">Wyczyść siatkę</button>
+        </div>
+      </div>
+
+      <div class="warning-banner">
+        <strong>Ostrzeżenie o pleśni:</strong> Pleśń <strong>nie ma</strong> flagi osłony i <strong>nie blokuje</strong> sąsiadów. To jedyny szkodnik, który opóźnia fazy wzrostu albo zabija roślinę przy ≥ 60. Opryski ogrodowe obniżają istniejący poziom szkodników; osłony zatrzymują tylko nowe losowania infekcji.
+      </div>
+
+      <div class="planner-layout">
+        <div>
+          <div class="grid-3x3" id="planner-grid"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <h3 class="card-title" style="margin-bottom:8px;">Podsumowanie pokrycia grządki</h3>
+          <div id="planner-summary"></div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+          <h4 style="margin:0 0 6px 0; font-size:12.5px; color:var(--accent-bright);">Szybkie zasady osłon</h4>
+          <ul style="margin:0; padding-left:16px; font-size:12px; color:var(--text-muted); line-height:1.6;">
+            <li><strong>Flagi bane</strong> (<code>aphidsBane</code>, <code>fliesBane</code>, <code>slugsBane</code>) osłaniają samą roślinę od fazy 1+ i całe pole 3×3 wokół niej od fazy 3+.</li>
+            <li><strong>Tylko siebie</strong> (<code>slugsProof</code>) chroni <em>wyłącznie</em> własne pole od fazy 1. Sąsiedzi nadal losują ślimaki.</li>
+            <li><strong>Po zbiorze lub śmierci:</strong> <code>deadPlant</code> czyści poziomy chorób, ale <em>nie</em> czyści <code>nbOfGrow</code>. Uprawa z flagą bane w fazie 3+ osłania, dopóki jej nie usuniesz.</li>
+            <li><strong>Rozmaryn</strong> to jedyna uprawa, która osłania przed wszystkimi trzema szkodnikami (mszyce, muchy, ślimaki).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 3: PLANTING CALENDAR
+       =========================== -->
+  <section id="view-calendar" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Przewodnik siewu miesiąc po miesiącu</h2>
+          <p class="card-desc">Wybierz miesiąc, aby zobaczyć uprawy o statusie Najlepszy, Dobry i Słaby do siewu w tym miesiącu.</p>
+        </div>
+      </div>
+      <div class="month-pills" id="month-pills"></div>
+      <div id="month-guide-body"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Macierz sadzenia na 12 miesięcy</h2>
+          <p class="card-desc">Kliknij kolumnę, aby sortować. <strong>Najlepszy / Dobry / Słaby</strong> można bezpiecznie siać. <strong>Poza sezonem</strong> nakłada klątwę tylko przy siewie. <strong>Zły</strong> nakłada klątwę przy siewie i szkodzi żywym roślinom na zewnątrz w tym miesiącu.</p>
+        </div>
+        <input id="cal-search" class="input" type="search" placeholder="Filtruj uprawy w kalendarzu…" style="max-width:240px;">
+      </div>
+      <div class="table-wrap">
+        <table id="cal-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-ckey="name">Uprawa <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m0">Sty <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m1">Lut <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m2">Mar <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m3">Kwi <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m4">Maj <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m5">Cze <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m6">Lip <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m7">Sie <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m8">Wrz <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m9">Paź <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m10">Lis <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m11">Gru <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="cold">Chłód <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="badHardy">Odporność w złym miesiącu <span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="cal-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 4: GROWTH & PEST CALCULATOR
+       =========================== -->
+  <section id="view-calc" class="view">
+    <div class="calc-grid">
+      <!-- Growth Timeline Calculator -->
+      <div class="card">
+        <h2 class="card-title">Kalkulator osi czasu wzrostu</h2>
+        <p class="card-desc" style="margin-bottom:12px;">Godziny fazy są najpierw dzielone przez szybkość rolnictwa z piaskownicy, potem dodawany jest rozrzut ±12 godz. (ograniczony do ≥ 1 godz.). Menu nasion zaokrągla w dół <code>(faza × fazy) / 24</code>.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="calc-crop">Uprawa</label>
+            <select id="calc-crop" class="select"></select>
+          </div>
+          <div class="field" style="max-width:160px;">
+            <label for="calc-speed">Mnożnik szybkości rolnictwa</label>
+            <input id="calc-speed" class="input mono" type="number" step="0.1" min="0.1" max="10" value="1.0">
+          </div>
+        </div>
+        <div id="calc-growth-summary" style="margin-bottom:10px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Faza</th>
+                <th>Nazwa w panelu</th>
+                <th class="num">Start (godz.)</th>
+                <th class="num">Trwa (godz.)</th>
+                <th>Osłona bane</th>
+              </tr>
+            </thead>
+            <tbody id="calc-growth-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Season & Skill Roll Calculator -->
+      <div class="card">
+        <h2 class="card-title">Kalkulator sezonu i rzutu umiejętności</h2>
+        <p class="card-desc" style="margin-bottom:12px;">Dokładne rzuty przy siewie, gdy włączone są <em>sezony wzrostu roślin</em>. <code>ZombRand(20)</code> zwraca 0–19.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="calc-skill">Poziom umiejętności Rolnictwo (0–11+)</label>
+            <input id="calc-skill" class="input mono" type="number" min="0" max="15" value="2">
+          </div>
+          <div class="field">
+            <label for="calc-month-type">Typ miesiąca</label>
+            <select id="calc-month-type" class="select">
+              <option value="Best">Najlepszy miesiąc</option>
+              <option value="In">Dobry (w sezonie)</option>
+              <option value="Poor">Słaby miesiąc</option>
+              <option value="Out">Poza sezonem / zły miesiąc</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-moon">Cykl księżyca</label>
+            <select id="calc-moon" class="select">
+              <option value="full">Pełnia (18–21): 57–63</option>
+              <option value="asc" selected>Przybywający (4–18): 47–53</option>
+              <option value="desc">Ubywający (pozostałe): 37–43</option>
+            </select>
+          </div>
+        </div>
+        <div id="calc-season-out"></div>
+      </div>
+    </div>
+
+    <!-- Disease Tick Reference -->
+    <div class="card">
+      <h2 class="card-title">Tiki chorób i odporność</h2>
+      <p class="card-desc" style="margin-bottom:12px;">Poziomy wody i chorób zmieniają się razem. Każdy tik zabiera 1 wody (2 przy chwastach) + <code>floor(flies / 10)</code>. Poziomy kończą się na 100.</p>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Szkodnik</th>
+              <th>Na zewnątrz zimą</th>
+              <th>Woda pozwala iść dalej</th>
+              <th>Sucho dość, by zatrzymać fazę</th>
+              <th>Wpływ na zbiór / wzrost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mszyce</strong></td>
+              <td class="mono" style="color:var(--best-fg);">−2</td>
+              <td class="mono" style="color:var(--bad-fg);">+1</td>
+              <td class="mono" style="color:var(--best-fg);">−2</td>
+              <td>−1 sztuka zbioru za każde pełne 10 punktów (min. 1)</td>
+            </tr>
+            <tr>
+              <td><strong>Muchy</strong></td>
+              <td class="mono" style="color:var(--best-fg);">−2</td>
+              <td class="mono" style="color:var(--poor-fg);">+0.5</td>
+              <td class="mono" style="color:var(--bad-fg);">+1</td>
+              <td>Zabiera wodę (+<code>floor(flies/10)</code>); muchy widać przy &gt;30</td>
+            </tr>
+            <tr>
+              <td><strong>Ślimaki</strong></td>
+              <td class="mono" style="color:var(--best-fg);">−2</td>
+              <td class="mono" style="color:var(--poor-fg);">+0.5</td>
+              <td class="mono" style="color:var(--bad-fg);">+1</td>
+              <td>−1 sztuka zbioru za każde pełne 10 punktów (min. 1)</td>
+            </tr>
+            <tr>
+              <td><strong>Pleśń</strong></td>
+              <td style="color:var(--text-muted);">Jak kolumny wody</td>
+              <td class="mono" style="color:var(--poor-fg);">+0.5</td>
+              <td class="mono" style="color:var(--bad-fg);">+1</td>
+              <td>10–29: opóźnienie +godz.; 30–59: postój (~30 godz.); ≥60: <strong>zabija roślinę</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Odporność rośliny</th>
+              <th class="num">Odstęp tiku (godziny w grze)</th>
+              <th class="num">Przesunięcie deficytu wody</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Bardzo wysoka</td><td class="num">12 godz.</td><td class="num">−8</td></tr>
+            <tr><td>Wysoka</td><td class="num">8 godz.</td><td class="num">−4</td></tr>
+            <tr><td>Normalna (Apokalipsa)</td><td class="num">5 godz.</td><td class="num">0</td></tr>
+            <tr><td>Niska</td><td class="num">3 godz.</td><td class="num">+4</td></tr>
+            <tr><td>Bardzo niska</td><td class="num">2 godz.</td><td class="num">+8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 5: WIKI & MECHANICS
+       =========================== -->
+  <section id="view-wiki" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Wiki i mechaniki z wyszukiwarką</h2>
+          <p class="card-desc">Każda mechanika i szczegół źródła Lua opisane na podstawie Build 42.23.0.</p>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input id="wiki-search" class="input" type="search" placeholder="Szukaj w wiki (np. pleśń, cheat, pairs, deadPlant)…">
+          <button id="wiki-expand" class="btn">Rozwiń wszystko</button>
+          <button id="wiki-collapse" class="btn">Zwiń wszystko</button>
+        </div>
+      </div>
+      <div id="wiki-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===========================
+     CROP DETAIL MODAL
+     =========================== -->
+<div class="modal-backdrop" id="crop-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="modal-title">Uprawa</h2>
+        <div class="sub mono" id="modal-id" style="font-size:12px; color:var(--text-muted);"></div>
+      </div>
+      <button class="close-btn" id="modal-close" aria-label="Zamknij okno">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ===========================
+     DATA: ALL 55 CROPS (B42.23.0)
+     =========================== */
+  const MONTHS = ["Sty", "Lut", "Mar", "Kwi", "Maj", "Cze", "Lip", "Sie", "Wrz", "Paź", "Lis", "Gru"];
+  const MONTH_FULL = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
+
+  // Compact tuple format:
+  // [name, id, aphids, flies, slugs, cheat, stage, stages, days, rot, customRot, after, cold, badHardy, calCSV]
+  const RAW_CROPS = [
+    ["Barley","Barley","","","", "",432,6,108,216,false,null,true,"","Out,Out,Out,Out,Out,Bad,Bad,In,Best,Poor,Out,Out"],
+    ["Basil","Basil","","Shield","", "",484,3,60,242,false,1,false,"","Bad,Out,Best,Poor,In,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Bell Pepper","BellPepper","","","", "",292,5,60,146,false,null,false,"","Bad,Bad,Bad,In,Best,Poor,Out,Out,Out,Bad,Bad,Bad"],
+    ["Black Sage","BlackSage","","","", "",484,3,60,242,false,null,false,"","Bad,Bad,In,Best,Best,In,Poor,Poor,Out,Bad,Bad,Bad"],
+    ["Broadleaf Plantain","BroadleafPlantain","","","", "",484,3,60,242,false,null,false,"","Bad,Bad,In,Best,In,Poor,Poor,In,Out,Bad,Bad,Bad"],
+    ["Broccoli","Broccoli","","","", "moth attract",292,5,60,248,true,null,false,"","Bad,In,Best,In,In,Best,Poor,Out,Bad,Bad,Bad,Bad"],
+    ["Cabbages","Cabbages","","","", "moth attract",292,5,60,146,false,null,true,"","Bad,In,Best,In,Best,In,Poor,Out,Out,Bad,Bad,Bad"],
+    ["Carrots","Carrots","","","", "",432,5,90,216,false,null,false,"From phase 4","Bad,Best,In,In,In,Best,Poor,Out,Out,Bad,Bad,Bad"],
+    ["Cauliflower","Cauliflower","","","", "moth attract",292,5,60,248,true,null,false,"","Bad,In,Best,Poor,Out,Out,Out,Out,Bad,Bad,Bad,Bad"],
+    ["Chamomile","Chamomile","","","", "",484,3,60,242,false,1,false,"","Bad,Out,In,Best,In,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Chives","Chives","Shield","","Self", "",484,3,60,242,false,1,false,"","Bad,Bad,In,Best,In,Poor,Poor,In,Out,Bad,Bad,Bad"],
+    ["Cilantro","Cilantro","","","Self", "",484,3,60,242,false,1,false,"","Bad,Out,In,Best,Poor,Out,Bad,Bad,Bad,Bad,Bad,Bad"],
+    ["Comfrey","Comfrey","","","", "",484,3,60,242,false,null,false,"","Bad,Bad,Best,Best,In,Poor,Poor,In,Out,Bad,Bad,Bad"],
+    ["Common Mallow","CommonMallow","","","", "",484,3,60,242,false,null,false,"","Bad,Bad,Best,Best,In,Poor,Poor,In,Out,Bad,Bad,Bad"],
+    ["Corn","Corn","","","", "",432,5,90,216,false,null,false,"","Bad,Bad,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Cucumber","Cucumber","","","", "",432,5,90,216,false,null,false,"","Bad,Bad,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Flax","Flax","","","", "",432,6,108,216,false,null,true,"","Out,Out,Out,Out,Out,Bad,Bad,In,Best,Poor,Out,Out"],
+    ["Garlic","Garlic","Shield","","Self", "moth repel, rabbit",1152,5,240,576,false,null,true,"","Out,Out,Out,Out,Out,Bad,In,Best,Poor,Out,Out,Out"],
+    ["Green Peas","Greenpeas","","","Self", "moth attract",292,5,60,146,false,null,false,"","Bad,In,Best,Poor,Out,Out,Out,Out,Out,Bad,Bad,Bad"],
+    ["Habanero","Habanero","","","", "",487,3,60,243,false,null,false,"","Bad,Bad,Bad,In,Best,Poor,Out,Out,Out,Bad,Bad,Bad"],
+    ["Hemp","Hemp","","","", "",960,6,240,480,false,null,false,"","Out,Out,Out,Out,Out,Bad,Bad,In,Best,Poor,Out,Out"],
+    ["Hops","Hops","","","", "",960,6,240,480,false,null,false,"","Out,Out,Out,Out,Out,Bad,Bad,In,Best,Poor,Out,Out"],
+    ["Jalapeno","Jalapeno","","","", "",487,3,60,243,false,null,false,"","Bad,Bad,Bad,In,Best,Poor,Out,Out,Out,Bad,Bad,Bad"],
+    ["Kale","Kale","","","", "moth attract",292,5,60,146,false,3,true,"From phase 3","Bad,In,Best,In,In,In,Best,Poor,Out,Out,Bad,Bad"],
+    ["Lavender","Lavender","","","", "",484,3,60,242,false,1,false,"","Bad,Out,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Leek","Leek","Shield","","Self", "rabbit",1203,3,150,601,false,null,true,"","Bad,Out,In,In,In,In,In,In,In,Bad,Bad,Bad"],
+    ["Lemongrass","LemonGrass","Shield","","Shield", "moth repel, rabbit, deer",484,3,60,242,false,1,false,"","Bad,Out,In,In,In,In,In,In,In,Bad,Bad,Bad"],
+    ["Lettuce","Lettuce","","","", "",292,5,60,146,false,null,false,"","Bad,In,Best,In,Out,Out,Best,In,Poor,Bad,Bad,Bad"],
+    ["Marigold","Marigold","Shield","Shield","", "",484,3,60,242,false,1,false,"","Bad,Out,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Mint","Mint","","","", "",484,3,60,242,false,1,false,"","Bad,In,Best,In,Out,Bad,Bad,Bad,Bad,Bad,Bad,Bad"],
+    ["Onions","Onion","Shield","Shield","Self", "moth attract, rabbit",432,5,90,216,false,null,false,"","Bad,Best,Poor,Out,Out,Out,Bad,Bad,Bad,Bad,Bad,Bad"],
+    ["Oregano","Oregano","","","Self", "moth repel, deer",484,3,60,242,false,1,false,"","Bad,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad,Bad"],
+    ["Parsley","Parsley","","","Self", "",484,3,60,242,false,1,false,"","Bad,In,Best,Poor,Out,Bad,Bad,Bad,Bad,Bad,Bad,Bad"],
+    ["Poppies","Poppies","","","", "",484,3,60,242,false,1,false,"","Bad,Out,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Potatoes","Potatoes","","","Self", "moth attract",432,5,90,216,false,null,false,"","Bad,In,Best,Poor,Out,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Pumpkin","Pumpkin","","","", "",432,5,90,216,false,null,false,"","Bad,Bad,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Radishes","Radishes","","","Self", "moth attract",144,5,30,224,true,null,false,"","Bad,In,Best,In,In,In,Best,Poor,Bad,Bad,Bad,Bad"],
+    ["Rosemary","Rosemary","Shield","Shield","Shield", "moth repel",1444,3,180,722,false,1,false,"","Bad,Out,In,In,In,In,In,In,In,Bad,Bad,Bad"],
+    ["Roses","Roses","","","", "",484,3,60,242,false,1,false,"","Bad,Out,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Rye","Rye","","","", "",432,6,108,216,false,null,true,"","Out,Out,Out,Out,Out,Bad,Bad,In,Best,Poor,Out,Out"],
+    ["Sage","Sage","","Shield","", "moth repel",721,3,90,360,false,1,false,"","Out,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad,Bad"],
+    ["Soybeans","Soybeans","","","", "",432,5,90,216,false,null,false,"","Bad,Bad,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Spinach","Spinach","","","", "moth attract",292,5,60,248,true,null,false,"","Bad,In,Best,In,In,Best,Poor,Out,Bad,Bad,Bad,Bad"],
+    ["Strawberry Plant","Strawberryplant","","","", "",360,6,90,180,false,4,false,"","Bad,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad,Bad"],
+    ["Sugar Beet","SugarBeets","","","", "moth attract",292,5,60,224,true,null,false,"","Bad,In,Best,In,In,Best,Poor,Out,Bad,Bad,Bad,Bad"],
+    ["Sunflower","Sunflower","","","", "",432,5,90,216,false,null,false,"","Bad,Bad,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Sweet Potatoes","SweetPotato","","","", "",432,5,90,216,false,null,false,"","Bad,Bad,Out,Out,In,Best,Poor,Out,Out,Bad,Bad,Bad"],
+    ["Thyme","Thyme","Shield","","", "moth repel",484,3,60,242,false,1,false,"","Bad,In,Best,Poor,Out,Out,Out,Bad,Bad,Bad,Bad,Bad"],
+    ["Tobacco","Tobacco","","","", "moth attract",866,5,180,248,true,null,false,"","Bad,Bad,Best,In,In,In,Poor,Out,Bad,Bad,Bad,Bad"],
+    ["Tomato Vine","Tomato","","","Self", "moth attract",360,6,90,180,false,null,false,"","Bad,Bad,Bad,In,Best,Poor,Out,Out,Out,Bad,Bad,Bad"],
+    ["Turnip","Turnip","","","", "",292,5,60,146,false,null,false,"","Bad,Bad,Out,Out,In,Best,Poor,In,Best,Poor,Bad,Bad"],
+    ["Watermelon","Watermelon","","","", "",432,5,90,216,false,null,false,"","Bad,Bad,In,Best,Poor,Out,Out,Out,Out,Bad,Bad,Bad"],
+    ["Wild Garlic","WildGarlic","Shield","","Self", "moth repel, rabbit",1152,5,240,576,false,null,true,"","Out,Out,Out,Out,Out,Bad,In,Best,Poor,Out,Out,Out"],
+    ["Winter Wheat","Wheat","","","", "",432,6,108,216,false,null,true,"","Out,Out,Out,Out,Out,Bad,Bad,In,Best,Poor,Out,Out"],
+    ["Zucchini","Zucchini","","","", "",432,5,90,216,false,null,false,"","Bad,Bad,In,Best,Poor,Out,Out,Bad,Bad,Bad,Bad,Bad"]
+  ];
+
+  const HARVEST_EQ_FULL = new Set(["Barley","Flax","Hemp","Hops","Rye","Wheat","Strawberryplant","Tomato"]);
+
+  const CROPS = RAW_CROPS.map(r => ({
+    name: r[0],
+    id: r[1],
+    aphids: r[2],
+    flies: r[3],
+    slugs: r[4],
+    cheat: r[5],
+    stage: r[6],
+    stages: r[7],
+    days: r[8],
+    rot: r[9],
+    customRot: r[10],
+    after: r[11],
+    cold: r[12],
+    badHardy: r[13],
+    cal: r[14].split(",")
+  }));
+
+  const CROP_BY_ID = Object.fromEntries(CROPS.map(c => [c.id, c]));
+
+  const PL_NAMES = {
+    Barley: "Jęczmień",
+    Basil: "Bazylia",
+    BellPepper: "Papryka",
+    BlackSage: "Szałwia czarna",
+    BroadleafPlantain: "Babka zwyczajna",
+    Broccoli: "Brokuły",
+    Cabbages: "Kapusta",
+    Carrots: "Marchew",
+    Cauliflower: "Kalafior",
+    Chamomile: "Rumianek",
+    Chives: "Szczypiorek",
+    Cilantro: "Kolendra",
+    Comfrey: "Żywokost",
+    CommonMallow: "Ślaz dziki",
+    Corn: "Kukurydza",
+    Cucumber: "Ogórek",
+    Flax: "Len",
+    Garlic: "Czosnek",
+    Greenpeas: "Groszek",
+    Habanero: "Papryka habanero",
+    Hemp: "Konopie",
+    Hops: "Chmiel",
+    Jalapeno: "Papryka jalapeño",
+    Kale: "Jarmuż",
+    Lavender: "Lawenda",
+    Leek: "Por",
+    LemonGrass: "Trawa cytrynowa",
+    Lettuce: "Sałata",
+    Marigold: "Aksamitka",
+    Mint: "Mięta",
+    Onion: "Cebula",
+    Oregano: "Oregano",
+    Parsley: "Pietruszka",
+    Poppies: "Mak",
+    Potatoes: "Ziemniak",
+    Pumpkin: "Dynia",
+    Radishes: "Rzodkiewka",
+    Rosemary: "Rozmaryn",
+    Roses: "Róże",
+    Rye: "Żyto",
+    Sage: "Szałwia",
+    Soybeans: "Soja",
+    Spinach: "Szpinak",
+    Strawberryplant: "Truskawka",
+    SugarBeets: "Burak cukrowy",
+    Sunflower: "Słonecznik",
+    SweetPotato: "Batat",
+    Thyme: "Tymianek",
+    Tobacco: "Tytoń",
+    Tomato: "Pomidor",
+    Turnip: "Rzepa",
+    Watermelon: "Arbuz",
+    WildGarlic: "Czosnek niedźwiedzi",
+    Wheat: "Pszenica",
+    Zucchini: "Cukinia",
+  };
+  const PL_STATUS = { Best: "Najlepszy", In: "Dobry", Poor: "Słaby", Out: "Poza sezonem", Bad: "Zły" };
+  const PL_PEST = { Shield: "Osłona", Self: "Sam" };
+  const PL_SWITCH = { On: "Wł.", Off: "Wył." };
+  const PL_PANEL = {
+    "Seedling": "Sadzonka",
+    "Young": "Młoda",
+    "Almost Ready for Harvest": "Prawie gotowa do zbioru",
+    "Ready to harvest": "Do zbioru",
+    "Blooming": "Kwitnące",
+    "Almost Ready / Blooming": "Prawie gotowa / kwitnące",
+    "Blooming (→ rot)": "Kwitnące (→ gnicie)",
+  };
+  const PL_CHEAT = {
+    "moth attract": "wabi ćmy",
+    "moth repel": "odstrasza ćmy",
+    "moth repel, rabbit": "odstrasza ćmy, królik",
+    "moth repel, deer": "odstrasza ćmy, jeleń",
+    "moth repel, rabbit, deer": "odstrasza ćmy, królik, jeleń",
+    "moth attract, rabbit": "wabi ćmy, królik",
+    "rabbit": "królik",
+  };
+  const PL_HARDY = {
+    "From phase 3": "Od fazy 3",
+    "From phase 4": "Od fazy 4",
+  };
+  const nm = c => PL_NAMES[c.id] ?? c.name;
+  const st = v => PL_STATUS[v] ?? v;
+  const pestWord = v => PL_PEST[v] ?? (v || "brak");
+  const panelTxt = s => PL_PANEL[s] ?? s;
+  const cheatTxt = s => PL_CHEAT[s] ?? s;
+  const hardyTxt = s => PL_HARDY[s] ?? s;
+  const phaseNoun = n => (n === 1 ? "faza" : "fazy");
+
+
+  /* ===========================
+     WIKI CONTENT
+     =========================== */
+  const WIKI_SECTIONS = [
+    {
+      title: "Osłony sąsiadów a ochrona własna (Bane kontra Proof)",
+      body: `
+        <p>Dwie nazwy flag robią w Project Zomboid Build 42.23.0 różne rzeczy:</p>
+        <ul>
+          <li><code>aphidsBane</code>, <code>fliesBane</code> i <code>slugsBane</code> blokują danego szkodnika na samej roślinie od <strong>fazy 1</strong>. Od <strong>fazy 3</strong> ta sama flaga blokuje go na każdym obiekcie uprawy w polu 3×3 wokół niej (z przekątnymi, to samo piętro). Ścian <strong>nie</strong> sprawdza. Skan używa <code>getObjectsAdjacentTo</code>.</li>
+          <li><code>slugsProof</code> blokuje ślimaki <strong>tylko na tej roślinie</strong> od fazy 1. Skan sąsiadów kopiuje <code>slugsBane</code> i pomija <code>slugsProof</code>. Żadna uprawa nie ustawia <code>aphidsProof</code> ani <code>fliesProof</code>.</li>
+          <li>Linia szkodników w cheacie rolnictwa nazywa obie flagi ślimaków „Slug-Proof” (odporność na ślimaki). <code>aphidsBane</code> pokazuje się jako „Repels Aphids” (odstrasza mszyce), a <code>fliesBane</code> jako „Repels Flies” (odstrasza muchy).</li>
+          <li>Osłona zatrzymuje tylko nowe losowania infekcji. Istniejący poziom szkodnika powyżej 0 dalej tyka, aż obniżą go opryski ogrodowe albo środek na ślimaki.</li>
+          <li><strong>Pleśń</strong> nie ma flagi ani blokady sąsiadów.</li>
+          <li><strong>Po zbiorze lub śmierci:</strong> <code>deadPlant</code> czyści poziomy chorób i <em>nie</em> czyści <code>nbOfGrow</code>. Zebrana, martwa, zgniła albo zniszczona uprawa z flagą bane w fazie 3+ dalej osłania sąsiadów, dopóki jej nie usuniesz.</li>
+        </ul>
+      `
+    },
+    {
+      title: "Flagi tylko dla cheata (mothBane, mothFood, rabbitBane, deerBane)",
+      body: `
+        <p>Flagi <code>mothBane</code>, <code>mothFood</code>, <code>rabbitBane</code> i <code>deerBane</code> siedzą w tabelach właściwości upraw jako <code>true</code> (<code>mothBane</code> pora jest zakomentowane, więc por jej nie ma). <strong>Żaden plik rolnictwa po stronie serwera nie czyta tych czterech nazw.</strong></p>
+        <ul>
+          <li><code>diseaseThis</code>, wzrost, zdrowie, zbiór i sezony nigdy na nich nie rozgałęziają logiki.</li>
+          <li><code>projectzomboid.jar</code> nie zawiera żadnego z tych czterech napisów. Lua zwierząt ich nie sprawdza.</li>
+          <li>Czytają je tylko podpowiedzi klienta, i tylko gdy włączony jest cheat rolnictwa (<code>ISFarmingMenu.cheat</code> / <code>FarmingCheat</code>), w trzech żywych kopiach: <code>CFarmingSystem.lua</code> (<code>DoSpecialTooltip</code>), <code>ISFarmingInfo.lua</code> i <code>ISFarmingMenu.plantInfo</code>.</li>
+          <li>Czwarta kopia, <code>ISFarmingInfo.getDiseaseStats</code>, nigdy nie jest wywoływana i odwołuje się do niezdefiniowanych <code>self</code>, <code>y</code> i <code>pady</code>.</li>
+          <li>Każda żywa pętla przechodzi wszystkie klucze przez <code>pairs</code> i zostawia klucze zawierające <code>Food</code>, <code>Bane</code> albo <code>Proof</code>. Kolejność <code>pairs</code> jest nieokreślona, więc kolejność linii podpowiedzi może się zmieniać między otwarciami.</li>
+        </ul>
+      `
+    },
+    {
+      title: "Jak zaczyna się szkodnik (matematyka rzutu diseaseThis)",
+      body: `
+        <p>Żywa zasiana roślina losuje, gdy kończy się faza wzrostu, a licznik jest już powyżej 0 (więc tik tworzący fazę 1 nie losuje).</p>
+        <ul>
+          <li><code>diseaseThis</code> losuje pleśń, potem mszyce, potem muchy, potem ślimaki — pomijając szkodnika, przed którym roślina jest osłonięta albo którego już ma (&gt; 0).</li>
+          <li>Potem znów obchodzi pole 3×3: chory sąsiad wywołuje kolejny rzut, a chwasty na tym sąsiedzie drugi dodatkowy rzut.</li>
+          <li>Każdy rzut zaczyna od zakresu <code>200</code>. Dodatkowy plon podwaja go (×2). Chwasty dzielą na pół (÷2). Klątwa dzieli na pół (÷2). Wszystkie trzy się kumulują.</li>
+          <li>Rzut trafia, gdy <code>ZombRand(range) &lt;= adjustedWaterDeficit</code> (przesunięty odpornością: bardzo wysoka −8, wysoka −4, normalna 0, niska +4, bardzo niska +8; ograniczenie ≥ 0).</li>
+          <li>Mszyce, muchy i ślimaki wymagają temperatury &gt; 10°C oraz (nie zima albo wnętrze). Pleśń nie ma żadnego z tych warunków.</li>
+          <li>Uwaga o błędzie: wczesne pominięcie czyta nieprzypisane <code>aphidBane</code> i <code>flyBane</code>, więc obchód sąsiadów zawsze się wykonuje. Gdy roślina jest osłonięta przed wszystkimi trzema szkodnikami, pierwszy sąsiad z pleśnią kończy obchód wcześniej w tym tiku.</li>
+        </ul>
+      `
+    },
+    {
+      title: "Co robi infekcja i zegar zdrowia",
+      body: `
+        <p>Poziomy wody i chorób tykają razem co 12 godz. (bardzo wysoka), 8 godz. (wysoka), 5 godz. (normalna / Apokalipsa), 3 godz. (niska) albo 2 godz. (bardzo niska). Każdy tik zabiera 1 wody (2 przy chwastach) + <code>floor(flies / 10)</code>.</p>
+        <ul>
+          <li>Muchy powyżej 30 rysują muchy na polu. Zimowy tik na zewnątrz, który zrzuca muchy z &gt;30 do ≤30, je usuwa.</li>
+          <li>Zegar wzrostu sprawdza <strong>tylko pleśń</strong>: poniżej 10 dodaje 0 godz.; 10–29 dodaje tyle godzin; 30–59 zatrzymuje (ponowienie ~30 godz.); ≥60 zabija roślinę.</li>
+          <li>Każde pełne 10 punktów mszyc i każde pełne 10 punktów ślimaków odejmuje 1 sztukę ze zbioru (minimum 1). Much nie odejmuje się od zbioru i panel informacji ich nie bierze pod uwagę przy obrazku choroby.</li>
+          <li>Zdrowie chodzi na osobnym zegarze co <strong>2 godziny w grze</strong> (komentarz w Lua mówi 3, ale licznik odpala się przy 2).</li>
+        </ul>
+      `
+    },
+    {
+      title: "Fazy wzrostu, zbiór równy pełnemu wzrostowi i po cięciu",
+      body: `
+        <p>Sadzenie ustawia <code>nbOfGrow</code> na 0 i od razu rośnie raz, więc faza 1 jest pierwszym widocznym etapem. Bazowe godziny fazy dzieli się przez szybkość rolnictwa z piaskownicy, potem dodaje rozrzut ±12 godz. (ograniczenie ≥ 1 godz.).</p>
+        <ul>
+          <li>Przy Rolnictwie 2+ panel pokazuje: <code>Seedling</code> (1–2) — sadzonka, <code>Young</code> (powyżej 2 i przed zbiorem) — młoda, <code>Almost Ready for Harvest</code> — prawie gotowa do zbioru, <code>Ready to harvest</code> (flaga zbioru włączona, flaga nasion wyłączona) — do zbioru, <code>Blooming</code> (flaga nasion włączona — nadal można zbierać) — kwitnące.</li>
+          <li><strong>Etap zbioru równa się pełnemu wzrostowi:</strong> jęczmień, len, konopie, chmiel, żyto, pszenica, truskawka i pomidor stają się gotowe do zbioru w tym samym tiku co kwitnienie, więc ich okno zbioru to tylko oczekiwanie na gnicie.</li>
+          <li><strong>Po cięciu:</strong> uprawy odrastające zerują licznik do 2 i w tym samym zbiorze od razu rosną do 3 (osłony bane zostają włączone). Następny zbiór zajmuje <code>fazy − 2</code> (1 faza dla ziół, 3 dla jarmużu, 4 dla truskawki).</li>
+          <li>Cięcie nie czyści klątwy ani dodatkowego plonu. Śmierć czyści oba.</li>
+          <li>Habanero i jalapeño ustawiają etap zbioru na 5, a potem nadpisują go wartością 3 (żywa wartość to 3; faza ma 487 godz.; menu pokazuje 60 dni).</li>
+        </ul>
+      `
+    },
+    {
+      title: "Źródła i metadane Build 42.23.0",
+      body: `
+        <p>Dane odczytane wprost z plików gry Project Zomboid Build <strong>42.23.0</strong>:</p>
+        <ul>
+          <li><code>media/lua/server/Farming/farming_vegetableconf_vegetables.lua</code> i <code>farming_vegetableconf_herbs.lua</code></li>
+          <li><code>farming_vegetableconf.lua</code> (<code>grow</code>, <code>calcNextGrowing</code>, <code>calcDisease</code>, <code>badPlant</code>, <code>getVegetablesNumber</code>, <code>getObjectPhase</code>)</li>
+          <li><code>SFarmingSystem.lua</code> (<code>diseaseThis</code>, <code>diseaseClosePlant</code>, <code>growPlant</code>, <code>harvest</code>, <code>changeHealth</code>, <code>EveryTenMinutes</code>, <code>getHealth</code>)</li>
+          <li><code>SPlantGlobalObject.lua</code> (<code>seed</code>, <code>aphid</code>, <code>flies</code>, <code>slugs</code>, <code>mildew</code>, <code>defaultDiseaseCheck</code>, <code>upDisease</code>, <code>lowerWaterLvl</code>, <code>isSowMonth</code>, <code>isBestMonth</code>, <code>isRiskMonth</code>, <code>isBadMonth</code>, <code>deadPlant</code>)</li>
+          <li><code>zombie.globalObjects.GlobalObjectLookup.getObjectsAdjacentTo</code> (x−1..x+1, y−1..y+1, to samo piętro)</li>
+          <li><code>media/lua/shared/Translate/EN/Farming.json</code> (angielskie nazwy i napisy cheata)</li>
+        </ul>
+      `
+    }
+  ];
+
+  /* ===========================
+     STATE
+     =========================== */
+  let cropSort = { key: "name", dir: 1 };
+  let cropFilter = "all";
+  let cropQuery = "";
+
+  let calSort = { key: "name", dir: 1 };
+  let calQuery = "";
+  let selectedMonth = 2; // March
+
+  let gridState = Array.from({ length: 9 }, () => ({ cropId: "", phase3: true }));
+
+  /* ===========================
+     HELPERS
+     =========================== */
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[ch]));
+
+  function pestBadge(val, type) {
+    if (!val) return `<span class="b-none">—</span>`;
+    if (val === "Self") return `<span class="badge b-self">Sam</span>`;
+    if (type === "aphids") return `<span class="badge b-shield">Osłona</span>`;
+    if (type === "flies") return `<span class="badge b-fly">Osłona</span>`;
+    return `<span class="badge b-slug">Osłona</span>`;
+  }
+
+  function calRank(v) {
+    return { Best: 5, In: 4, Poor: 3, Out: 2, Bad: 1 }[v] || 0;
+  }
+
+  function buildPhaseSchedule(crop, speed = 1) {
+    const s = Math.max(0.1, Number(speed) || 1);
+    const stageH = Math.max(1, crop.stage / s);
+    const rotH = Math.max(1, crop.rot / s);
+    const fullGrown = HARVEST_EQ_FULL.has(crop.id) ? crop.stages : crop.stages + 1;
+    const totalPhases = fullGrown + 1;
+    const hasBane = Boolean(crop.aphids === "Shield" || crop.flies === "Shield" || crop.slugs === "Shield");
+
+    const rows = [];
+    for (let p = 1; p <= totalPhases; p++) {
+      const start = (p - 1) * stageH;
+      const isRotPhase = p === totalPhases;
+      const lasts = isRotPhase ? rotH : stageH;
+      let panel = "";
+      if (p <= 2 && p < crop.stages) panel = "Seedling";
+      else if (p > 2 && p < crop.stages) panel = "Young";
+      else if (p === crop.stages) panel = "Almost Ready for Harvest";
+      else if (p === crop.stages + 1 && !HARVEST_EQ_FULL.has(crop.id)) panel = "Ready to harvest";
+      else panel = "Blooming";
+
+      if (HARVEST_EQ_FULL.has(crop.id) && p === crop.stages) {
+        panel = "Almost Ready / Blooming";
+      }
+      if (isRotPhase) panel = "Blooming (→ rot)";
+
+      rows.push({
+        phase: p,
+        panel,
+        start: Math.round(start),
+        lasts: Math.round(lasts),
+        shield: hasBane ? (p >= 3 ? "On" : "Off") : "—"
+      });
+    }
+    return {
+      rows,
+      harvestStart: Math.round(crop.stages * stageH),
+      menuDays: Math.floor((crop.stage * crop.stages) / 24),
+      scaledDays: Math.floor((stageH * crop.stages) / 24),
+      windowH: HARVEST_EQ_FULL.has(crop.id) ? Math.round(rotH) : Math.round(stageH + rotH)
+    };
+  }
+
+  /* ===========================
+     TAB NAVIGATION
+     =========================== */
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  /* ===========================
+     TAB 1: ALL 55 CROPS TABLE
+     =========================== */
+  function matchesFilter(c) {
+    if (cropFilter === "aphid" && c.aphids !== "Shield") return false;
+    if (cropFilter === "fly" && c.flies !== "Shield") return false;
+    if (cropFilter === "slugShield" && c.slugs !== "Shield") return false;
+    if (cropFilter === "slugSelf" && c.slugs !== "Self") return false;
+    if (cropFilter === "cold" && !c.cold) return false;
+    if (cropFilter === "regrow" && c.after === null) return false;
+    if (cropFilter === "customRot" && !c.customRot) return false;
+    if (cropFilter === "cheat" && !c.cheat) return false;
+
+    if (cropQuery) {
+      const q = cropQuery.toLowerCase();
+      const hay = `${c.name} ${nm(c)} ${c.id} ${c.cheat} ${cheatTxt(c.cheat)} ${c.badHardy} ${hardyTxt(c.badHardy)}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function renderCropsTable() {
+    const filtered = CROPS.filter(matchesFilter);
+    filtered.sort((a, b) => {
+      const k = cropSort.key;
+      let va = a[k], vb = b[k];
+      if (k === "after") { va = va ?? 999; vb = vb ?? 999; }
+      if (typeof va === "boolean") { va = va ? 1 : 0; vb = vb ? 1 : 0; }
+      if (k === "name") return nm(a).localeCompare(nm(b), "pl") * cropSort.dir;
+      if (typeof va === "number" && typeof vb === "number") return (va - vb) * cropSort.dir;
+      return String(va || "").localeCompare(String(vb || "")) * cropSort.dir;
+    });
+
+    document.getElementById("crops-count").textContent = `${filtered.length} / 55 pokazano`;
+
+    document.querySelectorAll("#crops-table th.sortable").forEach(th => {
+      th.classList.remove("sort-asc", "sort-desc");
+      const arrow = th.querySelector(".sort-arrow");
+      if (th.dataset.key === cropSort.key) {
+        th.classList.add(cropSort.dir === 1 ? "sort-asc" : "sort-desc");
+        arrow.textContent = cropSort.dir === 1 ? "▲" : "▼";
+      } else {
+        arrow.textContent = "↕";
+      }
+    });
+
+    const tbody = document.getElementById("crops-tbody");
+    tbody.innerHTML = filtered.map(c => `
+      <tr class="clickable" data-id="${esc(c.id)}">
+        <td><strong>${esc(nm(c))}</strong></td>
+        <td class="mono" style="color:var(--text-muted);">${esc(c.id)}</td>
+        <td>${pestBadge(c.aphids, "aphids")}</td>
+        <td>${pestBadge(c.flies, "flies")}</td>
+        <td>${pestBadge(c.slugs, "slugs")}</td>
+        <td>${c.cheat ? `<span class="badge b-cheat">${esc(cheatTxt(c.cheat))}</span>` : `<span class="b-none">—</span>`}</td>
+        <td class="num">${c.stage}</td>
+        <td class="num">${c.stages}</td>
+        <td class="num">${c.days}</td>
+        <td class="num">${c.rot}${c.customRot ? ` <span style="color:var(--poor-fg);">*</span>` : ""}</td>
+        <td class="num">${c.after !== null ? c.after : `<span class="b-none">—</span>`}</td>
+        <td>${c.cold ? `<span class="badge b-cold">Tak</span>` : `<span class="b-none">—</span>`}</td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll("tr").forEach(tr => {
+      tr.addEventListener("click", () => openCropModal(tr.dataset.id));
+    });
+  }
+
+  document.querySelectorAll("#crops-table th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.key;
+      if (cropSort.key === k) cropSort.dir *= -1;
+      else cropSort = { key: k, dir: 1 };
+      renderCropsTable();
+    });
+  });
+
+  document.getElementById("crop-search").addEventListener("input", e => {
+    cropQuery = e.target.value.trim();
+    renderCropsTable();
+  });
+
+  document.getElementById("crop-chips").addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    document.querySelectorAll("#crop-chips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    cropFilter = btn.dataset.filter;
+    renderCropsTable();
+  });
+
+  document.getElementById("crop-reset").addEventListener("click", () => {
+    cropFilter = "all";
+    cropQuery = "";
+    document.getElementById("crop-search").value = "";
+    document.querySelectorAll("#crop-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "all"));
+    cropSort = { key: "name", dir: 1 };
+    renderCropsTable();
+  });
+
+  /* ===========================
+     CROP DETAIL MODAL
+     =========================== */
+  function openCropModal(id) {
+    const c = CROP_BY_ID[id];
+    if (!c) return;
+    document.getElementById("modal-title").textContent = nm(c);
+    document.getElementById("modal-id").textContent = `Wewnętrzne ID: ${c.id}`;
+    const sched = buildPhaseSchedule(c, 1);
+
+    const calStrip = c.cal.map((v, i) => `
+      <div class="cal-strip-box cal-${v}">
+        <span class="m">${MONTHS[i]}</span>${esc(st(v))}
+      </div>
+    `).join("");
+
+    const phaseRows = sched.rows.map(r => `
+      <tr>
+        <td class="num">${r.phase}</td>
+        <td>${esc(panelTxt(r.panel))}</td>
+        <td class="num">${r.start} godz.</td>
+        <td class="num">${r.lasts} godz.</td>
+        <td>${r.shield === "On" ? `<span class="badge b-shield">Wł.</span>` : r.shield === "Off" ? `<span class="badge b-out">Wył.</span>` : `<span class="b-none">—</span>`}</td>
+      </tr>
+    `).join("");
+
+    document.getElementById("modal-body").innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <span class="pill">Mszyce: ${pestWord(c.aphids)}</span>
+        <span class="pill">Muchy: ${pestWord(c.flies)}</span>
+        <span class="pill">Ślimaki: ${pestWord(c.slugs)}</span>
+        ${c.cold ? `<span class="badge b-cold">Odporna na chłód</span>` : ""}
+        ${c.badHardy ? `<span class="badge b-shield">Odporność w złym miesiącu: ${esc(hardyTxt(c.badHardy))}</span>` : ""}
+        ${c.after !== null ? `<span class="badge b-fly">Odrasta (${c.after} ${phaseNoun(c.after)})</span>` : ""}
+        ${c.cheat ? `<span class="badge b-cheat">Tylko cheat: ${esc(cheatTxt(c.cheat))}</span>` : ""}
+      </div>
+
+      <h4 style="margin:8px 0 4px 0; font-size:12.5px; color:var(--text-muted); text-transform:uppercase;">Kalendarz 12 miesięcy</h4>
+      <div class="cal-strip">${calStrip}</div>
+
+      <h4 style="margin:12px 0 6px 0; font-size:12.5px; color:var(--text-muted); text-transform:uppercase;">Harmonogram faz (szybkość 1.0, przed rozrzutem ±12 godz.)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="num">Faza</th><th>Nazwa w panelu</th><th class="num">Start</th><th class="num">Trwa</th><th>Osłona bane</th></tr></thead>
+          <tbody>${phaseRows}</tbody>
+        </table>
+      </div>
+      <p class="card-desc" style="margin-top:8px;">
+        Menu nasion pokazuje <strong>${sched.menuDays} dni</strong> (zaokrąglone w dół). Pierwszy zbiór po <strong>${sched.harvestStart} godz.</strong>
+        Okno zbioru: <strong>${sched.windowH} godz.</strong> przed gniciem.
+        ${c.customRot ? ` <strong>Własny czasomierz gnicia: ${c.rot} godz.</strong>` : ""}
+      </p>
+    `;
+
+    document.getElementById("crop-modal").classList.add("open");
+  }
+
+  document.getElementById("modal-close").addEventListener("click", () => {
+    document.getElementById("crop-modal").classList.remove("open");
+  });
+  document.getElementById("crop-modal").addEventListener("click", e => {
+    if (e.target.id === "crop-modal") document.getElementById("crop-modal").classList.remove("open");
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.getElementById("crop-modal").classList.remove("open");
+  });
+
+  /* ===========================
+     TAB 2: COMPANION SHIELD PLANNER
+     =========================== */
+  function computeShields(idx) {
+    const t = gridState[idx];
+    const c = t.cropId ? CROP_BY_ID[t.cropId] : null;
+    let aphid = false, fly = false, slug = false, slugSelf = false;
+
+    if (c) {
+      if (c.aphids === "Shield") aphid = true;
+      if (c.flies === "Shield") fly = true;
+      if (c.slugs === "Shield") slug = true;
+      if (c.slugs === "Self") slugSelf = true;
+    }
+
+    for (let j = 0; j < 9; j++) {
+      if (j === idx) continue;
+      const other = gridState[j];
+      if (!other.cropId || !other.phase3) continue;
+      const oc = CROP_BY_ID[other.cropId];
+      if (oc.aphids === "Shield") aphid = true;
+      if (oc.flies === "Shield") fly = true;
+      if (oc.slugs === "Shield") slug = true;
+    }
+
+    return { aphid, fly, slug, slugSelf };
+  }
+
+  function renderPlanner() {
+    const gridEl = document.getElementById("planner-grid");
+    const options = `<option value="">— Puste pole —</option>` +
+      CROPS.map(c => `<option value="${esc(c.id)}">${esc(nm(c))}</option>`).join("");
+
+    let allCovered = 0, planted = 0, aphidCount = 0, flyCount = 0, slugCount = 0;
+
+    gridEl.innerHTML = gridState.map((tile, i) => {
+      const r = Math.floor(i / 3) + 1;
+      const col = (i % 3) + 1;
+      const sh = computeShields(i);
+      const anySlug = sh.slug || sh.slugSelf;
+      const coveredAll = sh.aphid && sh.fly && anySlug;
+      if (tile.cropId) planted++;
+      if (coveredAll) allCovered++;
+      if (sh.aphid) aphidCount++;
+      if (sh.fly) flyCount++;
+      if (anySlug) slugCount++;
+
+      return `
+        <div class="plot-tile ${coveredAll ? "covered-all" : ""}">
+          <div>
+            <div class="plot-head">
+              <span class="plot-coord">(${r},${col})</span>
+              <label class="phase-toggle" title="Przełącz fazę 3+ (włącza osłony bane 3×3 dla sąsiadów)">
+                <input type="checkbox" data-pidx="${i}" ${tile.phase3 ? "checked" : ""}> Faza 3+
+              </label>
+            </div>
+            <select class="select" data-cidx="${i}" style="width:100%; margin-top:6px; padding:5px 7px; font-size:12px;">
+              ${options}
+            </select>
+          </div>
+          <div class="plot-shields">
+            <span class="shield-dot ${sh.aphid ? "on-aphid" : ""}">Mszyce ${sh.aphid ? "✓" : "✕"}</span>
+            <span class="shield-dot ${sh.fly ? "on-fly" : ""}">Muchy ${sh.fly ? "✓" : "✕"}</span>
+            <span class="shield-dot ${sh.slug ? "on-slug" : sh.slugSelf ? "on-self" : ""}">Ślimaki ${sh.slug ? "✓" : sh.slugSelf ? "Sam" : "✕"}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    gridEl.querySelectorAll("select[data-cidx]").forEach(sel => {
+      const idx = Number(sel.dataset.cidx);
+      sel.value = gridState[idx].cropId;
+      sel.addEventListener("change", e => {
+        gridState[idx].cropId = e.target.value;
+        renderPlanner();
+      });
+    });
+
+    gridEl.querySelectorAll("input[data-pidx]").forEach(chk => {
+      const idx = Number(chk.dataset.pidx);
+      chk.addEventListener("change", e => {
+        gridState[idx].phase3 = e.target.checked;
+        renderPlanner();
+      });
+    });
+
+    document.getElementById("planner-summary").innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="stat-box"><div class="stat-label">Obsadzone pola</div><div class="stat-value">${planted}/9</div></div>
+        <div class="stat-box"><div class="stat-label">W pełni osłonięte*</div><div class="stat-value" style="color:var(--best-fg);">${allCovered}/9</div></div>
+        <div class="stat-box"><div class="stat-label">Bezpieczne od mszyc</div><div class="stat-value">${aphidCount}/9</div></div>
+        <div class="stat-box"><div class="stat-label">Bezpieczne od much</div><div class="stat-value">${flyCount}/9</div></div>
+        <div class="stat-box" style="grid-column:span 2;"><div class="stat-label">Bezpieczne od ślimaków (sąsiad lub sam)</div><div class="stat-value">${slugCount}/9</div></div>
+      </div>
+      <p class="card-desc" style="margin-top:8px;">*Bez pleśni (w Build 42.23.0 nie ma na nią osłony).</p>
+    `;
+  }
+
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = btn.dataset.preset;
+      if (p === "clear") {
+        gridState = Array.from({ length: 9 }, () => ({ cropId: "", phase3: true }));
+      } else if (p === "rosemary") {
+        gridState = [
+          { cropId: "Cabbages", phase3: true }, { cropId: "Carrots", phase3: true }, { cropId: "Potatoes", phase3: true },
+          { cropId: "Tomato", phase3: true }, { cropId: "Rosemary", phase3: true }, { cropId: "Broccoli", phase3: true },
+          { cropId: "BellPepper", phase3: true }, { cropId: "Corn", phase3: true }, { cropId: "Kale", phase3: true }
+        ];
+      } else if (p === "lemonMarigold") {
+        gridState = [
+          { cropId: "Cabbages", phase3: true }, { cropId: "LemonGrass", phase3: true }, { cropId: "Carrots", phase3: true },
+          { cropId: "Tomato", phase3: true }, { cropId: "Marigold", phase3: true }, { cropId: "Cucumber", phase3: true },
+          { cropId: "Potatoes", phase3: true }, { cropId: "Corn", phase3: true }, { cropId: "Kale", phase3: true }
+        ];
+      } else if (p === "onionSage") {
+        gridState = [
+          { cropId: "Lettuce", phase3: true }, { cropId: "Onion", phase3: true }, { cropId: "Radishes", phase3: true },
+          { cropId: "Spinach", phase3: true }, { cropId: "Sage", phase3: true }, { cropId: "Potatoes", phase3: true },
+          { cropId: "Greenpeas", phase3: true }, { cropId: "Garlic", phase3: true }, { cropId: "Turnip", phase3: true }
+        ];
+      }
+      renderPlanner();
+    });
+  });
+
+  /* ===========================
+     TAB 3: PLANTING CALENDAR
+     =========================== */
+  function renderMonthGuide() {
+    const pillsEl = document.getElementById("month-pills");
+    pillsEl.innerHTML = MONTHS.map((m, i) => `
+      <button class="month-btn ${i === selectedMonth ? "active" : ""}" data-m="${i}">${m}</button>
+    `).join("");
+
+    pillsEl.querySelectorAll(".month-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedMonth = Number(btn.dataset.m);
+        renderMonthGuide();
+      });
+    });
+
+    const best = [], inS = [], poor = [];
+    CROPS.forEach(c => {
+      const s = c.cal[selectedMonth];
+      if (s === "Best") best.push(nm(c));
+      else if (s === "In") inS.push(nm(c));
+      else if (s === "Poor") poor.push(nm(c));
+    });
+
+    const body = document.getElementById("month-guide-body");
+    if (!best.length && !inS.length && !poor.length) {
+      body.innerHTML = `<div class="info-banner">Nic nie jest w sezonie do siewu w miesiącu <strong>${MONTH_FULL[selectedMonth]}</strong>.</div>`;
+      return;
+    }
+
+    const renderGroup = (title, statusKey, items, cls) => `
+      <div class="sow-box">
+        <h4 style="color:var(--${cls}-fg);">${title} (${items.length})</h4>
+        <div class="sow-tags">
+          ${items.length ? items.map(n => `<span class="badge cal-${statusKey}">${esc(n)}</span>`).join("") : `<span class="b-none">Brak</span>`}
+        </div>
+      </div>
+    `;
+
+    body.innerHTML = `
+      <div class="sow-grid">
+        ${renderGroup("Najlepszy", "Best", best, "best")}
+        ${renderGroup("Dobry", "In", inS, "in")}
+        ${renderGroup("Słaby", "Poor", poor, "poor")}
+      </div>
+    `;
+  }
+
+  function renderCalTable() {
+    let rows = CROPS.filter(c => !calQuery || `${c.name} ${nm(c)}`.toLowerCase().includes(calQuery.toLowerCase()));
+    rows.sort((a, b) => {
+      const k = calSort.key;
+      if (k.startsWith("m")) {
+        const idx = Number(k.slice(1));
+        return (calRank(a.cal[idx]) - calRank(b.cal[idx])) * calSort.dir;
+      }
+      if (k === "cold") return ((a.cold ? 1 : 0) - (b.cold ? 1 : 0)) * calSort.dir;
+      if (k === "badHardy") return (a.badHardy || "").localeCompare(b.badHardy || "") * calSort.dir;
+      return nm(a).localeCompare(nm(b), "pl") * calSort.dir;
+    });
+
+    document.querySelectorAll("#cal-table th.sortable").forEach(th => {
+      th.classList.remove("sort-asc", "sort-desc");
+      const arrow = th.querySelector(".sort-arrow");
+      if (th.dataset.ckey === calSort.key) {
+        th.classList.add(calSort.dir === 1 ? "sort-asc" : "sort-desc");
+        arrow.textContent = calSort.dir === 1 ? "▲" : "▼";
+      } else {
+        arrow.textContent = "↕";
+      }
+    });
+
+    document.getElementById("cal-tbody").innerHTML = rows.map(c => `
+      <tr>
+        <td><strong>${esc(nm(c))}</strong></td>
+        ${c.cal.map(v => `<td><div class="cal-cell cal-${v}">${esc(st(v))}</div></td>`).join("")}
+        <td>${c.cold ? `<span class="badge b-cold">Tak</span>` : `<span class="b-none">—</span>`}</td>
+        <td>${c.badHardy ? `<span style="font-size:11.5px; color:var(--best-fg);">${esc(hardyTxt(c.badHardy))}</span>` : `<span class="b-none">—</span>`}</td>
+      </tr>
+    `).join("");
+  }
+
+  document.querySelectorAll("#cal-table th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.ckey;
+      if (calSort.key === k) calSort.dir *= -1;
+      else calSort = { key: k, dir: 1 };
+      renderCalTable();
+    });
+  });
+
+  document.getElementById("cal-search").addEventListener("input", e => {
+    calQuery = e.target.value.trim();
+    renderCalTable();
+  });
+
+  /* ===========================
+     TAB 4: CALCULATORS
+     =========================== */
+  function initCalculators() {
+    const sel = document.getElementById("calc-crop");
+    sel.innerHTML = CROPS.map(c => `<option value="${esc(c.id)}">${esc(nm(c))} (${c.stage} godz. × ${c.stages})</option>`).join("");
+    sel.value = "BellPepper";
+
+    const updateGrowth = () => {
+      const crop = CROP_BY_ID[sel.value];
+      const speed = Math.max(0.1, Number(document.getElementById("calc-speed").value) || 1);
+      const sched = buildPhaseSchedule(crop, speed);
+      document.getElementById("calc-growth-summary").innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="pill accent">Pierwszy zbiór: ${sched.harvestStart} godz.</span>
+          <span class="pill">Dni w menu (szybkość 1.0): ${sched.menuDays} dni</span>
+          <span class="pill">Dni po skalowaniu: ${sched.scaledDays} dni</span>
+          <span class="pill">Okno zbioru: ${sched.windowH} godz.</span>
+        </div>
+      `;
+      document.getElementById("calc-growth-tbody").innerHTML = sched.rows.map(r => `
+        <tr>
+          <td class="num">${r.phase}</td>
+          <td>${esc(panelTxt(r.panel))}</td>
+          <td class="num">${r.start} godz.</td>
+          <td class="num">${r.lasts} godz. (±12)</td>
+          <td>${r.shield === "On" ? `<span class="badge b-shield">Wł.</span>` : r.shield === "Off" ? `<span class="badge b-out">Wył.</span>` : `<span class="b-none">—</span>`}</td>
+        </tr>
+      `).join("");
+    };
+
+    sel.addEventListener("change", updateGrowth);
+    document.getElementById("calc-speed").addEventListener("input", updateGrowth);
+    updateGrowth();
+
+    const updateSeason = () => {
+      const skill = Math.max(0, Math.floor(Number(document.getElementById("calc-skill").value) || 0));
+      const mType = document.getElementById("calc-month-type").value;
+      const moon = document.getElementById("calc-moon").value;
+      const moonRange = moon === "full" ? [57, 63] : moon === "asc" ? [47, 53] : [37, 43];
+
+      let curseTxt = "", hpTxt = "", bonusTxt = "";
+      if (mType === "Best") {
+        curseTxt = `<strong style="color:var(--best-fg);">0% (nigdy klątwa)</strong>`;
+        hpTxt = `${57 + skill}–${63 + skill}`;
+        const pct = Math.min(100, Math.round((Math.min(20, 9 + skill) / 20) * 100));
+        bonusTxt = `<strong>${pct}%</strong> (${Math.min(20, 9 + skill)} / 20)`;
+      } else if (mType === "In") {
+        curseTxt = `<strong style="color:var(--best-fg);">0% (nigdy klątwa)</strong>`;
+        hpTxt = `${moonRange[0] + skill}–${moonRange[1] + skill} (księżyc)`;
+        bonusTxt = `0% (bez dodatkowego plonu)`;
+      } else if (mType === "Poor") {
+        const curseChance = Math.max(0, 11 - skill);
+        const pct = Math.round((curseChance / 20) * 100);
+        curseTxt = `<strong style="color:${pct > 0 ? "var(--poor-fg)" : "var(--best-fg)"};">${pct}%</strong> (${curseChance} / 20)`;
+        hpTxt = `Przy klątwie: ${37 + skill}–${43 + skill}; w przeciwnym razie ${moonRange[0] + skill}–${moonRange[1] + skill}`;
+        bonusTxt = `0% (bez dodatkowego plonu)`;
+      } else {
+        curseTxt = `<strong style="color:var(--bad-fg);">100% (zawsze klątwa)</strong>`;
+        hpTxt = `${37 + skill}–${43 + skill}`;
+        bonusTxt = `0% (bez dodatkowego plonu)`;
+      }
+
+      document.getElementById("calc-season-out").innerHTML = `
+        <div class="stat-box" style="margin-bottom:8px;"><div class="stat-label">Prawdopodobieństwo klątwy</div><div style="font-size:15px; margin-top:4px;">${curseTxt}</div></div>
+        <div class="stat-box" style="margin-bottom:8px;"><div class="stat-label">Zakres zdrowia na starcie (przed limitem)</div><div class="mono" style="font-size:15px; margin-top:4px;">${hpTxt}</div></div>
+        <div class="stat-box"><div class="stat-label">Prawdopodobieństwo dodatkowego plonu</div><div style="font-size:15px; margin-top:4px;">${bonusTxt}</div></div>
+      `;
+    };
+
+    document.getElementById("calc-skill").addEventListener("input", updateSeason);
+    document.getElementById("calc-month-type").addEventListener("change", updateSeason);
+    document.getElementById("calc-moon").addEventListener("change", updateSeason);
+    updateSeason();
+  }
+
+  /* ===========================
+     TAB 5: WIKI & MECHANICS
+     =========================== */
+  function highlightText(html, q) {
+    if (!q) return html;
+    const safeQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`(${safeQ})`, "gi");
+    return html.replace(/(>[^<]+<)/g, seg => seg.replace(re, `<mark class="hl">$1</mark>`));
+  }
+
+  function renderWiki(q = "") {
+    const query = q.trim().toLowerCase();
+    const list = document.getElementById("wiki-list");
+    const matches = WIKI_SECTIONS.filter(s => {
+      if (!query) return true;
+      return (s.title + " " + s.body.replace(/<[^>]+>/g, " ")).toLowerCase().includes(query);
+    });
+
+    if (!matches.length) {
+      list.innerHTML = `<div class="info-banner">Żadna sekcja wiki nie pasuje do „<strong>${esc(q)}</strong>”.</div>`;
+      return;
+    }
+
+    list.innerHTML = matches.map((s, i) => `
+      <div class="wiki-item ${query || i === 0 ? "open" : ""}">
+        <button class="wiki-head" type="button">
+          <span>${esc(s.title)}</span>
+          <span class="wiki-chev">▸</span>
+        </button>
+        <div class="wiki-body">${highlightText(s.body, q.trim())}</div>
+      </div>
+    `).join("");
+
+    list.querySelectorAll(".wiki-head").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+  }
+
+  document.getElementById("wiki-search").addEventListener("input", e => renderWiki(e.target.value));
+  document.getElementById("wiki-expand").addEventListener("click", () => {
+    document.querySelectorAll("#wiki-list .wiki-item").forEach(el => el.classList.add("open"));
+  });
+  document.getElementById("wiki-collapse").addEventListener("click", () => {
+    document.querySelectorAll("#wiki-list .wiki-item").forEach(el => el.classList.remove("open"));
+  });
+
+  /* ===========================
+     BOOTSTRAP
+     =========================== */
+  renderCropsTable();
+  gridState = [
+    { cropId: "Cabbages", phase3: true }, { cropId: "Carrots", phase3: true }, { cropId: "Potatoes", phase3: true },
+    { cropId: "Tomato", phase3: true }, { cropId: "Rosemary", phase3: true }, { cropId: "Broccoli", phase3: true },
+    { cropId: "BellPepper", phase3: true }, { cropId: "Corn", phase3: true }, { cropId: "Kale", phase3: true }
+  ];
+  renderPlanner();
+  renderMonthGuide();
+  renderCalTable();
+  initCalculators();
+  renderWiki();
+})();
+</script>
+<nav class="croc-bar croc-bar-end" aria-label="Linki Croc">
+<a href="../project-zomboid.html">← Project Zomboid</a>
+<a href="../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
+</body>
+</html>
