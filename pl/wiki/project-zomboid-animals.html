@@ -1156,22 +1156,22 @@
     "ram": "Tryk",
     "fawn": "Jelonek",
     "doe": "Łania",
-    "buck": "Byk jelenia",
-    "rabkitten": "Króliczek (Kitten)",
-    "rabdoe": "Królica (Doe)",
-    "rabbuck": "Królik (samiec, Buck)",
-    "raccoonkit": "Młody szop (Kit)",
-    "raccoonsow": "Szopica (Sow)",
-    "raccoonboar": "Szop (samiec, Boar)",
-    "ratbaby": "Młody szczur (Rat Pup)",
-    "ratfemale": "Szczurzyca (Doe)",
-    "rat": "Szczur (samiec, Buck)",
-    "mousepups": "Młoda mysz (Mouse Pup)",
-    "mousefemale": "Mysz (samica, Doe)",
-    "mouse": "Mysz (samiec, Buck)",
-    "turkeypoult": "Indyczę (Poult)",
-    "turkeyhen": "Indyczka (Hen)",
-    "gobblers": "Indyk (samiec, Tom)",
+    "buck": "Jeleń (samiec)",
+    "rabkitten": "Króliczek",
+    "rabdoe": "Królica",
+    "rabbuck": "Królik (samiec)",
+    "raccoonkit": "Młody szop",
+    "raccoonsow": "Szop (samica)",
+    "raccoonboar": "Szop (samiec)",
+    "ratbaby": "Młody szczur",
+    "ratfemale": "Szczur (samica)",
+    "rat": "Szczur (samiec)",
+    "mousepups": "Młoda mysz",
+    "mousefemale": "Mysz (samica)",
+    "mouse": "Mysz (samiec)",
+    "turkeypoult": "Indyczę",
+    "turkeyhen": "Indyczka",
+    "gobblers": "Indyk (samiec)",
   };
   const PL_SEASON = {
     "Sep–Jan": "wrz–sty",
@@ -1461,6 +1461,12 @@
     list.sort((a, b) => {
       const k = aSort.key;
       let va = a[k], vb = b[k];
+      if (k === "species" || k === "name" || k === "season") {
+        if (k === "species") { va = sp(a.species); vb = sp(b.species); }
+        else if (k === "name") { va = nm(a); vb = nm(b); }
+        else { va = se(a.season); vb = se(b.season); }
+        return String(va || "").localeCompare(String(vb || ""), "pl") * aSort.dir;
+      }
       if (["breedsAt","pregnant","gap","pen","old"].includes(k)) { va = va ?? -1; vb = vb ?? -1; }
       if (typeof va === "number" && typeof vb === "number") return (va - vb) * aSort.dir;
       return String(va || "").localeCompare(String(vb || "")) * aSort.dir;
