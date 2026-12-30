@@ -1,0 +1,125 @@
+import com.squiso.*;
+import com.squiso.exception.*;
+import com.squiso.scripting.*;
+import com.squiso.scripting.data.*;
+import com.squiso.keyboard.*;
+import com.squiso.twitch.*;
+import com.squiso.datatypes.*;
+import com.squiso.utils.*;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
+// Important - Please do not change the row below - otherwise you will get a compilation error!
+public class Script_Script_twitch_chat_to_tts extends SquisoScript {
+
+    // Cached daily archive filename (rebuilt only when the day changes)
+    private String cachedDailyFile = null;
+    private String cachedDay = null;
+
+    // Pre-compiled patterns (compiled only once)
+    private static final Pattern URL_PATTERN = Pattern.compile("(?i)(https?://|www\\.)\\S+");
+    private static final Pattern EMOTE_PATTERN = Pattern.compile(
+        "o_O|O_o|mdr|ptdr|lmao|lol|:D|xd|XD|xD|B\\)|;\\)|:o|:Z|>;|>:|:\\(|;\\(|:/|:\\\\|:\\)|<3"
+    );
+
+    private SquisoString makeReadable(SquisoString message) {
+        String msg = message.toString();
+
+        // 1. Remove URLs
+        msg = URL_PATTERN.matcher(msg).replaceAll("");
+
+        // 2. Single-pass emote replacement
+        Matcher m = EMOTE_PATTERN.matcher(msg);
+        StringBuffer sb = new StringBuffer(msg.length() + 64);
+
+        while (m.find()) {
+            String matched = m.group();
+            String spoken = toSpoken(matched);
+            m.appendReplacement(sb, Matcher.quoteReplacement(spoken));
+        }
+        m.appendTail(sb);
+        msg = sb.toString();
+
+        // 3. Clean leftover whitespace
+        msg = msg.replaceAll("\\s+", " ").trim();
+
+        return new SquisoString(msg);
+    }
+
+    private static String toSpoken(String emote) {
+        switch (emote) {
+            case "o_O":  return " I am wide-eyed surprise ";
+            case "O_o":  return " I am looking surprised ";
+            case "mdr":  return " I am dead from laughing ";
+            case "ptdr": return " I am broken with laughter ";
+            case "lmao": return " I am Laughing My Ass Off ";
+            case "lol":  return " I am Laugh Out Loud ";
+            case ":D":   return " I am laughing ";
+            case "xd":
+            case "XD":
+            case "xD":   return " I am laughing hard ";
+            case "B)":   return " looking cool ";
+            case ";)":   return " I am winking ";
+            case ":o":   return " I am surprised ";
+            case ":Z":   return " I am sleeping ";
+            case ">;":
+            case ">:":   return " I am angry ";
+            case ":(":   return " I am sad ";
+            case ";(":   return " I am crying ";
+            case ":/":   return " I am skeptical ";
+            case ":\\":  return " I am unsure ";
+            case ":)":   return " I am smiling ";
+            case "<3":   return " Love it ";
+            default:     return emote;
+        }
+    }
+
+    private void writeToFiles(String username, SquisoString originalMessage, API api) {
+        // Offload everything so the event handler returns immediately
+        api.async(() -> {
+            try {
+                SquisoString readableMessage = makeReadable(originalMessage);
+
+                SquisoDate now = SquisoDate.nowLocal();
+                String day = now.toYYYYMMDD();
+
+                // Rebuild daily filename only when the day changes
+                if (cachedDailyFile == null || !day.equals(cachedDay)) {
+                    cachedDay = day;
+                    cachedDailyFile = "chat_log_" + StringUtil.toFilenameFriendly(day) + ".csv";
+                }
+
+                // Archive line (Date~Username~Message)
+                SquisoString archiveLine = new SquisoString(
+                    now.toYYYYMMDDHHMMSS() + "~" + username + "~" + readableMessage + "\n"
+                );
+
+                // TTS line (Username: Message)
+                SquisoString ttsLine = new SquisoString(username + ": " + readableMessage + "\n");
+
+                api.log("Logging: " + archiveLine);
+
+                archiveLine.appendToFile(cachedDailyFile);
+                ttsLine.appendToFile("tts_chat.txt");
+            } catch (Exception e) {
+                api.log("writeToFiles error: " + e.getMessage());
+            }
+        });
+    }
+
+    @Override
+    public void onTwitchChatMessage(OnTwitchChatMessageData data, API api) throws SquisoException {
+        writeToFiles(data.getUserName().toString(), data.getMessageText(), api);
+    }
+
+    @Override
+    public void onTwitchChannelFollow(OnTwitchChannelFollowData data, API api) throws SquisoException {
+        writeToFiles(data.getUserName().toString(), new SquisoString("followed the channel"), api);
+    }
+
+    @Override
+    public void onTwitchRaided(OnTwitchRaidedData data, API api) throws SquisoException {
+        SquisoString msg = new SquisoString("raided with " + data.getNbrOfViewers() + " viewers");
+        writeToFiles(data.getUserName().toString(), msg, api);
+    }
+}

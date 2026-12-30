@@ -1,0 +1,61 @@
+.croc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  box-sizing: border-box;
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 0.5rem 16px;
+  background: #161b18;
+  color: #eef2e8;
+  border: 0;
+  border-radius: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.croc-bar,
+.croc-bar * {
+  box-sizing: border-box;
+}
+
+.croc-bar img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  max-width: 28px;
+  max-height: 28px;
+  object-fit: cover;
+  border: 1px solid #c2b08b;
+  border-radius: 50%;
+  background: #000;
+  flex: 0 0 auto;
+}
+
+.croc-bar-top {
+  margin-bottom: 0;
+}
+
+.croc-bar-end {
+  margin-top: 1.25rem;
+}
+
+.croc-bar a:link,
+.croc-bar a:visited {
+  color: #b0efd0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.croc-bar a:hover {
+  color: #d2b590;
+}
+
+.croc-bar a:focus-visible {
+  outline: 3px solid #b0efd0;
+  outline-offset: 3px;
+  border-radius: 2px;
+}

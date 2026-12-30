@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OBS TTS — CrocProPlayer</title>
+  <meta name="description" content="Squawk Croc — synteza mowy w czasie rzeczywistym dla OBS, z kolejką.">
+  <link rel="icon" type="image/png" href="../assets/croc-logo.png">
+  <link rel="alternate" hreflang="en" href="../obs-tts.html">
+  <link rel="alternate" hreflang="pl" href="obs-tts.html">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/croc-logo.png" width="36" height="36" alt="">
+        CrocProPlayer
+      </a>
+      <nav class="primary" aria-label="Nawigacja">
+        <ul>
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="project-zomboid.html">Project Zomboid</a></li>
+          <li><a href="oxygen-not-included.html">Oxygen Not Included</a></li>
+          <li><a href="obs-tts.html" aria-current="page">OBS TTS</a></li>
+          <li class="ext"><a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a></li>
+        </ul>
+      </nav>
+      <nav class="lang" aria-label="Język">
+        <a href="../obs-tts.html" hreflang="en" lang="en">EN</a>
+        <span aria-current="true" lang="pl">PL</span>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <h1>OBS TTS</h1>
+      <section id="tools">
+        <h2>Narzędzia</h2>
+        <div class="panel">
+          <h3>OBS Squawk Croc</h3>
+          <p>Squawk Croc to wbudowany w OBS silnik syntezy mowy oparty na sztucznej inteligencji. Działa w czasie rzeczywistym i kolejkuje wypowiedzi.</p>
+          <p>Łączę OBS Squawk Croc z <a href="https://www.squiso.com/" target="_blank" rel="noopener noreferrer">Squiso</a>, aby pobierać wiadomości i treści z Twitcha i zapisywać tekst lokalnie na potrzeby syntezy mowy.</p>
+          <p><a href="https://github.com/croc-pro-dev/obs-squawk-croc" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie</a></p>
+        </div>
+      </section>
+      <section id="squiso-script">
+        <h2>Skrypt Squiso</h2>
+        <div class="panel">
+          <p>Skrypt obsługuje wiadomości z czatu Twitcha, nowych obserwujących i rajdy; usuwa adresy URL i zamienia popularne tekstowe emotikony na zwroty do odczytania.</p>
+          <ul>
+            <li>Dopisuje każdą linię TTS w formacie „nazwa użytkownika: wiadomość” do pliku tts_chat.txt.</li>
+            <li>Zapisuje też dzienny plik archiwum chat_log_&lt;data&gt;.csv, w którym data, nazwa użytkownika i wiadomość są oddzielone znakiem ~.</li>
+          </ul>
+          <p>Skopiuj poniższy skrypt lub go pobierz, a następnie wklej go do nowego skryptu w Squiso. Nie zmieniaj wiersza z deklaracją klasy public class, zgodnie z uwagą w skrypcie.</p>
+          <p><a class="btn btn-primary" href="../downloads/squiso-script.txt" download="squiso-script.txt">Pobierz squiso-script.txt</a></p>
+          <pre class="script-preview" tabindex="0" aria-label="Skrypt Squiso"><code>import com.squiso.*;
+import com.squiso.exception.*;
+import com.squiso.scripting.*;
+import com.squiso.scripting.data.*;
+import com.squiso.keyboard.*;
+import com.squiso.twitch.*;
+import com.squiso.datatypes.*;
+import com.squiso.utils.*;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
+// Important - Please do not change the row below - otherwise you will get a compilation error!
+public class Script_Script_twitch_chat_to_tts extends SquisoScript {
+
+    // Cached daily archive filename (rebuilt only when the day changes)
+    private String cachedDailyFile = null;
+    private String cachedDay = null;
+
+    // Pre-compiled patterns (compiled only once)
+    private static final Pattern URL_PATTERN = Pattern.compile(&quot;(?i)(https?://|www\\.)\\S+&quot;);
+    private static final Pattern EMOTE_PATTERN = Pattern.compile(
+        &quot;o_O|O_o|mdr|ptdr|lmao|lol|:D|xd|XD|xD|B\\)|;\\)|:o|:Z|&gt;;|&gt;:|:\\(|;\\(|:/|:\\\\|:\\)|&lt;3&quot;
+    );
+
+    private SquisoString makeReadable(SquisoString message) {
+        String msg = message.toString();
+
+        // 1. Remove URLs
+        msg = URL_PATTERN.matcher(msg).replaceAll(&quot;&quot;);
+
+        // 2. Single-pass emote replacement
+        Matcher m = EMOTE_PATTERN.matcher(msg);
+        StringBuffer sb = new StringBuffer(msg.length() + 64);
+
+        while (m.find()) {
+            String matched = m.group();
+            String spoken = toSpoken(matched);
+            m.appendReplacement(sb, Matcher.quoteReplacement(spoken));
+        }
+        m.appendTail(sb);
+        msg = sb.toString();
+
+        // 3. Clean leftover whitespace
+        msg = msg.replaceAll(&quot;\\s+&quot;, &quot; &quot;).trim();
+
+        return new SquisoString(msg);
+    }
+
+    private static String toSpoken(String emote) {
+        switch (emote) {
+            case &quot;o_O&quot;:  return &quot; I am wide-eyed surprise &quot;;
+            case &quot;O_o&quot;:  return &quot; I am looking surprised &quot;;
+            case &quot;mdr&quot;:  return &quot; I am dead from laughing &quot;;
+            case &quot;ptdr&quot;: return &quot; I am broken with laughter &quot;;
+            case &quot;lmao&quot;: return &quot; I am Laughing My Ass Off &quot;;
+            case &quot;lol&quot;:  return &quot; I am Laugh Out Loud &quot;;
+            case &quot;:D&quot;:   return &quot; I am laughing &quot;;
+            case &quot;xd&quot;:
+            case &quot;XD&quot;:
+            case &quot;xD&quot;:   return &quot; I am laughing hard &quot;;
+            case &quot;B)&quot;:   return &quot; looking cool &quot;;
+            case &quot;;)&quot;:   return &quot; I am winking &quot;;
+            case &quot;:o&quot;:   return &quot; I am surprised &quot;;
+            case &quot;:Z&quot;:   return &quot; I am sleeping &quot;;
+            case &quot;&gt;;&quot;:
+            case &quot;&gt;:&quot;:   return &quot; I am angry &quot;;
+            case &quot;:(&quot;:   return &quot; I am sad &quot;;
+            case &quot;;(&quot;:   return &quot; I am crying &quot;;
+            case &quot;:/&quot;:   return &quot; I am skeptical &quot;;
+            case &quot;:\\&quot;:  return &quot; I am unsure &quot;;
+            case &quot;:)&quot;:   return &quot; I am smiling &quot;;
+            case &quot;&lt;3&quot;:   return &quot; Love it &quot;;
+            default:     return emote;
+        }
+    }
+
+    private void writeToFiles(String username, SquisoString originalMessage, API api) {
+        // Offload everything so the event handler returns immediately
+        api.async(() -&gt; {
+            try {
+                SquisoString readableMessage = makeReadable(originalMessage);
+
+                SquisoDate now = SquisoDate.nowLocal();
+                String day = now.toYYYYMMDD();
+
+                // Rebuild daily filename only when the day changes
+                if (cachedDailyFile == null || !day.equals(cachedDay)) {
+                    cachedDay = day;
+                    cachedDailyFile = &quot;chat_log_&quot; + StringUtil.toFilenameFriendly(day) + &quot;.csv&quot;;
+                }
+
+                // Archive line (Date~Username~Message)
+                SquisoString archiveLine = new SquisoString(
+                    now.toYYYYMMDDHHMMSS() + &quot;~&quot; + username + &quot;~&quot; + readableMessage + &quot;\n&quot;
+                );
+
+                // TTS line (Username: Message)
+                SquisoString ttsLine = new SquisoString(username + &quot;: &quot; + readableMessage + &quot;\n&quot;);
+
+                api.log(&quot;Logging: &quot; + archiveLine);
+
+                archiveLine.appendToFile(cachedDailyFile);
+                ttsLine.appendToFile(&quot;tts_chat.txt&quot;);
+            } catch (Exception e) {
+                api.log(&quot;writeToFiles error: &quot; + e.getMessage());
+            }
+        });
+    }
+
+    @Override
+    public void onTwitchChatMessage(OnTwitchChatMessageData data, API api) throws SquisoException {
+        writeToFiles(data.getUserName().toString(), data.getMessageText(), api);
+    }
+
+    @Override
+    public void onTwitchChannelFollow(OnTwitchChannelFollowData data, API api) throws SquisoException {
+        writeToFiles(data.getUserName().toString(), new SquisoString(&quot;followed the channel&quot;), api);
+    }
+
+    @Override
+    public void onTwitchRaided(OnTwitchRaidedData data, API api) throws SquisoException {
+        SquisoString msg = new SquisoString(&quot;raided with &quot; + data.getNbrOfViewers() + &quot; viewers&quot;);
+        writeToFiles(data.getUserName().toString(), msg, api);
+    }
+}</code></pre>
+        </div>
+      </section>
+      <section id="more-tools">
+        <h2>Inne narzędzia do streamowania</h2>
+        <div class="panel">
+          <p>Kolejne narzędzia pojawią się tutaj.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>CrocProPlayer</p>
+      <nav class="channels" aria-label="Kanały">
+        <a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

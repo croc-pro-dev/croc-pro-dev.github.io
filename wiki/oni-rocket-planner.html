@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONI Rocket Planner – Spaced Out</title>
+  <link rel="icon" type="image/png" href="../assets/croc-logo.png">
+  <style>
+    :root {
+      --bg-deep: #0a0e14;
+      --bg-panel: #12181f;
+      --bg-row: #161d27;
+      --bg-row-alt: #1a222d;
+      --bg-header: #0f2a2e;
+      --border: #1e3a3f;
+      --text: #c8d6e0;
+      --text-dim: #7a8f9c;
+      --accent-cyan: #3dccc7;
+      --accent-teal: #2a9d8f;
+      --accent-yellow: #e9c46a;
+      --accent-orange: #f4a261;
+      --accent-red: #e76f51;
+      --fastest-bg: rgba(61, 204, 199, 0.13);
+      --fastest-border: #3dccc7;
+      --input-bg: #0d1419;
+      --input-border: #2a4a4f;
+      --btn-bg: #1a3a3f;
+      --btn-hover: #2a5a5f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 20px 14px 40px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 20px; }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .subtitle { color: var(--text-dim); font-size: 0.9rem; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1 1 0;
+      min-width: 140px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 2.6em;          /* room for 2 lines */
+      display: flex;
+      align-items: center;        /* vertical center */
+      justify-content: center;    /* horizontal center */
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .field input, .field select {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--accent-yellow);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      width: 100%;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px rgba(61, 204, 199, 0.25);
+    }
+
+    .field select { color: var(--text); cursor: pointer; }
+
+    .btn-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .btn {
+      background: var(--btn-bg);
+      color: var(--accent-cyan);
+      border: 1px solid var(--accent-teal);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--btn-hover); }
+
+    .hint {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead {
+      background: var(--bg-header);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    th {
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      border-bottom: 2px solid var(--accent-teal);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { color: var(--accent-yellow); }
+
+    th .sort-icon {
+      display: inline-block;
+      margin-left: 3px;
+      opacity: 0.4;
+      font-size: 0.7em;
+    }
+
+    th.sorted-asc .sort-icon,
+    th.sorted-desc .sort-icon {
+      opacity: 1;
+      color: var(--accent-yellow);
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr { background: var(--bg-row); }
+    tbody tr:nth-child(even) { background: var(--bg-row-alt); }
+    tbody tr:hover { background: #1e2a35; }
+
+    tr.fastest {
+      background: var(--fastest-bg) !important;
+      box-shadow: inset 3px 0 0 var(--fastest-border);
+    }
+
+    tr.fastest td:first-child {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .engine-name { font-weight: 500; white-space: nowrap; }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    }
+
+    .hex-speed {
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    tr.fastest .hex-speed { color: var(--accent-yellow); }
+
+    .tanks-cell { font-size: 0.8rem; color: var(--text-dim); max-width: 160px; }
+
+    .no-results {
+      text-align: center;
+      padding: 28px;
+      color: var(--text-dim);
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 12px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    footer strong { color: var(--accent-cyan); }
+    footer a { color: var(--accent-teal); text-decoration: none; }
+    footer a:hover { color: var(--accent-cyan); text-decoration: underline; }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--fastest-bg);
+      border: 1px solid var(--fastest-border);
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 1.2rem; }
+      th, td { padding: 8px 8px; font-size: 0.8rem; }
+    }
+  </style>
+<link rel="stylesheet" href="../assets/wiki-nav.css">
+</head>
+<body>
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../oxygen-not-included.html">← Oxygen Not Included</a>
+<a href="../index.html">Home</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<a href="../pl/oxygen-not-included.html" hreflang="pl" lang="pl">PL: Oxygen Not Included</a>
+</nav>
+  <div class="container">
+    <header>
+      <h1>Rocket Planner – Spaced Out</h1>
+      <p class="subtitle">Oxygen Not Included · Calculate viable engines for distance, height &amp; burden</p>
+    </header>
+
+    <div class="controls">
+      <div class="field">
+        <label for="hexes">Hexes to travel (one-way)</label>
+        <input type="number" id="hexes" min="1" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="extraBurden">Additional modules burden</label>
+        <input type="number" id="extraBurden" min="0" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="modulesHeight">Additional modules height<br>(excl. engine + tanks)</label>
+        <input type="number" id="modulesHeight" min="0" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="oxidizer">Oxidizer type</label>
+        <select id="oxidizer">
+          <option value="fertilizer">Fertilizer (1:1)</option>
+          <option value="oxylite">Oxylite (1:2)</option>
+          <option value="lox" selected>Liquid Oxygen (1:4)</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="resetBtn">↺ Reset</button>
+      </div>
+    </div>
+
+    <p class="hint">Only engines that can reach the distance and fit within Max Height are shown · Click headers to sort</p>
+
+    <div class="table-wrapper">
+      <table id="rocketTable">
+        <thead>
+          <tr>
+            <th data-key="name">Engine</th>
+            <th class="sortable" data-key="power">Power <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="wattage">Watts <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="maxHeight">Max H <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="totalBurden">Total Burden <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="speed">Hex Speed <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="fuelNeeded">Fuel needed <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="oxiNeeded">Oxidizer needed <span class="sort-icon">↕</span></th>
+            <th data-key="tanks">Tanks required</th>
+            <th class="sortable" data-key="freeHeight">Free height <span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <h3>What it does</h3>
+      <p style="margin-top: 1rem;"><strong>Inputs (above the table)</strong></p>
+      <ul style="margin-left: 2rem;">
+        <li><strong>Hexes to travel</strong> (one-way)</li>
+        <li><strong>Additional modules burden</strong> (cargo etc.)</li>
+        <li><strong>Additional modules height</strong> (command module, cargo, nosecone etc. — excludes the engine itself and all fuel/oxidizer tanks)</li>
+        <li><strong>Oxidizer type</strong>: Fertilizer (1:1) / Oxylite (1:2) / Liquid Oxygen (1:4)</li>
+      </ul>
+      <p style="margin-top: 1rem;"><strong>Logic</strong></p>
+      <ul style="margin-left: 2rem;">
+        <li>Calculates exact fuel needed = Hexes × Fuel-per-hex</li>
+        <li>Uses built-in capacity first. Only Small Petroleum / Petroleum / Biodiesel / Hydrogen engines can add Large Liquid Fuel Tanks; others are limited to their internal capacity (CO₂ max 6, Sugar max 6, Steam max 10, Radbolt max 20)</li>
+        <li>Adds the minimum number of Large Liquid Fuel Tanks (when allowed) and oxidizer tanks required</li>
+        <li>Checks that total height (engine height + your additional modules height + tanks) ≤ engine Max Height</li>
+        <li>Only shows engines that can both reach the distance <strong>and</strong> fit in the remaining height</li>
+        <li>Non-oxidizer engines (CO₂ / Steam / Radbolt) are still shown when they meet the criteria</li>
+        <li>Total Burden = Engine burden + Additional burden + Tanks burden</li>
+        <li>Hex Speed = Power ÷ Total Burden</li>
+        <li>Free height = Max Height − (engine height + additional modules + tanks)</li>
+      </ul>
+      <p style="margin-top: 1rem;"><strong>Table columns</strong>
+      Engine · Power · Watts · Max Height · Total Burden · Hex Speed · Fuel needed · Oxidizer needed · Tanks required · Free height</p>
+      <p>Fastest engine among the viable ones is highlighted. Click any numeric header to sort.</p>
+
+      <p style="margin-top: 1rem;"><strong>Formula:</strong> Hex Speed = Power ÷ (Engine Burden + Additional Burden + Tanks Burden)</p>
+      <p style="margin-top: 1rem;">Fuel needed = Hexes × Fuel/hex · Oxidizer ratios: Fertilizer 1:1 · Oxylite 1:2 · LOX 1:4</p>
+      <p style="margin-top: 1rem;">Source: <a href="https://oxygennotincluded.wiki.gg/wiki/Rocketry_(Spaced_Out)" target="_blank" rel="noopener noreferrer">oxygennotincluded.wiki.gg/wiki/Rocketry_(Spaced_Out)</a></p>
+      <div class="legend">
+        <span class="legend-swatch"></span>
+        <span>Currently fastest among shown engines</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Engine data from wiki (Spaced Out)
+    // builtInFuel: kg or radbolts that the engine itself stores
+    // needsOxi: whether oxidizer is required
+    // fuelPerHex: kg (or radbolts) consumed per hex
+    const ENGINES = [
+      {
+        name: "Carbon Dioxide Engine",
+        power: 23,
+        burden: 3,
+        height: 2,
+        maxHeight: 10,
+        fuelPerHex: 100 / 6,      // exact so 6 hexes = 100 kg
+        builtInFuel: 100,
+        needsOxi: false,
+        canExternalFuel: false,
+        wattage: null,            // N/A
+        fuelUnit: "kg CO₂"
+      },
+      {
+        name: "Sugar Engine",
+        power: 16,
+        burden: 1,
+        height: 3,
+        maxHeight: 16,
+        fuelPerHex: 75,
+        builtInFuel: 450,
+        needsOxi: true,
+        canExternalFuel: false,   // solid sucrose, no liquid fuel tanks
+        wattage: 60,
+        fuelUnit: "kg Sucrose"
+      },
+      {
+        name: "Steam Engine",
+        power: 27,
+        burden: 15,
+        height: 5,
+        maxHeight: 25,
+        fuelPerHex: 15,
+        builtInFuel: 150,
+        needsOxi: false,
+        canExternalFuel: false,
+        wattage: 600,
+        fuelUnit: "kg Steam"
+      },
+      {
+        name: "Small Petroleum Engine",
+        power: 31,
+        burden: 5,
+        height: 4,
+        maxHeight: 20,
+        fuelPerHex: 45,
+        builtInFuel: 450,
+        needsOxi: true,
+        canExternalFuel: true,
+        wattage: 240,
+        fuelUnit: "kg Petroleum"
+      },
+      {
+        name: "Petroleum Engine",
+        power: 48,
+        burden: 6,
+        height: 5,
+        maxHeight: 35,
+        fuelPerHex: 90,
+        builtInFuel: 0,          // requires Large Liquid Fuel Tanks
+        needsOxi: true,
+        canExternalFuel: true,
+        wattage: 480,
+        fuelUnit: "kg Petroleum"
+      },
+      {
+        name: "Biodiesel Engine",
+        power: 31,
+        burden: 7,
+        height: 5,
+        maxHeight: 35,
+        fuelPerHex: 69.23,
+        builtInFuel: 0,
+        needsOxi: true,
+        canExternalFuel: true,
+        wattage: 640,
+        fuelUnit: "kg Biodiesel"
+      },
+      {
+        name: "Radbolt Engine",
+        power: 34,
+        burden: 5,
+        height: 5,
+        maxHeight: 20,
+        fuelPerHex: 200,
+        builtInFuel: 4000,
+        needsOxi: false,
+        canExternalFuel: false,
+        wattage: null,            // N/A
+        fuelUnit: "Radbolts"
+      },
+      {
+        name: "Hydrogen Engine",
+        power: 55,
+        burden: 7,
+        height: 5,
+        maxHeight: 35,
+        fuelPerHex: 56.25,
+        builtInFuel: 0,
+        needsOxi: true,
+        canExternalFuel: true,
+        wattage: 600,
+        fuelUnit: "kg H₂"
+      }
+    ];
+
+    // Tank stats (from Rocketry page)
+    const FUEL_TANK = { capacity: 900, height: 5, burden: 5 };       // Large Liquid Fuel Tank
+    const SMALL_OXI = { capacity: 450, height: 2, burden: 2 };       // Small Solid Oxidizer Tank
+    const LOX_TANK  = { capacity: 450, height: 2, burden: 5 };       // Liquid Oxidizer Tank
+
+    // Oxidizer efficiency: kg oxidizer needed per kg fuel
+    const OXI_RATIO = {
+      fertilizer: 1,
+      oxylite: 0.5,
+      lox: 0.25
+    };
+
+    let sortKey = "speed";
+    let sortDir = "desc";
+
+    function getInputs() {
+      return {
+        hexes: Math.max(1, parseFloat(document.getElementById("hexes").value) || 1),
+        extraBurden: Math.max(0, parseFloat(document.getElementById("extraBurden").value) || 0),
+        modulesHeight: Math.max(0, parseFloat(document.getElementById("modulesHeight").value) || 0),
+        oxidizer: document.getElementById("oxidizer").value
+      };
+    }
+
+    function planEngine(engine, inputs) {
+      const { hexes, extraBurden, modulesHeight, oxidizer } = inputs;
+      const ratio = OXI_RATIO[oxidizer];
+
+      // 1. Fuel required
+      const fuelNeeded = hexes * engine.fuelPerHex;
+
+      // 2. Extra fuel tanks (after using built-in capacity)
+      // Only certain engines support Large Liquid Fuel Tanks
+      const extraFuelKg = Math.max(0, fuelNeeded - engine.builtInFuel);
+      let fuelTanks = 0;
+      if (extraFuelKg > 0.01) {
+        if (!engine.canExternalFuel) {
+          return null; // fixed internal capacity only — cannot reach this distance
+        }
+        fuelTanks = Math.ceil(extraFuelKg / FUEL_TANK.capacity);
+      }
+
+      // 3. Oxidizer
+      let oxiNeeded = 0;
+      let oxiTanks = 0;
+      let oxiTankType = null;
+      let oxiTankStats = null;
+
+      if (engine.needsOxi) {
+        oxiNeeded = fuelNeeded * ratio;
+        if (oxidizer === "lox") {
+          oxiTankStats = LOX_TANK;
+          oxiTankType = "Liquid Oxi";
+        } else {
+          oxiTankStats = SMALL_OXI;
+          oxiTankType = oxidizer === "fertilizer" ? "Small Solid (Fert)" : "Small Solid (Oxylite)";
+        }
+        oxiTanks = Math.ceil(oxiNeeded / oxiTankStats.capacity);
+      }
+
+      // 4. Height check — always include the engine's own height
+      const tanksHeight = fuelTanks * FUEL_TANK.height + (oxiTanks * (oxiTankStats ? oxiTankStats.height : 0));
+      const totalHeightUsed = engine.height + modulesHeight + tanksHeight;
+      const freeHeight = engine.maxHeight - totalHeightUsed;
+
+      if (freeHeight < 0) return null; // does not fit
+
+      // 5. Can the engine actually supply enough fuel?
+      const totalFuelCapacity = engine.builtInFuel + fuelTanks * FUEL_TANK.capacity;
+      if (totalFuelCapacity < fuelNeeded - 0.01) return null;
+
+      // 6. Burden & speed
+      const tanksBurden = fuelTanks * FUEL_TANK.burden + (oxiTanks * (oxiTankStats ? oxiTankStats.burden : 0));
+      const totalBurden = engine.burden + extraBurden + tanksBurden;
+      const speed = totalBurden > 0 ? engine.power / totalBurden : 0;
+
+      // 7. Tanks description
+      let tanksDesc = [];
+      if (fuelTanks > 0) tanksDesc.push(`${fuelTanks}× Fuel Tank`);
+      if (oxiTanks > 0) tanksDesc.push(`${oxiTanks}× ${oxiTankType}`);
+      if (tanksDesc.length === 0) tanksDesc.push("Built-in only");
+
+      return {
+        name: engine.name,
+        power: engine.power,
+        wattage: engine.wattage,
+        maxHeight: engine.maxHeight,
+        totalBurden: totalBurden,
+        speed: speed,
+        fuelNeeded: fuelNeeded,
+        fuelUnit: engine.fuelUnit,
+        oxiNeeded: oxiNeeded,
+        tanks: tanksDesc.join(" + "),
+        freeHeight: freeHeight,
+        fuelTanks,
+        oxiTanks
+      };
+    }
+
+    function render() {
+      const inputs = getInputs();
+      let rows = [];
+
+      ENGINES.forEach(eng => {
+        // Show non-oxi engines always (if they meet criteria)
+        // Show oxi engines only when using a real oxidizer (always true here)
+        const plan = planEngine(eng, inputs);
+        if (plan) rows.push(plan);
+      });
+
+      // Sort
+      rows.sort((a, b) => {
+        let va = a[sortKey], vb = b[sortKey];
+        if (typeof va === "string") {
+          va = (va || "").toLowerCase();
+          vb = (vb || "").toLowerCase();
+        }
+        if (va < vb) return sortDir === "asc" ? -1 : 1;
+        if (va > vb) return sortDir === "asc" ? 1 : -1;
+        return 0;
+      });
+
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="no-results">No engines can meet the distance and height constraints with the current settings.</td></tr>`;
+        return;
+      }
+
+      const maxSpeed = Math.max(...rows.map(r => r.speed));
+
+      rows.forEach(row => {
+        const tr = document.createElement("tr");
+        if (Math.abs(row.speed - maxSpeed) < 0.0001) tr.classList.add("fastest");
+
+        let fuelStr;
+        if (row.fuelUnit.includes("Rad")) {
+          // Radbolts are not mass — never use "t", show full number + short unit
+          fuelStr = Math.round(row.fuelNeeded) + " Rad.";
+        } else if (row.fuelNeeded >= 1000) {
+          fuelStr = (row.fuelNeeded / 1000).toFixed(2) + " t";
+        } else {
+          fuelStr = row.fuelNeeded.toFixed(1) + " kg";
+        }
+
+        const oxiStr = row.oxiNeeded === 0
+          ? "—"
+          : (row.oxiNeeded >= 1000
+              ? (row.oxiNeeded / 1000).toFixed(2) + " t"
+              : row.oxiNeeded.toFixed(1) + " kg");
+
+        const wattsStr = (row.wattage == null) ? "—" : row.wattage;
+
+        tr.innerHTML = `
+          <td class="engine-name">${row.name}</td>
+          <td class="num">${row.power}</td>
+          <td class="num">${wattsStr}</td>
+          <td class="num">${row.maxHeight}</td>
+          <td class="num">${row.totalBurden}</td>
+          <td class="num hex-speed">${row.speed.toFixed(2)}</td>
+          <td class="num">${fuelStr}</td>
+          <td class="num">${oxiStr}</td>
+          <td class="tanks-cell">${row.tanks}</td>
+          <td class="num">${row.freeHeight}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Sort indicators
+      document.querySelectorAll("th.sortable").forEach(th => {
+        th.classList.remove("sorted-asc", "sorted-desc");
+        const icon = th.querySelector(".sort-icon");
+        if (th.dataset.key === sortKey) {
+          th.classList.add(sortDir === "asc" ? "sorted-asc" : "sorted-desc");
+          icon.textContent = sortDir === "asc" ? "↑" : "↓";
+        } else {
+          icon.textContent = "↕";
+        }
+      });
+    }
+
+    // Event listeners
+    ["hexes", "extraBurden", "modulesHeight", "oxidizer"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.querySelectorAll("th.sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.key;
+        if (sortKey === key) {
+          sortDir = sortDir === "asc" ? "desc" : "asc";
+        } else {
+          sortKey = key;
+          sortDir = (key === "speed" || key === "freeHeight") ? "desc" : "asc";
+        }
+        render();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("hexes").value = 10;
+      document.getElementById("extraBurden").value = 0;
+      document.getElementById("modulesHeight").value = 0;
+      document.getElementById("oxidizer").value = "lox";
+      sortKey = "speed";
+      sortDir = "desc";
+      render();
+    });
+
+    // Initial
+    render();
+  </script>
+<nav class="croc-bar croc-bar-end" aria-label="Croc links">
+<a href="../oxygen-not-included.html">← Oxygen Not Included</a>
+<a href="../index.html">Home</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
+</body>
+</html>
