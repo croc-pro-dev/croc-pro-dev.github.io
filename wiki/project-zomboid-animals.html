@@ -520,6 +520,58 @@
 
   .mono { font-family: var(--mono); }
 
+  .column-guide {
+    margin-top: 14px;
+    max-width: 100%;
+  }
+
+  .column-guide h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .column-guide + .column-guide {
+    margin-top: 16px;
+  }
+
+  .column-guide dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(8.5rem, 16rem) minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 6px;
+    align-items: start;
+  }
+
+  .column-guide dt {
+    margin: 0;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .column-guide dd {
+    margin: 0;
+    min-width: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 640px) {
+    .column-guide dl {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2px;
+    }
+
+    .column-guide dd {
+      margin-bottom: 8px;
+    }
+  }
+
   /* ===========================
      BADGES & BANNERS
      =========================== */
@@ -814,25 +866,60 @@
         <table id="animals-table">
           <thead>
             <tr>
-              <th class="sortable" data-key="species">Species <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="name">Animal <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="id">Id <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="young">Young <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="wMin">Min kg <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="wMax">Max kg <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="size">Size <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="stage">Stage d <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="breedsAt">Breeds at <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="litter">Litter <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="pregnant">Pregnant d <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="gap">Gap d <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="pen">Pen <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="season">Season <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="old">Old d <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="species" title="The kind of animal (chicken, cow, pig, sheep, rabbit, turkey, deer, raccoon, rat, mouse).">Species <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="name" title="The animal type and its life stage or sex, for example Hen or Bull.">Animal <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="id" title="The internal game name of this animal type.">Id <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="young" title="The baby type this adult comes from. A dash means none is listed (the male mouse has none).">Young <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="wMin" title="Lowest base weight in kilograms, before the maxWeight gene and the skinny disorder.">Min kg <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="wMax" title="Highest base weight in kilograms, before the maxWeight gene and the skinny disorder. Weights of 1 kg or less are shown in grams.">Max kg <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="size" title="Model size range of the animal (a scale used by the game, not kilograms).">Size <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="stage" title="Length of this life stage in in-game days.">Stage d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="breedsAt" title="Age in in-game days when the animal can start breeding.">Breeds at <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="litter" title="Number of babies per birth. &quot;egg&quot; means the animal lays eggs instead.">Litter <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="pregnant" title="Length of pregnancy in in-game days.">Pregnant d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="gap" title="Days the female waits after giving birth before she can get pregnant again.">Gap d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="pen" title="Minimum pen size the animal needs.">Pen <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="season" title="Months when mating is allowed. Empty means all year.">Season <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="old" title="Age in in-game days when the animal becomes old.">Old d <span class="sort-arrow"></span></th>
             </tr>
           </thead>
           <tbody id="animals-tbody"></tbody>
         </table>
+      </div>
+      <div id="animals-column-guide" class="column-guide">
+        <h3>Column guide</h3>
+        <dl>
+          <dt>Species</dt>
+          <dd>The kind of animal (chicken, cow, pig, sheep, rabbit, turkey, deer, raccoon, rat, mouse).</dd>
+          <dt>Animal</dt>
+          <dd>The animal type and its life stage or sex, for example Hen or Bull.</dd>
+          <dt>Id</dt>
+          <dd>The internal game name of this animal type.</dd>
+          <dt>Young</dt>
+          <dd>The baby type this adult comes from. A dash means none is listed (the male mouse has none).</dd>
+          <dt>Min kg</dt>
+          <dd>Lowest base weight in kilograms, before the maxWeight gene and the skinny disorder.</dd>
+          <dt>Max kg</dt>
+          <dd>Highest base weight in kilograms, before the maxWeight gene and the skinny disorder. Weights of 1 kg or less are shown in grams.</dd>
+          <dt>Size</dt>
+          <dd>Model size range of the animal (a scale used by the game, not kilograms).</dd>
+          <dt>Stage d</dt>
+          <dd>Length of this life stage in in-game days.</dd>
+          <dt>Breeds at</dt>
+          <dd>Age in in-game days when the animal can start breeding.</dd>
+          <dt>Litter</dt>
+          <dd>Number of babies per birth. &quot;egg&quot; means the animal lays eggs instead.</dd>
+          <dt>Pregnant d</dt>
+          <dd>Length of pregnancy in in-game days.</dd>
+          <dt>Gap d</dt>
+          <dd>Days the female waits after giving birth before she can get pregnant again.</dd>
+          <dt>Pen</dt>
+          <dd>Minimum pen size the animal needs.</dd>
+          <dt>Season</dt>
+          <dd>Months when mating is allowed. Empty means all year.</dd>
+          <dt>Old d</dt>
+          <dd>Age in in-game days when the animal becomes old.</dd>
+        </dl>
       </div>
       <p class="card-desc" style="margin-top:8px;">
         <strong>Note:</strong> Pregnancy results below 8 are raised to 8 after the sandbox multiplier (e.g., Doe's 1 day becomes 8). Turkey hens have no mating months — May is their laying clutch gate when Breeding Season is on.
@@ -1091,24 +1178,68 @@
         <table id="breeds-table">
           <thead>
             <tr>
-              <th class="sortable" data-brkey="species">Species <span class="sort-arrow"></span></th>
-              <th class="sortable" data-brkey="label">Breed <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="wMin">Weight kg <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="hayPerDay">Hay / day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="waterPerDay">Water L / day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="deathStarv">Death by starvation (days) <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="deathDehyd">Death by dehydration (days) <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="meatFullKcal">Meat kcal (full size) <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="meatKcalPerRaisingDay">Meat kcal / raising day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="hayTuftsPer1000MeatKcal">Hay tufts / 1000 meat kcal <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="milkKcal">Milk kcal / day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="eggKcal">Egg kcal / day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="woolPerDay">Wool / day <span class="sort-arrow"></span></th>
-              <th class="sortable" data-brkey="firstYield">First yield <span class="sort-arrow"></span></th>
+              <th class="sortable" data-brkey="species" title="The kind of animal.">Species <span class="sort-arrow"></span></th>
+              <th class="sortable" data-brkey="label" title="The breed name.">Breed <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="wMin" title="Weight range of the adult female in kilograms, with an average maxWeight gene.">Weight kg <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="hayPerDay" title="Hay tufts the adult female eats per in-game day.">Hay / day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="waterPerDay" title="Litres of water the adult female drinks per in-game day.">Water L / day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="deathStarv" title="In-game days from full to death if the animal gets no food.">Death by starvation (days) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="deathDehyd" title="In-game days from full to death if the animal gets no water.">Death by dehydration (days) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="meatFullKcal" title="Calories of meat you get from butchering the adult female at full size.">Meat kcal (full size) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="meatKcalPerRaisingDay" title="Meat calories at full size divided by the in-game days needed to raise the animal from birth to full size. Higher means more food per day of raising.">Meat kcal / raising day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="hayTuftsPer1000MeatKcal" title="Hay tufts used while raising, per 1000 calories of meat. Lower means cheaper meat.">Hay tufts / 1000 meat kcal <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="milkKcal" title="Calories of milk per in-game day at full udder, average milk gene. Only cows and ewes can be milked.">Milk kcal / day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="eggKcal" title="Calories of eggs laid per in-game day by the adult female.">Egg kcal / day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="woolPerDay" title="Wool grown per in-game day (game wool units). Only sheep grow wool, and not before age 200 †.">Wool / day <span class="sort-arrow"></span></th>
+              <th class="sortable" data-brkey="firstYield" title="When the first product is ready, counted in in-game days from birth. For milk, the earliest day the female can be bred and the pregnancy length; milk starts during pregnancy †.">First yield <span class="sort-arrow"></span></th>
             </tr>
           </thead>
           <tbody id="breeds-tbody"></tbody>
         </table>
+      </div>
+      <div id="breeds-column-guide" class="column-guide">
+        <h3>Column guide</h3>
+        <dl>
+          <dt>Species</dt>
+          <dd>The kind of animal.</dd>
+          <dt>Breed</dt>
+          <dd>The breed name.</dd>
+          <dt>Weight kg</dt>
+          <dd>Weight range of the adult female in kilograms, with an average maxWeight gene.</dd>
+          <dt>Hay / day</dt>
+          <dd>Hay tufts the adult female eats per in-game day.</dd>
+          <dt>Water L / day</dt>
+          <dd>Litres of water the adult female drinks per in-game day.</dd>
+          <dt>Death by starvation (days)</dt>
+          <dd>In-game days from full to death if the animal gets no food.</dd>
+          <dt>Death by dehydration (days)</dt>
+          <dd>In-game days from full to death if the animal gets no water.</dd>
+          <dt>Meat kcal (full size)</dt>
+          <dd>Calories of meat you get from butchering the adult female at full size.</dd>
+          <dt>Meat kcal / raising day</dt>
+          <dd>Meat calories at full size divided by the in-game days needed to raise the animal from birth to full size. Higher means more food per day of raising.</dd>
+          <dt>Hay tufts / 1000 meat kcal</dt>
+          <dd>Hay tufts used while raising, per 1000 calories of meat. Lower means cheaper meat.</dd>
+          <dt>Milk kcal / day</dt>
+          <dd>Calories of milk per in-game day at full udder, average milk gene. Only cows and ewes can be milked.</dd>
+          <dt>Egg kcal / day</dt>
+          <dd>Calories of eggs laid per in-game day by the adult female.</dd>
+          <dt>Wool / day</dt>
+          <dd>Wool grown per in-game day (game wool units). Only sheep grow wool, and not before age 200 †.</dd>
+          <dt>First yield</dt>
+          <dd>When the first product is ready, counted in in-game days from birth. For milk, the earliest day the female can be bred and the pregnancy length; milk starts during pregnancy †.</dd>
+        </dl>
+      </div>
+      <div class="column-guide" id="breeds-calculator-guide">
+        <h3>Calculator values</h3>
+        <dl>
+          <dt>Hay tufts per 1000 milk kcal</dt>
+          <dd>Hay tufts eaten per day divided by the milk calories per day, times 1000. Lower means cheaper milk.</dd>
+          <dt>Hay tufts per 1000 egg kcal</dt>
+          <dd>Hay tufts eaten per day divided by the egg calories per day, times 1000. Lower means cheaper eggs.</dd>
+          <dt>Meat kcal fully grown</dt>
+          <dd>Calories of meat from butchering this stage at full size.</dd>
+        </dl>
       </div>
     </div>
 
