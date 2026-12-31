@@ -534,6 +534,13 @@
     max-width: 100%;
   }
 
+  #breeds-aging {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
   #breeds-aging-help p {
     margin: 0 0 6px;
   }
@@ -1193,25 +1200,18 @@
           <option value="Mouse">Mouse</option>
         </select>
         <button id="breeds-reset" class="btn" type="button">Reset Filters</button>
-        <label for="breeds-aging">Sandbox preset / aging speed</label>
+        <label for="breeds-aging">Aging Modifier Speed</label>
         <select id="breeds-aging" class="select">
-          <optgroup label="Sandbox presets">
-            <option value="apocalypse" selected>Apocalypse (1×)</option>
-            <option value="outbreak">Outbreak (5×)</option>
-            <option value="extinction">Extinction (1×)</option>
-            <option value="rising">Rising (1×)</option>
-            <option value="sixmonths">Six Months Later (5×)</option>
-          </optgroup>
-          <optgroup label="Custom aging speed">
-            <option value="custom10">Custom: Very Fast (10×)</option>
-            <option value="custom90">Custom: Ultra Fast (90×)</option>
-          </optgroup>
+          <option value="1" selected>Normal / Slow / Very Slow (1×) – Apocalypse, Extinction, Rising</option>
+          <option value="5">Fast (5×, built-in default) – Outbreak, Six Months Later</option>
+          <option value="10">Very Fast (10×)</option>
+          <option value="90">Ultra Fast (90×)</option>
         </select>
       </div>
       <p id="breeds-aging-note" class="card-desc" aria-live="polite"></p>
       <div id="breeds-aging-help" class="info-banner" style="margin:10px 0;">
-        <p><strong>How aging speed works:</strong> "Aging Modifier Speed" (sandbox <code>AnimalAgeModifier</code>) at 5× makes the animal's age counter advance 5 days per in-game day. It shortens only age-based milestones: the baby stage, the start of egg laying and the earliest breeding age. Growth to full size and weight, and pregnancy, still advance one step per in-game day. †</p>
-        <p><strong>Example, Holstein cow:</strong><br>1× (Apocalypse): 180 days as calf + 360 days to full size = 540 days.<br>5× (Outbreak): 180 / 5 = 36 + 360 = 396 days, not 540 / 5 = 108.</p>
+        <p><strong>How aging speed works:</strong> "Aging Modifier Speed" (sandbox <code>AnimalAgeModifier</code>) at 5× makes the animal's age counter advance 5 days per in-game day. It shortens only age-based milestones: the baby stage, the start of egg laying and the earliest breeding age. Growth to full size and weight, and pregnancy, still advance one step per in-game day. † Very Fast is 10× and Ultra Fast is 90×.</p>
+        <p><strong>Example, Holstein cow:</strong><br>Normal, Slow, Very Slow, 1× (Apocalypse, Extinction, Rising): 180 days as calf + 360 days to full size = 540 days.<br>Fast, 5× (Outbreak, Six Months Later): 180 / 5 = 36 + 360 = 396 days, not 540 / 5 = 108.</p>
         <p>† = from game files, not measured in a running game.</p>
       </div>
       <div class="chips" id="breeds-views">
@@ -1968,13 +1968,10 @@
   function agingMultiplier() {
     const value = document.getElementById("breeds-aging").value;
     const map = {
-      apocalypse: 1,
-      outbreak: 5,
-      extinction: 1,
-      rising: 1,
-      sixmonths: 5,
-      custom10: 10,
-      custom90: 90
+      "1": 1,
+      "5": 5,
+      "10": 10,
+      "90": 90
     };
     return map[value] || 1;
   }
@@ -2112,7 +2109,7 @@
     const m = agingMultiplier();
     const dayWord = m === 1 ? "day" : "days";
     let note = "Selected: the animal's age advances " + m + " " + dayWord + " per in-game day. Daily feed and water, pregnancy, milk, eggs and wool are not rescaled by this selector; the page shows them with Apocalypse values.";
-    if (document.getElementById("breeds-aging").value === "sixmonths") {
+    if (document.getElementById("breeds-aging").value === "5") {
       note += " Six Months Later does not set this option, so the game's built-in default applies.";
     }
     document.getElementById("breeds-aging-note").textContent = note;
