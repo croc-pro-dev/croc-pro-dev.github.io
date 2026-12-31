@@ -543,14 +543,19 @@
   }
 
   #wiki-aging-presets {
-    table-layout: fixed;
+    table-layout: auto;
     width: 100%;
   }
 
   #wiki-aging-presets th,
   #wiki-aging-presets td {
     white-space: normal;
-    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 700px) {
+    #wiki-aging-presets {
+      min-width: 640px;
+    }
   }
 
   .mono { font-family: var(--mono); }
@@ -1588,8 +1593,7 @@
           </table>
         </div>
         <ul>
-          <li>Outbreak (<code>media/lua/shared/Sandbox/Outbreak.lua:132-140</code>) also makes milk and wool grow 2.5× as fast, shortens pregnancy to 0.7× and egg hatching to 0.7×, and turns breeding seasons off.</li>
-          <li>Rising (<code>Rising.lua:132-133</code>) keeps aging at 1× but shortens pregnancy to 0.7×.</li>
+          <li>Outbreak also turns breeding seasons off. Sources: <code>media/lua/shared/Sandbox/</code> <code>Apocalypse.lua</code>, <code>Extinction.lua</code>, <code>Rising.lua</code> and <code>Outbreak.lua</code>, lines 132–140; <code>SixMonthsLater.lua</code> sets none of these options. Built-in defaults: <code>SandboxOptions</code>.</li>
           <li>Example: a Holstein cow at 1× spends 180 days as a calf and 360 days growing to full size as an adult, 540 days in total. At 5× it is 36 + 360 = 396 days.</li>
           <li>Daily hunger, thirst, feed and water do not depend on Aging Modifier Speed. The selector in the Breeds tab changes aging only; its other values stay at Apocalypse values. Fractional ages are rounded up to the next whole in-game day.</li>
           <li>† = read from game files, not measured in a running game.</li>
