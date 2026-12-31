@@ -518,6 +518,22 @@
     text-align: right;
   }
 
+  #breeds-table [hidden],
+  #breeds-column-guide [hidden] {
+    display: none !important;
+  }
+
+  #breeds-table th,
+  #breeds-table td[data-brcol="firstYield"] {
+    white-space: normal;
+  }
+
+  #breeds-aging,
+  #view-breeds .controls-bar .search-input,
+  #view-breeds .controls-bar label {
+    max-width: 100%;
+  }
+
   .mono { font-family: var(--mono); }
 
   .column-guide {
@@ -817,8 +833,8 @@
       <button class="tab-btn active" data-tab="animals" role="tab">1. All 30 Animals</button>
       <button class="tab-btn" data-tab="genes" role="tab">2. Forced Breed Genes &amp; Disorders</button>
       <button class="tab-btn" data-tab="calc" role="tab">3. Weight, Growth &amp; Breeding Calculators</button>
-      <button class="tab-btn" data-tab="wiki" role="tab">4. Wiki &amp; Mechanics</button>
-      <button class="tab-btn" data-tab="breeds" role="tab">5. Breeds: Feed, Products &amp; Yield (B42.23)</button>
+      <button class="tab-btn" data-tab="breeds" role="tab">4. Breeds: Feed, Products &amp; Yield</button>
+      <button class="tab-btn" data-tab="wiki" role="tab">5. Wiki &amp; Mechanics</button>
     </nav>
   </div>
 </header>
@@ -1120,31 +1136,11 @@
   </section>
 
   <!-- ===========================
-       TAB 4: WIKI & MECHANICS
-       =========================== -->
-  <section id="view-wiki" class="view">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Searchable Wiki &amp; Mechanics</h2>
-          <p class="card-desc">Every mechanic, bug, and Lua/Java source note from Build 42.23.0 (<code>bda9fe80f6</code>).</p>
-        </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <input id="wiki-search" class="input" type="search" placeholder="Search wiki (e.g. addBaby, eggGenome, skinny, May)…">
-          <button id="wiki-expand" class="btn">Expand All</button>
-          <button id="wiki-collapse" class="btn">Collapse All</button>
-        </div>
-      </div>
-      <div id="wiki-list"></div>
-    </div>
-  </section>
-
-  <!-- ===========================
-       TAB 5: BREEDS (B42.23)
+       TAB 4: BREEDS
        =========================== -->
   <section id="view-breeds" class="view">
     <div class="warning-banner">
-      All derived numbers are computed from the game files (Build 42.23.0, Apocalypse preset), not measured in a running game. Only cows and ewes can be milked; sows, rabbit does, rat and mouse females produce milk but cannot be milked.
+      All derived numbers are computed from the game files (Build 42.23.0; default settings are Apocalypse), not measured in a running game. Only cows and ewes can be milked; sows, rabbit does, rat and mouse females produce milk but cannot be milked.
     </div>
     <p class="card-desc" style="margin-bottom:8px;">Cottontail rabbit: the game's own Lua (RabbitDefinitions.lua:86) sets its internal name to "swamp". This only affects the name key, not its stats; it is shown here as Cottontail.</p>
     <p class="card-desc" style="margin-bottom:12px;">† = unverified in game (read from code only).</p>
@@ -1173,25 +1169,45 @@
           <option value="Mouse">Mouse</option>
         </select>
         <button id="breeds-reset" class="btn" type="button">Reset Filters</button>
+        <label for="breeds-aging">Sandbox preset / aging speed</label>
+        <select id="breeds-aging" class="select">
+          <optgroup label="Sandbox presets">
+            <option value="apocalypse" selected>Apocalypse (1×)</option>
+            <option value="outbreak">Outbreak (5×)</option>
+            <option value="extinction">Extinction (1×)</option>
+            <option value="rising">Rising (1×)</option>
+            <option value="sixmonths">Six Months Later (5×)</option>
+          </optgroup>
+          <optgroup label="Custom aging speed">
+            <option value="custom10">Custom: Very Fast (10×)</option>
+            <option value="custom90">Custom: Ultra Fast (90×)</option>
+          </optgroup>
+        </select>
+      </div>
+      <p id="breeds-aging-note" class="card-desc" aria-live="polite"></p>
+      <div class="chips" id="breeds-views">
+        <button type="button" class="chip active" data-bview="feed" aria-pressed="true">Feed &amp; survival</button>
+        <button type="button" class="chip" data-bview="meat" aria-pressed="false">Meat</button>
+        <button type="button" class="chip" data-bview="products" aria-pressed="false">Products</button>
       </div>
       <div class="table-wrap">
         <table id="breeds-table">
           <thead>
             <tr>
-              <th class="sortable" data-brkey="species" title="The kind of animal.">Species <span class="sort-arrow"></span></th>
-              <th class="sortable" data-brkey="label" title="The breed name.">Breed <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="wMin" title="Weight range of the adult female in kilograms, with an average maxWeight gene.">Weight kg <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="hayPerDay" title="Hay tufts the adult female eats per in-game day.">Hay / day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="waterPerDay" title="Litres of water the adult female drinks per in-game day.">Water L / day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="deathStarv" title="In-game days from full to death if the animal gets no food.">Death by starvation (days) <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="deathDehyd" title="In-game days from full to death if the animal gets no water.">Death by dehydration (days) <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="meatFullKcal" title="Calories of meat you get from butchering the adult female at full size.">Meat kcal (full size) <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="meatKcalPerRaisingDay" title="Meat calories at full size divided by the in-game days needed to raise the animal from birth to full size. Higher means more food per day of raising.">Meat kcal / raising day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="hayTuftsPer1000MeatKcal" title="Hay tufts used while raising, per 1000 calories of meat. Lower means cheaper meat.">Hay tufts / 1000 meat kcal <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="milkKcal" title="Calories of milk per in-game day at full udder, average milk gene. Only cows and ewes can be milked.">Milk kcal / day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="eggKcal" title="Calories of eggs laid per in-game day by the adult female.">Egg kcal / day <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-brkey="woolPerDay" title="Wool grown per in-game day (game wool units). Only sheep grow wool, and not before age 200 †.">Wool / day <span class="sort-arrow"></span></th>
-              <th class="sortable" data-brkey="firstYield" title="When the first product is ready, counted in in-game days from birth. For milk, the earliest day the female can be bred and the pregnancy length; milk starts during pregnancy †.">First yield <span class="sort-arrow"></span></th>
+              <th class="sortable" data-brkey="species" data-brcol="species" title="The kind of animal.">Species <span class="sort-arrow"></span></th>
+              <th class="sortable" data-brkey="label" data-brcol="label" title="The breed name.">Breed <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="wMin" data-brcol="wMin" title="Weight range of the adult female in kilograms, with an average maxWeight gene.">Weight kg <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="hayPerDay" data-brcol="hayPerDay" title="Hay tufts the adult female eats per in-game day.">Hay / day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="waterPerDay" data-brcol="waterPerDay" title="Litres of water the adult female drinks per in-game day.">Water L / day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="deathStarv" data-brcol="deathStarv" title="In-game days from full to death if the animal gets no food.">Death by starvation (days) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="deathDehyd" data-brcol="deathDehyd" title="In-game days from full to death if the animal gets no water.">Death by dehydration (days) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="meatFullKcal" data-brcol="meatFullKcal" hidden title="Calories of meat you get from butchering the adult female at full size.">Meat kcal (full size) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="meatKcalPerRaisingDay" data-brcol="meatKcalPerRaisingDay" hidden title="Full-size meat calories divided by the in-game days from birth to full size; follows the selected aging speed.">Meat kcal / raising day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="hayTuftsPer1000MeatKcal" data-brcol="hayTuftsPer1000MeatKcal" hidden title="Hay tufts used while raising, per 1000 calories of meat. Lower means cheaper meat.">Hay tufts / 1000 meat kcal <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="milkKcal" data-brcol="milkKcal" hidden title="Calories of milk per in-game day at full udder, average milk gene. Only cows and ewes can be milked.">Milk kcal / day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="eggKcal" data-brcol="eggKcal" hidden title="Calories of eggs laid per in-game day by the adult female.">Egg kcal / day <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="woolPerDay" data-brcol="woolPerDay" hidden title="Wool grown per in-game day (game wool units). Only sheep grow wool, and not before age 200 †.">Wool / day <span class="sort-arrow"></span></th>
+              <th class="sortable" data-brkey="firstYield" data-brcol="firstYield" hidden title="In-game days from birth until the first product; follows the selected aging speed. For milk, the earliest breeding day and pregnancy length †.">First yield <span class="sort-arrow"></span></th>
             </tr>
           </thead>
           <tbody id="breeds-tbody"></tbody>
@@ -1200,34 +1216,34 @@
       <div id="breeds-column-guide" class="column-guide">
         <h3>Column guide</h3>
         <dl>
-          <dt>Species</dt>
-          <dd>The kind of animal.</dd>
-          <dt>Breed</dt>
-          <dd>The breed name.</dd>
-          <dt>Weight kg</dt>
-          <dd>Weight range of the adult female in kilograms, with an average maxWeight gene.</dd>
-          <dt>Hay / day</dt>
-          <dd>Hay tufts the adult female eats per in-game day.</dd>
-          <dt>Water L / day</dt>
-          <dd>Litres of water the adult female drinks per in-game day.</dd>
-          <dt>Death by starvation (days)</dt>
-          <dd>In-game days from full to death if the animal gets no food.</dd>
-          <dt>Death by dehydration (days)</dt>
-          <dd>In-game days from full to death if the animal gets no water.</dd>
-          <dt>Meat kcal (full size)</dt>
-          <dd>Calories of meat you get from butchering the adult female at full size.</dd>
-          <dt>Meat kcal / raising day</dt>
-          <dd>Meat calories at full size divided by the in-game days needed to raise the animal from birth to full size. Higher means more food per day of raising.</dd>
-          <dt>Hay tufts / 1000 meat kcal</dt>
-          <dd>Hay tufts used while raising, per 1000 calories of meat. Lower means cheaper meat.</dd>
-          <dt>Milk kcal / day</dt>
-          <dd>Calories of milk per in-game day at full udder, average milk gene. Only cows and ewes can be milked.</dd>
-          <dt>Egg kcal / day</dt>
-          <dd>Calories of eggs laid per in-game day by the adult female.</dd>
-          <dt>Wool / day</dt>
-          <dd>Wool grown per in-game day (game wool units). Only sheep grow wool, and not before age 200 †.</dd>
-          <dt>First yield</dt>
-          <dd>When the first product is ready, counted in in-game days from birth. For milk, the earliest day the female can be bred and the pregnancy length; milk starts during pregnancy †.</dd>
+          <dt data-brcol="species">Species</dt>
+          <dd data-brcol="species">The kind of animal.</dd>
+          <dt data-brcol="label">Breed</dt>
+          <dd data-brcol="label">The breed name.</dd>
+          <dt data-brcol="wMin">Weight kg</dt>
+          <dd data-brcol="wMin">Weight range of the adult female in kilograms, with an average maxWeight gene.</dd>
+          <dt data-brcol="hayPerDay">Hay / day</dt>
+          <dd data-brcol="hayPerDay">Hay tufts the adult female eats per in-game day.</dd>
+          <dt data-brcol="waterPerDay">Water L / day</dt>
+          <dd data-brcol="waterPerDay">Litres of water the adult female drinks per in-game day.</dd>
+          <dt data-brcol="deathStarv">Death by starvation (days)</dt>
+          <dd data-brcol="deathStarv">In-game days from full to death if the animal gets no food.</dd>
+          <dt data-brcol="deathDehyd">Death by dehydration (days)</dt>
+          <dd data-brcol="deathDehyd">In-game days from full to death if the animal gets no water.</dd>
+          <dt data-brcol="meatFullKcal" hidden>Meat kcal (full size)</dt>
+          <dd data-brcol="meatFullKcal" hidden>Calories of meat you get from butchering the adult female at full size.</dd>
+          <dt data-brcol="meatKcalPerRaisingDay" hidden>Meat kcal / raising day</dt>
+          <dd data-brcol="meatKcalPerRaisingDay" hidden>Full-size meat calories divided by the in-game days from birth to full size; follows the selected aging speed.</dd>
+          <dt data-brcol="hayTuftsPer1000MeatKcal" hidden>Hay tufts / 1000 meat kcal</dt>
+          <dd data-brcol="hayTuftsPer1000MeatKcal" hidden>Hay tufts used while raising, per 1000 calories of meat. Lower means cheaper meat.</dd>
+          <dt data-brcol="milkKcal" hidden>Milk kcal / day</dt>
+          <dd data-brcol="milkKcal" hidden>Calories of milk per in-game day at full udder, average milk gene. Only cows and ewes can be milked.</dd>
+          <dt data-brcol="eggKcal" hidden>Egg kcal / day</dt>
+          <dd data-brcol="eggKcal" hidden>Calories of eggs laid per in-game day by the adult female.</dd>
+          <dt data-brcol="woolPerDay" hidden>Wool / day</dt>
+          <dd data-brcol="woolPerDay" hidden>Wool grown per in-game day (game wool units). Only sheep grow wool, and not before age 200 †.</dd>
+          <dt data-brcol="firstYield" hidden>First yield</dt>
+          <dd data-brcol="firstYield" hidden>In-game days from birth until the first product; follows the selected aging speed. For milk, the earliest breeding day and pregnancy length †.</dd>
         </dl>
       </div>
       <div class="column-guide" id="breeds-calculator-guide">
@@ -1262,13 +1278,33 @@
       </div>
       <div id="by-out"></div>
       <ul style="margin:12px 0 0 18px; padding:0; font-size:12.5px; color:var(--text-muted);">
-        <li style="margin-bottom:4px;">Values assume the Apocalypse preset; class defaults differ (aging 5x, milk and wool 2.5x, pregnancy 0.2, egg hatch 0.7).</li>
+        <li style="margin-bottom:4px;">Values start from the Apocalypse preset. The game's built-in default for Aging Modifier Speed is 5× (5 animal days per in-game day), as used by Outbreak. Outbreak and the built-in defaults also differ in milk and wool speed, pregnancy and egg hatching.</li>
         <li style="margin-bottom:4px;">Meat uses expected random counts, skill 5, midpoint genes.</li>
         <li style="margin-bottom:4px;">Deer is wild and cannot be domesticated; it has no hunger or thirst model, so its feed values are –.</li>
         <li style="margin-bottom:4px;">Rabbit, raccoon, rat and mouse are wild until inside a designation zone.</li>
         <li style="margin-bottom:4px;">Meat kcal per hay tuft is misleading for rabbits, rats and mice because they eat very little hay.</li>
         <li style="margin-bottom:4px;">With aging faster than 1x, animals can reach the next stage before max size †.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 5: WIKI & MECHANICS
+       =========================== -->
+  <section id="view-wiki" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Searchable Wiki &amp; Mechanics</h2>
+          <p class="card-desc">Every mechanic, bug, and Lua/Java source note from Build 42.23.0 (<code>bda9fe80f6</code>).</p>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input id="wiki-search" class="input" type="search" placeholder="Search wiki (e.g. addBaby, eggGenome, skinny, May)…">
+          <button id="wiki-expand" class="btn">Expand All</button>
+          <button id="wiki-collapse" class="btn">Collapse All</button>
+        </div>
+      </div>
+      <div id="wiki-list"></div>
     </div>
   </section>
 
@@ -1853,15 +1889,64 @@
   const stagesFor = (species, breed) => BREED_STAGES_B42.filter(s => s.species === species && s.breed === breed);
   const stageFor = (species, breed, role) => BREED_STAGES_B42.find(s => s.species === species && s.breed === breed && s.role === role) || null;
 
+  function agingMultiplier() {
+    const value = document.getElementById("breeds-aging").value;
+    const map = {
+      apocalypse: 1,
+      outbreak: 5,
+      extinction: 1,
+      rising: 1,
+      sixmonths: 5,
+      custom10: 10,
+      custom90: 90
+    };
+    return map[value] || 1;
+  }
+
+  function adjustedRaising(st) {
+    const r = st && st.raising;
+    const m = agingMultiplier();
+    if (!r || m === 1) return r;
+    const ageDays = d => (typeof d === "number" && Number.isFinite(d)) ? Math.ceil(d / m) : d;
+    const daysAsBaby = ageDays(r.daysAsBaby);
+    const daysAsAdultToFullSize = r.daysAsAdultToFullSize;
+    const totalDays = daysAsBaby + daysAsAdultToFullSize;
+    const young = stageFor(st.species, st.breed, "young");
+    const round3 = v => Math.round(v * 1000) / 1000;
+    const round1 = v => Math.round(v * 10) / 10;
+    const hayTufts = r.hayTufts == null ? null : round3(young.hayPerDay * daysAsBaby + st.hayPerDay * daysAsAdultToFullSize);
+    const waterLitres = r.waterLitres == null ? null : round3(young.waterPerDay * daysAsBaby + st.waterPerDay * daysAsAdultToFullSize);
+    const meat = r.meatKcalFullyGrown;
+    const noHay = !(typeof hayTufts === "number" && Number.isFinite(hayTufts) && hayTufts !== 0);
+    const meatKcalPerRaisingDay = round1(meat / totalDays);
+    const meatKcalPerHayTuft = noHay ? null : round1(meat / hayTufts);
+    const hayTuftsPer1000MeatKcal = noHay ? null : round3(hayTufts / meat * 1000);
+    return {
+      daysAsBaby,
+      daysAsAdultToFullSize,
+      totalDays,
+      hayTufts,
+      waterLitres,
+      meatKcalFullyGrown: meat,
+      meatKcalPerRaisingDay,
+      meatKcalPerHayTuft,
+      hayTuftsPer1000MeatKcal,
+      firstYield: r.firstYield
+    };
+  }
+
   const firstYieldText = st => {
-    const fy = st && st.raising && st.raising.firstYield;
+    const raising = adjustedRaising(st);
+    const fy = raising && raising.firstYield;
     if (!fy || typeof fy !== "object") return DASH;
+    const m = agingMultiplier();
+    const aged = d => (m === 1 || typeof d !== "number" || !Number.isFinite(d)) ? d : Math.ceil(d / m);
     let text = DASH;
-    if (fy.product === "eggs") text = "Eggs from day " + fmt(fy.day);
+    if (fy.product === "eggs") text = "Eggs from day " + fmt(aged(fy.day));
     else if (fy.product === "milk" && st.milk && st.milk.canBeMilked === false) {
-      text = "Meat: adult from day " + fmt(st.raising.daysAsBaby) + ", full size day " + fmt(st.raising.totalDays) + " (milk cannot be collected)";
-    } else if (fy.product === "milk") text = "Milk: bred from day " + fmt(fy.earliestConceptionDay) + ", pregnancy " + fmt(fy.pregnancyDays) + " d" + DAGGER;
-    else if (fy.product === "meat") text = "Meat: adult from day " + fmt(fy.day) + ", full size day " + fmt(fy.fullSizeDay);
+      text = "Meat: adult from day " + fmt(raising.daysAsBaby) + ", full size day " + fmt(raising.totalDays) + " (milk cannot be collected)";
+    } else if (fy.product === "milk") text = "Milk: bred from day " + fmt(aged(fy.earliestConceptionDay)) + ", pregnancy " + fmt(fy.pregnancyDays) + " d" + DAGGER;
+    else if (fy.product === "meat") text = "Meat: adult from day " + fmt(aged(fy.day)) + ", full size day " + fmt(raising.totalDays);
     if (text !== DASH && st.species === "Turkey" && st.eggs) text += " (May only, one clutch)";
     return text;
   };
@@ -1879,11 +1964,18 @@
   let brSort = { key: "species", dir: 1 };
   let brQuery = "";
   let brSpecies = "";
+  let brView = "feed";
+  let openBreedKey = null;
+  const BREED_VIEW_COLS = {
+    feed: ["species", "label", "wMin", "hayPerDay", "waterPerDay", "deathStarv", "deathDehyd"],
+    meat: ["species", "label", "wMin", "meatFullKcal", "meatKcalPerRaisingDay", "hayTuftsPer1000MeatKcal", "firstYield"],
+    products: ["species", "label", "milkKcal", "eggKcal", "woolPerDay", "firstYield"]
+  };
 
   function breedRecords() {
     return BREEDS_B42.map(b => {
       const st = stageFor(b.species, b.breed, "adultF");
-      return { b, st, stages: stagesFor(b.species, b.breed), raising: (st && st.raising) || null };
+      return { b, st, stages: stagesFor(b.species, b.breed), raising: st ? adjustedRaising(st) : null };
     }).filter(rec => rec.st);
   }
 
@@ -1927,6 +2019,29 @@
     }).join("");
   }
 
+  function applyBreedView() {
+    const cols = BREED_VIEW_COLS[brView] || BREED_VIEW_COLS.feed;
+    const show = new Set(cols);
+    document.querySelectorAll("#breeds-table [data-brcol], #breeds-column-guide [data-brcol]").forEach(el => {
+      el.hidden = !show.has(el.dataset.brcol);
+    });
+    document.querySelectorAll("#breeds-views .chip").forEach(btn => {
+      const on = btn.dataset.bview === brView;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function renderAgingNote() {
+    const m = agingMultiplier();
+    const dayWord = m === 1 ? "animal day" : "animal days";
+    let note = "Aging Modifier Speed: " + m + " " + dayWord + " per in-game day. Faster aging shortens the time to adulthood, eggs and breeding. Body size and weight grow once per in-game day, so the time an adult needs to reach full size stays the same †. Pregnancy, daily feed and water, and milk, egg and wool yields are not changed by this selector; they stay at Apocalypse values.";
+    if (document.getElementById("breeds-aging").value === "sixmonths") {
+      note += " Six Months Later does not set this option, so the game's built-in default applies.";
+    }
+    document.getElementById("breeds-aging-note").textContent = note;
+  }
+
   function renderBreedFeed() {
     const q = brQuery.toLowerCase();
     const list = breedRecords().filter(rec => {
@@ -1957,31 +2072,32 @@
       const st = rec.st;
       const raising = rec.raising || {};
       return `<tr class="clickable" data-species="${esc(rec.b.species)}" data-breed="${esc(rec.b.breed)}">
-        <td>${esc(rec.b.species)}</td>
-        <td><strong>${esc(rec.b.label)}</strong></td>
-        <td class="num">${fmt(st.wMin)}${DASH}${fmt(st.wMax)}</td>
-        <td class="num">${fmt(st.hayPerDay)}</td>
-        <td class="num">${fmt(st.waterPerDay)}</td>
-        <td class="num">${fmt(st.deathStarv)}</td>
-        <td class="num">${fmt(st.deathDehyd)}</td>
-        <td class="num">${fmt(st.meatFullKcal)}</td>
-        <td class="num">${fmt(raising.meatKcalPerRaisingDay)}</td>
-        <td class="num">${fmt(raising.hayTuftsPer1000MeatKcal)}</td>
-        <td class="num">${fmt(milkKcalOf(st))}</td>
-        <td class="num">${fmt(eggKcalOf(st))}</td>
-        <td class="num">${fmt(woolPerDayOf(st))}</td>
-        <td>${esc(firstYieldText(st))}</td>
+        <td data-brcol="species">${esc(rec.b.species)}</td>
+        <td data-brcol="label"><strong>${esc(rec.b.label)}</strong></td>
+        <td class="num" data-brcol="wMin">${fmt(st.wMin)}${DASH}${fmt(st.wMax)}</td>
+        <td class="num" data-brcol="hayPerDay">${fmt(st.hayPerDay)}</td>
+        <td class="num" data-brcol="waterPerDay">${fmt(st.waterPerDay)}</td>
+        <td class="num" data-brcol="deathStarv">${fmt(st.deathStarv)}</td>
+        <td class="num" data-brcol="deathDehyd">${fmt(st.deathDehyd)}</td>
+        <td class="num" data-brcol="meatFullKcal">${fmt(st.meatFullKcal)}</td>
+        <td class="num" data-brcol="meatKcalPerRaisingDay">${fmt(raising.meatKcalPerRaisingDay)}</td>
+        <td class="num" data-brcol="hayTuftsPer1000MeatKcal">${fmt(raising.hayTuftsPer1000MeatKcal)}</td>
+        <td class="num" data-brcol="milkKcal">${fmt(milkKcalOf(st))}</td>
+        <td class="num" data-brcol="eggKcal">${fmt(eggKcalOf(st))}</td>
+        <td class="num" data-brcol="woolPerDay">${fmt(woolPerDayOf(st))}</td>
+        <td data-brcol="firstYield">${esc(firstYieldText(st))}</td>
       </tr>`;
     }).join("");
     tbody.querySelectorAll("tr").forEach(tr => {
       tr.addEventListener("click", () => openBreedModal(tr.dataset.species, tr.dataset.breed));
     });
+    applyBreedView();
   }
 
   function stageBlock(st) {
     const rows = [
       ["Stage id", st.id],
-      ["Stage days", fmt(st.stageDays)],
+      ["Stage length (animal age days)", fmt(st.stageDays)],
       ["Weight kg", fmt(st.wMin) + DASH + fmt(st.wMax)],
       ["Wild", st.wild ? "Yes" : "No"],
       ["Hunger / day", fmt(st.hungerPerDay)],
@@ -2035,7 +2151,7 @@
       ])}</tbody></table></div>`;
     }
     if (st.raising) {
-      const r = st.raising;
+      const r = adjustedRaising(st);
       extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Raising</h4><div class="table-wrap"><table><tbody>${kvRows([
         ["Days as baby", fmt(r.daysAsBaby)],
         ["Days as adult to full size", fmt(r.daysAsAdultToFullSize)],
@@ -2055,6 +2171,7 @@
   function openBreedModal(species, breedKey) {
     const b = BREEDS_B42.find(x => x.species === species && x.breed === breedKey);
     if (!b) return;
+    openBreedKey = { species, breedKey };
     document.getElementById("breed-modal-title").textContent = b.species + " \u2013 " + b.label;
     document.getElementById("breed-modal-id").textContent = "Breed key: " + b.breed + " \u00b7 Lua name: " + b.luaName;
     const genes = b.forcedGenes || {};
@@ -2083,7 +2200,7 @@
       out.textContent = DASH;
       return;
     }
-    const raising = st.raising || {};
+    const raising = adjustedRaising(st) || {};
     const milkPer1000 = (st.milk && st.milk.canBeMilked === true) ? per1000(st.hayPerDay, st.milk.kcalMax) : null;
     const eggPer1000 = st.eggs ? per1000(st.hayPerDay, st.eggs.kcalPerDay) : null;
     const rows = [
@@ -2119,6 +2236,20 @@
       renderBreedFeed();
     });
   });
+  document.getElementById("breeds-views").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-bview]");
+    if (!btn) return;
+    brView = btn.dataset.bview;
+    applyBreedView();
+  });
+  document.getElementById("breeds-aging").addEventListener("change", () => {
+    renderAgingNote();
+    renderBreedFeed();
+    renderBreedYield();
+    if (openBreedKey && document.getElementById("breed-modal").classList.contains("open")) {
+      openBreedModal(openBreedKey.species, openBreedKey.breedKey);
+    }
+  });
   document.getElementById("breeds-search").addEventListener("input", e => {
     brQuery = e.target.value.trim();
     renderBreedFeed();
@@ -2145,8 +2276,10 @@
     if (e.key === "Escape") document.getElementById("breed-modal").classList.remove("open");
   });
 
+  renderAgingNote();
   renderBreedFeed();
   initBreedYield();
+
 
   /* ===========================
      BOOTSTRAP
