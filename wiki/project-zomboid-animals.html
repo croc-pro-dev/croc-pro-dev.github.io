@@ -534,6 +534,25 @@
     max-width: 100%;
   }
 
+  #breeds-aging-help p {
+    margin: 0 0 6px;
+  }
+
+  #breeds-aging-help p:last-child {
+    margin-bottom: 0;
+  }
+
+  #wiki-aging-presets {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  #wiki-aging-presets th,
+  #wiki-aging-presets td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .mono { font-family: var(--mono); }
 
   .column-guide {
@@ -851,7 +870,7 @@
       <div class="stat-box"><div class="stat-label">Mutation Rolls</div><div class="stat-value">4</div><div class="stat-sub">per new allele after pick</div></div>
       <div class="stat-box"><div class="stat-label">Active Disorders</div><div class="stat-value">18</div><div class="stat-sub">9 more are loaded but unused</div></div>
       <div class="stat-box"><div class="stat-label">Seasonal Breeds</div><div class="stat-value">Sep–Jan</div><div class="stat-sub">Sow/Ewe/Ram; Turkey May lay</div></div>
-      <div class="stat-box"><div class="stat-label">Apocalypse Age</div><div class="stat-value">×1 / day</div><div class="stat-sub">stored value 4 (Normal = ×5)</div></div>
+      <div class="stat-box"><div class="stat-label">Apocalypse Age</div><div class="stat-value">×1 / day</div><div class="stat-sub">stored value 4 (Fast = ×5)</div></div>
     </div>
 
     <div class="card">
@@ -1128,7 +1147,7 @@
             <tr><td><strong>Apocalypse</strong></td><td class="mono">4 (×1 age/day)</td><td class="mono">4 (×1)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">On</span></td></tr>
             <tr><td><strong>Extinction</strong></td><td class="mono">4 (×1 age/day)</td><td class="mono">4 (×1)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">On</span></td></tr>
             <tr><td><strong>Rising</strong></td><td class="mono">4 (×1 age/day)</td><td class="mono">3 (×0.7)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">On</span></td></tr>
-            <tr><td><strong>Outbreak</strong></td><td class="mono">3 (Normal, ×5 age/day)</td><td class="mono">3 (×0.7)</td><td class="mono">3 (×0.7)</td><td><span class="badge b-out">Off</span></td></tr>
+            <tr><td><strong>Outbreak</strong></td><td class="mono">3 (Fast, ×5 age/day)</td><td class="mono">3 (×0.7)</td><td class="mono">3 (×0.7)</td><td><span class="badge b-out">Off</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1185,6 +1204,11 @@
         </select>
       </div>
       <p id="breeds-aging-note" class="card-desc" aria-live="polite"></p>
+      <div id="breeds-aging-help" class="info-banner" style="margin:10px 0;">
+        <p><strong>How aging speed works:</strong> "Aging Modifier Speed" (sandbox <code>AnimalAgeModifier</code>) at 5× makes the animal's age counter advance 5 days per in-game day. It shortens only age-based milestones: the baby stage, the start of egg laying and the earliest breeding age. Growth to full size and weight, and pregnancy, still advance one step per in-game day. †</p>
+        <p><strong>Example, Holstein cow:</strong><br>1× (Apocalypse): 180 days as calf + 360 days to full size = 540 days.<br>5× (Outbreak): 180 / 5 = 36 + 360 = 396 days, not 540 / 5 = 108.</p>
+        <p>† = from game files, not measured in a running game.</p>
+      </div>
       <div class="chips" id="breeds-views">
         <button type="button" class="chip active" data-bview="feed" aria-pressed="true">Feed &amp; survival</button>
         <button type="button" class="chip" data-bview="meat" aria-pressed="false">Meat</button>
@@ -1532,13 +1556,43 @@
       `
     },
     {
-      title: "Two Clocks, Pregnancy & Stress Miscarriage",
+      title: "Aging Speed, Sandbox Presets, Pregnancy & Stress Miscarriage",
       body: `
         <ul>
-          <li>Aging sandbox multiplies age only — <strong>not</strong> the weight step or pregnancy tick. Stored values: 1 = Very Fast (90d/day), 2 = Fast (10d/day), 3 = Normal (5d/day), 4/5/6/other = 1d/day.</li>
+          <li>The sandbox option <strong>Aging Modifier Speed</strong> (<code>AnimalAgeModifier</code>) sets how many days of age an animal gains per in-game day. At 5×, 5 days of age pass in 1 in-game day. It shortens the baby stage, the start of egg laying and the earliest breeding age, and it also affects old age. Size and weight grow once per in-game day, and pregnancy advances once per in-game day, whatever the aging speed. When an animal becomes an adult, it starts its adult growth, so at faster aging it can become an adult before reaching its maximum size †.</li>
+          <li>Menu labels: option 1 = Ultra Fast (90×), 2 = Very Fast (10×), 3 = Fast (5×), 4 = Normal (1×), 5 = Slow (1×), 6 = Very Slow (1×). The game looks up these labels under <code>Sandbox_AnimalSpeed_option1</code> … 6.</li>
+          <li>The game's built-in default is option 3 (5×). Loading a preset starts from the built-in defaults; a preset changes only the options it sets.</li>
           <li><code>pregnantTime</code> increments by 1 per real midnight. <code>getPregnantPeriod</code> multiplies by Pregnancy Time sandbox (1=×0.01, 2=×0.2, 3=×0.7, 4=×1, 5=×2, 6=×3) and floors anything below 8 up to 8.</li>
           <li>Litter size = <code>Rand.Next(minBaby, maxBaby + 1)</code>. Health &lt; 0.5 multiplies count by <code>floor(health)</code> (0.4 = 0 babies).</li>
           <li>Stress &gt; 80 rolls <code>Rand.NextBool(50)</code> every loaded tick — almost instant miscarriage if left high. Away-time catch-up does not make this roll.</li>
+        </ul>
+        <div class="table-wrap">
+          <table id="wiki-aging-presets">
+            <thead>
+              <tr>
+                <th>Preset</th>
+                <th>Aging option</th>
+                <th>Aging speed</th>
+                <th>Pregnancy length</th>
+                <th>Milk and wool speed</th>
+                <th>Egg hatch time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Apocalypse</td><td>4</td><td>1×</td><td>1×</td><td>1×</td><td>1×</td></tr>
+              <tr><td>Extinction</td><td>4</td><td>1×</td><td>1×</td><td>1×</td><td>1×</td></tr>
+              <tr><td>Rising</td><td>4</td><td>1×</td><td>0.7×</td><td>1×</td><td>1×</td></tr>
+              <tr><td>Outbreak</td><td>3</td><td>5×</td><td>0.7×</td><td>2.5×</td><td>0.7×</td></tr>
+              <tr><td>Six Months Later</td><td>not set (default 3)</td><td>5×</td><td>0.2× (default)</td><td>2.5× (default)</td><td>0.7× (default)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Outbreak (<code>media/lua/shared/Sandbox/Outbreak.lua:132-140</code>) also makes milk and wool grow 2.5× as fast, shortens pregnancy to 0.7× and egg hatching to 0.7×, and turns breeding seasons off.</li>
+          <li>Rising (<code>Rising.lua:132-133</code>) keeps aging at 1× but shortens pregnancy to 0.7×.</li>
+          <li>Example: a Holstein cow at 1× spends 180 days as a calf and 360 days growing to full size as an adult, 540 days in total. At 5× it is 36 + 360 = 396 days.</li>
+          <li>Daily hunger, thirst, feed and water do not depend on Aging Modifier Speed. The selector in the Breeds tab changes aging only; its other values stay at Apocalypse values. Fractional ages are rounded up to the next whole in-game day.</li>
+          <li>† = read from game files, not measured in a running game.</li>
         </ul>
       `
     },
@@ -1550,6 +1604,24 @@
           <li>Turkey hens have no mating months. With Breeding Season on, they lay only in <strong>May</strong> (one clutch of <code>floor(17 × eggClutch)</code>).</li>
           <li><code>isInMatingSeason</code> excludes the end month: Sow, Ewe, and Ram store 9 and 2 → <strong>September through January</strong> (February is already out).</li>
           <li>Pregnancy checks the <strong>female</strong>'s season only.</li>
+        </ul>
+      `
+    },
+    {
+      title: "Feed, Meat, Milk, Eggs & Wool Values",
+      body: `
+        <p>These values are computed from the game files for the Apocalypse preset, not measured in a running game.</p>
+        <ul>
+          <li>Daily feed and water are average amounts. Death timers assume the animal starts full and gets no food or water.</li>
+          <li>Hay values count all feed as hay tufts. Meat kcal per hay tuft is misleading for rabbits, rats and mice because they eat very little hay.</li>
+          <li>Deer are wild and cannot be domesticated; the game has no hunger or thirst model for them. Rabbits, raccoons, rats and mice are wild until they are inside a designation zone.</li>
+          <li>Raising totals assume the animal eats the baby diet during the baby stage, then the adult diet until the adult reaches full size. Meat kcal per raising day = meat kcal at full size / total raising days.</li>
+          <li>Meat values use expected random counts, butchering skill 5, midpoint genes, and nutrition factor 1.0; in game the nutrition factor varies from 0.9 to 1.1.</li>
+          <li>Only cows and ewes can be milked. Sows, rabbit does, and rat and mouse females produce milk but cannot be milked. Milk starts during pregnancy; the exact day is not verified †. The milk unit "litres" is not confirmed †.</li>
+          <li>Wool does not grow before age 200 †.</li>
+          <li>Breed differences: breeds differ through forced genes, milk type, wool type, feather item and butchered leather and head. Hunger, thirst, stage lengths, pregnancy, litter and lifespan are the same for all breeds of a species.</li>
+          <li>The cottontail rabbit has the internal name <code>swamp</code> in <code>RabbitDefinitions.lua:86</code>. This affects only its name key, not its stats.</li>
+          <li>The male mouse definition has an empty young field, so the animals table shows a dash for it.</li>
         </ul>
       `
     },
@@ -2034,8 +2106,8 @@
 
   function renderAgingNote() {
     const m = agingMultiplier();
-    const dayWord = m === 1 ? "animal day" : "animal days";
-    let note = "Aging Modifier Speed: " + m + " " + dayWord + " per in-game day. Faster aging shortens the time to adulthood, eggs and breeding. Body size and weight grow once per in-game day, so the time an adult needs to reach full size stays the same †. Pregnancy, daily feed and water, and milk, egg and wool yields are not changed by this selector; they stay at Apocalypse values.";
+    const dayWord = m === 1 ? "day" : "days";
+    let note = "Selected: the animal's age advances " + m + " " + dayWord + " per in-game day. Daily feed and water, pregnancy, milk, eggs and wool are not rescaled by this selector; the page shows them with Apocalypse values.";
     if (document.getElementById("breeds-aging").value === "sixmonths") {
       note += " Six Months Later does not set this option, so the game's built-in default applies.";
     }
