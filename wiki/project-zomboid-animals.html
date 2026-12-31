@@ -871,7 +871,7 @@
               <th class="sortable" data-key="id" title="The internal game name of this animal type.">Id <span class="sort-arrow"></span></th>
               <th class="sortable" data-key="young" title="The baby type this adult comes from. A dash means none is listed (the male mouse has none).">Young <span class="sort-arrow"></span></th>
               <th class="sortable num" data-key="wMin" title="Lowest base weight in kilograms, before the maxWeight gene and the skinny disorder.">Min kg <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="wMax" title="Highest base weight in kilograms, before the maxWeight gene and the skinny disorder. Weights of 1 kg or less are shown in grams.">Max kg <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="wMax" title="Highest base weight in kilograms, before the maxWeight gene and the skinny disorder. The table shows kilograms; the weight calculator and details show weights of 1 kg or less in grams.">Max kg <span class="sort-arrow"></span></th>
               <th class="sortable" data-key="size" title="Model size range of the animal (a scale used by the game, not kilograms).">Size <span class="sort-arrow"></span></th>
               <th class="sortable num" data-key="stage" title="Length of this life stage in in-game days.">Stage d <span class="sort-arrow"></span></th>
               <th class="sortable num" data-key="breedsAt" title="Age in in-game days when the animal can start breeding.">Breeds at <span class="sort-arrow"></span></th>
@@ -879,7 +879,7 @@
               <th class="sortable num" data-key="pregnant" title="Length of pregnancy in in-game days.">Pregnant d <span class="sort-arrow"></span></th>
               <th class="sortable num" data-key="gap" title="Days the female waits after giving birth before she can get pregnant again.">Gap d <span class="sort-arrow"></span></th>
               <th class="sortable num" data-key="pen" title="Minimum pen size the animal needs.">Pen <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="season" title="Months when mating is allowed. Empty means all year.">Season <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="season" title="Months when mating is allowed. Empty means all year. For the turkey hen, &quot;May lay&quot; is when it lays eggs.">Season <span class="sort-arrow"></span></th>
               <th class="sortable num" data-key="old" title="Age in in-game days when the animal becomes old.">Old d <span class="sort-arrow"></span></th>
             </tr>
           </thead>
@@ -900,7 +900,7 @@
           <dt>Min kg</dt>
           <dd>Lowest base weight in kilograms, before the maxWeight gene and the skinny disorder.</dd>
           <dt>Max kg</dt>
-          <dd>Highest base weight in kilograms, before the maxWeight gene and the skinny disorder. Weights of 1 kg or less are shown in grams.</dd>
+          <dd>Highest base weight in kilograms, before the maxWeight gene and the skinny disorder. The table shows kilograms; the weight calculator and details show weights of 1 kg or less in grams.</dd>
           <dt>Size</dt>
           <dd>Model size range of the animal (a scale used by the game, not kilograms).</dd>
           <dt>Stage d</dt>
@@ -916,7 +916,7 @@
           <dt>Pen</dt>
           <dd>Minimum pen size the animal needs.</dd>
           <dt>Season</dt>
-          <dd>Months when mating is allowed. Empty means all year.</dd>
+          <dd>Months when mating is allowed. Empty means all year. For the turkey hen, "May lay" is when it lays eggs.</dd>
           <dt>Old d</dt>
           <dd>Age in in-game days when the animal becomes old.</dd>
         </dl>
@@ -1853,12 +1853,17 @@
   const stagesFor = (species, breed) => BREED_STAGES_B42.filter(s => s.species === species && s.breed === breed);
   const stageFor = (species, breed, role) => BREED_STAGES_B42.find(s => s.species === species && s.breed === breed && s.role === role) || null;
 
-  const firstYieldText = fy => {
+  const firstYieldText = st => {
+    const fy = st && st.raising && st.raising.firstYield;
     if (!fy || typeof fy !== "object") return DASH;
-    if (fy.product === "eggs") return "Eggs from day " + fmt(fy.day);
-    if (fy.product === "milk") return "Milk: bred from day " + fmt(fy.earliestConceptionDay) + ", pregnancy " + fmt(fy.pregnancyDays) + " d" + DAGGER;
-    if (fy.product === "meat") return "Meat: adult from day " + fmt(fy.day) + ", full size day " + fmt(fy.fullSizeDay);
-    return DASH;
+    let text = DASH;
+    if (fy.product === "eggs") text = "Eggs from day " + fmt(fy.day);
+    else if (fy.product === "milk" && st.milk && st.milk.canBeMilked === false) {
+      text = "Meat: adult from day " + fmt(st.raising.daysAsBaby) + ", full size day " + fmt(st.raising.totalDays) + " (milk cannot be collected)";
+    } else if (fy.product === "milk") text = "Milk: bred from day " + fmt(fy.earliestConceptionDay) + ", pregnancy " + fmt(fy.pregnancyDays) + " d" + DAGGER;
+    else if (fy.product === "meat") text = "Meat: adult from day " + fmt(fy.day) + ", full size day " + fmt(fy.fullSizeDay);
+    if (text !== DASH && st.species === "Turkey" && st.eggs) text += " (May only, one clutch)";
+    return text;
   };
 
   const milkKcalOf = st => (st && st.milk && st.milk.canBeMilked === true) ? st.milk.kcalMax : null;
@@ -1899,7 +1904,7 @@
       case "milkKcal": return milkKcalOf(st);
       case "eggKcal": return eggKcalOf(st);
       case "woolPerDay": return woolPerDayOf(st);
-      case "firstYield": return firstYieldText(raising.firstYield);
+      case "firstYield": return firstYieldText(st);
       default: return "";
     }
   }
@@ -1965,7 +1970,7 @@
         <td class="num">${fmt(milkKcalOf(st))}</td>
         <td class="num">${fmt(eggKcalOf(st))}</td>
         <td class="num">${fmt(woolPerDayOf(st))}</td>
-        <td>${esc(firstYieldText(raising.firstYield))}</td>
+        <td>${esc(firstYieldText(st))}</td>
       </tr>`;
     }).join("");
     tbody.querySelectorAll("tr").forEach(tr => {
@@ -2040,7 +2045,7 @@
         ["Meat kcal per raising day", fmt(r.meatKcalPerRaisingDay)],
         ["Meat kcal per hay tuft", fmt(r.meatKcalPerHayTuft)],
         ["Hay tufts per 1000 meat kcal", fmt(r.hayTuftsPer1000MeatKcal)],
-        ["First yield", firstYieldText(r.firstYield)]
+        ["First yield", firstYieldText(st)]
       ])}</tbody></table></div>`;
     }
     const title = (ROLE_LABEL[st.role] || st.role) + " \u00b7 " + st.id;
@@ -2094,7 +2099,7 @@
       ["Egg kcal per day", fmt(eggKcalOf(st))],
       ["Hay tufts per 1000 egg kcal", fmt(eggPer1000, 3)],
       ["Wool / day", fmt(woolPerDayOf(st))],
-      ["First yield", firstYieldText(raising.firstYield)]
+      ["First yield", firstYieldText(st)]
     ];
     out.innerHTML = `<div class="table-wrap"><table><tbody>${kvRows(rows)}</tbody></table></div>`;
   }
