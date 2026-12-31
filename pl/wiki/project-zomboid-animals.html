@@ -519,7 +519,106 @@
     text-align: right;
   }
 
+  #breeds-table [hidden],
+  #breeds-column-guide [hidden] {
+    display: none !important;
+  }
+
+  #breeds-table th,
+  #breeds-table td[data-brcol="firstYield"] {
+    white-space: normal;
+  }
+
+  #breeds-aging,
+  #view-breeds .controls-bar .search-input,
+  #view-breeds .controls-bar label {
+    max-width: 100%;
+  }
+
+  #breeds-aging {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #breeds-aging-help p {
+    margin: 0 0 6px;
+  }
+
+  #breeds-aging-help p:last-child {
+    margin-bottom: 0;
+  }
+
+  #wiki-aging-presets {
+    table-layout: auto;
+    width: 100%;
+  }
+
+  #wiki-aging-presets th,
+  #wiki-aging-presets td {
+    white-space: normal;
+  }
+
+  @media (max-width: 700px) {
+    #wiki-aging-presets {
+      min-width: 640px;
+    }
+  }
+
   .mono { font-family: var(--mono); }
+
+  .column-guide {
+    margin-top: 14px;
+    max-width: 100%;
+  }
+
+  .column-guide h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .column-guide + .column-guide {
+    margin-top: 16px;
+  }
+
+  .column-guide dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(8.5rem, 16rem) minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 6px;
+    align-items: start;
+  }
+
+  .column-guide dt {
+    margin: 0;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .column-guide dd {
+    margin: 0;
+    min-width: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 640px) {
+    .column-guide dl {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2px;
+    }
+
+    .column-guide dd {
+      margin-bottom: 8px;
+    }
+  }
 
   /* ===========================
      BADGES & BANNERS
@@ -766,7 +865,8 @@
       <button class="tab-btn active" data-tab="animals" role="tab">1. Wszystkie 30 zwierząt</button>
       <button class="tab-btn" data-tab="genes" role="tab">2. Wymuszone geny ras i zaburzenia</button>
       <button class="tab-btn" data-tab="calc" role="tab">3. Kalkulatory wagi, wzrostu i rozrodu</button>
-      <button class="tab-btn" data-tab="wiki" role="tab">4. Wiki i mechaniki</button>
+      <button class="tab-btn" data-tab="breeds" role="tab">4. Rasy: karmienie, produkty i plony</button>
+      <button class="tab-btn" data-tab="wiki" role="tab">5. Wiki i mechaniki</button>
     </nav>
   </div>
 </header>
@@ -783,7 +883,7 @@
       <div class="stat-box"><div class="stat-label">Rzuty mutacji</div><div class="stat-value">4</div><div class="stat-sub">na nowy allel po wyborze</div></div>
       <div class="stat-box"><div class="stat-label">Aktywne zaburzenia</div><div class="stat-value">18</div><div class="stat-sub">9 kolejnych wczytanych, ale nieużywanych</div></div>
       <div class="stat-box"><div class="stat-label">Rasy sezonowe</div><div class="stat-value">wrz–sty</div><div class="stat-sub">Locha/owca (matka)/tryk; indyczka: maj składa jaja</div></div>
-      <div class="stat-box"><div class="stat-label">Wiek: Apokalipsa</div><div class="stat-value">×1 / dzień</div><div class="stat-sub">zapisana wartość 4 (Normalny = ×5)</div></div>
+      <div class="stat-box"><div class="stat-label">Wiek: Apokalipsa</div><div class="stat-value">×1 / dzień</div><div class="stat-sub">zapisana wartość 4 (Fast = ×5)</div></div>
     </div>
 
     <div class="card">
@@ -814,25 +914,60 @@
         <table id="animals-table">
           <thead>
             <tr>
-              <th class="sortable" data-key="species">Gatunek <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="name">Zwierzę <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="id">Id <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="young">Młode <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="wMin">Min kg <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="wMax">Max kg <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="size">Rozmiar <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="stage">Etap d <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="breedsAt">Rozród od <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="litter">Miot <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="pregnant">Ciąża d <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="gap">Przerwa d <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="pen">Zagroda <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="season">Sezon <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="old">Starość d <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="species" title="Rodzaj zwierzęcia (kura, krowa, świnia, owca, królik, indyk, jeleń, szop, szczur, mysz).">Gatunek <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="name" title="Typ zwierzęcia oraz jego etap życia albo płeć, na przykład kura (nioska) albo byk.">Zwierzę <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="id" title="Wewnętrzna nazwa tego typu zwierzęcia w grze.">Id <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="young" title="Typ młodego, z którego powstaje ten dorosły. Myślnik znaczy, że nic nie jest zapisane (samiec myszy nie ma).">Młode <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="wMin" title="Najniższa waga bazowa w kilogramach, przed genem maxWeight i zaburzeniem skinny.">Min kg <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="wMax" title="Najwyższa waga bazowa w kilogramach, przed genem maxWeight i zaburzeniem skinny. Tabela pokazuje kilogramy; kalkulator wagi i szczegóły pokazują wagę 1 kg albo mniejszą w gramach.">Max kg <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="size" title="Zakres rozmiaru modelu zwierzęcia (skala używana przez grę, nie kilogramy).">Rozmiar <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="stage" title="Długość tego etapu życia w dniach w grze.">Etap d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="breedsAt" title="Wiek w dniach w grze, od którego zwierzę może zacząć rozród.">Rozród od <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="litter" title="Liczba młodych w jednym porodzie. „jajo” znaczy, że zwierzę znosi jaja.">Miot <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="pregnant" title="Długość ciąży w dniach w grze.">Ciąża d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="gap" title="Dni, przez które samica czeka po porodzie, zanim może znów zajść w ciążę.">Przerwa d <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="pen" title="Minimalna wielkość zagrody, której zwierzę potrzebuje.">Zagroda <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="season" title="Miesiące, w których krycie jest dozwolone. Puste znaczy cały rok. Dla indyczki „maj: składa jaja” to czas znoszenia jaj.">Sezon <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="old" title="Wiek w dniach w grze, w którym zwierzę staje się stare.">Starość d <span class="sort-arrow"></span></th>
             </tr>
           </thead>
           <tbody id="animals-tbody"></tbody>
         </table>
+      </div>
+      <div id="animals-column-guide" class="column-guide">
+        <h3>Objaśnienie kolumn</h3>
+        <dl>
+          <dt>Gatunek</dt>
+          <dd>Rodzaj zwierzęcia (kura, krowa, świnia, owca, królik, indyk, jeleń, szop, szczur, mysz).</dd>
+          <dt>Zwierzę</dt>
+          <dd>Typ zwierzęcia oraz jego etap życia albo płeć, na przykład kura (nioska) albo byk.</dd>
+          <dt>Id</dt>
+          <dd>Wewnętrzna nazwa tego typu zwierzęcia w grze.</dd>
+          <dt>Młode</dt>
+          <dd>Typ młodego, z którego powstaje ten dorosły. Myślnik znaczy, że nic nie jest zapisane (samiec myszy nie ma).</dd>
+          <dt>Min kg</dt>
+          <dd>Najniższa waga bazowa w kilogramach, przed genem maxWeight i zaburzeniem skinny.</dd>
+          <dt>Max kg</dt>
+          <dd>Najwyższa waga bazowa w kilogramach, przed genem maxWeight i zaburzeniem skinny. Tabela pokazuje kilogramy; kalkulator wagi i szczegóły pokazują wagę 1 kg albo mniejszą w gramach.</dd>
+          <dt>Rozmiar</dt>
+          <dd>Zakres rozmiaru modelu zwierzęcia (skala używana przez grę, nie kilogramy).</dd>
+          <dt>Etap d</dt>
+          <dd>Długość tego etapu życia w dniach w grze.</dd>
+          <dt>Rozród od</dt>
+          <dd>Wiek w dniach w grze, od którego zwierzę może zacząć rozród.</dd>
+          <dt>Miot</dt>
+          <dd>Liczba młodych w jednym porodzie. „jajo” znaczy, że zwierzę znosi jaja.</dd>
+          <dt>Ciąża d</dt>
+          <dd>Długość ciąży w dniach w grze.</dd>
+          <dt>Przerwa d</dt>
+          <dd>Dni, przez które samica czeka po porodzie, zanim może znów zajść w ciążę.</dd>
+          <dt>Zagroda</dt>
+          <dd>Minimalna wielkość zagrody, której zwierzę potrzebuje.</dd>
+          <dt>Sezon</dt>
+          <dd>Miesiące, w których krycie jest dozwolone. Puste znaczy cały rok. Dla indyczki „maj: składa jaja” to czas znoszenia jaj.</dd>
+          <dt>Starość d</dt>
+          <dd>Wiek w dniach w grze, w którym zwierzę staje się stare.</dd>
+        </dl>
       </div>
       <p class="card-desc" style="margin-top:8px;">
         <strong>Uwaga:</strong> Wynik ciąży poniżej 8 jest podnoszony do 8 po mnożniku sandboxa (np. 1 dzień łani staje się 8). Indyczki nie mają miesięcy krycia — maj to bramka lęgu, gdy Sezon rozrodu jest włączony.
@@ -1025,7 +1160,7 @@
             <tr><td><strong>Apokalipsa (Apocalypse)</strong></td><td class="mono">4 (×1 wiek/dzień)</td><td class="mono">4 (×1)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">Włączony</span></td></tr>
             <tr><td><strong>Wyginięcie (Extinction)</strong></td><td class="mono">4 (×1 wiek/dzień)</td><td class="mono">4 (×1)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">Włączony</span></td></tr>
             <tr><td><strong>Narastanie (Rising)</strong></td><td class="mono">4 (×1 wiek/dzień)</td><td class="mono">3 (×0.7)</td><td class="mono">4 (×1)</td><td><span class="badge b-best">Włączony</span></td></tr>
-            <tr><td><strong>Wybuch (Outbreak)</strong></td><td class="mono">3 (Normalny, ×5 wiek/dzień)</td><td class="mono">3 (×0.7)</td><td class="mono">3 (×0.7)</td><td><span class="badge b-out">Wyłączony</span></td></tr>
+            <tr><td><strong>Wybuch (Outbreak)</strong></td><td class="mono">3 (Fast, ×5 wiek/dzień)</td><td class="mono">3 (×0.7)</td><td class="mono">3 (×0.7)</td><td><span class="badge b-out">Wyłączony</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1033,7 +1168,158 @@
   </section>
 
   <!-- ===========================
-       TAB 4: WIKI I MECHANIKI
+       TAB 4: RASY
+       =========================== -->
+  <section id="view-breeds" class="view">
+    <div class="warning-banner">
+      Wszystkie liczby pochodne są wyliczone z plików gry (Build 42.23.0; domyślne ustawienia to Apocalypse), a nie zmierzone w działającej grze. Doić można tylko krowy i owce (matki); lochy, królice oraz samice szczura i myszy wytwarzają mleko, ale nie da się ich doić.
+    </div>
+    <p class="card-desc" style="margin-bottom:8px;">Królik Cottontail: własne Lua gry (RabbitDefinitions.lua:86) ustawia jego wewnętrzną nazwę na „swamp”. To zmienia tylko klucz nazwy, nie statystyki; tutaj jest pokazany jako Cottontail.</p>
+    <p class="card-desc" style="margin-bottom:12px;">† = niezweryfikowane w grze (odczytane tylko z kodu).</p>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Wszystkie 21 ras</h2>
+          <p class="card-desc">Etap dorosłej samicy. Kliknij nagłówek kolumny, aby sortować. Kliknij wiersz, aby zobaczyć wymuszone geny i wszystkie trzy etapy.</p>
+        </div>
+        <span class="pill" id="breeds-count">21 / 21 ras</span>
+      </div>
+      <div class="controls-bar">
+        <input id="breeds-search" class="input search-input" type="search" placeholder="Szukaj gatunku, rasy, klucza albo id etapu…">
+        <select id="breeds-species" class="select" aria-label="Gatunek">
+          <option value="">Wszystkie</option>
+          <option value="Chicken">Kura</option>
+          <option value="Cow">Krowa</option>
+          <option value="Pig">Świnia</option>
+          <option value="Sheep">Owca</option>
+          <option value="Rabbit">Królik</option>
+          <option value="Turkey">Indyk</option>
+          <option value="Deer">Jeleń</option>
+          <option value="Raccoon">Szop</option>
+          <option value="Rat">Szczur</option>
+          <option value="Mouse">Mysz</option>
+        </select>
+        <button id="breeds-reset" class="btn" type="button">Wyczyść filtry</button>
+        <label for="breeds-aging">Aging Modifier Speed</label>
+        <select id="breeds-aging" class="select">
+          <option value="1" selected>Normal / Slow / Very Slow (1×) – Apocalypse, Extinction, Rising</option>
+          <option value="5">Fast (5×, domyślne w grze) – Outbreak, Six Months Later</option>
+          <option value="10">Very Fast (10×)</option>
+          <option value="90">Ultra Fast (90×)</option>
+        </select>
+      </div>
+      <p id="breeds-aging-note" class="card-desc" aria-live="polite"></p>
+      <div id="breeds-aging-help" class="info-banner" style="margin:10px 0;">
+        <p><strong>Jak działa prędkość starzenia:</strong> „Aging Modifier Speed” (sandbox <code>AnimalAgeModifier</code>) przy 5× przesuwa licznik wieku zwierzęcia o 5 dni na jeden dzień w grze. Skraca tylko progi zależne od wieku: etap młodego, początek znoszenia jaj i najwcześniejszy wiek rozrodu. Wzrost do pełnego rozmiaru i wagi oraz ciąża nadal robią jeden krok na dzień w grze. † Very Fast to 10×, a Ultra Fast to 90×.</p>
+        <p><strong>Przykład, krowa Holstein:</strong><br>Normal, Slow, Very Slow, 1× (Apocalypse, Extinction, Rising): 180 dni jako cielę + 360 dni do pełnego rozmiaru = 540 dni.<br>Fast, 5× (Outbreak, Six Months Later): 180 / 5 = 36 + 360 = 396 dni, a nie 540 / 5 = 108.</p>
+        <p>† = z plików gry, nie zmierzone w działającej grze.</p>
+      </div>
+      <div class="chips" id="breeds-views">
+        <button type="button" class="chip active" data-bview="feed" aria-pressed="true">Karma i przetrwanie</button>
+        <button type="button" class="chip" data-bview="meat" aria-pressed="false">Mięso</button>
+        <button type="button" class="chip" data-bview="products" aria-pressed="false">Produkty</button>
+      </div>
+      <div class="table-wrap">
+        <table id="breeds-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-brkey="species" data-brcol="species" title="Rodzaj zwierzęcia.">Gatunek <span class="sort-arrow"></span></th>
+              <th class="sortable" data-brkey="label" data-brcol="label" title="Nazwa rasy.">Rasa <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="wMin" data-brcol="wMin" title="Zakres wagi dorosłej samicy w kilogramach, przy średnim genie maxWeight.">Waga kg <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="hayPerDay" data-brcol="hayPerDay" title="Kępki siana, które dorosła samica zjada na dzień w grze.">Siano / dzień <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="waterPerDay" data-brcol="waterPerDay" title="Litry wody, które dorosła samica pije na dzień w grze.">Woda l / dzień <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="deathStarv" data-brcol="deathStarv" title="Dni w grze od pełnego do śmierci, gdy zwierzę nie dostaje jedzenia.">Śmierć z głodu (dni) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="deathDehyd" data-brcol="deathDehyd" title="Dni w grze od pełnego do śmierci, gdy zwierzę nie dostaje wody.">Śmierć z odwodnienia (dni) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="meatFullKcal" data-brcol="meatFullKcal" hidden title="Kalorie mięsa z oprawienia dorosłej samicy w pełnym rozmiarze.">kcal mięsa (pełny rozmiar) <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="meatKcalPerRaisingDay" data-brcol="meatKcalPerRaisingDay" hidden title="Kalorie mięsa w pełnym rozmiarze podzielone przez dni w grze od urodzenia do pełnego rozmiaru; zależy od wybranej prędkości starzenia.">kcal mięsa / dzień chowu <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="hayTuftsPer1000MeatKcal" data-brcol="hayTuftsPer1000MeatKcal" hidden title="Kępki siana zużyte w trakcie chowu na 1000 kalorii mięsa. Mniej znaczy tańsze mięso.">kępki siana / 1000 kcal mięsa <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="milkKcal" data-brcol="milkKcal" hidden title="Kalorie mleka na dzień w grze przy pełnym wymieniu i średnim genie mleka. Doić można tylko krowy i owce (matki).">kcal mleka / dzień <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="eggKcal" data-brcol="eggKcal" hidden title="Kalorie jaj znoszonych na dzień w grze przez dorosłą samicę.">kcal jaj / dzień <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-brkey="woolPerDay" data-brcol="woolPerDay" hidden title="Wełna przyrastająca na dzień w grze (jednostki wełny w grze). Wełnę dają tylko owce i nie wcześniej niż w wieku 200 †.">Wełna / dzień <span class="sort-arrow"></span></th>
+              <th class="sortable" data-brkey="firstYield" data-brcol="firstYield" hidden title="Dni w grze od urodzenia do pierwszego produktu; zależy od wybranej prędkości starzenia. Dla mleka: najwcześniejszy dzień rozrodu i długość ciąży †.">Pierwszy plon <span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="breeds-tbody"></tbody>
+        </table>
+      </div>
+      <div id="breeds-column-guide" class="column-guide">
+        <h3>Objaśnienie kolumn</h3>
+        <dl>
+          <dt data-brcol="species">Gatunek</dt>
+          <dd data-brcol="species">Rodzaj zwierzęcia.</dd>
+          <dt data-brcol="label">Rasa</dt>
+          <dd data-brcol="label">Nazwa rasy.</dd>
+          <dt data-brcol="wMin">Waga kg</dt>
+          <dd data-brcol="wMin">Zakres wagi dorosłej samicy w kilogramach, przy średnim genie maxWeight.</dd>
+          <dt data-brcol="hayPerDay">Siano / dzień</dt>
+          <dd data-brcol="hayPerDay">Kępki siana, które dorosła samica zjada na dzień w grze.</dd>
+          <dt data-brcol="waterPerDay">Woda l / dzień</dt>
+          <dd data-brcol="waterPerDay">Litry wody, które dorosła samica pije na dzień w grze.</dd>
+          <dt data-brcol="deathStarv">Śmierć z głodu (dni)</dt>
+          <dd data-brcol="deathStarv">Dni w grze od pełnego do śmierci, gdy zwierzę nie dostaje jedzenia.</dd>
+          <dt data-brcol="deathDehyd">Śmierć z odwodnienia (dni)</dt>
+          <dd data-brcol="deathDehyd">Dni w grze od pełnego do śmierci, gdy zwierzę nie dostaje wody.</dd>
+          <dt data-brcol="meatFullKcal" hidden>kcal mięsa (pełny rozmiar)</dt>
+          <dd data-brcol="meatFullKcal" hidden>Kalorie mięsa z oprawienia dorosłej samicy w pełnym rozmiarze.</dd>
+          <dt data-brcol="meatKcalPerRaisingDay" hidden>kcal mięsa / dzień chowu</dt>
+          <dd data-brcol="meatKcalPerRaisingDay" hidden>Kalorie mięsa w pełnym rozmiarze podzielone przez dni w grze od urodzenia do pełnego rozmiaru; zależy od wybranej prędkości starzenia.</dd>
+          <dt data-brcol="hayTuftsPer1000MeatKcal" hidden>kępki siana / 1000 kcal mięsa</dt>
+          <dd data-brcol="hayTuftsPer1000MeatKcal" hidden>Kępki siana zużyte w trakcie chowu na 1000 kalorii mięsa. Mniej znaczy tańsze mięso.</dd>
+          <dt data-brcol="milkKcal" hidden>kcal mleka / dzień</dt>
+          <dd data-brcol="milkKcal" hidden>Kalorie mleka na dzień w grze przy pełnym wymieniu i średnim genie mleka. Doić można tylko krowy i owce (matki).</dd>
+          <dt data-brcol="eggKcal" hidden>kcal jaj / dzień</dt>
+          <dd data-brcol="eggKcal" hidden>Kalorie jaj znoszonych na dzień w grze przez dorosłą samicę.</dd>
+          <dt data-brcol="woolPerDay" hidden>Wełna / dzień</dt>
+          <dd data-brcol="woolPerDay" hidden>Wełna przyrastająca na dzień w grze (jednostki wełny w grze). Wełnę dają tylko owce i nie wcześniej niż w wieku 200 †.</dd>
+          <dt data-brcol="firstYield" hidden>Pierwszy plon</dt>
+          <dd data-brcol="firstYield" hidden>Dni w grze od urodzenia do pierwszego produktu; zależy od wybranej prędkości starzenia. Dla mleka: najwcześniejszy dzień rozrodu i długość ciąży †.</dd>
+        </dl>
+      </div>
+      <div class="column-guide" id="breeds-calculator-guide">
+        <h3>Wartości kalkulatora</h3>
+        <dl>
+          <dt>kępki siana na 1000 kcal mleka</dt>
+          <dd>Kępki siana zjedzone na dzień podzielone przez kalorie mleka na dzień, razy 1000. Mniej znaczy tańsze mleko.</dd>
+          <dt>kępki siana na 1000 kcal jaj</dt>
+          <dd>Kępki siana zjedzone na dzień podzielone przez kalorie jaj na dzień, razy 1000. Mniej znaczy tańsze jaja.</dd>
+          <dt>kcal mięsa w pełnym wzroście</dt>
+          <dd>Kalorie mięsa z oprawienia tego etapu w pełnym rozmiarze.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Kalkulator plonów rasy</h2>
+      <p class="card-desc" style="margin-bottom:12px;">Wybierz rasę i etap. Brakujące albo niedotyczące wartości pokazują się jako –.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="by-breed">Rasa</label>
+          <select id="by-breed" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="by-stage">Etap</label>
+          <select id="by-stage" class="select">
+            <option value="young">Młode</option>
+            <option value="adultF" selected>Dorosła samica</option>
+            <option value="adultM">Dorosły samiec</option>
+          </select>
+        </div>
+      </div>
+      <div id="by-out"></div>
+      <ul style="margin:12px 0 0 18px; padding:0; font-size:12.5px; color:var(--text-muted);">
+        <li style="margin-bottom:4px;">Wartości startują z presetu Apocalypse. Domyślne w grze dla Aging Modifier Speed to 5× (5 dni wieku zwierzęcia na dzień w grze), tak jak w Outbreak. Outbreak i domyślne w grze różnią się też prędkością mleka i wełny, ciążą i wylęgiem jaj.</li>
+        <li style="margin-bottom:4px;">Mięso używa oczekiwanych losowych liczb, umiejętności 5 i genów w środku zakresu.</li>
+        <li style="margin-bottom:4px;">Jeleń jest dziki i nie da się go udomowić; nie ma modelu głodu ani pragnienia, więc jego wartości karmy to –.</li>
+        <li style="margin-bottom:4px;">Królik, szop, szczur i mysz są dzikie, dopóki nie znajdą się w strefie wyznaczenia.</li>
+        <li style="margin-bottom:4px;">kcal mięsa na kępkę siana myli przy królikach, szczurach i myszach, bo jedzą bardzo mało siana.</li>
+        <li style="margin-bottom:4px;">Przy starzeniu szybszym niż 1× zwierzęta mogą wejść w następny etap przed maksymalnym rozmiarem †.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TAB 5: WIKI I MECHANIKI
        =========================== -->
   <section id="view-wiki" class="view">
     <div class="card">
@@ -1067,6 +1353,19 @@
       <button class="close-btn" id="modal-close" aria-label="Zamknij okno">&times;</button>
     </div>
     <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="breed-modal" role="dialog" aria-modal="true" aria-labelledby="breed-modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="breed-modal-title">Rasa</h2>
+        <div class="sub mono" id="breed-modal-id" style="font-size:12px; color:var(--text-muted);"></div>
+      </div>
+      <button class="close-btn" id="breed-modal-close" type="button" aria-label="Zamknij okno">&times;</button>
+    </div>
+    <div class="modal-body" id="breed-modal-body"></div>
   </div>
 </div>
 
@@ -1294,6 +1593,9 @@
     { breed: "Gray rat, White rat", gene: "maxMilk", min: 0.75, max: 0.95 }
   ];
 
+  const BREEDS_B42 = [{"species":"Chicken","breed":"rhodeisland","label":"Rhode Island Red","luaName":"rhodeisland","forcedGenes":{},"milkType":null,"woolType":null,"featherItem":"Base.ChickenFeather"},{"species":"Chicken","breed":"leghorn","label":"Leghorn","luaName":"leghorn","forcedGenes":{},"milkType":null,"woolType":null,"featherItem":"Base.ChickenFeather"},{"species":"Cow","breed":"angus","label":"Angus","luaName":"angus","forcedGenes":{"maxWeight":{"min":0.45,"max":0.65},"meatRatio":{"min":0.75,"max":0.95},"maxMilk":{"min":0.05,"max":0.2}},"milkType":"CowMilk","woolType":null,"featherItem":null},{"species":"Cow","breed":"simmental","label":"Simmental","luaName":"simmental","forcedGenes":{"maxWeight":{"min":0.5,"max":0.7},"meatRatio":{"min":0.55,"max":0.75},"maxMilk":{"min":0.3,"max":0.5}},"milkType":"CowMilk","woolType":null,"featherItem":null},{"species":"Cow","breed":"holstein","label":"Holstein","luaName":"holstein","forcedGenes":{"maxWeight":{"min":0.6,"max":0.8},"meatRatio":{"min":0.35,"max":0.55},"maxMilk":{"min":0.6,"max":0.75}},"milkType":"CowMilk","woolType":null,"featherItem":null},{"species":"Pig","breed":"landrace","label":"American Landrace","luaName":"landrace","forcedGenes":{"meatRatio":{"min":0.5,"max":0.8},"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Pig","breed":"largeblack","label":"Large Black","luaName":"largeblack","forcedGenes":{"meatRatio":{"min":0.5,"max":0.8},"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Sheep","breed":"suffolk","label":"Suffolk","luaName":"suffolk","forcedGenes":{"maxWeight":{"min":0.55,"max":0.75},"meatRatio":{"min":0.75,"max":0.95},"maxMilk":{"min":0.05,"max":0.2},"maxWool":{"min":0.2,"max":0.5},"woolInc":{"min":0.2,"max":0.5}},"milkType":"SheepMilk","woolType":"Base.WoolRaw","featherItem":null},{"species":"Sheep","breed":"rambouillet","label":"Rambouillet","luaName":"rambouillet","forcedGenes":{"meatRatio":{"min":0.3,"max":0.6},"maxMilk":{"min":0.05,"max":0.2},"maxWool":{"min":0.7,"max":0.85},"woolInc":{"min":0.6,"max":0.85}},"milkType":"SheepMilk","woolType":"Base.WoolRaw","featherItem":null},{"species":"Sheep","breed":"friesian","label":"East Friesian","luaName":"friesian","forcedGenes":{"meatRatio":{"min":0.3,"max":0.6},"maxMilk":{"min":0.65,"max":0.85},"maxWool":{"min":0.2,"max":0.5},"woolInc":{"min":0.2,"max":0.5}},"milkType":"SheepMilk","woolType":"Base.WoolRaw","featherItem":null},{"species":"Rabbit","breed":"appalachian","label":"Appalachian","luaName":"appalachian","forcedGenes":{"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Rabbit","breed":"cottontail","label":"Cottontail","luaName":"swamp","forcedGenes":{"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Rabbit","breed":"swamp","label":"Swamp","luaName":"swamp","forcedGenes":{"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Turkey","breed":"meleagris","label":"Meleagris","luaName":"meleagris","forcedGenes":{},"milkType":null,"woolType":null,"featherItem":"Base.TurkeyFeather"},{"species":"Deer","breed":"whitetailed","label":"White-tailed","luaName":"whitetailed","forcedGenes":{},"milkType":null,"woolType":null,"featherItem":null},{"species":"Raccoon","breed":"grey","label":"Grey","luaName":"grey","forcedGenes":{},"milkType":null,"woolType":null,"featherItem":null},{"species":"Rat","breed":"grey","label":"Grey","luaName":"grey","forcedGenes":{"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Rat","breed":"white","label":"White","luaName":"white","forcedGenes":{"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Mouse","breed":"golden","label":"Golden","luaName":"golden","forcedGenes":{"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Mouse","breed":"deer","label":"Deer mouse","luaName":"deer","forcedGenes":{"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null},{"species":"Mouse","breed":"white","label":"White","luaName":"white","forcedGenes":{"maxMilk":{"min":0.75,"max":0.95}},"milkType":null,"woolType":null,"featherItem":null}];
+  const BREED_STAGES_B42 = [{"key":"chick:rhodeisland","species":"Chicken","breed":"rhodeisland","id":"chick","role":"young","stageDays":126,"wMin":0.033,"wMax":0.13,"wild":false,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0021,"grassPerDay":0.0037,"feedBagPerDay":0.038,"waterPerDay":4e-05,"deathStarv":208.9,"deathDehyd":104.7,"meatStartKcal":190.3,"meatFullKcal":211.4,"meatFullProtein":72.9,"meatFullLipids":6.7,"meatFullCarbs":4.1,"meatFullPieces":1.0},{"key":"hen:rhodeisland","species":"Chicken","breed":"rhodeisland","id":"hen","role":"adultF","stageDays":360,"wMin":1.3,"wMax":3.25,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.0178,"grassPerDay":0.0305,"feedBagPerDay":0.192,"waterPerDay":0.00043,"deathStarv":42.8,"deathDehyd":22.0,"meatStartKcal":1059.5,"meatFullKcal":1456.8,"meatFullProtein":117.4,"meatFullLipids":61.5,"meatFullCarbs":30.3,"meatFullPieces":3.0,"eggs":{"perDay":1,"item":"Base.Egg","kcal":63.0,"kcalPerDay":63.0,"hatchDays":21.0},"raising":{"daysAsBaby":126,"daysAsAdultToFullSize":360,"totalDays":486,"hayTufts":6.673,"waterLitres":0.16,"meatKcalFullyGrown":1456.8,"meatKcalPerRaisingDay":3.0,"meatKcalPerHayTuft":218.3,"hayTuftsPer1000MeatKcal":4.58,"firstYield":{"product":"eggs","day":126,"note":"young stage ends at stageDays; eggs need an adult female"}}},{"key":"cockerel:rhodeisland","species":"Chicken","breed":"rhodeisland","id":"cockerel","role":"adultM","stageDays":360,"wMin":1.625,"wMax":3.9,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.0178,"grassPerDay":0.0305,"feedBagPerDay":0.192,"waterPerDay":0.00043,"deathStarv":42.8,"deathDehyd":22.0,"meatStartKcal":1059.5,"meatFullKcal":1456.8,"meatFullProtein":117.4,"meatFullLipids":61.5,"meatFullCarbs":30.3,"meatFullPieces":3.0,"raising":{"daysAsBaby":126,"daysAsAdultToFullSize":360,"totalDays":486,"hayTufts":6.673,"waterLitres":0.16,"meatKcalFullyGrown":1456.8,"meatKcalPerRaisingDay":3.0,"meatKcalPerHayTuft":218.3,"hayTuftsPer1000MeatKcal":4.58,"firstYield":{"product":"meat","day":126,"fullSizeDay":486}}},{"key":"chick:leghorn","species":"Chicken","breed":"leghorn","id":"chick","role":"young","stageDays":126,"wMin":0.033,"wMax":0.13,"wild":false,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0021,"grassPerDay":0.0037,"feedBagPerDay":0.038,"waterPerDay":4e-05,"deathStarv":208.9,"deathDehyd":104.7,"meatStartKcal":190.3,"meatFullKcal":211.4,"meatFullProtein":72.9,"meatFullLipids":6.7,"meatFullCarbs":4.1,"meatFullPieces":1.0},{"key":"hen:leghorn","species":"Chicken","breed":"leghorn","id":"hen","role":"adultF","stageDays":360,"wMin":1.3,"wMax":3.25,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.0178,"grassPerDay":0.0305,"feedBagPerDay":0.192,"waterPerDay":0.00043,"deathStarv":42.8,"deathDehyd":22.0,"meatStartKcal":1059.5,"meatFullKcal":1456.8,"meatFullProtein":117.4,"meatFullLipids":61.5,"meatFullCarbs":30.3,"meatFullPieces":3.0,"eggs":{"perDay":1,"item":"Base.Egg","kcal":63.0,"kcalPerDay":63.0,"hatchDays":21.0},"raising":{"daysAsBaby":126,"daysAsAdultToFullSize":360,"totalDays":486,"hayTufts":6.673,"waterLitres":0.16,"meatKcalFullyGrown":1456.8,"meatKcalPerRaisingDay":3.0,"meatKcalPerHayTuft":218.3,"hayTuftsPer1000MeatKcal":4.58,"firstYield":{"product":"eggs","day":126,"note":"young stage ends at stageDays; eggs need an adult female"}}},{"key":"cockerel:leghorn","species":"Chicken","breed":"leghorn","id":"cockerel","role":"adultM","stageDays":360,"wMin":1.625,"wMax":3.9,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.0178,"grassPerDay":0.0305,"feedBagPerDay":0.192,"waterPerDay":0.00043,"deathStarv":42.8,"deathDehyd":22.0,"meatStartKcal":1059.5,"meatFullKcal":1456.8,"meatFullProtein":117.4,"meatFullLipids":61.5,"meatFullCarbs":30.3,"meatFullPieces":3.0,"raising":{"daysAsBaby":126,"daysAsAdultToFullSize":360,"totalDays":486,"hayTufts":6.673,"waterLitres":0.16,"meatKcalFullyGrown":1456.8,"meatKcalPerRaisingDay":3.0,"meatKcalPerHayTuft":218.3,"hayTuftsPer1000MeatKcal":4.58,"firstYield":{"product":"meat","day":126,"fullSizeDay":486}}},{"key":"cowcalf:angus","species":"Cow","breed":"angus","id":"cowcalf","role":"young","stageDays":180,"wMin":33.0,"wMax":192.5,"wild":false,"hungerPerDay":0.0384,"thirstPerDay":0.0768,"hayPerDay":0.1067,"grassPerDay":0.1829,"feedBagPerDay":0.384,"waterPerDay":0.02133,"deathStarv":23.1,"deathDehyd":12.7,"meatStartKcal":8633.8,"meatFullKcal":17570.5,"meatFullProtein":2508.9,"meatFullLipids":746.7,"meatFullCarbs":0.0,"meatFullPieces":38.0},{"key":"cow:angus","species":"Cow","breed":"angus","id":"cow","role":"adultF","stageDays":360,"wMin":198.0,"wMax":522.5,"wild":false,"hungerPerDay":0.1344,"thirstPerDay":0.2496,"hayPerDay":1.12,"grassPerDay":1.92,"feedBagPerDay":1.344,"waterPerDay":0.624,"deathStarv":17.3,"deathDehyd":14.6,"meatStartKcal":19312.4,"meatFullKcal":29991.1,"meatFullProtein":4282.4,"meatFullLipids":1274.6,"meatFullCarbs":0.0,"meatFullPieces":72.0,"milk":{"canBeMilked":true,"type":"CowMilk","lStart":0.6,"lMax":3.0,"kcalStart":369.0,"kcalMax":1845.0,"kcalMaxLow":738.0,"kcalMaxHigh":2952.0,"kcalMaxClassDefault":3844.0},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":422.406,"waterLitres":228.479,"meatKcalFullyGrown":29991.1,"meatKcalPerRaisingDay":55.5,"meatKcalPerHayTuft":71.0,"hayTuftsPer1000MeatKcal":14.084,"firstYield":{"product":"milk","earliestConceptionDay":360,"pregnancyDays":280,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"bull:angus","species":"Cow","breed":"angus","id":"bull","role":"adultM","stageDays":360,"wMin":198.0,"wMax":715.0,"wild":false,"hungerPerDay":0.1344,"thirstPerDay":0.2496,"hayPerDay":1.12,"grassPerDay":1.92,"feedBagPerDay":1.344,"waterPerDay":0.624,"deathStarv":17.3,"deathDehyd":14.6,"meatStartKcal":19312.4,"meatFullKcal":29991.1,"meatFullProtein":4282.4,"meatFullLipids":1274.6,"meatFullCarbs":0.0,"meatFullPieces":72.0,"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":422.406,"waterLitres":228.479,"meatKcalFullyGrown":29991.1,"meatKcalPerRaisingDay":55.5,"meatKcalPerHayTuft":71.0,"hayTuftsPer1000MeatKcal":14.084,"firstYield":{"product":"meat","day":180,"fullSizeDay":540}}},{"key":"cowcalf:simmental","species":"Cow","breed":"simmental","id":"cowcalf","role":"young","stageDays":180,"wMin":36.0,"wMax":210.0,"wild":false,"hungerPerDay":0.0384,"thirstPerDay":0.0768,"hayPerDay":0.1067,"grassPerDay":0.1829,"feedBagPerDay":0.384,"waterPerDay":0.02133,"deathStarv":23.1,"deathDehyd":12.7,"meatStartKcal":5038.6,"meatFullKcal":9034.7,"meatFullProtein":1290.1,"meatFullLipids":384.0,"meatFullCarbs":0.0,"meatFullPieces":29.0},{"key":"cow:simmental","species":"Cow","breed":"simmental","id":"cow","role":"adultF","stageDays":360,"wMin":216.0,"wMax":570.0,"wild":false,"hungerPerDay":0.1344,"thirstPerDay":0.2496,"hayPerDay":1.12,"grassPerDay":1.92,"feedBagPerDay":1.344,"waterPerDay":0.624,"deathStarv":17.3,"deathDehyd":14.6,"meatStartKcal":10424.7,"meatFullKcal":16776.0,"meatFullProtein":2395.4,"meatFullLipids":713.0,"meatFullCarbs":0.0,"meatFullPieces":55.0,"milk":{"canBeMilked":true,"type":"CowMilk","lStart":1.92,"lMax":9.6,"kcalStart":1181.0,"kcalMax":5904.0,"kcalMaxLow":4428.0,"kcalMaxHigh":7380.0,"kcalMaxClassDefault":12300.0},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":422.406,"waterLitres":228.479,"meatKcalFullyGrown":16776.0,"meatKcalPerRaisingDay":31.1,"meatKcalPerHayTuft":39.7,"hayTuftsPer1000MeatKcal":25.179,"firstYield":{"product":"milk","earliestConceptionDay":360,"pregnancyDays":280,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"bull:simmental","species":"Cow","breed":"simmental","id":"bull","role":"adultM","stageDays":360,"wMin":216.0,"wMax":780.0,"wild":false,"hungerPerDay":0.1344,"thirstPerDay":0.2496,"hayPerDay":1.12,"grassPerDay":1.92,"feedBagPerDay":1.344,"waterPerDay":0.624,"deathStarv":17.3,"deathDehyd":14.6,"meatStartKcal":10424.7,"meatFullKcal":16776.0,"meatFullProtein":2395.4,"meatFullLipids":713.0,"meatFullCarbs":0.0,"meatFullPieces":55.0,"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":422.406,"waterLitres":228.479,"meatKcalFullyGrown":16776.0,"meatKcalPerRaisingDay":31.1,"meatKcalPerHayTuft":39.7,"hayTuftsPer1000MeatKcal":25.179,"firstYield":{"product":"meat","day":180,"fullSizeDay":540}}},{"key":"cowcalf:holstein","species":"Cow","breed":"holstein","id":"cowcalf","role":"young","stageDays":180,"wMin":42.0,"wMax":245.0,"wild":false,"hungerPerDay":0.0384,"thirstPerDay":0.0768,"hayPerDay":0.1067,"grassPerDay":0.1829,"feedBagPerDay":0.384,"waterPerDay":0.02133,"deathStarv":23.1,"deathDehyd":12.7,"meatStartKcal":2044.8,"meatFullKcal":4009.5,"meatFullProtein":572.5,"meatFullLipids":170.4,"meatFullCarbs":0.0,"meatFullPieces":19.0},{"key":"cow:holstein","species":"Cow","breed":"holstein","id":"cow","role":"adultF","stageDays":360,"wMin":252.0,"wMax":665.0,"wild":false,"hungerPerDay":0.1344,"thirstPerDay":0.2496,"hayPerDay":1.12,"grassPerDay":1.92,"feedBagPerDay":1.344,"waterPerDay":0.624,"deathStarv":17.3,"deathDehyd":14.6,"meatStartKcal":4691.1,"meatFullKcal":6909.7,"meatFullProtein":986.6,"meatFullLipids":293.7,"meatFullCarbs":0.0,"meatFullPieces":37.0,"milk":{"canBeMilked":true,"type":"CowMilk","lStart":3.24,"lMax":16.2,"kcalStart":1993.0,"kcalMax":9963.0,"kcalMaxLow":8856.0,"kcalMaxHigh":11070.0,"kcalMaxClassDefault":20756.0},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":422.406,"waterLitres":228.479,"meatKcalFullyGrown":6909.7,"meatKcalPerRaisingDay":12.8,"meatKcalPerHayTuft":16.4,"hayTuftsPer1000MeatKcal":61.132,"firstYield":{"product":"milk","earliestConceptionDay":360,"pregnancyDays":280,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"bull:holstein","species":"Cow","breed":"holstein","id":"bull","role":"adultM","stageDays":360,"wMin":252.0,"wMax":910.0,"wild":false,"hungerPerDay":0.1344,"thirstPerDay":0.2496,"hayPerDay":1.12,"grassPerDay":1.92,"feedBagPerDay":1.344,"waterPerDay":0.624,"deathStarv":17.3,"deathDehyd":14.6,"meatStartKcal":4691.1,"meatFullKcal":6909.7,"meatFullProtein":986.6,"meatFullLipids":293.7,"meatFullCarbs":0.0,"meatFullPieces":37.0,"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":422.406,"waterLitres":228.479,"meatKcalFullyGrown":6909.7,"meatKcalPerRaisingDay":12.8,"meatKcalPerHayTuft":16.4,"hayTuftsPer1000MeatKcal":61.132,"firstYield":{"product":"meat","day":180,"fullSizeDay":540}}},{"key":"piglet:landrace","species":"Pig","breed":"landrace","id":"piglet","role":"young","stageDays":140,"wMin":9.75,"wMax":71.5,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.032,"grassPerDay":0.0549,"feedBagPerDay":0.192,"waterPerDay":0.00196,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":1790.1,"meatFullKcal":4422.6,"meatFullProtein":737.1,"meatFullLipids":176.9,"meatFullCarbs":0.0,"meatFullPieces":20.0},{"key":"sow:landrace","species":"Pig","breed":"landrace","id":"sow","role":"adultF","stageDays":140,"wMin":74.75,"wMax":227.5,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":4587.1,"meatFullKcal":9233.5,"meatFullProtein":1538.9,"meatFullLipids":369.3,"meatFullCarbs":0.0,"meatFullPieces":43.0,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":12.24,"lMax":20.4,"kcalStart":7528.0,"kcalMax":12546.0,"kcalMaxLow":11070.0,"kcalMaxHigh":14022.0,"kcalMaxClassDefault":26138.0},"raising":{"daysAsBaby":140,"daysAsAdultToFullSize":140,"totalDays":280,"hayTufts":34.342,"waterLitres":2.425,"meatKcalFullyGrown":9233.5,"meatKcalPerRaisingDay":33.0,"meatKcalPerHayTuft":268.9,"hayTuftsPer1000MeatKcal":3.719,"firstYield":{"product":"milk","earliestConceptionDay":210,"pregnancyDays":120,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"boar:landrace","species":"Pig","breed":"landrace","id":"boar","role":"adultM","stageDays":360,"wMin":74.75,"wMax":227.5,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":4587.1,"meatFullKcal":9233.5,"meatFullProtein":1538.9,"meatFullLipids":369.3,"meatFullCarbs":0.0,"meatFullPieces":43.0,"raising":{"daysAsBaby":140,"daysAsAdultToFullSize":360,"totalDays":500,"hayTufts":81.268,"waterLitres":5.804,"meatKcalFullyGrown":9233.5,"meatKcalPerRaisingDay":18.5,"meatKcalPerHayTuft":113.6,"hayTuftsPer1000MeatKcal":8.801,"firstYield":{"product":"meat","day":140,"fullSizeDay":500}}},{"key":"piglet:largeblack","species":"Pig","breed":"largeblack","id":"piglet","role":"young","stageDays":140,"wMin":9.75,"wMax":71.5,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.032,"grassPerDay":0.0549,"feedBagPerDay":0.192,"waterPerDay":0.00196,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":1790.1,"meatFullKcal":4422.6,"meatFullProtein":737.1,"meatFullLipids":176.9,"meatFullCarbs":0.0,"meatFullPieces":20.0},{"key":"sow:largeblack","species":"Pig","breed":"largeblack","id":"sow","role":"adultF","stageDays":140,"wMin":74.75,"wMax":227.5,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":4587.1,"meatFullKcal":9233.5,"meatFullProtein":1538.9,"meatFullLipids":369.3,"meatFullCarbs":0.0,"meatFullPieces":43.0,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":12.24,"lMax":20.4,"kcalStart":7528.0,"kcalMax":12546.0,"kcalMaxLow":11070.0,"kcalMaxHigh":14022.0,"kcalMaxClassDefault":26138.0},"raising":{"daysAsBaby":140,"daysAsAdultToFullSize":140,"totalDays":280,"hayTufts":34.342,"waterLitres":2.425,"meatKcalFullyGrown":9233.5,"meatKcalPerRaisingDay":33.0,"meatKcalPerHayTuft":268.9,"hayTuftsPer1000MeatKcal":3.719,"firstYield":{"product":"milk","earliestConceptionDay":210,"pregnancyDays":120,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"boar:largeblack","species":"Pig","breed":"largeblack","id":"boar","role":"adultM","stageDays":360,"wMin":74.75,"wMax":227.5,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":4587.1,"meatFullKcal":9233.5,"meatFullProtein":1538.9,"meatFullLipids":369.3,"meatFullCarbs":0.0,"meatFullPieces":43.0,"raising":{"daysAsBaby":140,"daysAsAdultToFullSize":360,"totalDays":500,"hayTufts":81.268,"waterLitres":5.804,"meatKcalFullyGrown":9233.5,"meatKcalPerRaisingDay":18.5,"meatKcalPerHayTuft":113.6,"hayTuftsPer1000MeatKcal":8.801,"firstYield":{"product":"meat","day":140,"fullSizeDay":500}}},{"key":"lamb:suffolk","species":"Sheep","breed":"suffolk","id":"lamb","role":"young","stageDays":180,"wMin":13.0,"wMax":45.5,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.032,"grassPerDay":0.0549,"feedBagPerDay":0.192,"waterPerDay":0.00196,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":4117.2,"meatFullKcal":10337.8,"meatFullProtein":1457.9,"meatFullLipids":486.0,"meatFullCarbs":3.5,"meatFullPieces":22.5},{"key":"ewe:suffolk","species":"Sheep","breed":"suffolk","id":"ewe","role":"adultF","stageDays":360,"wMin":39.0,"wMax":78.0,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":7339.4,"meatFullKcal":13497.4,"meatFullProtein":1903.5,"meatFullLipids":634.5,"meatFullCarbs":4.6,"meatFullPieces":37.0,"milk":{"canBeMilked":true,"type":"SheepMilk","lStart":0.3,"lMax":1.2,"kcalStart":247.0,"kcalMax":988.0,"kcalMaxLow":395.0,"kcalMaxHigh":1580.0,"kcalMaxClassDefault":2058.0},"wool":{"capacity":7.0,"perDay":0.0245,"daysToFull":285.7},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":82.548,"waterLitres":5.882,"meatKcalFullyGrown":13497.4,"meatKcalPerRaisingDay":25.0,"meatKcalPerHayTuft":163.5,"hayTuftsPer1000MeatKcal":6.116,"firstYield":{"product":"milk","earliestConceptionDay":210,"pregnancyDays":147,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"ram:suffolk","species":"Sheep","breed":"suffolk","id":"ram","role":"adultM","stageDays":360,"wMin":52.0,"wMax":130.0,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":7339.4,"meatFullKcal":13497.4,"meatFullProtein":1903.5,"meatFullLipids":634.5,"meatFullCarbs":4.6,"meatFullPieces":37.0,"wool":{"capacity":7.0,"perDay":0.0245,"daysToFull":285.7},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":82.548,"waterLitres":5.882,"meatKcalFullyGrown":13497.4,"meatKcalPerRaisingDay":25.0,"meatKcalPerHayTuft":163.5,"hayTuftsPer1000MeatKcal":6.116,"firstYield":{"product":"meat","day":180,"fullSizeDay":540}}},{"key":"lamb:rambouillet","species":"Sheep","breed":"rambouillet","id":"lamb","role":"young","stageDays":180,"wMin":13.0,"wMax":45.5,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.032,"grassPerDay":0.0549,"feedBagPerDay":0.192,"waterPerDay":0.00196,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":805.5,"meatFullKcal":2203.4,"meatFullProtein":310.7,"meatFullLipids":103.6,"meatFullCarbs":0.8,"meatFullPieces":11.5},{"key":"ewe:rambouillet","species":"Sheep","breed":"rambouillet","id":"ewe","role":"adultF","stageDays":360,"wMin":39.0,"wMax":78.0,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":1753.2,"meatFullKcal":2956.8,"meatFullProtein":417.0,"meatFullLipids":139.0,"meatFullCarbs":1.0,"meatFullPieces":19.0,"milk":{"canBeMilked":true,"type":"SheepMilk","lStart":0.3,"lMax":1.2,"kcalStart":247.0,"kcalMax":988.0,"kcalMaxLow":395.0,"kcalMaxHigh":1580.0,"kcalMaxClassDefault":2058.0},"wool":{"capacity":15.5,"perDay":0.1124,"daysToFull":137.9},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":82.548,"waterLitres":5.882,"meatKcalFullyGrown":2956.8,"meatKcalPerRaisingDay":5.5,"meatKcalPerHayTuft":35.8,"hayTuftsPer1000MeatKcal":27.918,"firstYield":{"product":"milk","earliestConceptionDay":210,"pregnancyDays":147,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"ram:rambouillet","species":"Sheep","breed":"rambouillet","id":"ram","role":"adultM","stageDays":360,"wMin":52.0,"wMax":130.0,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":1753.2,"meatFullKcal":2956.8,"meatFullProtein":417.0,"meatFullLipids":139.0,"meatFullCarbs":1.0,"meatFullPieces":19.0,"wool":{"capacity":15.5,"perDay":0.1124,"daysToFull":137.9},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":82.548,"waterLitres":5.882,"meatKcalFullyGrown":2956.8,"meatKcalPerRaisingDay":5.5,"meatKcalPerHayTuft":35.8,"hayTuftsPer1000MeatKcal":27.918,"firstYield":{"product":"meat","day":180,"fullSizeDay":540}}},{"key":"lamb:friesian","species":"Sheep","breed":"friesian","id":"lamb","role":"young","stageDays":180,"wMin":13.0,"wMax":45.5,"wild":false,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.032,"grassPerDay":0.0549,"feedBagPerDay":0.192,"waterPerDay":0.00196,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":805.5,"meatFullKcal":2203.4,"meatFullProtein":310.7,"meatFullLipids":103.6,"meatFullCarbs":0.8,"meatFullPieces":11.5},{"key":"ewe:friesian","species":"Sheep","breed":"friesian","id":"ewe","role":"adultF","stageDays":360,"wMin":39.0,"wMax":78.0,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":1753.2,"meatFullKcal":2956.8,"meatFullProtein":417.0,"meatFullLipids":139.0,"meatFullCarbs":1.0,"meatFullPieces":19.0,"milk":{"canBeMilked":true,"type":"SheepMilk","lStart":1.8,"lMax":7.2,"kcalStart":1481.0,"kcalMax":5926.0,"kcalMaxLow":5136.0,"kcalMaxHigh":6716.0,"kcalMaxClassDefault":12345.0},"wool":{"capacity":7.0,"perDay":0.0245,"daysToFull":285.7},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":82.548,"waterLitres":5.882,"meatKcalFullyGrown":2956.8,"meatKcalPerRaisingDay":5.5,"meatKcalPerHayTuft":35.8,"hayTuftsPer1000MeatKcal":27.918,"firstYield":{"product":"milk","earliestConceptionDay":210,"pregnancyDays":147,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"ram:friesian","species":"Sheep","breed":"friesian","id":"ram","role":"adultM","stageDays":360,"wMin":52.0,"wMax":130.0,"wild":false,"hungerPerDay":0.0768,"thirstPerDay":0.1536,"hayPerDay":0.2133,"grassPerDay":0.3657,"feedBagPerDay":0.768,"waterPerDay":0.01536,"deathStarv":21.8,"deathDehyd":16.6,"meatStartKcal":1753.2,"meatFullKcal":2956.8,"meatFullProtein":417.0,"meatFullLipids":139.0,"meatFullCarbs":1.0,"meatFullPieces":19.0,"wool":{"capacity":7.0,"perDay":0.0245,"daysToFull":285.7},"raising":{"daysAsBaby":180,"daysAsAdultToFullSize":360,"totalDays":540,"hayTufts":82.548,"waterLitres":5.882,"meatKcalFullyGrown":2956.8,"meatKcalPerRaisingDay":5.5,"meatKcalPerHayTuft":35.8,"hayTuftsPer1000MeatKcal":27.918,"firstYield":{"product":"meat","day":180,"fullSizeDay":540}}},{"key":"rabkitten:appalachian","species":"Rabbit","breed":"appalachian","id":"rabkitten","role":"young","stageDays":120,"wMin":0.65,"wMax":1.3,"wild":true,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0015,"grassPerDay":0.0025,"feedBagPerDay":0.038,"waterPerDay":2e-05,"deathStarv":208.9,"deathDehyd":104.7,"meatStartKcal":8241.3,"meatFullKcal":12715.2,"meatFullProtein":2427.6,"meatFullLipids":262.4,"meatFullCarbs":262.4,"meatFullPieces":8.5},{"key":"rabdoe:appalachian","species":"Rabbit","breed":"appalachian","id":"rabdoe","role":"adultF","stageDays":60,"wMin":1.3,"wMax":4.55,"wild":true,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.01,"grassPerDay":0.0171,"feedBagPerDay":0.192,"waterPerDay":0.00024,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":16090.2,"meatFullKcal":23075.8,"meatFullProtein":4405.6,"meatFullLipids":476.3,"meatFullCarbs":476.3,"meatFullPieces":15.5,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":8.16,"lMax":16.32,"kcalStart":5018.0,"kcalMax":10037.0,"kcalMaxLow":8856.0,"kcalMaxHigh":11218.0,"kcalMaxClassDefault":20910.0},"raising":{"daysAsBaby":120,"daysAsAdultToFullSize":60,"totalDays":180,"hayTufts":0.78,"waterLitres":0.017,"meatKcalFullyGrown":23075.8,"meatKcalPerRaisingDay":128.2,"meatKcalPerHayTuft":29584.4,"hayTuftsPer1000MeatKcal":0.034,"firstYield":{"product":"milk","earliestConceptionDay":180,"pregnancyDays":43,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"rabbuck:appalachian","species":"Rabbit","breed":"appalachian","id":"rabbuck","role":"adultM","stageDays":60,"wMin":1.3,"wMax":4.55,"wild":true,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.01,"grassPerDay":0.0171,"feedBagPerDay":0.192,"waterPerDay":0.00024,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":16090.2,"meatFullKcal":23075.8,"meatFullProtein":4405.6,"meatFullLipids":476.3,"meatFullCarbs":476.3,"meatFullPieces":15.5,"raising":{"daysAsBaby":120,"daysAsAdultToFullSize":60,"totalDays":180,"hayTufts":0.78,"waterLitres":0.017,"meatKcalFullyGrown":23075.8,"meatKcalPerRaisingDay":128.2,"meatKcalPerHayTuft":29584.4,"hayTuftsPer1000MeatKcal":0.034,"firstYield":{"product":"meat","day":120,"fullSizeDay":180}}},{"key":"rabkitten:cottontail","species":"Rabbit","breed":"cottontail","id":"rabkitten","role":"young","stageDays":120,"wMin":0.65,"wMax":1.3,"wild":true,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0015,"grassPerDay":0.0025,"feedBagPerDay":0.038,"waterPerDay":2e-05,"deathStarv":208.9,"deathDehyd":104.7,"meatStartKcal":8241.3,"meatFullKcal":12715.2,"meatFullProtein":2427.6,"meatFullLipids":262.4,"meatFullCarbs":262.4,"meatFullPieces":8.5},{"key":"rabdoe:cottontail","species":"Rabbit","breed":"cottontail","id":"rabdoe","role":"adultF","stageDays":60,"wMin":1.3,"wMax":4.55,"wild":true,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.01,"grassPerDay":0.0171,"feedBagPerDay":0.192,"waterPerDay":0.00024,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":16090.2,"meatFullKcal":23075.8,"meatFullProtein":4405.6,"meatFullLipids":476.3,"meatFullCarbs":476.3,"meatFullPieces":15.5,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":8.16,"lMax":16.32,"kcalStart":5018.0,"kcalMax":10037.0,"kcalMaxLow":8856.0,"kcalMaxHigh":11218.0,"kcalMaxClassDefault":20910.0},"raising":{"daysAsBaby":120,"daysAsAdultToFullSize":60,"totalDays":180,"hayTufts":0.78,"waterLitres":0.017,"meatKcalFullyGrown":23075.8,"meatKcalPerRaisingDay":128.2,"meatKcalPerHayTuft":29584.4,"hayTuftsPer1000MeatKcal":0.034,"firstYield":{"product":"milk","earliestConceptionDay":180,"pregnancyDays":43,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"rabbuck:cottontail","species":"Rabbit","breed":"cottontail","id":"rabbuck","role":"adultM","stageDays":60,"wMin":1.3,"wMax":4.55,"wild":true,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.01,"grassPerDay":0.0171,"feedBagPerDay":0.192,"waterPerDay":0.00024,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":16090.2,"meatFullKcal":23075.8,"meatFullProtein":4405.6,"meatFullLipids":476.3,"meatFullCarbs":476.3,"meatFullPieces":15.5,"raising":{"daysAsBaby":120,"daysAsAdultToFullSize":60,"totalDays":180,"hayTufts":0.78,"waterLitres":0.017,"meatKcalFullyGrown":23075.8,"meatKcalPerRaisingDay":128.2,"meatKcalPerHayTuft":29584.4,"hayTuftsPer1000MeatKcal":0.034,"firstYield":{"product":"meat","day":120,"fullSizeDay":180}}},{"key":"rabkitten:swamp","species":"Rabbit","breed":"swamp","id":"rabkitten","role":"young","stageDays":120,"wMin":0.65,"wMax":1.3,"wild":true,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0015,"grassPerDay":0.0025,"feedBagPerDay":0.038,"waterPerDay":2e-05,"deathStarv":208.9,"deathDehyd":104.7,"meatStartKcal":8241.3,"meatFullKcal":12715.2,"meatFullProtein":2427.6,"meatFullLipids":262.4,"meatFullCarbs":262.4,"meatFullPieces":8.5},{"key":"rabdoe:swamp","species":"Rabbit","breed":"swamp","id":"rabdoe","role":"adultF","stageDays":60,"wMin":1.3,"wMax":4.55,"wild":true,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.01,"grassPerDay":0.0171,"feedBagPerDay":0.192,"waterPerDay":0.00024,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":16090.2,"meatFullKcal":23075.8,"meatFullProtein":4405.6,"meatFullLipids":476.3,"meatFullCarbs":476.3,"meatFullPieces":15.5,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":8.16,"lMax":16.32,"kcalStart":5018.0,"kcalMax":10037.0,"kcalMaxLow":8856.0,"kcalMaxHigh":11218.0,"kcalMaxClassDefault":20910.0},"raising":{"daysAsBaby":120,"daysAsAdultToFullSize":60,"totalDays":180,"hayTufts":0.78,"waterLitres":0.017,"meatKcalFullyGrown":23075.8,"meatKcalPerRaisingDay":128.2,"meatKcalPerHayTuft":29584.4,"hayTuftsPer1000MeatKcal":0.034,"firstYield":{"product":"milk","earliestConceptionDay":180,"pregnancyDays":43,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"rabbuck:swamp","species":"Rabbit","breed":"swamp","id":"rabbuck","role":"adultM","stageDays":60,"wMin":1.3,"wMax":4.55,"wild":true,"hungerPerDay":0.0192,"thirstPerDay":0.0384,"hayPerDay":0.01,"grassPerDay":0.0171,"feedBagPerDay":0.192,"waterPerDay":0.00024,"deathStarv":43.9,"deathDehyd":23.1,"meatStartKcal":16090.2,"meatFullKcal":23075.8,"meatFullProtein":4405.6,"meatFullLipids":476.3,"meatFullCarbs":476.3,"meatFullPieces":15.5,"raising":{"daysAsBaby":120,"daysAsAdultToFullSize":60,"totalDays":180,"hayTufts":0.78,"waterLitres":0.017,"meatKcalFullyGrown":23075.8,"meatKcalPerRaisingDay":128.2,"meatKcalPerHayTuft":29584.4,"hayTuftsPer1000MeatKcal":0.034,"firstYield":{"product":"meat","day":120,"fullSizeDay":180}}},{"key":"turkeypoult:meleagris","species":"Turkey","breed":"meleagris","id":"turkeypoult","role":"young","stageDays":126,"wMin":0.033,"wMax":0.195,"wild":false,"hungerPerDay":0.00576,"thirstPerDay":0.0096,"hayPerDay":0.004,"grassPerDay":0.0069,"feedBagPerDay":0.058,"waterPerDay":5e-05,"deathStarv":139.5,"deathDehyd":83.9,"meatStartKcal":1327.5,"meatFullKcal":1475.0,"meatFullProtein":84.4,"meatFullLipids":43.2,"meatFullCarbs":0.0,"meatFullPieces":1.0},{"key":"turkeyhen:meleagris","species":"Turkey","breed":"meleagris","id":"turkeyhen","role":"adultF","stageDays":360,"wMin":2.6,"wMax":5.85,"wild":false,"hungerPerDay":0.02112,"thirstPerDay":0.0576,"hayPerDay":0.0251,"grassPerDay":0.0431,"feedBagPerDay":0.211,"waterPerDay":0.00064,"deathStarv":39.0,"deathDehyd":15.0,"meatStartKcal":1180.0,"meatFullKcal":1622.5,"meatFullProtein":92.8,"meatFullLipids":47.5,"meatFullCarbs":0.0,"meatFullPieces":1.0,"eggs":{"perDay":1,"item":"Base.TurkeyEgg","kcal":71.0,"kcalPerDay":71.0,"hatchDays":28.0,"clutch":{"minClutchSize":9,"maxClutchSize":17,"clutchGeneRange":[0.65,0.95],"clutchAtGene":{"0.65":11,"0.8":13,"0.95":16},"layEggPeriodStart":5}},"raising":{"daysAsBaby":126,"daysAsAdultToFullSize":360,"totalDays":486,"hayTufts":9.54,"waterLitres":0.237,"meatKcalFullyGrown":1622.5,"meatKcalPerRaisingDay":3.3,"meatKcalPerHayTuft":170.1,"hayTuftsPer1000MeatKcal":5.88,"firstYield":{"product":"eggs","day":126,"note":"young stage ends at stageDays; eggs need an adult female"}}},{"key":"gobblers:meleagris","species":"Turkey","breed":"meleagris","id":"gobblers","role":"adultM","stageDays":360,"wMin":5.2,"wMax":7.8,"wild":false,"hungerPerDay":0.02112,"thirstPerDay":0.0576,"hayPerDay":0.0251,"grassPerDay":0.0431,"feedBagPerDay":0.211,"waterPerDay":0.00064,"deathStarv":39.0,"deathDehyd":15.0,"meatStartKcal":1180.0,"meatFullKcal":1622.5,"meatFullProtein":92.8,"meatFullLipids":47.5,"meatFullCarbs":0.0,"meatFullPieces":1.0,"raising":{"daysAsBaby":126,"daysAsAdultToFullSize":360,"totalDays":486,"hayTufts":9.54,"waterLitres":0.237,"meatKcalFullyGrown":1622.5,"meatKcalPerRaisingDay":3.3,"meatKcalPerHayTuft":170.1,"hayTuftsPer1000MeatKcal":5.88,"firstYield":{"product":"meat","day":126,"fullSizeDay":486}}},{"key":"fawn:whitetailed","species":"Deer","breed":"whitetailed","id":"fawn","role":"young","stageDays":60,"wMin":9.75,"wMax":65.0,"wild":true,"hungerPerDay":null,"thirstPerDay":null,"hayPerDay":null,"grassPerDay":null,"feedBagPerDay":null,"waterPerDay":null,"deathStarv":null,"deathDehyd":null,"meatStartKcal":5755.9,"meatFullKcal":13899.6,"meatFullProtein":1978.2,"meatFullLipids":590.7,"meatFullCarbs":0.0,"meatFullPieces":20.5},{"key":"doe:whitetailed","species":"Deer","breed":"whitetailed","id":"doe","role":"adultF","stageDays":60,"wMin":71.5,"wMax":130.0,"wild":true,"hungerPerDay":null,"thirstPerDay":null,"hayPerDay":null,"grassPerDay":null,"feedBagPerDay":null,"waterPerDay":null,"deathStarv":null,"deathDehyd":null,"meatStartKcal":13177.9,"meatFullKcal":29509.9,"meatFullProtein":4199.8,"meatFullLipids":1254.2,"meatFullCarbs":0.0,"meatFullPieces":44.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":null,"waterLitres":null,"meatKcalFullyGrown":29509.9,"meatKcalPerRaisingDay":245.9,"meatKcalPerHayTuft":null,"hayTuftsPer1000MeatKcal":null,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}},{"key":"buck:whitetailed","species":"Deer","breed":"whitetailed","id":"buck","role":"adultM","stageDays":60,"wMin":71.5,"wMax":130.0,"wild":true,"hungerPerDay":null,"thirstPerDay":null,"hayPerDay":null,"grassPerDay":null,"feedBagPerDay":null,"waterPerDay":null,"deathStarv":null,"deathDehyd":null,"meatStartKcal":13177.9,"meatFullKcal":29509.9,"meatFullProtein":4199.8,"meatFullLipids":1254.2,"meatFullCarbs":0.0,"meatFullPieces":44.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":null,"waterLitres":null,"meatKcalFullyGrown":29509.9,"meatKcalPerRaisingDay":245.9,"meatKcalPerHayTuft":null,"hayTuftsPer1000MeatKcal":null,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}},{"key":"raccoonkit:grey","species":"Raccoon","breed":"grey","id":"raccoonkit","role":"young","stageDays":60,"wMin":0.65,"wMax":5.2,"wild":true,"hungerPerDay":0.0384,"thirstPerDay":0.0768,"hayPerDay":0.0128,"grassPerDay":0.0219,"feedBagPerDay":0.384,"waterPerDay":0.00021,"deathStarv":23.1,"deathDehyd":12.7,"meatStartKcal":325.6,"meatFullKcal":1245.5,"meatFullProtein":278.8,"meatFullLipids":44.9,"meatFullCarbs":31.0,"meatFullPieces":8.5},{"key":"raccoonsow:grey","species":"Raccoon","breed":"grey","id":"raccoonsow","role":"adultF","stageDays":60,"wMin":5.85,"wMax":9.1,"wild":true,"hungerPerDay":0.3456,"thirstPerDay":0.384,"hayPerDay":0.144,"grassPerDay":0.2469,"feedBagPerDay":3.456,"waterPerDay":0.00154,"deathStarv":4.6,"deathDehyd":4.4,"meatStartKcal":2051.4,"meatFullKcal":3712.1,"meatFullProtein":831.1,"meatFullLipids":133.9,"meatFullCarbs":92.3,"meatFullPieces":19.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":9.408,"waterLitres":0.105,"meatKcalFullyGrown":3712.1,"meatKcalPerRaisingDay":30.9,"meatKcalPerHayTuft":394.6,"hayTuftsPer1000MeatKcal":2.534,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}},{"key":"raccoonboar:grey","species":"Raccoon","breed":"grey","id":"raccoonboar","role":"adultM","stageDays":60,"wMin":6.5,"wMax":9.75,"wild":true,"hungerPerDay":0.3456,"thirstPerDay":0.384,"hayPerDay":0.144,"grassPerDay":0.2469,"feedBagPerDay":3.456,"waterPerDay":0.00154,"deathStarv":4.6,"deathDehyd":4.4,"meatStartKcal":2051.4,"meatFullKcal":3712.1,"meatFullProtein":831.1,"meatFullLipids":133.9,"meatFullCarbs":92.3,"meatFullPieces":19.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":9.408,"waterLitres":0.105,"meatKcalFullyGrown":3712.1,"meatKcalPerRaisingDay":30.9,"meatKcalPerHayTuft":394.6,"hayTuftsPer1000MeatKcal":2.534,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}},{"key":"ratbaby:grey","species":"Rat","breed":"grey","id":"ratbaby","role":"young","stageDays":60,"wMin":0.065,"wMax":0.195,"wild":true,"hungerPerDay":0.00307,"thirstPerDay":0.00614,"hayPerDay":0.001,"grassPerDay":0.0018,"feedBagPerDay":0.031,"waterPerDay":2e-05,"deathStarv":262.7,"deathDehyd":132.5,"meatStartKcal":56.6,"meatFullKcal":99.0,"meatFullProtein":12.2,"meatFullLipids":4.9,"meatFullCarbs":0.0,"meatFullPieces":1.0},{"key":"ratfemale:grey","species":"Rat","breed":"grey","id":"ratfemale","role":"adultF","stageDays":60,"wMin":0.195,"wMax":0.325,"wild":true,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0018,"grassPerDay":0.003,"feedBagPerDay":0.038,"waterPerDay":4e-05,"deathStarv":210.6,"deathDehyd":106.4,"meatStartKcal":183.7,"meatFullKcal":262.4,"meatFullProtein":32.4,"meatFullLipids":13.0,"meatFullCarbs":0.0,"meatFullPieces":1.0,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":0.408,"lMax":0.816,"kcalStart":251.0,"kcalMax":502.0,"kcalMaxLow":443.0,"kcalMaxHigh":561.0,"kcalMaxClassDefault":1046.0},"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.168,"waterLitres":0.004,"meatKcalFullyGrown":262.4,"meatKcalPerRaisingDay":2.2,"meatKcalPerHayTuft":1561.9,"hayTuftsPer1000MeatKcal":0.64,"firstYield":{"product":"milk","earliestConceptionDay":60,"pregnancyDays":23,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"rat:grey","species":"Rat","breed":"grey","id":"rat","role":"adultM","stageDays":60,"wMin":0.26,"wMax":0.455,"wild":true,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0018,"grassPerDay":0.003,"feedBagPerDay":0.038,"waterPerDay":4e-05,"deathStarv":210.6,"deathDehyd":106.4,"meatStartKcal":183.7,"meatFullKcal":262.4,"meatFullProtein":32.4,"meatFullLipids":13.0,"meatFullCarbs":0.0,"meatFullPieces":1.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.168,"waterLitres":0.004,"meatKcalFullyGrown":262.4,"meatKcalPerRaisingDay":2.2,"meatKcalPerHayTuft":1561.9,"hayTuftsPer1000MeatKcal":0.64,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}},{"key":"ratbaby:white","species":"Rat","breed":"white","id":"ratbaby","role":"young","stageDays":60,"wMin":0.065,"wMax":0.195,"wild":true,"hungerPerDay":0.00307,"thirstPerDay":0.00614,"hayPerDay":0.001,"grassPerDay":0.0018,"feedBagPerDay":0.031,"waterPerDay":2e-05,"deathStarv":262.7,"deathDehyd":132.5,"meatStartKcal":56.6,"meatFullKcal":99.0,"meatFullProtein":12.2,"meatFullLipids":4.9,"meatFullCarbs":0.0,"meatFullPieces":1.0},{"key":"ratfemale:white","species":"Rat","breed":"white","id":"ratfemale","role":"adultF","stageDays":60,"wMin":0.195,"wMax":0.325,"wild":true,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0018,"grassPerDay":0.003,"feedBagPerDay":0.038,"waterPerDay":4e-05,"deathStarv":210.6,"deathDehyd":106.4,"meatStartKcal":183.7,"meatFullKcal":262.4,"meatFullProtein":32.4,"meatFullLipids":13.0,"meatFullCarbs":0.0,"meatFullPieces":1.0,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":0.408,"lMax":0.816,"kcalStart":251.0,"kcalMax":502.0,"kcalMaxLow":443.0,"kcalMaxHigh":561.0,"kcalMaxClassDefault":1046.0},"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.168,"waterLitres":0.004,"meatKcalFullyGrown":262.4,"meatKcalPerRaisingDay":2.2,"meatKcalPerHayTuft":1561.9,"hayTuftsPer1000MeatKcal":0.64,"firstYield":{"product":"milk","earliestConceptionDay":60,"pregnancyDays":23,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"rat:white","species":"Rat","breed":"white","id":"rat","role":"adultM","stageDays":60,"wMin":0.26,"wMax":0.455,"wild":true,"hungerPerDay":0.00384,"thirstPerDay":0.00768,"hayPerDay":0.0018,"grassPerDay":0.003,"feedBagPerDay":0.038,"waterPerDay":4e-05,"deathStarv":210.6,"deathDehyd":106.4,"meatStartKcal":183.7,"meatFullKcal":262.4,"meatFullProtein":32.4,"meatFullLipids":13.0,"meatFullCarbs":0.0,"meatFullPieces":1.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.168,"waterLitres":0.004,"meatKcalFullyGrown":262.4,"meatKcalPerRaisingDay":2.2,"meatKcalPerHayTuft":1561.9,"hayTuftsPer1000MeatKcal":0.64,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}},{"key":"mousepups:golden","species":"Mouse","breed":"golden","id":"mousepups","role":"young","stageDays":60,"wMin":0.013,"wMax":0.052,"wild":true,"hungerPerDay":0.00192,"thirstPerDay":0.00346,"hayPerDay":0.0006,"grassPerDay":0.0011,"feedBagPerDay":0.019,"waterPerDay":1e-05,"deathStarv":418.9,"deathDehyd":233.8,"meatStartKcal":35.6,"meatFullKcal":62.4,"meatFullProtein":2.4,"meatFullLipids":0.9,"meatFullCarbs":0.2,"meatFullPieces":1.0},{"key":"mousefemale:golden","species":"Mouse","breed":"golden","id":"mousefemale","role":"adultF","stageDays":60,"wMin":0.033,"wMax":0.065,"wild":true,"hungerPerDay":0.00269,"thirstPerDay":0.00461,"hayPerDay":0.0012,"grassPerDay":0.0021,"feedBagPerDay":0.027,"waterPerDay":2e-05,"deathStarv":299.9,"deathDehyd":175.9,"meatStartKcal":124.7,"meatFullKcal":178.2,"meatFullProtein":7.7,"meatFullLipids":2.6,"meatFullCarbs":0.6,"meatFullPieces":1.0,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":0.408,"lMax":0.816,"kcalStart":251.0,"kcalMax":502.0,"kcalMaxLow":443.0,"kcalMaxHigh":561.0,"kcalMaxClassDefault":1046.0},"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.108,"waterLitres":0.002,"meatKcalFullyGrown":178.2,"meatKcalPerRaisingDay":1.5,"meatKcalPerHayTuft":1650.0,"hayTuftsPer1000MeatKcal":0.606,"firstYield":{"product":"milk","earliestConceptionDay":60,"pregnancyDays":20,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"mouse:golden","species":"Mouse","breed":"golden","id":"mouse","role":"adultM","stageDays":60,"wMin":0.052,"wMax":0.078,"wild":true,"hungerPerDay":0.00269,"thirstPerDay":0.00461,"hayPerDay":0.0012,"grassPerDay":0.0021,"feedBagPerDay":0.027,"waterPerDay":2e-05,"deathStarv":299.9,"deathDehyd":175.9,"meatStartKcal":124.7,"meatFullKcal":178.2,"meatFullProtein":7.7,"meatFullLipids":2.6,"meatFullCarbs":0.6,"meatFullPieces":1.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.108,"waterLitres":0.002,"meatKcalFullyGrown":178.2,"meatKcalPerRaisingDay":1.5,"meatKcalPerHayTuft":1650.0,"hayTuftsPer1000MeatKcal":0.606,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}},{"key":"mousepups:deer","species":"Mouse","breed":"deer","id":"mousepups","role":"young","stageDays":60,"wMin":0.013,"wMax":0.052,"wild":true,"hungerPerDay":0.00192,"thirstPerDay":0.00346,"hayPerDay":0.0006,"grassPerDay":0.0011,"feedBagPerDay":0.019,"waterPerDay":1e-05,"deathStarv":418.9,"deathDehyd":233.8,"meatStartKcal":35.6,"meatFullKcal":62.4,"meatFullProtein":2.4,"meatFullLipids":0.9,"meatFullCarbs":0.2,"meatFullPieces":1.0},{"key":"mousefemale:deer","species":"Mouse","breed":"deer","id":"mousefemale","role":"adultF","stageDays":60,"wMin":0.033,"wMax":0.065,"wild":true,"hungerPerDay":0.00269,"thirstPerDay":0.00461,"hayPerDay":0.0012,"grassPerDay":0.0021,"feedBagPerDay":0.027,"waterPerDay":2e-05,"deathStarv":299.9,"deathDehyd":175.9,"meatStartKcal":124.7,"meatFullKcal":178.2,"meatFullProtein":7.7,"meatFullLipids":2.6,"meatFullCarbs":0.6,"meatFullPieces":1.0,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":0.408,"lMax":0.816,"kcalStart":251.0,"kcalMax":502.0,"kcalMaxLow":443.0,"kcalMaxHigh":561.0,"kcalMaxClassDefault":1046.0},"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.108,"waterLitres":0.002,"meatKcalFullyGrown":178.2,"meatKcalPerRaisingDay":1.5,"meatKcalPerHayTuft":1650.0,"hayTuftsPer1000MeatKcal":0.606,"firstYield":{"product":"milk","earliestConceptionDay":60,"pregnancyDays":20,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"mouse:deer","species":"Mouse","breed":"deer","id":"mouse","role":"adultM","stageDays":60,"wMin":0.052,"wMax":0.078,"wild":true,"hungerPerDay":0.00269,"thirstPerDay":0.00461,"hayPerDay":0.0012,"grassPerDay":0.0021,"feedBagPerDay":0.027,"waterPerDay":2e-05,"deathStarv":299.9,"deathDehyd":175.9,"meatStartKcal":124.7,"meatFullKcal":178.2,"meatFullProtein":7.7,"meatFullLipids":2.6,"meatFullCarbs":0.6,"meatFullPieces":1.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.108,"waterLitres":0.002,"meatKcalFullyGrown":178.2,"meatKcalPerRaisingDay":1.5,"meatKcalPerHayTuft":1650.0,"hayTuftsPer1000MeatKcal":0.606,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}},{"key":"mousepups:white","species":"Mouse","breed":"white","id":"mousepups","role":"young","stageDays":60,"wMin":0.013,"wMax":0.052,"wild":true,"hungerPerDay":0.00192,"thirstPerDay":0.00346,"hayPerDay":0.0006,"grassPerDay":0.0011,"feedBagPerDay":0.019,"waterPerDay":1e-05,"deathStarv":418.9,"deathDehyd":233.8,"meatStartKcal":35.6,"meatFullKcal":62.4,"meatFullProtein":2.4,"meatFullLipids":0.9,"meatFullCarbs":0.2,"meatFullPieces":1.0},{"key":"mousefemale:white","species":"Mouse","breed":"white","id":"mousefemale","role":"adultF","stageDays":60,"wMin":0.033,"wMax":0.065,"wild":true,"hungerPerDay":0.00269,"thirstPerDay":0.00461,"hayPerDay":0.0012,"grassPerDay":0.0021,"feedBagPerDay":0.027,"waterPerDay":2e-05,"deathStarv":299.9,"deathDehyd":175.9,"meatStartKcal":124.7,"meatFullKcal":178.2,"meatFullProtein":7.7,"meatFullLipids":2.6,"meatFullCarbs":0.6,"meatFullPieces":1.0,"milk":{"canBeMilked":false,"type":"AnimalMilk","lStart":0.408,"lMax":0.816,"kcalStart":251.0,"kcalMax":502.0,"kcalMaxLow":443.0,"kcalMaxHigh":561.0,"kcalMaxClassDefault":1046.0},"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.108,"waterLitres":0.002,"meatKcalFullyGrown":178.2,"meatKcalPerRaisingDay":1.5,"meatKcalPerHayTuft":1650.0,"hayTuftsPer1000MeatKcal":0.606,"firstYield":{"product":"milk","earliestConceptionDay":60,"pregnancyDays":20,"note":"milk starts during pregnancy; exact day depends on when the female is bred. UNVERIFIED exact start day."}}},{"key":"mouse:white","species":"Mouse","breed":"white","id":"mouse","role":"adultM","stageDays":60,"wMin":0.052,"wMax":0.078,"wild":true,"hungerPerDay":0.00269,"thirstPerDay":0.00461,"hayPerDay":0.0012,"grassPerDay":0.0021,"feedBagPerDay":0.027,"waterPerDay":2e-05,"deathStarv":299.9,"deathDehyd":175.9,"meatStartKcal":124.7,"meatFullKcal":178.2,"meatFullProtein":7.7,"meatFullLipids":2.6,"meatFullCarbs":0.6,"meatFullPieces":1.0,"raising":{"daysAsBaby":60,"daysAsAdultToFullSize":60,"totalDays":120,"hayTufts":0.108,"waterLitres":0.002,"meatKcalFullyGrown":178.2,"meatKcalPerRaisingDay":1.5,"meatKcalPerHayTuft":1650.0,"hayTuftsPer1000MeatKcal":0.606,"firstYield":{"product":"meat","day":60,"fullSizeDay":120}}}];
+
   /* ===========================
      DATA: ZABURZENIA
      =========================== */
@@ -1377,15 +1679,44 @@
 `
     },
     {
-      title: "Dwa zegary, ciąża i poronienie ze stresu",
+      title: "Prędkość starzenia, presety sandboxa, ciąża i poronienie ze stresu",
       body: `
         <ul>
-          <li>Mnożnik starzenia w sandboxie mnoży tylko wiek — <strong>nie</strong> krok wagi ani tik ciąży. Zapisane wartości: 1 = bardzo szybko (90 d/dzień), 2 = szybko (10 d/dzień), 3 = normalnie (5 d/dzień), 4/5/6/inne = 1 d/dzień.</li>
+          <li>Opcja sandboxa <strong>Aging Modifier Speed</strong> (<code>AnimalAgeModifier</code>) ustala, ile dni wieku zwierzę zyskuje na jeden dzień w grze. Przy 5× w 1 dniu w grze mija 5 dni wieku. Skraca etap młodego, początek znoszenia jaj i najwcześniejszy wiek rozrodu, a także wpływa na starość. Rozmiar i waga rosną raz na dzień w grze, a ciąża postępuje raz na dzień w grze, niezależnie od prędkości starzenia. Gdy zwierzę staje się dorosłe, zaczyna wzrost dorosłego, więc przy szybszym starzeniu może zostać dorosłe, zanim osiągnie maksymalny rozmiar †.</li>
+          <li>Etykiety menu: opcja 1 = Ultra Fast (90×), 2 = Very Fast (10×), 3 = Fast (5×), 4 = Normal (1×), 5 = Slow (1×), 6 = Very Slow (1×). Gra szuka tych etykiet pod <code>Sandbox_AnimalSpeed_option1</code> … 6.</li>
+          <li>Domyślne w grze to opcja 3 (5×). Wczytanie presetu zaczyna się od domyślnych w grze; preset zmienia tylko opcje, które sam ustawia.</li>
           <li><code>pregnantTime</code> rośnie o 1 na każdą prawdziwą północ. <code>getPregnantPeriod</code> mnoży przez sandbox Czas ciąży (1=×0.01, 2=×0.2, 3=×0.7, 4=×1, 5=×2, 6=×3) i wszystko poniżej 8 podnosi do 8.</li>
           <li>Wielkość miotu = <code>Rand.Next(minBaby, maxBaby + 1)</code>. Zdrowie &lt; 0.5 mnoży liczbę przez <code>floor(health)</code> (0.4 = 0 młodych).</li>
           <li>Stres &gt; 80 rzuca <code>Rand.NextBool(50)</code> przy każdym wczytanym tiku — prawie natychmiastowe poronienie, jeśli zostaje wysoko. Nadrabianie czasu poza wczytaniem nie wykonuje tego rzutu.</li>
         </ul>
-`
+        <div class="table-wrap">
+          <table id="wiki-aging-presets">
+            <thead>
+              <tr>
+                <th>Preset</th>
+                <th>Opcja starzenia</th>
+                <th>Prędkość starzenia</th>
+                <th>Długość ciąży</th>
+                <th>Prędkość mleka i wełny</th>
+                <th>Czas wylęgu jaj</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Apocalypse</td><td>4</td><td>1×</td><td>1×</td><td>1×</td><td>1×</td></tr>
+              <tr><td>Extinction</td><td>4</td><td>1×</td><td>1×</td><td>1×</td><td>1×</td></tr>
+              <tr><td>Rising</td><td>4</td><td>1×</td><td>0.7×</td><td>1×</td><td>1×</td></tr>
+              <tr><td>Outbreak</td><td>3</td><td>5×</td><td>0.7×</td><td>2.5×</td><td>0.7×</td></tr>
+              <tr><td>Six Months Later</td><td>nieustawione (domyślne 3)</td><td>5×</td><td>0.2× (domyślne)</td><td>2.5× (domyślne)</td><td>0.7× (domyślne)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Outbreak wyłącza też sezony rozrodu. Źródła: <code>media/lua/shared/Sandbox/</code> <code>Apocalypse.lua</code>, <code>Extinction.lua</code>, <code>Rising.lua</code> i <code>Outbreak.lua</code>, wiersze 132–140; <code>SixMonthsLater.lua</code> nie ustawia żadnej z tych opcji. Domyślne w grze: <code>SandboxOptions</code>.</li>
+          <li>Przykład: krowa Holstein przy 1× spędza 180 dni jako cielę i 360 dni na wzroście do pełnego rozmiaru jako dorosła, łącznie 540 dni. Przy 5× jest to 36 + 360 = 396 dni.</li>
+          <li>Dzienny głód, pragnienie, karma i woda nie zależą od Aging Modifier Speed. Wybór na karcie Ras zmienia tylko starzenie; pozostałe wartości zostają przy wartościach Apocalypse. Ułamkowy wiek jest zaokrąglany w górę do następnego pełnego dnia w grze.</li>
+          <li>† = odczytane z plików gry, nie zmierzone w działającej grze.</li>
+        </ul>
+      `
     },
     {
       title: "Jaja, miesiąc znoszenia indyka i sezony krycia",
@@ -1397,6 +1728,24 @@
           <li>Ciąża sprawdza sezon tylko <strong>samicy</strong>.</li>
         </ul>
 `
+    },
+    {
+      title: "Karma, mięso, mleko, jaja i wartości wełny",
+      body: `
+        <p>Te wartości są wyliczone z plików gry dla presetu Apocalypse, a nie zmierzone w działającej grze.</p>
+        <ul>
+          <li>Dzienna karma i woda to ilości średnie. Liczniki śmierci zakładają, że zwierzę startuje najedzone i napojone i nie dostaje jedzenia ani wody.</li>
+          <li>Wartości siana liczą całą karmę jako kępki siana. kcal mięsa na kępkę siana myli przy królikach, szczurach i myszach, bo jedzą bardzo mało siana.</li>
+          <li>Jelenie są dzikie i nie da się ich udomowić; gra nie ma dla nich modelu głodu ani pragnienia. Króliki, szopy, szczury i myszy są dzikie, dopóki nie znajdą się w strefie wyznaczenia.</li>
+          <li>Sumy chowu zakładają, że zwierzę je dietę młodego w etapie młodego, a potem dietę dorosłego, aż dorosłe osiągnie pełny rozmiar. kcal mięsa na dzień chowu = kcal mięsa w pełnym rozmiarze / łączna liczba dni chowu.</li>
+          <li>Wartości mięsa używają oczekiwanych losowych liczb, umiejętności oprawiania 5, genów w środku zakresu i współczynnika odżywienia 1.0; w grze ten współczynnik waha się od 0.9 do 1.1.</li>
+          <li>Doić można tylko krowy i owce (matki). Lochy, królice oraz samice szczura i myszy wytwarzają mleko, ale nie da się ich doić. Mleko zaczyna się w ciąży; dokładny dzień nie jest zweryfikowany †. Jednostka mleka „litry” nie jest potwierdzona †.</li>
+          <li>Wełna nie rośnie przed wiekiem 200 †.</li>
+          <li>Różnice ras: rasy różnią się wymuszonymi genami, typem mleka, typem wełny, przedmiotem piór oraz skórą i głową po oprawieniu. Głód, pragnienie, długości etapów, ciąża, miot i długość życia są takie same dla wszystkich ras gatunku.</li>
+          <li>Królik Cottontail ma wewnętrzną nazwę <code>swamp</code> w <code>RabbitDefinitions.lua:86</code>. To zmienia tylko klucz nazwy, nie statystyki.</li>
+          <li>Definicja samca myszy ma puste pole młodego, więc tabela zwierząt pokazuje przy nim myślnik.</li>
+        </ul>
+      `
     },
     {
       title: "Źródła (Build 42.23.0 — bda9fe80f6)",
@@ -1568,7 +1917,8 @@
     list.sort((a, b) => {
       const k = bSort.key;
       if (k === "min" || k === "max") return (a[k] - b[k]) * bSort.dir;
-      return a[k].localeCompare(b[k]) * bSort.dir;
+      const shown = x => k === "breed" ? br(x.breed) : x[k];
+      return String(shown(a)).localeCompare(String(shown(b)), "pl") * bSort.dir;
     });
     document.querySelectorAll("#breed-table th.sortable").forEach(th => {
       th.classList.remove("sort-asc", "sort-desc");
@@ -1599,7 +1949,11 @@
   function renderDisorders() {
     const q = dQuery.toLowerCase();
     const list = DISORDERS.filter(x => !q || `${x.name} ${x.status} ${stLabel(x.status)} ${x.effect} ${ef(x)}`.toLowerCase().includes(q));
-    list.sort((a, b) => a[dSort.key].localeCompare(b[dSort.key]) * dSort.dir);
+    list.sort((a, b) => {
+      const k = dSort.key;
+      const shown = x => k === "status" ? stLabel(x.status) : k === "effect" ? ef(x) : x.name;
+      return String(shown(a)).localeCompare(String(shown(b)), "pl") * dSort.dir;
+    });
     document.querySelectorAll("#disorder-table th.sortable").forEach(th => {
       th.classList.remove("sort-asc", "sort-desc");
       const ar = th.querySelector(".sort-arrow");
@@ -1720,6 +2074,414 @@
   document.getElementById("wiki-search").addEventListener("input", e => renderWiki(e.target.value));
   document.getElementById("wiki-expand").addEventListener("click", () => document.querySelectorAll("#wiki-list .wiki-item").forEach(el => el.classList.add("open")));
   document.getElementById("wiki-collapse").addEventListener("click", () => document.querySelectorAll("#wiki-list .wiki-item").forEach(el => el.classList.remove("open")));
+
+  const DASH = "\u2013";
+  const DAGGER = " \u2020";
+
+  const fmt = (v, digits) => {
+    if (typeof v !== "number" || !Number.isFinite(v)) return DASH;
+    if (digits == null) {
+      const s = String(v);
+      if (s.length <= 14 && s.indexOf("e") === -1 && s.indexOf("E") === -1) return s;
+      return String(Number(v.toPrecision(6)));
+    }
+    return String(Number(v.toFixed(digits)));
+  };
+
+  const ROLE_ORDER = ["young", "adultF", "adultM"];
+  const ROLE_LABEL = { young: "Młode", adultF: "Dorosła samica", adultM: "Dorosły samiec" };
+
+  const stagesFor = (species, breed) => BREED_STAGES_B42.filter(s => s.species === species && s.breed === breed);
+  const stageFor = (species, breed, role) => BREED_STAGES_B42.find(s => s.species === species && s.breed === breed && s.role === role) || null;
+
+  function agingMultiplier() {
+    const value = document.getElementById("breeds-aging").value;
+    const map = {
+      "1": 1,
+      "5": 5,
+      "10": 10,
+      "90": 90
+    };
+    return map[value] || 1;
+  }
+
+  function adjustedRaising(st) {
+    const r = st && st.raising;
+    const m = agingMultiplier();
+    if (!r || m === 1) return r;
+    const ageDays = d => (typeof d === "number" && Number.isFinite(d)) ? Math.ceil(d / m) : d;
+    const daysAsBaby = ageDays(r.daysAsBaby);
+    const daysAsAdultToFullSize = r.daysAsAdultToFullSize;
+    const totalDays = daysAsBaby + daysAsAdultToFullSize;
+    const young = stageFor(st.species, st.breed, "young");
+    const round3 = v => Math.round(v * 1000) / 1000;
+    const round1 = v => Math.round(v * 10) / 10;
+    const hayTufts = r.hayTufts == null ? null : round3(young.hayPerDay * daysAsBaby + st.hayPerDay * daysAsAdultToFullSize);
+    const waterLitres = r.waterLitres == null ? null : round3(young.waterPerDay * daysAsBaby + st.waterPerDay * daysAsAdultToFullSize);
+    const meat = r.meatKcalFullyGrown;
+    const noHay = !(typeof hayTufts === "number" && Number.isFinite(hayTufts) && hayTufts !== 0);
+    const meatKcalPerRaisingDay = round1(meat / totalDays);
+    const meatKcalPerHayTuft = noHay ? null : round1(meat / hayTufts);
+    const hayTuftsPer1000MeatKcal = noHay ? null : round3(hayTufts / meat * 1000);
+    return {
+      daysAsBaby,
+      daysAsAdultToFullSize,
+      totalDays,
+      hayTufts,
+      waterLitres,
+      meatKcalFullyGrown: meat,
+      meatKcalPerRaisingDay,
+      meatKcalPerHayTuft,
+      hayTuftsPer1000MeatKcal,
+      firstYield: r.firstYield
+    };
+  }
+
+  const firstYieldText = st => {
+    const raising = adjustedRaising(st);
+    const fy = raising && raising.firstYield;
+    if (!fy || typeof fy !== "object") return DASH;
+    const m = agingMultiplier();
+    const aged = d => (m === 1 || typeof d !== "number" || !Number.isFinite(d)) ? d : Math.ceil(d / m);
+    let text = DASH;
+    if (fy.product === "eggs") text = "Jaja od dnia " + fmt(aged(fy.day));
+    else if (fy.product === "milk" && st.milk && st.milk.canBeMilked === false) {
+      text = "Mięso: dorosłe od dnia " + fmt(raising.daysAsBaby) + ", pełny rozmiar w dniu " + fmt(raising.totalDays) + " (mleka nie da się zebrać)";
+    } else if (fy.product === "milk") text = "Mleko: rozród od dnia " + fmt(aged(fy.earliestConceptionDay)) + ", ciąża " + fmt(fy.pregnancyDays) + " d" + DAGGER;
+    else if (fy.product === "meat") text = "Mięso: dorosłe od dnia " + fmt(aged(fy.day)) + ", pełny rozmiar w dniu " + fmt(raising.totalDays);
+    if (text !== DASH && st.species === "Turkey" && st.eggs) text += " (tylko w maju, jeden lęg)";
+    return text;
+  };
+
+  const milkKcalOf = st => (st && st.milk && st.milk.canBeMilked === true) ? st.milk.kcalMax : null;
+  const eggKcalOf = st => (st && st.eggs) ? st.eggs.kcalPerDay : null;
+  const woolPerDayOf = st => (st && st.wool) ? st.wool.perDay : null;
+
+  const per1000 = (hay, kcal) => {
+    if (typeof hay !== "number" || typeof kcal !== "number") return null;
+    if (!Number.isFinite(hay) || !Number.isFinite(kcal) || kcal === 0) return null;
+    return hay / kcal * 1000;
+  };
+
+  let brSort = { key: "species", dir: 1 };
+  let brQuery = "";
+  let brSpecies = "";
+  let brView = "feed";
+  let openBreedKey = null;
+  const BREED_VIEW_COLS = {
+    feed: ["species", "label", "wMin", "hayPerDay", "waterPerDay", "deathStarv", "deathDehyd"],
+    meat: ["species", "label", "wMin", "meatFullKcal", "meatKcalPerRaisingDay", "hayTuftsPer1000MeatKcal", "firstYield"],
+    products: ["species", "label", "milkKcal", "eggKcal", "woolPerDay", "firstYield"]
+  };
+
+  function breedRecords() {
+    return BREEDS_B42.map(b => {
+      const st = stageFor(b.species, b.breed, "adultF");
+      return { b, st, stages: stagesFor(b.species, b.breed), raising: st ? adjustedRaising(st) : null };
+    }).filter(rec => rec.st);
+  }
+
+  function breedSortValue(rec, key) {
+    const st = rec.st;
+    const raising = rec.raising || {};
+    switch (key) {
+      case "species": return sp(rec.b.species);
+      case "label": return rec.b.label;
+      case "wMin": return st.wMin;
+      case "hayPerDay": return st.hayPerDay;
+      case "waterPerDay": return st.waterPerDay;
+      case "deathStarv": return st.deathStarv;
+      case "deathDehyd": return st.deathDehyd;
+      case "meatFullKcal": return st.meatFullKcal;
+      case "meatKcalPerRaisingDay": return raising.meatKcalPerRaisingDay;
+      case "hayTuftsPer1000MeatKcal": return raising.hayTuftsPer1000MeatKcal;
+      case "milkKcal": return milkKcalOf(st);
+      case "eggKcal": return eggKcalOf(st);
+      case "woolPerDay": return woolPerDayOf(st);
+      case "firstYield": return firstYieldText(st);
+      default: return "";
+    }
+  }
+
+  function cmpVals(va, vb, dir) {
+    const aNum = typeof va === "number" && Number.isFinite(va);
+    const bNum = typeof vb === "number" && Number.isFinite(vb);
+    if (aNum || bNum || va == null || vb == null) {
+      const na = aNum ? va : -1e15;
+      const nb = bNum ? vb : -1e15;
+      return (na - nb) * dir;
+    }
+    return String(va).localeCompare(String(vb), "pl") * dir;
+  }
+
+  function kvRows(pairs) {
+    return pairs.map(([label, value]) => {
+      const text = value == null ? DASH : String(value);
+      return `<tr><td>${esc(label)}</td><td class="num">${esc(text)}</td></tr>`;
+    }).join("");
+  }
+
+  function applyBreedView() {
+    const cols = BREED_VIEW_COLS[brView] || BREED_VIEW_COLS.feed;
+    const show = new Set(cols);
+    document.querySelectorAll("#breeds-table [data-brcol], #breeds-column-guide [data-brcol]").forEach(el => {
+      el.hidden = !show.has(el.dataset.brcol);
+    });
+    document.querySelectorAll("#breeds-views .chip").forEach(btn => {
+      const on = btn.dataset.bview === brView;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function renderAgingNote() {
+    const m = agingMultiplier();
+    const dayWord = m === 1 ? "dzień" : "dni";
+    let note = "Wybrano: licznik wieku zwierzęcia rośnie o " + m + " " + dayWord + " na jeden dzień w grze. Dzienne jedzenie i woda, ciąża, mleko, jaja i wełna nie są przeliczane przez ten wybór; strona pokazuje je przy wartościach Apocalypse.";
+    if (document.getElementById("breeds-aging").value === "5") {
+      note += " Six Months Later nie ustawia tej opcji, więc obowiązuje domyślne w grze.";
+    }
+    document.getElementById("breeds-aging-note").textContent = note;
+  }
+
+  function renderBreedFeed() {
+    const q = brQuery.toLowerCase();
+    const list = breedRecords().filter(rec => {
+      if (brSpecies && rec.b.species !== brSpecies) return false;
+      if (!q) return true;
+      const ids = rec.stages.map(s => [s.id, s.key, nm({ id: s.id }), ROLE_LABEL[s.role] || "", s.role === "young" ? "Young" : s.role === "adultF" ? "Adult female" : "Adult male"].join(" ")).join(" ");
+      const blob = (rec.b.species + " " + sp(rec.b.species) + " " + rec.b.label + " " + rec.b.breed + " " + rec.b.luaName + " " + ids + " " + firstYieldText(rec.st)).toLowerCase();
+      return blob.includes(q);
+    });
+    list.sort((a, b) => {
+      const c = cmpVals(breedSortValue(a, brSort.key), breedSortValue(b, brSort.key), brSort.dir);
+      if (c) return c;
+      const s = sp(a.b.species).localeCompare(sp(b.b.species), "pl");
+      if (s) return s;
+      return a.b.label.localeCompare(b.b.label, "pl");
+    });
+    document.getElementById("breeds-count").textContent = list.length + " / " + BREEDS_B42.length + " ras";
+    document.querySelectorAll("#breeds-table th.sortable").forEach(th => {
+      th.classList.remove("sort-asc", "sort-desc");
+      const ar = th.querySelector(".sort-arrow");
+      if (th.dataset.brkey === brSort.key) {
+        th.classList.add(brSort.dir === 1 ? "sort-asc" : "sort-desc");
+        ar.textContent = brSort.dir === 1 ? "\u25B2" : "\u25BC";
+      } else if (ar) ar.textContent = "\u2195";
+    });
+    const tbody = document.getElementById("breeds-tbody");
+    tbody.innerHTML = list.map(rec => {
+      const st = rec.st;
+      const raising = rec.raising || {};
+      return `<tr class="clickable" data-species="${esc(rec.b.species)}" data-breed="${esc(rec.b.breed)}">
+        <td data-brcol="species">${esc(sp(rec.b.species))}</td>
+        <td data-brcol="label"><strong>${esc(rec.b.label)}</strong></td>
+        <td class="num" data-brcol="wMin">${fmt(st.wMin)}${DASH}${fmt(st.wMax)}</td>
+        <td class="num" data-brcol="hayPerDay">${fmt(st.hayPerDay)}</td>
+        <td class="num" data-brcol="waterPerDay">${fmt(st.waterPerDay)}</td>
+        <td class="num" data-brcol="deathStarv">${fmt(st.deathStarv)}</td>
+        <td class="num" data-brcol="deathDehyd">${fmt(st.deathDehyd)}</td>
+        <td class="num" data-brcol="meatFullKcal">${fmt(st.meatFullKcal)}</td>
+        <td class="num" data-brcol="meatKcalPerRaisingDay">${fmt(raising.meatKcalPerRaisingDay)}</td>
+        <td class="num" data-brcol="hayTuftsPer1000MeatKcal">${fmt(raising.hayTuftsPer1000MeatKcal)}</td>
+        <td class="num" data-brcol="milkKcal">${fmt(milkKcalOf(st))}</td>
+        <td class="num" data-brcol="eggKcal">${fmt(eggKcalOf(st))}</td>
+        <td class="num" data-brcol="woolPerDay">${fmt(woolPerDayOf(st))}</td>
+        <td data-brcol="firstYield">${esc(firstYieldText(st))}</td>
+      </tr>`;
+    }).join("");
+    tbody.querySelectorAll("tr").forEach(tr => {
+      tr.addEventListener("click", () => openBreedModal(tr.dataset.species, tr.dataset.breed));
+    });
+    applyBreedView();
+  }
+
+  function stageBlock(st) {
+    const rows = [
+      ["Id etapu", st.id],
+      ["Długość etapu (dni wieku zwierzęcia)", fmt(st.stageDays)],
+      ["Waga kg", fmt(st.wMin) + DASH + fmt(st.wMax)],
+      ["Dzikie", st.wild ? "Tak" : "Nie"],
+      ["Głód / dzień", fmt(st.hungerPerDay)],
+      ["Pragnienie / dzień", fmt(st.thirstPerDay)],
+      ["Siano / dzień", fmt(st.hayPerDay)],
+      ["Trawa / dzień", fmt(st.grassPerDay)],
+      ["Worek karmy / dzień", fmt(st.feedBagPerDay)],
+      ["Woda l / dzień", fmt(st.waterPerDay)],
+      ["Śmierć z głodu (dni)", fmt(st.deathStarv)],
+      ["Śmierć z odwodnienia (dni)", fmt(st.deathDehyd)],
+      ["kcal mięsa na początku etapu", fmt(st.meatStartKcal)],
+      ["kcal mięsa w pełnym wzroście", fmt(st.meatFullKcal)],
+      ["Białko", fmt(st.meatFullProtein)],
+      ["Tłuszcze", fmt(st.meatFullLipids)],
+      ["Węglowodany", fmt(st.meatFullCarbs)]
+    ];
+    let extra = "";
+    if (st.milk) {
+      const m = st.milk;
+      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Mleko</h4><div class="table-wrap"><table><tbody>${kvRows([
+        ["Da się doić", m.canBeMilked ? "Tak" : "Nie"],
+        ["Typ", m.type || DASH],
+        ["Litry / dzień na starcie", fmt(m.lStart) + " l/dzień" + DAGGER],
+        ["Litry / dzień przy pełnej pojemności", fmt(m.lMax) + " l/dzień" + DAGGER],
+        ["kcal / dzień przy pełnej pojemności", fmt(m.kcalMax)],
+        ["Zakres genu, kcal / dzień", fmt(m.kcalMaxLow) + DASH + fmt(m.kcalMaxHigh)],
+        ["Domyślna prędkość mleka klasy, kcal / dzień", fmt(m.kcalMaxClassDefault)]
+      ])}</tbody></table></div>`;
+    }
+    if (st.eggs) {
+      const e = st.eggs;
+      const eggRows = [
+        ["Na dzień", fmt(e.perDay)],
+        ["Przedmiot", e.item || DASH],
+        ["kcal na jajo", fmt(e.kcal)],
+        ["kcal / dzień", fmt(e.kcalPerDay)],
+        ["Dni wylęgu", fmt(e.hatchDays)]
+      ];
+      if (e.clutch) eggRows.push(["Wielkość lęgu", fmt(e.clutch.minClutchSize) + DASH + fmt(e.clutch.maxClutchSize)]);
+      const note = st.species === "Turkey"
+        ? `<p class="card-desc" style="margin-bottom:8px;">Indyk znosi jaja tylko w maju, gdy sezon krycia jest włączony, jeden lęg.</p>`
+        : "";
+      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Jaja</h4>${note}<div class="table-wrap"><table><tbody>${kvRows(eggRows)}</tbody></table></div>`;
+    }
+    if (st.wool) {
+      const w = st.wool;
+      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Wełna</h4><p class="card-desc" style="margin-bottom:8px;">Wełna nie rośnie przed wiekiem 200${DAGGER}</p><div class="table-wrap"><table><tbody>${kvRows([
+        ["Pojemność", fmt(w.capacity)],
+        ["Na dzień", fmt(w.perDay)],
+        ["Dni do pełnego runa", fmt(w.daysToFull)]
+      ])}</tbody></table></div>`;
+    }
+    if (st.raising) {
+      const r = adjustedRaising(st);
+      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Chów</h4><div class="table-wrap"><table><tbody>${kvRows([
+        ["Dni jako młode", fmt(r.daysAsBaby)],
+        ["Dni jako dorosłe do pełnego rozmiaru", fmt(r.daysAsAdultToFullSize)],
+        ["Dni łącznie", fmt(r.totalDays)],
+        ["Kępki siana", fmt(r.hayTufts)],
+        ["Litry wody", fmt(r.waterLitres)],
+        ["kcal mięsa na dzień chowu", fmt(r.meatKcalPerRaisingDay)],
+        ["kcal mięsa na kępkę siana", fmt(r.meatKcalPerHayTuft)],
+        ["kępki siana na 1000 kcal mięsa", fmt(r.hayTuftsPer1000MeatKcal)],
+        ["Pierwszy plon", firstYieldText(st)]
+      ])}</tbody></table></div>`;
+    }
+    const title = (ROLE_LABEL[st.role] || st.role) + " \u00b7 " + st.id;
+    return `<h3 style="margin:16px 0 8px; font-size:15px;">${esc(title)}</h3><div class="table-wrap"><table><tbody>${kvRows(rows)}</tbody></table></div>${extra}`;
+  }
+
+  function openBreedModal(species, breedKey) {
+    const b = BREEDS_B42.find(x => x.species === species && x.breed === breedKey);
+    if (!b) return;
+    openBreedKey = { species, breedKey };
+    document.getElementById("breed-modal-title").textContent = sp(b.species) + " \u2013 " + b.label;
+    document.getElementById("breed-modal-id").textContent = "Klucz rasy: " + b.breed + " \u00b7 nazwa Lua: " + b.luaName;
+    const genes = b.forcedGenes || {};
+    const geneKeys = Object.keys(genes);
+    const geneHtml = geneKeys.length
+      ? `<div class="table-wrap"><table><thead><tr><th>Gen</th><th class="num">Min</th><th class="num">Max</th></tr></thead><tbody>${geneKeys.map(g => {
+          const range = genes[g] || {};
+          return `<tr><td class="mono">${esc(g)}</td><td class="num">${fmt(range.min)}</td><td class="num">${fmt(range.max)}</td></tr>`;
+        }).join("")}</tbody></table></div>`
+      : `<p class="card-desc">Brak wymuszonych genów.</p>`;
+    const stages = ROLE_ORDER.map(role => stageFor(b.species, b.breed, role)).filter(Boolean);
+    document.getElementById("breed-modal-body").innerHTML = `
+      <h4 style="margin:0 0 6px; font-size:12.5px; color:var(--text-muted); text-transform:uppercase;">Wymuszone geny</h4>
+      ${geneHtml}
+      ${stages.map(stageBlock).join("")}
+    `;
+    document.getElementById("breed-modal").classList.add("open");
+  }
+
+  function renderBreedYield() {
+    const sel = document.getElementById("by-breed");
+    const parts = String(sel.value || "").split("|");
+    const st = stageFor(parts[0], parts[1], document.getElementById("by-stage").value);
+    const out = document.getElementById("by-out");
+    if (!st) {
+      out.textContent = DASH;
+      return;
+    }
+    const raising = adjustedRaising(st) || {};
+    const milkPer1000 = (st.milk && st.milk.canBeMilked === true) ? per1000(st.hayPerDay, st.milk.kcalMax) : null;
+    const eggPer1000 = st.eggs ? per1000(st.hayPerDay, st.eggs.kcalPerDay) : null;
+    const rows = [
+      ["Siano / dzień", fmt(st.hayPerDay)],
+      ["Woda l / dzień", fmt(st.waterPerDay)],
+      ["Śmierć z głodu (dni)", fmt(st.deathStarv)],
+      ["Śmierć z odwodnienia (dni)", fmt(st.deathDehyd)],
+      ["kcal mięsa w pełnym wzroście", fmt(st.meatFullKcal)],
+      ["kcal mięsa na dzień chowu", fmt(raising.meatKcalPerRaisingDay)],
+      ["kępki siana na 1000 kcal mięsa", fmt(raising.hayTuftsPer1000MeatKcal)],
+      ["kcal mleka na dzień", fmt(milkKcalOf(st))],
+      ["kępki siana na 1000 kcal mleka", fmt(milkPer1000, 3)],
+      ["kcal jaj na dzień", fmt(eggKcalOf(st))],
+      ["kępki siana na 1000 kcal jaj", fmt(eggPer1000, 3)],
+      ["Wełna / dzień", fmt(woolPerDayOf(st))],
+      ["Pierwszy plon", firstYieldText(st)]
+    ];
+    out.innerHTML = `<div class="table-wrap"><table><tbody>${kvRows(rows)}</tbody></table></div>`;
+  }
+
+  function initBreedYield() {
+    const sel = document.getElementById("by-breed");
+    sel.innerHTML = BREEDS_B42.map(b => `<option value="${esc(b.species)}|${esc(b.breed)}">${esc(sp(b.species))} \u2013 ${esc(b.label)}</option>`).join("");
+    sel.addEventListener("change", renderBreedYield);
+    document.getElementById("by-stage").addEventListener("change", renderBreedYield);
+    renderBreedYield();
+  }
+
+  document.querySelectorAll("#breeds-table th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.brkey;
+      brSort = brSort.key === k ? { key: k, dir: brSort.dir * -1 } : { key: k, dir: 1 };
+      renderBreedFeed();
+    });
+  });
+  document.getElementById("breeds-views").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-bview]");
+    if (!btn) return;
+    brView = btn.dataset.bview;
+    applyBreedView();
+  });
+  document.getElementById("breeds-aging").addEventListener("change", () => {
+    renderAgingNote();
+    renderBreedFeed();
+    renderBreedYield();
+    if (openBreedKey && document.getElementById("breed-modal").classList.contains("open")) {
+      openBreedModal(openBreedKey.species, openBreedKey.breedKey);
+    }
+  });
+  document.getElementById("breeds-search").addEventListener("input", e => {
+    brQuery = e.target.value.trim();
+    renderBreedFeed();
+  });
+  document.getElementById("breeds-species").addEventListener("change", e => {
+    brSpecies = e.target.value;
+    renderBreedFeed();
+  });
+  document.getElementById("breeds-reset").addEventListener("click", () => {
+    brQuery = "";
+    brSpecies = "";
+    brSort = { key: "species", dir: 1 };
+    document.getElementById("breeds-search").value = "";
+    document.getElementById("breeds-species").value = "";
+    renderBreedFeed();
+  });
+  document.getElementById("breed-modal-close").addEventListener("click", () => {
+    document.getElementById("breed-modal").classList.remove("open");
+  });
+  document.getElementById("breed-modal").addEventListener("click", e => {
+    if (e.target.id === "breed-modal") document.getElementById("breed-modal").classList.remove("open");
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.getElementById("breed-modal").classList.remove("open");
+  });
+
+  renderAgingNote();
+  renderBreedFeed();
+  initBreedYield();
+
 
   /* ===========================
      BOOTSTRAP
