@@ -223,6 +223,40 @@
 
     .tanks-cell { font-size: 0.8rem; color: var(--text-dim); max-width: 160px; }
 
+    .column-guide { margin-top: 14px; max-width: 100%; }
+    .column-guide h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .column-guide dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: minmax(8.5rem, 16rem) minmax(0, 1fr);
+      column-gap: 14px;
+      row-gap: 6px;
+      align-items: start;
+    }
+    .column-guide dt {
+      margin: 0;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .column-guide dd {
+      margin: 0;
+      min-width: 0;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 640px) {
+      .column-guide dl { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+      .column-guide dd { margin-bottom: 8px; }
+    }
+
     .no-results {
       text-align: center;
       padding: 28px;
@@ -313,20 +347,45 @@
       <table id="rocketTable">
         <thead>
           <tr>
-            <th data-key="name">Engine</th>
-            <th class="sortable" data-key="power">Power <span class="sort-icon">↕</span></th>
-            <th class="sortable" data-key="wattage">Watts <span class="sort-icon">↕</span></th>
-            <th class="sortable" data-key="maxHeight">Max H <span class="sort-icon">↕</span></th>
-            <th class="sortable" data-key="totalBurden">Total Burden <span class="sort-icon">↕</span></th>
-            <th class="sortable" data-key="speed">Hex Speed <span class="sort-icon">↕</span></th>
-            <th class="sortable" data-key="fuelNeeded">Fuel needed <span class="sort-icon">↕</span></th>
-            <th class="sortable" data-key="oxiNeeded">Oxidizer needed <span class="sort-icon">↕</span></th>
-            <th data-key="tanks">Tanks required</th>
-            <th class="sortable" data-key="freeHeight">Free height <span class="sort-icon">↕</span></th>
+            <th data-key="name" title="Engine name.">Engine</th>
+            <th class="sortable" data-key="power" title="Number used in Hex Speed = Power ÷ Total Burden. The page does not name a unit.">Power <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="wattage" title="Number listed for the engine, or a dash when the page has none. The page does not say what this changes.">Watts <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="maxHeight" title="Engine Max Height. Total height must be at or under this. Same scale as module height; the page does not name a unit.">Max H <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="totalBurden" title="Engine burden + additional modules burden + tanks burden.">Total Burden <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="speed" title="Power ÷ Total Burden. The fastest viable engine is highlighted.">Hex Speed <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="fuelNeeded" title="Hexes × fuel per hex. Shown in kg, or in tonnes from 1000 kg, or in radbolts for a radbolt engine.">Fuel needed <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-key="oxiNeeded" title="Oxidizer for that fuel. Fertilizer 1:1, Oxylite 1:2, Liquid Oxygen 1:4. A dash means the engine uses no oxidizer. kg, or tonnes from 1000 kg.">Oxidizer needed <span class="sort-icon">↕</span></th>
+            <th data-key="tanks" title="Built-in only, or the minimum Large Liquid Fuel Tanks and oxidizer tanks. Only Small Petroleum, Petroleum, Biodiesel, and Hydrogen engines can add Large Liquid Fuel Tanks.">Tanks required</th>
+            <th class="sortable" data-key="freeHeight" title="Max Height minus engine height, additional modules, and tanks. Same scale as Max Height; the page does not name a unit.">Free height <span class="sort-icon">↕</span></th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
+    </div>
+    <div class="column-guide">
+      <h3>Column guide</h3>
+      <dl>
+        <dt>Engine</dt>
+        <dd>Engine name.</dd>
+        <dt>Power</dt>
+        <dd>Number used in Hex Speed = Power ÷ Total Burden. The page does not name a unit.</dd>
+        <dt>Watts</dt>
+        <dd>Number listed for the engine, or a dash when the page has none. The page does not say what this changes.</dd>
+        <dt>Max H</dt>
+        <dd>Engine Max Height. Engine height, your additional modules, and tanks must fit at or under this. The page uses the same scale as module height and does not name a unit.</dd>
+        <dt>Total Burden</dt>
+        <dd>Engine burden + additional modules burden + tanks burden.</dd>
+        <dt>Hex Speed</dt>
+        <dd>Power ÷ Total Burden. The fastest engine among the ones shown is highlighted.</dd>
+        <dt>Fuel needed</dt>
+        <dd>Hexes × fuel per hex. Shown in kg, or in tonnes from 1000 kg. A radbolt engine shows the full number in radbolts.</dd>
+        <dt>Oxidizer needed</dt>
+        <dd>Oxidizer for that fuel. Fertilizer is 1:1, Oxylite is 1:2, Liquid Oxygen is 1:4. A dash means that engine uses no oxidizer. Shown in kg, or in tonnes from 1000 kg.</dd>
+        <dt>Tanks required</dt>
+        <dd>Built-in only, or how many Large Liquid Fuel Tanks and oxidizer tanks the plan adds. Only Small Petroleum, Petroleum, Biodiesel, and Hydrogen engines can add Large Liquid Fuel Tanks. Other engines stay within their built-in capacity.</dd>
+        <dt>Free height</dt>
+        <dd>Max Height minus engine height, additional modules, and tanks. Same scale as Max Height. The page does not name a unit.</dd>
+      </dl>
     </div>
 
     <footer>

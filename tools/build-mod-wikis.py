@@ -813,6 +813,241 @@ def mark_warnings(scope):
             para["class"] = classes
 
 
+COLUMN_GUIDES = {
+    ("Electrical", "Condition"): (
+        ("Electrical", "Your Electrical skill level when the battery is made."),
+        ("Condition", "Condition of a new battery at that Electrical level, in percent. At 10 it is always 100%. Below 10 the roll runs from 15 + 7×level to 30 + 7×level, and it is capped at 99%."),
+    ),
+    ("Input", "Amount", "Notes"): (
+        ("Input", "Item the recipe uses."),
+        ("Amount", "How much of that item. A bare number is a count. The notes and the amount also say uses, whole containers, or litres (L)."),
+        ("Notes", "Extra rule for that row, such as Kept, or which container is the case."),
+    ),
+    ("Repair", "Kept Tools", "Consumed"): (
+        ("Repair", "Which repair this row is."),
+        ("Kept Tools", "Tools you still have after the repair. Repairs only raise condition. Charge stays the same."),
+        ("Consumed", "Items the repair uses up."),
+    ),
+    ("Mod", "What you get"): (
+        ("Mod", "The mod name."),
+        ("What you get", "What that mod adds to the game."),
+    ),
+    ("Animal", "Names you can meet", "Breeds", "Once it is there"): (
+        ("Animal", "One of the eight animals the mod can place. Each animal is equally likely."),
+        ("Names you can meet", "Life stages you can find. For that animal, each life stage is equally likely."),
+        ("Breeds", "Breeds on that row. Each breed is equally likely after the life stage is chosen."),
+        ("Once it is there", "Whether it stays or runs, whether you can pick it up, and whether it needs food, water, and a livestock zone."),
+    ),
+    ("Setting", "Starts at", "When to change it"): (
+        ("Setting", "Sandbox option on the Animal Tracking Overhaul page."),
+        ("Starts at", "Value you get if you change nothing. Animal Spawning Range starts at 80 tiles."),
+        ("When to change it", "What the slider does. Range is the farthest the animal can sit east, west, north, or south, in tiles, from 40 to 100."),
+    ),
+    ("Breed", "Where to look"): (
+        ("Breed", "Dog breed from the base mod or a breed pack."),
+        ("Where to look", "Places that breed can be found."),
+    ),
+    ("Order", "What it does"): (
+        ("Order", "Order you give the dog from the right-click menu."),
+        ("What it does", "What the dog does for that order."),
+    ),
+    ("Skill", "What it changes"): (
+        ("Skill", "A dog skill. Each skill runs from 0 to 10."),
+        ("What it changes", "What a higher level of that skill changes."),
+    ),
+    ("Hunting level", "What the dog can do"): (
+        ("Hunting level", "The dog's Hunting skill level, from 0 to 10."),
+        ("What the dog can do", "What hunting it can do at that level."),
+    ),
+    ("Trick", "Obedience", "What you do"): (
+        ("Trick", "A trick the dog can learn. Tricks use the Obedience level."),
+        ("Obedience", "Obedience level the trick needs, from 0 to 10."),
+        ("What you do", "How you teach or use that trick."),
+    ),
+    ("Breed", "Good at", "Weak at", "Bonus while it is with you"): (
+        ("Breed", "Dog breed."),
+        ("Good at", "What that breed learns or does well."),
+        ("Weak at", "What that breed is poor at."),
+        ("Bonus while it is with you", "The bonus you get while the dog is close, fed, and loyal. Most breed bonuses also stop if the dog is sick."),
+    ),
+    ("Bandage", "Wait, at the default settings"): (
+        ("Bandage", "Bandage used after you beat a wolf."),
+        ("Wait, at the default settings", "How long you wait, at the default sandbox settings, before that wolf can be tamed."),
+    ),
+    ("Item", "How to get it", "What it is for"): (
+        ("Item", "A piece of dog gear."),
+        ("How to get it", "Where you find it or how you make it."),
+        ("What it is for", "What the dog can do with it."),
+    ),
+    ("Problem", "What you do"): (
+        ("Problem", "An illness, injury, or other problem on the dog."),
+        ("What you do", "The remedy or care the page says to use."),
+    ),
+    ("Item", "What it prevents", "How long"): (
+        ("Item", "Something you can give a healthy dog before it is sick."),
+        ("What it prevents", "The wounds or illnesses that item protects against."),
+        ("How long", "How long that protection lasts. First Aid and Animal Care make protection last longer."),
+    ),
+    ("Remedy", "You need"): (
+        ("Remedy", "A vet recipe everyone starts knowing, unless you turn that off and use the Home Vet magazine."),
+        ("You need", "Ingredients and tools the recipe uses."),
+    ),
+    ("Setting", "Starts", "What to do with it"): (
+        ("Setting", "Sandbox option on the Companion Dogs page."),
+        ("Starts", "Value at the start if you change nothing."),
+        ("What to do with it", "When the page says to move that option."),
+    ),
+    ("Mod", "Workshop ID", "Mod ID", "Map folder", "Role"): (
+        ("Mod", "Workshop mod in this set."),
+        ("Workshop ID", "Steam Workshop id, used on the WorkshopItems line."),
+        ("Mod ID", "Id used on the Mods line."),
+        ("Map folder", "Folder used on the Map line. None means this mod adds no map folder."),
+        ("Role", "What that mod does in the set, and which other mod it needs."),
+    ),
+    ("Source", "Rule"): (
+        ("Source", "Which mod the rule comes from: the base mod, an expansion, or the manager."),
+        ("Rule", "Which vehicles that mod can give an interior, or what the manager does instead."),
+    ),
+    ("Rule", "Detail"): (
+        ("Rule", "A load-order or install rule."),
+        ("Detail", "What goes wrong, or what to put in the server lines, if you ignore it."),
+    ),
+    ("Step", "Who", "What it does"): (
+        ("Step", "One of the two steps that attach a room. Type registration and room association are different."),
+        ("Who", "Who does that step: a mod author, an admin, or a player."),
+        ("What it does", "What the step changes. Registration makes the vehicle eligible. Association links this vehicle to a free room."),
+    ),
+    ("Entry", "Exit"): (
+        ("Entry", "How you get in, from the base mod. Some vehicles: stand behind the trunk, press V, and choose Enter. Others: sit in a seat first."),
+        ("Exit", "How you get out, and the lock note. Right-click the ground. Exit is at the bottom. The trunk can be locked to block entry."),
+    ),
+    ("Type key", "Example in the file"): (
+        ("Type key", "Interior type name in the integration file."),
+        ("Example in the file", "An example script name for that type. The script format is Base.ScriptName."),
+    ),
+    ("Action", "Rule"): (
+        ("Action", "A control on the Room Types tab."),
+        ("Rule", "When that control can be used, and what it is allowed to change."),
+    ),
+    ("Action", "When it shows", "Effect"): (
+        ("Action", "A right-click action on a vehicle."),
+        ("When it shows", "When that action is on the menu."),
+        ("Effect", "What it does to the vehicle's room."),
+    ),
+    ("Button", "Effect"): (
+        ("Button", "A button on the Linked Vehicles tab."),
+        ("Effect", "What that button does to the selected link."),
+    ),
+    ("Option", "Default", "Effect"): (
+        ("Option", "Sandbox option for RV Interior Manager."),
+        ("Default", "Value when you change nothing. 0 on Auto-Dissociate After Idle Days means off."),
+        ("Effect", "What the option changes for who may link rooms, and when an idle room is freed."),
+    ),
+    ("What", "At the start", "What you get from it"): (
+        ("What", "A part of Wounds Overhaul, or a group of items."),
+        ("At the start", "Whether that part is on when you change nothing."),
+        ("What you get from it", "What it adds, or what is missing if it is off."),
+    ),
+    ("First Aid", "Time, when you stand and nothing slows you"): (
+        ("First Aid", "Your First Aid level."),
+        ("Time, when you stand and nothing slows you", "How long an examination takes at that level when you stand and nothing else slows the bar. At 0 it is about 12 seconds."),
+    ),
+    ("First Aid", "What is named outright"): (
+        ("First Aid", "Your First Aid level."),
+        ("What is named outright", "What the examination names at that level. At 0 you only get pain and that something is wrong."),
+    ),
+    ("Thing", "Where", "How often"): (
+        ("Thing", "The item, with the name the game uses."),
+        ("Where", "Containers and rooms where it can appear."),
+        ("How often", "How often it appears there. Salve is crafting only."),
+    ),
+    ("Counter", "What you feel, from First Aid 1"): (
+        ("Counter", "Blood-loss counter. 100 is about 40% of the blood in the body. The default body has 5 litres. Health loss from blood alone starts at 85, and 100 is the end."),
+        ("What you feel, from First Aid 1", "The feeling named at that counter once First Aid is at least 1. Below 1 you only get \"You feel weak and cold\"."),
+    ),
+    ("Time", "What happens"): (
+        ("Time", "How long the tourniquet has been on."),
+        ("What happens", "What the limb does after that long. From 4 hours the tissue below starts to die until you loosen it."),
+    ),
+    ("Blood", "After about", "What you see"): (
+        ("Blood", "Sepsis load in the blood. The rows are steps on that scale."),
+        ("After about", "About how long an ignored wound takes to reach that step."),
+        ("What you see", "The message and the signs at that step."),
+    ),
+    ("When the swallow", "What you get from it"): (
+        ("When the swallow", "When you take the next antibiotic swallow. One dose works for about 16 hours. A full course is 48 hours under the drug, three doses with no gap."),
+        ("What you get from it", "Whether that timing is an overdose or moves the course forward."),
+    ),
+    ("Event", "When the leg breaks", "What else it needs"): (
+        ("Event", "The hit that can break a leg, such as a fall that took health or a run-over."),
+        ("When the leg breaks", "The roll or the chance of a fracture for that event."),
+        ("What else it needs", "The sandbox option that also has to be on, such as Bone Fracture."),
+    ),
+    ("Landing", "Height", "Impact", "Body part", "Fracture chance, before traits are added"): (
+        ("Landing", "How hard the fall was, from no pain up through the harder landings."),
+        ("Height", "Fall height in game units. Pain starts at 0.5. Climbing and a ragdoll fall do not use this roll."),
+        ("Impact", "Impact speed, as the game calculates it, in metres per second."),
+        ("Body part", "Which body parts that landing can roll."),
+        ("Fracture chance, before traits are added", "Chance of a fracture from that landing before traits change it."),
+    ),
+    ("What you add", "Effect"): (
+        ("What you add", "Extra load or another condition on the fall."),
+        ("Effect", "How that changes fall damage or the fracture chance."),
+    ),
+    ("What you do", "Effect"): (
+        ("What you do", "What you do with the open fracture, such as walking or fitting a splint."),
+        ("Effect", "How the wound changes. A splint is not treatment of the bone."),
+    ),
+    ("Needle", "Quality ceiling", "With a needle holder"): (
+        ("Needle", "The needle. The mod takes the best needle from the bag. The ceiling is the tool, not the skill."),
+        ("Quality ceiling", "Best stitch quality that needle can reach, in percent."),
+        ("With a needle holder", "That ceiling when you also use a needle holder. The holder adds 10% and will not go past 100%."),
+    ),
+    ("Quality", "How long it holds continuous running, at First Aid below 3"): (
+        ("Quality", "Stitch quality, in percent."),
+        ("How long it holds continuous running, at First Aid below 3", "How long that stitch holds continuous running when First Aid is below 3. Walking does not tear it. From First Aid 7 the same 50% stitch holds about three hours instead of one."),
+    ),
+    ("Where", "How often it sits by a joint and has to come out"): (
+        ("Where", "The body part the glass or bullet is in."),
+        ("How often it sits by a joint and has to come out", "How often it sits by a joint and has to come out before you stitch."),
+    ),
+    ("Degree", "What it is", "Treatment"): (
+        ("Degree", "Burn degree, from how large a burn the game gave and how long you are still burning."),
+        ("What it is", "What that degree looks like."),
+        ("Treatment", "How it is treated, and about how long that takes."),
+    ),
+    ("", "Cream", "Herbal salve"): (
+        ("What is compared", "The row: how long it holds, infection, pain, or uses in the tube. The table leaves this header blank."),
+        ("Cream", "Burn cream, the one already in the world."),
+        ("Herbal salve", "Herbal burn salve, which you have to make."),
+    ),
+    ("From the clamp", "What happens"): (
+        ("From the clamp", "Time since a deep burn clamped shut around an arm or a leg."),
+        ("What happens", "What the limb does. After six hours the limb does not come back."),
+    ),
+    ("Way", "Effect"): (
+        ("Way", "How you warm thawed frostbite. Boiling water is too hot."),
+        ("Effect", "Whether that water helps. Water about body warmth is the right way."),
+    ),
+    ("Degree, the text in the game", "After thawing"): (
+        ("Degree, the text in the game", "The frostbite line the game shows."),
+        ("After thawing", "What that degree does after it thaws, and about how long it takes."),
+    ),
+    ("Drug", "One dose", "Safe", "Already poison", "How long it works"): (
+        ("Drug", "The drug."),
+        ("One dose", "The dose size on the mod's scale, and the poison threshold."),
+        ("Safe", "How many you can take without crossing the threshold."),
+        ("Already poison", "What counts as poisoning."),
+        ("How long it works", "About how long one dose works."),
+    ),
+    ("Setting", "Start", "When to move it"): (
+        ("Setting", "Sandbox option on the Wounds Overhaul page. The world host sets it for everyone."),
+        ("Start", "Value at the start if you change nothing."),
+        ("When to move it", "When the page says to move that slider, and what the change does."),
+    ),
+}
+
+
 def column_explained(table):
     node = table.previous_sibling
     while isinstance(node, NavigableString) and not str(node).strip():
@@ -900,6 +1135,44 @@ def label_body_cells(table):
             index += max(1, span)
 
 
+def mapped_guide(soup, table):
+    labels = header_labels(table)
+    spec = COLUMN_GUIDES.get(tuple(labels))
+    if spec is None:
+        return None
+    if len(spec) != len(labels):
+        raise SystemExit(f"column guide length mismatch for {labels}")
+    header_row = None
+    thead = table.find("thead")
+    if thead and thead.find("tr"):
+        header_row = thead.find_all("tr")[-1]
+    else:
+        header_row = table.find("tr")
+    cells = []
+    for cell in header_row.find_all(["th", "td"], recursive=False):
+        span = max(1, int(cell.get("colspan") or 1))
+        cells.extend([cell] * span)
+    if len(cells) != len(spec):
+        raise SystemExit(f"column guide cells mismatch for {labels}")
+    for cell, (name, detail) in zip(cells, spec):
+        cell["title"] = detail
+    guide = soup.new_tag("div")
+    guide["class"] = ["column-guide"]
+    title = soup.new_tag("h3")
+    title.string = "Column guide"
+    guide.append(title)
+    dl = soup.new_tag("dl")
+    for name, detail in spec:
+        dt = soup.new_tag("dt")
+        dt.string = name
+        dd = soup.new_tag("dd")
+        dd.string = detail
+        dl.append(dt)
+        dl.append(dd)
+    guide.append(dl)
+    return guide
+
+
 def enhance_tables(root, soup):
     tables = root.find_all("table")
     for index, table in enumerate(tables, 1):
@@ -917,7 +1190,11 @@ def enhance_tables(root, soup):
                 th.append(arrow)
         body = table.find("tbody")
         rows = body.find_all("tr", recursive=False) if body else []
-        guide = column_guide(soup, table, note) if note is not None else None
+        guide = mapped_guide(soup, table)
+        if guide is None and note is not None:
+            guide = column_guide(soup, table, note)
+        if guide is None:
+            raise SystemExit("no column guide for " + " | ".join(header_labels(table)))
         wrap = soup.new_tag("div")
         wrap["class"] = ["table-wrap"]
         table.wrap(wrap)

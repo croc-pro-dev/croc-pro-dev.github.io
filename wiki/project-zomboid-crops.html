@@ -544,6 +544,44 @@
 
   .mono { font-family: var(--mono); }
 
+
+  .column-guide {
+    margin-top: 14px;
+    max-width: 100%;
+  }
+  .column-guide h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .column-guide dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(8.5rem, 16rem) minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 6px;
+    align-items: start;
+  }
+  .column-guide dt {
+    margin: 0;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .column-guide dd {
+    margin: 0;
+    min-width: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 640px) {
+    .column-guide dl { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+    .column-guide dd { margin-bottom: 8px; }
+  }
+
   /* ===========================
      BADGES
      =========================== */
@@ -1013,23 +1051,24 @@
         <table id="crops-table">
           <thead>
             <tr>
-              <th class="sortable" data-key="name">Crop <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="id">Id <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="aphids">Aphids <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="flies">Flies <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="slugs">Slugs <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="cheat">Cheat-only <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="stage">Stage h <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="stages">Stages <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="days">Days <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="rot">Rot h <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-key="after">After cut <span class="sort-arrow"></span></th>
-              <th class="sortable" data-key="cold">Cold <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="name" title="The crop name.">Crop <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="id" title="Internal id of the crop.">Id <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="aphids" title="Aphid shield. Shield means aphidsBane: it blocks aphids on this plant from phase 1, and on the whole 3×3 from phase 3. A dash means no aphid shield.">Aphids <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="flies" title="Fly shield. Shield means fliesBane: it blocks flies on this plant from phase 1, and on the whole 3×3 from phase 3. A dash means no fly shield.">Flies <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="slugs" title="Slug protection. Shield means slugsBane (itself from phase 1, and the 3×3 from phase 3). Self means slugsProof, which blocks slugs on that plant only from phase 1. A dash means neither.">Slugs <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="cheat" title="Cheat-only flag, such as moth attract. These show on tooltips only while Agriculture Cheat is on. A dash means none.">Cheat-only <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="stage" title="Base hours in one growth stage, before farming speed and the ±12 hour jitter.">Stage h <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="stages" title="How many growth stages the crop has.">Stages <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="days" title="Days the seed menu shows. The page floors (stage hours × stages) / 24.">Days <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="rot" title="Rot time in hours. A star means the crop sets its own rot time, not half the stage rounded down.">Rot h <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-key="after" title="Grow-back crops only. After a cut they reset the counter to 2 and grow to 3 in the same harvest. The next harvest takes stages − 2 (1 stage for herbs, 3 for kale, 4 for strawberry). A dash means it does not grow back.">After cut <span class="sort-arrow"></span></th>
+              <th class="sortable" data-key="cold" title="Cold-hardy. Yes means no curse from winter or from 10°C and below. A dash means it is not cold-hardy.">Cold <span class="sort-arrow"></span></th>
             </tr>
           </thead>
           <tbody id="crops-tbody"></tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Crop</dt><dd>The crop name.</dd><dt>Id</dt><dd>Internal id of the crop.</dd><dt>Aphids</dt><dd>Aphid shield. Shield means aphidsBane: it blocks aphids on this plant from phase 1, and on the whole 3×3 from phase 3. A dash means no aphid shield.</dd><dt>Flies</dt><dd>Fly shield. Shield means fliesBane: it blocks flies on this plant from phase 1, and on the whole 3×3 from phase 3. A dash means no fly shield.</dd><dt>Slugs</dt><dd>Slug protection. Shield means slugsBane (itself from phase 1, and the 3×3 from phase 3). Self means slugsProof, which blocks slugs on that plant only from phase 1. A dash means neither.</dd><dt>Cheat-only</dt><dd>Cheat-only flag, such as moth attract. These show on tooltips only while Agriculture Cheat is on. A dash means none.</dd><dt>Stage h</dt><dd>Base hours in one growth stage, before farming speed and the ±12 hour jitter.</dd><dt>Stages</dt><dd>How many growth stages the crop has.</dd><dt>Days</dt><dd>Days the seed menu shows. The page floors (stage hours × stages) / 24.</dd><dt>Rot h</dt><dd>Rot time in hours. A star means the crop sets its own rot time, not half the stage rounded down.</dd><dt>After cut</dt><dd>Grow-back crops only. After a cut they reset the counter to 2 and grow to 3 in the same harvest. The next harvest takes stages − 2 (1 stage for herbs, 3 for kale, 4 for strawberry). A dash means it does not grow back.</dd><dt>Cold</dt><dd>Cold-hardy. Yes means no curse from winter or from 10°C and below. A dash means it is not cold-hardy.</dd></dl></div>
       <p class="card-desc" style="margin-top:8px;">
         <strong>*</strong> Own rot time set explicitly on the crop (not half the stage rounded down): Broccoli, Cauliflower, Radishes, Spinach, Sugar Beet, Tobacco.
         Self immunity starts at phase 1; neighbor 3×3 shield activates at phase 3.
@@ -1107,26 +1146,27 @@
         <table id="cal-table">
           <thead>
             <tr>
-              <th class="sortable" data-ckey="name">Crop <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m0">Jan <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m1">Feb <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m2">Mar <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m3">Apr <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m4">May <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m5">Jun <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m6">Jul <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m7">Aug <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m8">Sep <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m9">Oct <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m10">Nov <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="m11">Dec <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="cold">Cold <span class="sort-arrow"></span></th>
-              <th class="sortable" data-ckey="badHardy">Bad-month hardy <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="name" title="The crop name.">Crop <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m0" title="January sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Jan <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m1" title="February sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Feb <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m2" title="March sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Mar <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m3" title="April sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Apr <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m4" title="May sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">May <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m5" title="June sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Jun <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m6" title="July sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Jul <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m7" title="August sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Aug <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m8" title="September sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Sep <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m9" title="October sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Oct <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m10" title="November sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Nov <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="m11" title="December sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.">Dec <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="cold" title="Cold-hardy. Yes means no curse from winter or from 10°C and below.">Cold <span class="sort-arrow"></span></th>
+              <th class="sortable" data-ckey="badHardy" title="When the page lists this crop as Bad-month hardy, the cell text is the phase it names, for example From phase 4. A dash means none is listed.">Bad-month hardy <span class="sort-arrow"></span></th>
             </tr>
           </thead>
           <tbody id="cal-tbody"></tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Crop</dt><dd>The crop name.</dd><dt>Jan</dt><dd>January sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Feb</dt><dd>February sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Mar</dt><dd>March sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Apr</dt><dd>April sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>May</dt><dd>May sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Jun</dt><dd>June sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Jul</dt><dd>July sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Aug</dt><dd>August sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Sep</dt><dd>September sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Oct</dt><dd>October sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Nov</dt><dd>November sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Dec</dt><dd>December sowing rank. Best, In, and Poor are safe to sow. Out curses on sow only. Bad curses on sow and hurts outdoor living plants during that month.</dd><dt>Cold</dt><dd>Cold-hardy. Yes means no curse from winter or from 10°C and below.</dd><dt>Bad-month hardy</dt><dd>When the page lists this crop as Bad-month hardy, the cell text is the phase it names, for example From phase 4. A dash means none is listed.</dd></dl></div>
     </div>
   </section>
 
@@ -1154,16 +1194,17 @@
           <table>
             <thead>
               <tr>
-                <th>Phase</th>
-                <th>Panel Name</th>
-                <th class="num">Start h</th>
-                <th class="num">Lasts h</th>
-                <th>Bane Shield</th>
+                <th title="Growth phase number, starting at 1. Phase 1 is the first visible stage.">Phase</th>
+                <th title="Name on the farming panel for that phase, such as Seedling, Young, or Ready to harvest.">Panel Name</th>
+                <th class="num" title="Hours from planting when this phase starts, at the farming speed you set, before the ±12 hour jitter.">Start h</th>
+                <th class="num" title="Hours this phase lasts. Stage hours, or the rot hours on the last phase.">Lasts h</th>
+                <th title="On from phase 3 when the crop has a bane flag, which is the 3×3 neighbor shield. Off before phase 3. A dash means the crop has no bane flag.">Bane Shield</th>
               </tr>
             </thead>
             <tbody id="calc-growth-tbody"></tbody>
           </table>
         </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Phase</dt><dd>Growth phase number, starting at 1. Phase 1 is the first visible stage.</dd><dt>Panel Name</dt><dd>Name on the farming panel for that phase, such as Seedling, Young, or Ready to harvest.</dd><dt>Start h</dt><dd>Hours from planting when this phase starts, at the farming speed you set, before the ±12 hour jitter.</dd><dt>Lasts h</dt><dd>Hours this phase lasts. Stage hours, or the rot hours on the last phase.</dd><dt>Bane Shield</dt><dd>On from phase 3 when the crop has a bane flag, which is the 3×3 neighbor shield. Off before phase 3. A dash means the crop has no bane flag.</dd></dl></div>
       </div>
 
       <!-- Season & Skill Roll Calculator -->
@@ -1205,11 +1246,11 @@
         <table>
           <thead>
             <tr>
-              <th>Pest</th>
-              <th>Outdoors in Winter</th>
-              <th>Water allows stage advance</th>
-              <th>Dry enough to stall stage</th>
-              <th>Harvest / Growth Impact</th>
+              <th title="Aphids, flies, slugs, or mildew.">Pest</th>
+              <th title="How that pest level changes on an outdoor winter tick. Mildew uses the water columns instead.">Outdoors in Winter</th>
+              <th title="The level change listed for that pest when water is high enough for the growth stage to advance.">Water allows stage advance</th>
+              <th title="The level change listed for that pest when the plant is dry enough that the stage stalls.">Dry enough to stall stage</th>
+              <th title="How that pest changes the harvest or the growth, as the row describes it.">Harvest / Growth Impact</th>
             </tr>
           </thead>
           <tbody>
@@ -1244,14 +1285,15 @@
           </tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Pest</dt><dd>Aphids, flies, slugs, or mildew.</dd><dt>Outdoors in Winter</dt><dd>How that pest level changes on an outdoor winter tick. Mildew uses the water columns instead.</dd><dt>Water allows stage advance</dt><dd>The level change listed for that pest when water is high enough for the growth stage to advance.</dd><dt>Dry enough to stall stage</dt><dd>The level change listed for that pest when the plant is dry enough that the stage stalls.</dd><dt>Harvest / Growth Impact</dt><dd>How that pest changes the harvest or the growth, as the row describes it.</dd></dl></div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Plant Resilience</th>
-              <th class="num">Tick Gap (in-game hours)</th>
-              <th class="num">Water Deficit Shift</th>
+              <th title="Sandbox plant resilience. Normal is the Apocalypse setting.">Plant Resilience</th>
+              <th class="num" title="In-game hours between water and disease ticks. Very High is 12 h, High 8 h, Normal 5 h, Low 3 h, Very Low 2 h.">Tick Gap (in-game hours)</th>
+              <th class="num" title="Shift added to the water-deficit roll. The page lists Very High −8, High −4, Normal 0, Low +4, and Very Low +8.">Water Deficit Shift</th>
             </tr>
           </thead>
           <tbody>
@@ -1263,6 +1305,7 @@
           </tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Plant Resilience</dt><dd>Sandbox plant resilience. Normal is the Apocalypse setting.</dd><dt>Tick Gap (in-game hours)</dt><dd>In-game hours between water and disease ticks. Very High is 12 h, High 8 h, Normal 5 h, Low 3 h, Very Low 2 h.</dd><dt>Water Deficit Shift</dt><dd>Shift added to the water-deficit roll. The page lists Very High −8, High −4, Normal 0, Low +4, and Very Low +8.</dd></dl></div>
     </div>
   </section>
 
@@ -1709,10 +1752,11 @@
       <h4 style="margin:12px 0 6px 0; font-size:12.5px; color:var(--text-muted); text-transform:uppercase;">Phase Schedule (Speed 1.0, before ±12h jitter)</h4>
       <div class="table-wrap">
         <table>
-          <thead><tr><th class="num">Phase</th><th>Panel</th><th class="num">Start</th><th class="num">Lasts</th><th>Bane Shield</th></tr></thead>
+          <thead><tr><th class="num" title="Growth phase number, starting at 1.">Phase</th><th title="Farming panel name for that phase.">Panel</th><th class="num" title="Hours from planting when this phase starts, before the ±12 hour jitter.">Start</th><th class="num" title="Hours this phase lasts. Stage hours, or rot hours on the last phase.">Lasts</th><th title="On from phase 3 when the crop has a bane flag. Off before that. A dash means no bane flag.">Bane Shield</th></tr></thead>
           <tbody>${phaseRows}</tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Phase</dt><dd>Growth phase number, starting at 1.</dd><dt>Panel</dt><dd>Farming panel name for that phase.</dd><dt>Start</dt><dd>Hours from planting when this phase starts, before the ±12 hour jitter.</dd><dt>Lasts</dt><dd>Hours this phase lasts. Stage hours, or rot hours on the last phase.</dd><dt>Bane Shield</dt><dd>On from phase 3 when the crop has a bane flag. Off before that. A dash means no bane flag.</dd></dl></div>
       <p class="card-desc" style="margin-top:8px;">
         Seed menu shows <strong>${sched.menuDays} days</strong> (floored). First harvest at <strong>${sched.harvestStart} h</strong>.
         Harvest window: <strong>${sched.windowH} h</strong> before rot.

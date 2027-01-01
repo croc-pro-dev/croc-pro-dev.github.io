@@ -69,11 +69,11 @@
   <section class="view active" data-view="overview" id="view-overview"><nav aria-label="In this tab" class="section-nav"><a href="#overview">Overview</a><a href="#what-can-get-an-interior">What can get an interior</a></nav><div class="card"><p>Checked 2026-10-04 from the Workshop pages and Mickey Knox's official integration file.</p><p>These four mods are one system. The first three create the rooms and the vehicle lists. RV Interior Manager is the admin tool that assigns, moves, and frees those rooms.</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Workshop ID<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Mod ID<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Map folder<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Role<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Workshop mod in this set.">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Steam Workshop id, used on the WorkshopItems line.">Workshop ID<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Id used on the Mods line.">Mod ID<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Folder used on the Map line. None means this mod adds no map folder.">Map folder<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="What that mod does in the set, and which other mod it needs.">Role<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -106,11 +106,11 @@
 <td data-label="Role">Admin panel. Needs the base mod. Recognises both expansions and RV Military Addon.</td>
 </tr>
 </tbody>
-</table></div><p>Manager version on the page: 0.6, Build 42.17+. Tested on a Linux dedicated server, 42.16+.</p><div class="card-header"><div><h2 class="card-title" id="overview">Overview</h2></div></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="what-can-get-an-interior">What can get an interior</h2></div></div><div class="table-wrap"><table>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Mod</dt><dd>Workshop mod in this set.</dd><dt>Workshop ID</dt><dd>Steam Workshop id, used on the WorkshopItems line.</dd><dt>Mod ID</dt><dd>Id used on the Mods line.</dd><dt>Map folder</dt><dd>Folder used on the Map line. None means this mod adds no map folder.</dd><dt>Role</dt><dd>What that mod does in the set, and which other mod it needs.</dd></dl></div><p>Manager version on the page: 0.6, Build 42.17+. Tested on a Linux dedicated server, 42.16+.</p><div class="card-header"><div><h2 class="card-title" id="overview">Overview</h2></div></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="what-can-get-an-interior">What can get an interior</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Source<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Which mod the rule comes from: the base mod, an expansion, or the manager.">Source<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Which vehicles that mod can give an interior, or what the manager does instead.">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -131,12 +131,12 @@
 <td data-label="Rule">Does not create rooms. It only links a vehicle script to a type, and a world vehicle to a free room slot.</td>
 </tr>
 </tbody>
-</table></div><p>A vehicle only gets an interior if its script name is on a type list. Being a truck is not enough if the script was never registered.</p></div></section>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Source</dt><dd>Which mod the rule comes from: the base mod, an expansion, or the manager.</dd><dt>Rule</dt><dd>Which vehicles that mod can give an interior, or what the manager does instead.</dd></dl></div><p>A vehicle only gets an interior if its script name is on a type list. Being a truck is not enough if the script was never registered.</p></div></section>
 <section class="view" data-view="setup" id="view-setup"><nav aria-label="In this tab" class="section-nav"><a href="#load-order-and-server-lines">Load order and server lines</a><a href="#how-a-room-gets-attached">How a room gets attached</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="load-order-and-server-lines">Load order and server lines</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Detail<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="A load-order or install rule.">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="What goes wrong, or what to put in the server lines, if you ignore it.">Detail<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -165,7 +165,7 @@
 <td data-label="Detail">Base mod: not allowed to repack. Manager: ask permission; no modpacks or single-download redistribution.</td>
 </tr>
 </tbody>
-</table></div><p>Base multiplayer lines from the Workshop page:</p><pre><code>Mods=PROJECTRVInterior42
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Rule</dt><dd>A load-order or install rule.</dd><dt>Detail</dt><dd>What goes wrong, or what to put in the server lines, if you ignore it.</dd></dl></div><p>Base multiplayer lines from the Workshop page:</p><pre><code>Mods=PROJECTRVInterior42
 Map=map_distanciado;Muldraugh, KY
 DoLuaChecksum=false
 SaveWorldEveryMinutes=15
@@ -173,9 +173,9 @@ WorkshopItems=3543229299
 </code></pre><p>With both expansions the map line has to include their folders before the base map, and the mod line has to include their Mod IDs after the base mod. WildGaming's live query advertised <code>map_distanciado;rvupdate;rv2;WI</code> and the mod IDs <code>PROJECTRVInterior42</code>, <code>RVInteriorExpansion</code>, <code>RVInteriorExpansionPart2</code>.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="how-a-room-gets-attached">How a room gets attached</h2></div></div><p>Two different steps. Mixing them up is the usual break.</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Step<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Who<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">What it does<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="One of the two steps that attach a room. Type registration and room association are different.">Step<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Who does that step: a mod author, an admin, or a player.">Who<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="What the step changes. Registration makes the vehicle eligible. Association links this vehicle to a free room.">What it does<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -190,11 +190,11 @@ WorkshopItems=3543229299
 <td data-label="What it does">Picks a free slot of that type and links that vehicle ID to that room. This is what makes <em>this</em> car enterable.</td>
 </tr>
 </tbody>
-</table></div><p>Player enter, from the base mod:</p><div class="table-wrap"><table>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Step</dt><dd>One of the two steps that attach a room. Type registration and room association are different.</dd><dt>Who</dt><dd>Who does that step: a mod author, an admin, or a player.</dd><dt>What it does</dt><dd>What the step changes. Registration makes the vehicle eligible. Association links this vehicle to a free room.</dd></dl></div><p>Player enter, from the base mod:</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Entry<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Exit<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="How you get in, from the base mod. Some vehicles: stand behind the trunk, press V, and choose Enter. Others: sit in a seat first.">Entry<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="How you get out, and the lock note. Right-click the ground. Exit is at the bottom. The trunk can be locked to block entry.">Exit<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -207,11 +207,11 @@ WorkshopItems=3543229299
 <td data-label="Exit">Trunk can be locked to block entry.</td>
 </tr>
 </tbody>
-</table></div><p>Power is tied to the car battery. A sink interior has a roof rain collector that can be plumbed. Some trailers have no battery and need to be attached to another vehicle for power.</p><p>Official interior types from the integration file (script format is <code>Base.ScriptName</code>):</p><div class="table-wrap"><table>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Entry</dt><dd>How you get in, from the base mod. Some vehicles: stand behind the trunk, press V, and choose Enter. Others: sit in a seat first.</dd><dt>Exit</dt><dd>How you get out, and the lock note. Right-click the ground. Exit is at the bottom. The trunk can be locked to block entry.</dd></dl></div><p>Power is tied to the car battery. A sink interior has a roof rain collector that can be plumbed. Some trailers have no battery and need to be attached to another vehicle for power.</p><p>Official interior types from the integration file (script format is <code>Base.ScriptName</code>):</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Type key<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Example in the file<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Interior type name in the integration file.">Type key<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="An example script name for that type. The script format is Base.ScriptName.">Example in the file<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -244,12 +244,12 @@ WorkshopItems=3543229299
 <td data-label="Example in the file"><code>Base.ExampleMegaTruck</code></td>
 </tr>
 </tbody>
-</table></div><p>Integration rule: a script is removed from every type list before it is inserted into the new one. One vehicle, one type. File goes in <code>media/lua/shared</code> and runs on <code>OnInitWorld</code>.</p></div></section>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Type key</dt><dd>Interior type name in the integration file.</dd><dt>Example in the file</dt><dd>An example script name for that type. The script format is Base.ScriptName.</dd></dl></div><p>Integration rule: a script is removed from every type list before it is inserted into the new one. One vehicle, one type. File goes in <code>media/lua/shared</code> and runs on <code>OnInitWorld</code>.</p></div></section>
 <section class="view" data-view="admin" id="view-admin"><nav aria-label="In this tab" class="section-nav"><a href="#what-an-admin-can-do">What an admin can do</a><a href="#admin-checklist-for-a-new-car-or-truck">Admin checklist for a new car or truck</a><a href="#sources">Sources</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="what-an-admin-can-do">What an admin can do</h2></div></div><p>Panel opens from the Admin Panel button. Admins and moderators only.</p><h3 id="room-types-tab-who-is-allowed-an-interior">Room Types tab: who is allowed an interior</h3><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Action<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="A control on the Room Types tab.">Action<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="When that control can be used, and what it is allowed to change.">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -278,12 +278,12 @@ WorkshopItems=3543229299
 <td data-label="Rule"><code>~/Zomboid/Lua/vehicles_type_changes.lua</code>. Outside the world save. Survives a wipe.</td>
 </tr>
 </tbody>
-</table></div><p>Hard rule: if a vehicle is removed from every type list while it still has a room, players can no longer enter that RV. The room stays reserved until an admin Dissociates it. The script must be re-added to a type and the vehicle re-associated before it works again.</p><h3 id="context-menu-link-this-car-to-a-room">Context menu: link this car to a room</h3><p>Right-click a supported vehicle from outside. Admins and moderators.</p><div class="table-wrap"><table>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Action</dt><dd>A control on the Room Types tab.</dd><dt>Rule</dt><dd>When that control can be used, and what it is allowed to change.</dd></dl></div><p>Hard rule: if a vehicle is removed from every type list while it still has a room, players can no longer enter that RV. The room stays reserved until an admin Dissociates it. The script must be re-added to a type and the vehicle re-associated before it works again.</p><h3 id="context-menu-link-this-car-to-a-room">Context menu: link this car to a room</h3><p>Right-click a supported vehicle from outside. Admins and moderators.</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Action<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">When it shows<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="A right-click action on a vehicle.">Action<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="When that action is on the menu.">When it shows<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="What it does to the vehicle's room.">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -303,11 +303,11 @@ WorkshopItems=3543229299
 <td data-label="Effect">Frees the slot</td>
 </tr>
 </tbody>
-</table></div><p>Known issue: on a pre-existing world the first right-click can show Associate on a vehicle that already has a room, if that chunk has not loaded since the manager was installed. Second right-click shows Dissociate. No data is lost.</p><h3 id="linked-vehicles-tab-what-is-already-linked">Linked Vehicles tab: what is already linked</h3><p>Columns: Vehicle ID, Name, Vehicle Position, RV Type, Room Position, Linked At, Last Enter, Last Exit. Sortable. Tooltip shows the full value.</p><div class="table-wrap"><table>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Action</dt><dd>A right-click action on a vehicle.</dd><dt>When it shows</dt><dd>When that action is on the menu.</dd><dt>Effect</dt><dd>What it does to the vehicle's room.</dd></dl></div><p>Known issue: on a pre-existing world the first right-click can show Associate on a vehicle that already has a room, if that chunk has not loaded since the manager was installed. Second right-click shows Dissociate. No data is lost.</p><h3 id="linked-vehicles-tab-what-is-already-linked">Linked Vehicles tab: what is already linked</h3><p>Columns: Vehicle ID, Name, Vehicle Position, RV Type, Room Position, Linked At, Last Enter, Last Exit. Sortable. Tooltip shows the full value.</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Button<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="A button on the Linked Vehicles tab.">Button<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="What that button does to the selected link.">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -328,12 +328,12 @@ WorkshopItems=3543229299
 <td data-label="Effect">Runs the idle cleaner now instead of waiting for the hourly cycle</td>
 </tr>
 </tbody>
-</table></div><p>Filter matches name, vehicle ID, type, room position, vehicle position, and the three dates. Type <code>-</code> to find empty fields (never entered).</p><h3 id="sandbox-switches">Sandbox switches</h3><div class="table-wrap"><table>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Button</dt><dd>A button on the Linked Vehicles tab.</dd><dt>Effect</dt><dd>What that button does to the selected link.</dd></dl></div><p>Filter matches name, vehicle ID, type, room position, vehicle position, and the three dates. Type <code>-</code> to find empty fields (never entered).</p><h3 id="sandbox-switches">Sandbox switches</h3><div class="table-wrap"><table>
 <thead>
 <tr>
-<th class="sortable">Option<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Default<span aria-hidden="true" class="sort-arrow"></span></th>
-<th class="sortable">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Sandbox option for RV Interior Manager.">Option<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Value when you change nothing. 0 on Auto-Dissociate After Idle Days means off.">Default<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="What the option changes for who may link rooms, and when an idle room is freed.">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -348,7 +348,7 @@ WorkshopItems=3543229299
 <td data-label="Effect">Dissociates rooms not entered for that many real-world days. Uses Last Enter, or Linked At if never entered. Runs on world load and about every 60 minutes.</td>
 </tr>
 </tbody>
-</table></div><p>Every dissociation, idle or manual, is logged to <code>~/Zomboid/Lua/RVM/idle_YYYY-MM-DD_HH-MM-SS.txt</code>. One file per server session. Log has vehicle ID, name, type, room position, vehicle position, and dates.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="admin-checklist-for-a-new-car-or-truck">Admin checklist for a new car or truck</h2></div></div><ol>
+</table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Option</dt><dd>Sandbox option for RV Interior Manager.</dd><dt>Default</dt><dd>Value when you change nothing. 0 on Auto-Dissociate After Idle Days means off.</dd><dt>Effect</dt><dd>What the option changes for who may link rooms, and when an idle room is freed.</dd></dl></div><p>Every dissociation, idle or manual, is logged to <code>~/Zomboid/Lua/RVM/idle_YYYY-MM-DD_HH-MM-SS.txt</code>. One file per server session. Log has vehicle ID, name, type, room position, vehicle position, and dates.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="admin-checklist-for-a-new-car-or-truck">Admin checklist for a new car or truck</h2></div></div><ol>
 <li>Confirm the vehicle mod is on the server. Orange badge means the script will not work.</li>
 <li>Add <code>Base.ScriptName</code> to one type only. Pick the type that matches the room size you want.</li>
 <li>Do not remove it from that type later unless you also Dissociate any live room.</li>

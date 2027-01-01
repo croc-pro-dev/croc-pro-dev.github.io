@@ -997,15 +997,16 @@
         <table id="breed-table">
           <thead>
             <tr>
-              <th class="sortable" data-bkey="breed">Breed <span class="sort-arrow"></span></th>
-              <th class="sortable" data-bkey="gene">Gene <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-bkey="min">Min <span class="sort-arrow"></span></th>
-              <th class="sortable num" data-bkey="max">Max <span class="sort-arrow"></span></th>
+              <th class="sortable" data-bkey="breed" title="The breed name. These rows apply to generated animals only. Birth copies the parents&#x27; current alleles instead.">Breed <span class="sort-arrow"></span></th>
+              <th class="sortable" data-bkey="gene" title="The gene forced onto that breed.">Gene <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-bkey="min" title="Lowest allele forced for that gene on a generated animal. Both alleles start dominant, then mutate.">Min <span class="sort-arrow"></span></th>
+              <th class="sortable num" data-bkey="max" title="Highest allele forced for that gene on a generated animal.">Max <span class="sort-arrow"></span></th>
             </tr>
           </thead>
           <tbody id="breed-tbody"></tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Breed</dt><dd>The breed name. These rows apply to generated animals only. Birth copies the parents&#x27; current alleles instead.</dd><dt>Gene</dt><dd>The gene forced onto that breed.</dd><dt>Min</dt><dd>Lowest allele forced for that gene on a generated animal. Both alleles start dominant, then mutate.</dd><dt>Max</dt><dd>Highest allele forced for that gene on a generated animal.</dd></dl></div>
       <p class="card-desc" style="margin-top:8px;">
         <strong>Breeds with no forced genes:</strong> Leghorn, Rhode Island Red, White-Tailed, Gray raccoon, Meleagris (they use standard species ranges).
       </p>
@@ -1023,14 +1024,15 @@
         <table id="disorder-table">
           <thead>
             <tr>
-              <th class="sortable" data-dkey="name">Stored Name <span class="sort-arrow"></span></th>
-              <th class="sortable" data-dkey="status">Status <span class="sort-arrow"></span></th>
-              <th class="sortable" data-dkey="effect">What the code does <span class="sort-arrow"></span></th>
+              <th class="sortable" data-dkey="name" title="Disorder string stored on the gene. Names are lowercased on load.">Stored Name <span class="sort-arrow"></span></th>
+              <th class="sortable" data-dkey="status" title="Active means an animal class compares it. Unused means it is loaded from Lua but no animal class compares it.">Status <span class="sort-arrow"></span></th>
+              <th class="sortable" data-dkey="effect" title="What the code does when that disorder is active.">What the code does <span class="sort-arrow"></span></th>
             </tr>
           </thead>
           <tbody id="disorder-tbody"></tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Stored Name</dt><dd>Disorder string stored on the gene. Names are lowercased on load.</dd><dt>Status</dt><dd>Active means an animal class compares it. Unused means it is loaded from Lua but no animal class compares it.</dd><dt>What the code does</dt><dd>What the code does when that disorder is active.</dd></dl></div>
       <div class="warning-banner" style="margin-top:12px; margin-bottom:0;">
         <strong>Loaded but never compared by any animal class:</strong> <code>growSlow</code>, <code>bully</code>, <code>weak</code>, <code>bony</code>, <code>slowWalking</code>, <code>brave</code>, <code>idiot</code>, <code>feeble</code>, <code>blind</code>. The <code>aggressiveness</code> gene is also on every species genome with no comparisons.
       </div>
@@ -1042,7 +1044,7 @@
       </div>
       <div class="table-wrap" style="margin-bottom:14px;">
         <table>
-          <thead><tr><th>Species</th><th>Genes present on genome</th></tr></thead>
+          <thead><tr><th title="The animal species, or a group of species that share one gene list.">Species</th><th title="Gene names on that species genome.">Genes present on genome</th></tr></thead>
           <tbody>
             <tr><td><strong>Chicken</strong></td><td>ageToGrow, aggressiveness, eggSize, fertility, hungerResistance, lifeExpectancy, maxSize, maxWeight, meatRatio, resistance, strength, stress, thirstResistance</td></tr>
             <tr><td><strong>Turkey</strong></td><td>Chicken's list, plus <code>eggClutch</code> (and not <code>maxMilk</code>)</td></tr>
@@ -1052,9 +1054,10 @@
           </tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Species</dt><dd>The animal species, or a group of species that share one gene list.</dd><dt>Genes present on genome</dt><dd>Gene names on that species genome.</dd></dl></div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Gene</th><th class="num">Min</th><th class="num">Max</th><th>Forced range?</th></tr></thead>
+          <thead><tr><th title="Gene name, or maxMilk and every gene the table does not list on its own row.">Gene</th><th class="num" title="Low end of the default allele range.">Min</th><th class="num" title="High end of the default allele range.">Max</th><th title="Yes if generated animals are forced into this range. No (15% random 0–1) if the page says a 15% chance of a random allele from 0 to 1 instead.">Forced range?</th></tr></thead>
           <tbody>
             <tr><td><code>maxSize</code></td><td class="num">0.85</td><td class="num">0.95</td><td><span class="badge b-best">Yes</span></td></tr>
             <tr><td><code>maxWeight</code></td><td class="num">0.5</td><td class="num">0.8</td><td><span class="badge b-out">No (15% random 0–1)</span></td></tr>
@@ -1068,6 +1071,7 @@
           </tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Gene</dt><dd>Gene name, or maxMilk and every gene the table does not list on its own row.</dd><dt>Min</dt><dd>Low end of the default allele range.</dd><dt>Max</dt><dd>High end of the default allele range.</dd><dt>Forced range?</dt><dd>Yes if generated animals are forced into this range. No (15% random 0–1) if the page says a 15% chance of a random allele from 0 to 1 instead.</dd></dl></div>
     </div>
   </section>
 
@@ -1155,11 +1159,11 @@
         <table>
           <thead>
             <tr>
-              <th>Preset</th>
-              <th>Aging (stored / rate)</th>
-              <th>Pregnancy Time</th>
-              <th>Egg Hatch</th>
-              <th>Breeding Season</th>
+              <th title="Sandbox preset.">Preset</th>
+              <th title="Stored Aging option and the age rate. Only age, the breeding-age gate, and geriatric age follow this. One real midnight is still 1 weight step. Fast (stored 3) is ×5 age per in-game day. Stored 4 is ×1.">Aging (stored / rate)</th>
+              <th title="Stored Pregnancy Time and the multiplier on pregnancy. One real midnight is 1 pregnancy day before this. The page lists 3 as ×0.7 and 4 as ×1.">Pregnancy Time</th>
+              <th title="Stored Egg Hatch and the multiplier on hatch time. The page lists 3 as ×0.7 and 4 as ×1. Chicken eggs are 504 hours (21 days) before the multiplier. Turkey eggs are 672 hours (28 days).">Egg Hatch</th>
+              <th title="Whether mating season is on for that preset. Outbreak turns it off.">Breeding Season</th>
             </tr>
           </thead>
           <tbody>
@@ -1170,6 +1174,7 @@
           </tbody>
         </table>
       </div>
+      <div class="column-guide"><h3>Column guide</h3><dl><dt>Preset</dt><dd>Sandbox preset.</dd><dt>Aging (stored / rate)</dt><dd>Stored Aging option and the age rate. Only age, the breeding-age gate, and geriatric age follow this. One real midnight is still 1 weight step. Fast (stored 3) is ×5 age per in-game day. Stored 4 is ×1.</dd><dt>Pregnancy Time</dt><dd>Stored Pregnancy Time and the multiplier on pregnancy. One real midnight is 1 pregnancy day before this. The page lists 3 as ×0.7 and 4 as ×1.</dd><dt>Egg Hatch</dt><dd>Stored Egg Hatch and the multiplier on hatch time. The page lists 3 as ×0.7 and 4 as ×1. Chicken eggs are 504 hours (21 days) before the multiplier. Turkey eggs are 672 hours (28 days).</dd><dt>Breeding Season</dt><dd>Whether mating season is on for that preset. Outbreak turns it off.</dd></dl></div>
     </div>
   </section>
 
@@ -1582,12 +1587,12 @@
           <table id="wiki-aging-presets">
             <thead>
               <tr>
-                <th>Preset</th>
-                <th>Aging option</th>
-                <th>Aging speed</th>
-                <th>Pregnancy length</th>
-                <th>Milk and wool speed</th>
-                <th>Egg hatch time</th>
+                <th title="Sandbox preset.">Preset</th>
+                <th title="Stored Aging Modifier Speed option. The built-in default is 3.">Aging option</th>
+                <th title="How many days of age pass per in-game day. Option 3 is Fast (5×). Option 4 is Normal (1×).">Aging speed</th>
+                <th title="Pregnancy Time multiplier. One real midnight is 1 pregnancy day before this.">Pregnancy length</th>
+                <th title="Speed applied to milk and wool on that preset.">Milk and wool speed</th>
+                <th title="Egg Hatch multiplier. Chicken eggs are 504 hours before this. Turkey eggs are 672 hours.">Egg hatch time</th>
               </tr>
             </thead>
             <tbody>
@@ -1599,6 +1604,7 @@
             </tbody>
           </table>
         </div>
+        <div class="column-guide"><h3>Column guide</h3><dl><dt>Preset</dt><dd>Sandbox preset.</dd><dt>Aging option</dt><dd>Stored Aging Modifier Speed option. The built-in default is 3. Six Months Later does not set it, so it stays on that default.</dd><dt>Aging speed</dt><dd>How many days of age pass per in-game day. Option 3 is Fast (5×). Option 4 is Normal (1×). Size, weight, and pregnancy still advance once per in-game day.</dd><dt>Pregnancy length</dt><dd>Pregnancy Time multiplier for that preset. One real midnight is 1 pregnancy day before this.</dd><dt>Milk and wool speed</dt><dd>Speed the preset applies to milk and wool. Daily hunger, thirst, feed, and water do not follow Aging Modifier Speed.</dd><dt>Egg hatch time</dt><dd>Egg Hatch multiplier. The page lists Outbreak and Six Months Later at 0.7×, and the others at 1×.</dd></dl></div>
         <ul>
           <li>Outbreak also turns breeding seasons off. Sources: <code>media/lua/shared/Sandbox/</code> <code>Apocalypse.lua</code>, <code>Extinction.lua</code>, <code>Rising.lua</code> and <code>Outbreak.lua</code>, lines 132–140; <code>SixMonthsLater.lua</code> sets none of these options. Built-in defaults: <code>SandboxOptions</code>.</li>
           <li>Example: a Holstein cow at 1× spends 180 days as a calf and 360 days growing to full size as an adult, 540 days in total. At 5× it is 36 + 360 = 396 days.</li>
@@ -2197,7 +2203,7 @@
     let extra = "";
     if (st.milk) {
       const m = st.milk;
-      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Milk</h4><div class="table-wrap"><table><tbody>${kvRows([
+      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Milk</h4><div class="table-wrap"><table><thead><tr><th title="The stat named in this row.">Stat</th><th title="The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.">Value</th></tr></thead><tbody>${kvRows([
         ["Can be milked", m.canBeMilked ? "Yes" : "No"],
         ["Type", m.type || DASH],
         ["Litres / day at start", fmt(m.lStart) + " L/day" + DAGGER],
@@ -2205,7 +2211,7 @@
         ["kcal / day at max capacity", fmt(m.kcalMax)],
         ["Gene range kcal / day", fmt(m.kcalMaxLow) + DASH + fmt(m.kcalMaxHigh)],
         ["Class default milk speed kcal / day", fmt(m.kcalMaxClassDefault)]
-      ])}</tbody></table></div>`;
+      ])}</tbody></table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Stat</dt><dd>The stat named in this row.</dd><dt>Value</dt><dd>The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.</dd></dl></div>`;
     }
     if (st.eggs) {
       const e = st.eggs;
@@ -2220,19 +2226,19 @@
       const note = st.species === "Turkey"
         ? `<p class="card-desc" style="margin-bottom:8px;">Turkey lays only in May when mating season is on, one clutch.</p>`
         : "";
-      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Eggs</h4>${note}<div class="table-wrap"><table><tbody>${kvRows(eggRows)}</tbody></table></div>`;
+      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Eggs</h4>${note}<div class="table-wrap"><table><thead><tr><th title="The stat named in this row.">Stat</th><th title="The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.">Value</th></tr></thead><tbody>${kvRows(eggRows)}</tbody></table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Stat</dt><dd>The stat named in this row.</dd><dt>Value</dt><dd>The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.</dd></dl></div>`;
     }
     if (st.wool) {
       const w = st.wool;
-      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Wool</h4><p class="card-desc" style="margin-bottom:8px;">Wool does not grow before age 200${DAGGER}</p><div class="table-wrap"><table><tbody>${kvRows([
+      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Wool</h4><p class="card-desc" style="margin-bottom:8px;">Wool does not grow before age 200${DAGGER}</p><div class="table-wrap"><table><thead><tr><th title="The stat named in this row.">Stat</th><th title="The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.">Value</th></tr></thead><tbody>${kvRows([
         ["Capacity", fmt(w.capacity)],
         ["Per day", fmt(w.perDay)],
         ["Days to full fleece", fmt(w.daysToFull)]
-      ])}</tbody></table></div>`;
+      ])}</tbody></table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Stat</dt><dd>The stat named in this row.</dd><dt>Value</dt><dd>The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.</dd></dl></div>`;
     }
     if (st.raising) {
       const r = adjustedRaising(st);
-      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Raising</h4><div class="table-wrap"><table><tbody>${kvRows([
+      extra += `<h4 style="margin:12px 0 6px; font-size:13px;">Raising</h4><div class="table-wrap"><table><thead><tr><th title="The stat named in this row.">Stat</th><th title="The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.">Value</th></tr></thead><tbody>${kvRows([
         ["Days as baby", fmt(r.daysAsBaby)],
         ["Days as adult to full size", fmt(r.daysAsAdultToFullSize)],
         ["Total days", fmt(r.totalDays)],
@@ -2242,10 +2248,10 @@
         ["Meat kcal per hay tuft", fmt(r.meatKcalPerHayTuft)],
         ["Hay tufts per 1000 meat kcal", fmt(r.hayTuftsPer1000MeatKcal)],
         ["First yield", firstYieldText(st)]
-      ])}</tbody></table></div>`;
+      ])}</tbody></table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Stat</dt><dd>The stat named in this row.</dd><dt>Value</dt><dd>The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.</dd></dl></div>`;
     }
     const title = (ROLE_LABEL[st.role] || st.role) + " \u00b7 " + st.id;
-    return `<h3 style="margin:16px 0 8px; font-size:15px;">${esc(title)}</h3><div class="table-wrap"><table><tbody>${kvRows(rows)}</tbody></table></div>${extra}`;
+    return `<h3 style="margin:16px 0 8px; font-size:15px;">${esc(title)}</h3><div class="table-wrap"><table><thead><tr><th title="The stat named in this row.">Stat</th><th title="The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.">Value</th></tr></thead><tbody>${kvRows(rows)}</tbody></table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Stat</dt><dd>The stat named in this row.</dd><dt>Value</dt><dd>The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.</dd></dl></div>${extra}`;
   }
 
   function openBreedModal(species, breedKey) {
@@ -2257,10 +2263,10 @@
     const genes = b.forcedGenes || {};
     const geneKeys = Object.keys(genes);
     const geneHtml = geneKeys.length
-      ? `<div class="table-wrap"><table><thead><tr><th>Gene</th><th class="num">Min</th><th class="num">Max</th></tr></thead><tbody>${geneKeys.map(g => {
+      ? `<div class="table-wrap"><table><thead><tr><th title="A gene this breed forces on generated animals.">Gene</th><th class="num" title="Lowest forced allele.">Min</th><th class="num" title="Highest forced allele.">Max</th></tr></thead><tbody>${geneKeys.map(g => {
           const range = genes[g] || {};
           return `<tr><td class="mono">${esc(g)}</td><td class="num">${fmt(range.min)}</td><td class="num">${fmt(range.max)}</td></tr>`;
-        }).join("")}</tbody></table></div>`
+        }).join("")}</tbody></table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Gene</dt><dd>A gene this breed forces on generated animals.</dd><dt>Min</dt><dd>Lowest forced allele.</dd><dt>Max</dt><dd>Highest forced allele.</dd></dl></div>`
       : `<p class="card-desc">No forced genes.</p>`;
     const stages = ROLE_ORDER.map(role => stageFor(b.species, b.breed, role)).filter(Boolean);
     document.getElementById("breed-modal-body").innerHTML = `
@@ -2298,7 +2304,7 @@
       ["Wool / day", fmt(woolPerDayOf(st))],
       ["First yield", firstYieldText(st)]
     ];
-    out.innerHTML = `<div class="table-wrap"><table><tbody>${kvRows(rows)}</tbody></table></div>`;
+    out.innerHTML = `<div class="table-wrap"><table><thead><tr><th title="The stat named in this row.">Stat</th><th title="The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.">Value</th></tr></thead><tbody>${kvRows(rows)}</tbody></table></div><div class="column-guide"><h3>Column guide</h3><dl><dt>Stat</dt><dd>The stat named in this row.</dd><dt>Value</dt><dd>The value for that stat. Days, kilograms, litres, and kcal are written in the stat name.</dd></dl></div>`;
   }
 
   function initBreedYield() {
