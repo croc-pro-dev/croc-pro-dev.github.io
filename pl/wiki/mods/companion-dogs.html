@@ -1023,13 +1023,13 @@
     if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
       add(word.slice(0, -1) + "ies");
     }
-    if (word.length >= 5) {
+    if (word.length >= 4) {
       var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
       for (var pe = 0; pe < plEnds.length; pe++) {
         var plEnd = plEnds[pe];
         if (word.slice(-plEnd.length) === plEnd) {
           var plStem = word.slice(0, -plEnd.length);
-          if (plStem.length >= 4) add(plStem);
+          if (plStem.length >= 3) add(plStem);
         }
       }
     }
