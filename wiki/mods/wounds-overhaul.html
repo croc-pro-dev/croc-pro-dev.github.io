@@ -1005,15 +1005,170 @@
     });
   });
 
-  document.querySelectorAll(".table-filter").forEach(function (input) {
-    input.addEventListener("input", function () {
-      var bar = input.closest(".controls-bar");
+  function foldText(value) {
+    return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  }
+  function stemsOf(word) {
+    var list = [word];
+    function add(stem) {
+      if (stem && stem.length >= 3 && list.indexOf(stem) === -1) list.push(stem);
+    }
+    if (word.length >= 5 && word.slice(-3) === "ies") add(word.slice(0, -3) + "y");
+    if (word.length >= 4 && word.slice(-2) === "es") add(word.slice(0, -2));
+    if (word.length >= 4 && word.slice(-1) === "s" && word.slice(-2) !== "ss") add(word.slice(0, -1));
+    if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
+      add(word.slice(0, -1) + "ies");
+    }
+    return list;
+  }
+  function queryWords(raw) {
+    var folded = foldText(raw.trim());
+    if (!folded) return [];
+    return folded.split(/\s+/).filter(Boolean);
+  }
+  function textMatches(text, words) {
+    if (!words.length) return true;
+    var folded = foldText(text);
+    for (var i = 0; i < words.length; i++) {
+      var stems = stemsOf(words[i]);
+      var ok = false;
+      for (var j = 0; j < stems.length; j++) {
+        if (folded.indexOf(stems[j]) !== -1) { ok = true; break; }
+      }
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function foldMap(text) {
+    var folded = "";
+    var map = [];
+    var i = 0;
+    while (i < text.length) {
+      var cp = text.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      var nfd = ch.normalize("NFD");
+      var j = 0;
+      while (j < nfd.length) {
+        var dcp = nfd.codePointAt(j);
+        var piece = String.fromCodePoint(dcp);
+        if (!/\p{M}/u.test(piece)) {
+          folded += piece.toLowerCase();
+          map.push(i);
+        }
+        j += dcp > 65535 ? 2 : 1;
+      }
+      i += cp > 65535 ? 2 : 1;
+    }
+    return { folded: folded, map: map };
+  }
+  function matchRanges(text, words) {
+    var fm = foldMap(text);
+    var ranges = [];
+    words.forEach(function (word) {
+      stemsOf(word).forEach(function (stem) {
+        var from = 0;
+        while (stem && from < fm.folded.length) {
+          var at = fm.folded.indexOf(stem, from);
+          if (at < 0) break;
+          var start = fm.map[at];
+          var last = fm.map[at + stem.length - 1];
+          var endCp = text.codePointAt(last);
+          var end = last + (endCp > 65535 ? 2 : 1);
+          ranges.push([start, end]);
+          from = at + stem.length;
+        }
+      });
+    });
+    ranges.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    ranges.forEach(function (range) {
+      if (!merged.length || range[0] >= merged[merged.length - 1][1]) merged.push(range);
+      else if (range[1] > merged[merged.length - 1][1]) merged[merged.length - 1][1] = range[1];
+    });
+    return merged;
+  }
+  function clearMarks(scope) {
+    (scope || document).querySelectorAll("mark.hl").forEach(function (mark) {
+      var parent = mark.parentNode;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+      parent.normalize();
+    });
+  }
+  function paintText(node, words) {
+    var text = node.nodeValue;
+    var ranges = matchRanges(text, words);
+    if (!ranges.length) return;
+    var frag = document.createDocumentFragment();
+    var cursor = 0;
+    ranges.forEach(function (range) {
+      if (range[0] > cursor) frag.appendChild(document.createTextNode(text.slice(cursor, range[0])));
+      var mark = document.createElement("mark");
+      mark.className = "hl";
+      mark.textContent = text.slice(range[0], range[1]);
+      frag.appendChild(mark);
+      cursor = range[1];
+    });
+    if (cursor < text.length) frag.appendChild(document.createTextNode(text.slice(cursor)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function highlightWithin(root, words) {
+    if (!root || !words.length) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !/\S/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentNode;
+        if (!parent || !parent.closest) return NodeFilter.FILTER_REJECT;
+        var tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return NodeFilter.FILTER_REJECT;
+        if (parent.closest("mark")) return NodeFilter.FILTER_REJECT;
+        if (parent.closest(".wiki-miss")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) { paintText(node, words); });
+  }
+  function clearMisses(scope) {
+    (scope || document).querySelectorAll(".wiki-miss").forEach(function (el) {
+      el.classList.remove("wiki-miss");
+    });
+  }
+  function entryNodes(scope) {
+    var out = [];
+    scope.querySelectorAll(".wiki-item, p, li, pre, tbody tr").forEach(function (el) {
+      if (el.closest(".column-guide")) return;
+      if (el.classList.contains("wiki-item")) { out.push(el); return; }
+      if (el.closest(".wiki-item")) return;
+      if (el.tagName === "TR") {
+        if (el.closest("thead")) return;
+        out.push(el);
+        return;
+      }
+      if (el.closest("table")) return;
+      if (el.tagName === "P" && el.closest("li")) return;
+      out.push(el);
+    });
+    return out;
+  }
+  function byPosition(a, b) {
+    if (a === b) return 0;
+    var pos = a.compareDocumentPosition(b);
+    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  }
+
+  document.querySelectorAll(".table-filter").forEach(function (field) {
+    field.addEventListener("input", function () {
+      var bar = field.closest(".controls-bar");
       var wrap = bar ? bar.nextElementSibling : null;
       var table = wrap ? wrap.querySelector("table") : null;
       if (!table || !table.tBodies[0]) return;
-      var q = input.value.trim().toLowerCase();
+      var words = queryWords(field.value);
       Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
-        row.hidden = q.length > 0 && row.textContent.toLowerCase().indexOf(q) === -1;
+        row.hidden = words.length > 0 && !textMatches(row.textContent, words);
       });
     });
   });
@@ -1021,26 +1176,28 @@
   var input = document.getElementById("wiki-search");
   var count = document.getElementById("wiki-search-count");
   var savedOpen = null;
-  function hits(text, q) {
-    var n = 0;
-    var from = 0;
-    while (q) {
-      var at = text.indexOf(q, from);
-      if (at < 0) break;
-      n += 1;
-      from = at + q.length;
+  var savedViewId = null;
+  function restoreSearchState() {
+    clearMarks(document);
+    clearMisses(document);
+    if (savedOpen) {
+      savedOpen.forEach(function (open, item) { setOpen(item, open); });
+      savedOpen = null;
     }
-    return n;
+    if (savedViewId) {
+      var previous = document.getElementById(savedViewId);
+      savedViewId = null;
+      if (previous) activate(previous, null, false);
+    }
   }
   function applySearch() {
-    var q = input.value.trim().toLowerCase();
-    if (!q) {
+    var words = queryWords(input.value);
+    clearMarks(document);
+    clearMisses(document);
+    views.forEach(function (view) { view.classList.remove("has-match"); });
+    if (!words.length) {
       document.body.classList.remove("searching");
-      views.forEach(function (view) { view.classList.remove("has-match"); });
-      if (savedOpen) {
-        savedOpen.forEach(function (open, item) { setOpen(item, open); });
-        savedOpen = null;
-      }
+      restoreSearchState();
       count.textContent = "";
       return;
     }
@@ -1049,22 +1206,124 @@
       document.querySelectorAll(".wiki-item").forEach(function (item) {
         savedOpen.set(item, item.classList.contains("open"));
       });
+      var activeNow = document.querySelector("main .view.active");
+      savedViewId = activeNow ? activeNow.id : null;
     }
-    var n = 0;
-    var any = false;
+    var total = 0;
     views.forEach(function (view) {
-      var seen = hits(view.textContent.toLowerCase(), q);
-      view.classList.toggle("has-match", seen > 0);
-      if (seen > 0) any = true;
-      n += seen;
-      view.querySelectorAll(".wiki-item").forEach(function (item) {
-        if (item.textContent.toLowerCase().indexOf(q) !== -1) setOpen(item, true);
+      var matched = 0;
+      view.querySelectorAll(".card").forEach(function (card) {
+        var entries = entryNodes(card);
+        var subheads = Array.prototype.filter.call(card.querySelectorAll("h3, h4"), function (el) {
+          return !el.closest(".wiki-item");
+        });
+        var title = card.querySelector("h2.card-title, h3.card-title");
+        var shownHeads = new Set();
+        entries.forEach(function (entry) {
+          var ok = textMatches(entry.textContent, words);
+          entry.classList.toggle("wiki-miss", !ok);
+          if (!ok) return;
+          matched += 1;
+          if (entry.classList.contains("wiki-item")) setOpen(entry, true);
+        });
+        var ordered = subheads.map(function (el) { return { kind: "h", el: el, hit: false }; });
+        entries.forEach(function (el) {
+          if (!el.classList.contains("wiki-miss")) ordered.push({ kind: "e", el: el });
+        });
+        ordered.sort(function (a, b) { return byPosition(a.el, b.el); });
+        var stack = [];
+        ordered.forEach(function (node) {
+          if (node.kind === "h") {
+            var level = parseInt(node.el.tagName.slice(1), 10);
+            while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
+            node.self = textMatches(node.el.textContent, words);
+            stack.push({ level: level, node: node });
+            if (node.self) shownHeads.add(node.el);
+          } else {
+            stack.forEach(function (item) { item.node.hit = true; shownHeads.add(item.node.el); });
+          }
+        });
+        subheads.forEach(function (head) {
+          var keep = shownHeads.has(head);
+          head.classList.toggle("wiki-miss", !keep);
+          if (keep && textMatches(head.textContent, words) && entries.every(function (entry) {
+            return entry.classList.contains("wiki-miss") || byPosition(entry, head) < 0;
+          })) {
+            matched += 1;
+          }
+        });
+        card.querySelectorAll(".table-wrap").forEach(function (wrap) {
+          var rows = wrap.querySelectorAll("tbody tr");
+          var anyRow = false;
+          rows.forEach(function (row) {
+            if (!row.classList.contains("wiki-miss")) anyRow = true;
+          });
+          if (!rows.length) anyRow = textMatches(wrap.textContent, words);
+          wrap.classList.toggle("wiki-miss", !anyRow);
+          var bar = wrap.previousElementSibling;
+          if (bar && bar.classList.contains("controls-bar")) bar.classList.toggle("wiki-miss", !anyRow);
+          var guide = wrap.nextElementSibling;
+          if (guide && guide.classList.contains("column-guide")) guide.classList.toggle("wiki-miss", !anyRow);
+        });
+        var keepCard = entries.some(function (entry) { return !entry.classList.contains("wiki-miss"); });
+        subheads.forEach(function (head) {
+          if (!head.classList.contains("wiki-miss")) keepCard = true;
+        });
+        if (title) {
+          var titleHit = textMatches(title.textContent, words);
+          title.classList.toggle("wiki-miss", !(titleHit || keepCard));
+          if (titleHit && !keepCard) matched += 1;
+          if (titleHit) keepCard = true;
+        }
+        card.classList.toggle("wiki-miss", !keepCard);
+        if (keepCard) {
+          if (title && !title.classList.contains("wiki-miss")) highlightWithin(title, words);
+          entries.forEach(function (entry) {
+            if (!entry.classList.contains("wiki-miss")) highlightWithin(entry, words);
+          });
+          subheads.forEach(function (head) {
+            if (!head.classList.contains("wiki-miss")) highlightWithin(head, words);
+          });
+        }
       });
+      view.querySelectorAll(".section-nav a").forEach(function (link) {
+        var id = decodeURIComponent((link.getAttribute("href") || "").slice(1));
+        var target = id ? document.getElementById(id) : null;
+        var miss = !target || !!target.closest(".wiki-miss");
+        link.classList.toggle("wiki-miss", miss);
+      });
+      var nav = view.querySelector(".section-nav");
+      if (nav) {
+        var live = nav.querySelector("a:not(.wiki-miss)");
+        nav.classList.toggle("wiki-miss", !live);
+      }
+      var viewHit = false;
+      view.querySelectorAll(".card").forEach(function (card) {
+        if (!card.classList.contains("wiki-miss")) viewHit = true;
+      });
+      view.classList.toggle("has-match", viewHit);
+      total += matched;
     });
     var steam = document.querySelector(".wiki-steam");
-    if (steam) n += hits(steam.textContent.toLowerCase(), q);
-    document.body.classList.toggle("searching", any);
-    count.textContent = n === 0 ? "No matches" : (n + (n === 1 ? " match" : " matches"));
+    if (steam) {
+      var steamHit = textMatches(steam.textContent, words);
+      steam.classList.toggle("wiki-miss", !steamHit);
+      if (steamHit) {
+        total += 1;
+        highlightWithin(steam, words);
+      }
+    }
+    document.body.classList.add("searching");
+    var active = document.querySelector("main .view.active");
+    if (active && !active.classList.contains("has-match")) {
+      var first = null;
+      views.some(function (view) {
+        if (view.classList.contains("has-match")) { first = view; return true; }
+        return false;
+      });
+      if (first) activate(first, null, false);
+    }
+    count.textContent = total === 0 ? "No results" : (total + (total === 1 ? " result" : " results"));
   }
   function clearSearch() {
     if (!input || !input.value.trim()) return;

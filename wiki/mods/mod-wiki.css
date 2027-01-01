@@ -952,6 +952,10 @@ html.js body.mod-wiki-page.searching .view.has-match {
   display: block;
 }
 
+html.js body.mod-wiki-page.searching .wiki-miss {
+  display: none !important;
+}
+
 html:not(.js) body.mod-wiki-page .wiki-body {
   display: block;
 }
