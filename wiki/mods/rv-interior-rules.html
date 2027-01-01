@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RV Interior Rules: Adding a Room to a Car or Truck | CrocProPlayer</title>
+  <meta name="description" content="How RV interiors attach to cars and trucks, and what admins can change.">
+  <link rel="icon" type="image/png" href="../../assets/croc-logo.png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="mod-wiki.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="../../index.html">
+        <img src="../../assets/croc-logo.png" width="36" height="36" alt="">
+        CrocProPlayer
+      </a>
+      <nav class="primary" aria-label="Navigation">
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../project-zomboid.html" aria-current="page">Project Zomboid</a></li>
+          <li><a href="../../oxygen-not-included.html">Oxygen Not Included</a></li>
+          <li><a href="../../obs-tts.html">OBS TTS</a></li>
+          <li class="ext"><a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a></li>
+        </ul>
+      </nav>
+      <nav class="lang" aria-label="Language">
+        <span aria-current="true" lang="en">EN</span>
+        <a href="../../pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <p><a href="../../project-zomboid.html">← Project Zomboid</a></p>
+      <div class="wiki-layout">
+        <nav class="wiki-toc" aria-label="Contents">
+<p class="wiki-toc-title">Contents</p>
+<ul>
+<li><a href="#what-can-get-an-interior">What can get an interior</a>
+</li>
+<li><a href="#load-order-and-server-lines">Load order and server lines</a>
+</li>
+<li><a href="#how-a-room-gets-attached">How a room gets attached</a>
+</li>
+<li><a href="#what-an-admin-can-do">What an admin can do</a>
+<ul>
+<li><a href="#room-types-tab-who-is-allowed-an-interior">Room Types tab: who is allowed an interior</a></li>
+<li><a href="#context-menu-link-this-car-to-a-room">Context menu: link this car to a room</a></li>
+<li><a href="#linked-vehicles-tab-what-is-already-linked">Linked Vehicles tab: what is already linked</a></li>
+<li><a href="#sandbox-switches">Sandbox switches</a></li>
+</ul>
+</li>
+<li><a href="#admin-checklist-for-a-new-car-or-truck">Admin checklist for a new car or truck</a>
+</li>
+<li><a href="#sources">Sources</a>
+</li>
+</ul>
+</nav>
+        <article class="wiki-content">
+          <h1>RV Interior Rules: Adding a Room to a Car or Truck</h1>
+          <p class="wiki-intro">How RV interiors attach to cars and trucks, and what admins can change.</p>
+          <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3543229299" target="_blank" rel="noopener noreferrer">[B42]Project RV Interior</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3618427553" target="_blank" rel="noopener noreferrer">RV Interior Expansion [B42]</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3622163276" target="_blank" rel="noopener noreferrer">RV Interior Expansion Part 2 [B42]</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3704055215" target="_blank" rel="noopener noreferrer">RV Interior Manager</a></p>
+          
+          <div class="wiki-search">
+            <label for="wiki-search">Search this page</label>
+            <input type="search" id="wiki-search">
+            <span id="wiki-search-count" aria-live="polite"></span>
+          </div>
+          <div id="wiki-body"><h1 id="rv-interior-rules-adding-a-room-to-a-car-or-truck">RV interior rules: adding a room to a car or truck</h1><p>Checked 2026-10-04 from the Workshop pages and Mickey Knox's official integration file.</p><p>These four mods are one system. The first three create the rooms and the vehicle lists. RV Interior Manager is the admin tool that assigns, moves, and frees those rooms.</p><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Mod</th>
+<th>Workshop ID</th>
+<th>Mod ID</th>
+<th>Map folder</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[B42]Project RV Interior</td>
+<td>3543229299</td>
+<td><code>PROJECTRVInterior42</code></td>
+<td><code>map_distanciado</code></td>
+<td>Base interiors. Required.</td>
+</tr>
+<tr>
+<td>RV Interior Expansion [B42]</td>
+<td>3618427553</td>
+<td><code>RVInteriorExpansion</code></td>
+<td><code>rvupdate</code></td>
+<td>Extra rooms for normal and special vehicles. Needs the base mod. Part 2 is not required.</td>
+</tr>
+<tr>
+<td>RV Interior Expansion Part 2 [B42]</td>
+<td>3622163276</td>
+<td><code>RVInteriorExpansionPart2</code></td>
+<td><code>rv2</code></td>
+<td>More rooms, split out because of Lua limits. Needs the base mod.</td>
+</tr>
+<tr>
+<td>RV Interior Manager</td>
+<td>3704055215</td>
+<td><code>rvinteriormanager</code></td>
+<td>none</td>
+<td>Admin panel. Needs the base mod. Recognises both expansions and RV Military Addon.</td>
+</tr>
+</tbody>
+</table></div><p>Manager version on the page: 0.6, Build 42.17+. Tested on a Linux dedicated server, 42.16+.</p><section class="wiki-section"><h2 id="what-can-get-an-interior">What can get an interior</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base mod</td>
+<td>All trucks and vans with two seats. Over 200 interior environments. Normal cars are not covered unless a listed addon or an expansion assigns them.</td>
+</tr>
+<tr>
+<td>Expansion 1</td>
+<td>Adds interiors to normal vehicles and special vehicles. Lists vanilla, KI5, Containers!, Trailers!, Autotsar trailers and bus, W900, Petyarbuilt 379, Unimog, FRUC emergency, several vans, Winnebago, Motorious Zone, and others.</td>
+</tr>
+<tr>
+<td>Expansion 2</td>
+<td>Lists 1993 American Vehicle Pack. PZK VLC is marked "Shortly".</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>Does not create rooms. It only links a vehicle script to a type, and a world vehicle to a free room slot.</td>
+</tr>
+</tbody>
+</table></div><p>A vehicle only gets an interior if its script name is on a type list. Being a truck is not enough if the script was never registered.</p></section><section class="wiki-section"><h2 id="load-order-and-server-lines">Load order and server lines</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base mod first</td>
+<td>PROJECT RV Interior must be first in the mod load order.</td>
+</tr>
+<tr>
+<td>Expansions under the base</td>
+<td>Expansion page: place under <code>[B42]Project RV Interior</code>. Wrong order and the interiors do not load.</td>
+</tr>
+<tr>
+<td>Not compatible</td>
+<td>Both expansions say they are not compatible with other custom interior mods. Do not run a second interior system (old RV Interior, Arcadia, another rebase) on the same save.</td>
+</tr>
+<tr>
+<td>Challenge maps</td>
+<td>Base mod does not support challenge modes.</td>
+</tr>
+<tr>
+<td>Mid-save</td>
+<td>Base mod: follow their guide or you get dumped in the Howling Forest. Both expansions: do not add in the middle of a save. Manager: safe to add mid-game; existing assignments show up. Linked At date cannot be recovered for rooms assigned before the manager was installed.</td>
+</tr>
+<tr>
+<td>Repack</td>
+<td>Base mod: not allowed to repack. Manager: ask permission; no modpacks or single-download redistribution.</td>
+</tr>
+</tbody>
+</table></div><p>Base multiplayer lines from the Workshop page:</p><pre><code>Mods=PROJECTRVInterior42
+Map=map_distanciado;Muldraugh, KY
+DoLuaChecksum=false
+SaveWorldEveryMinutes=15
+WorkshopItems=3543229299
+</code></pre><p>With both expansions the map line has to include their folders before the base map, and the mod line has to include their Mod IDs after the base mod. WildGaming's live query advertised <code>map_distanciado;rvupdate;rv2;WI</code> and the mod IDs <code>PROJECTRVInterior42</code>, <code>RVInteriorExpansion</code>, <code>RVInteriorExpansionPart2</code>.</p></section><section class="wiki-section"><h2 id="how-a-room-gets-attached">How a room gets attached</h2><p>Two different steps. Mixing them up is the usual break.</p><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Type registration</td>
+<td>Mod author, or admin in the manager</td>
+<td>Puts <code>Base.ScriptName</code> on an interior type. This is what makes the vehicle <em>eligible</em>.</td>
+</tr>
+<tr>
+<td>2. Room association</td>
+<td>Player on first enter, or admin</td>
+<td>Picks a free slot of that type and links that vehicle ID to that room. This is what makes <em>this</em> car enterable.</td>
+</tr>
+</tbody>
+</table></div><p>Player enter, from the base mod:</p><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Exit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Some vehicles: stand behind the trunk, press V, radial, Enter.</td>
+<td>Right-click the ground. Exit is at the bottom.</td>
+</tr>
+<tr>
+<td>Others: sit in a seat, press V, radial, Enter.</td>
+<td>Trunk can be locked to block entry.</td>
+</tr>
+</tbody>
+</table></div><p>Power is tied to the car battery. A sink interior has a roof rain collector that can be plumbed. Some trailers have no battery and need to be attached to another vehicle for power.</p><p>Official interior types from the integration file (script format is <code>Base.ScriptName</code>):</p><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Type key</th>
+<th>Example in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>normal</code></td>
+<td><code>Base.ExampleNormal</code></td>
+</tr>
+<tr>
+<td><code>bus</code></td>
+<td><code>Base.ExampleBus</code></td>
+</tr>
+<tr>
+<td><code>small</code></td>
+<td><code>Base.ExampleSmall</code></td>
+</tr>
+<tr>
+<td><code>3x2caravan</code></td>
+<td><code>Base.Example3x2caravan</code></td>
+</tr>
+<tr>
+<td><code>3x6caravan</code></td>
+<td><code>Base.Example3x6caravan</code></td>
+</tr>
+<tr>
+<td><code>3x7empty</code></td>
+<td><code>Base.ExampleTruck</code></td>
+</tr>
+<tr>
+<td><code>4x12colossal</code></td>
+<td><code>Base.ExampleMegaTruck</code></td>
+</tr>
+</tbody>
+</table></div><p>Integration rule: a script is removed from every type list before it is inserted into the new one. One vehicle, one type. File goes in <code>media/lua/shared</code> and runs on <code>OnInitWorld</code>.</p></section><section class="wiki-section"><h2 id="what-an-admin-can-do">What an admin can do</h2><p>Panel opens from the Admin Panel button. Admins and moderators only.</p></section><section class="wiki-section"><h3 id="room-types-tab-who-is-allowed-an-interior">Room Types tab: who is allowed an interior</h3><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add a script</td>
+<td>Type <code>Base.ScriptName</code>, click Add. Immediate. No restart.</td>
+</tr>
+<tr>
+<td>Remove a script</td>
+<td>× button. Immediate.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Green = providing mod is installed. Orange = script is listed but the mod is missing; players cannot use it.</td>
+</tr>
+<tr>
+<td>Cross-search</td>
+<td>Partial script name shows every type it belongs to.</td>
+</tr>
+<tr>
+<td>Restore Default</td>
+<td>Wipes type overrides back to the original mod lists.</td>
+</tr>
+<tr>
+<td>Save location</td>
+<td><code>~/Zomboid/Lua/vehicles_type_changes.lua</code>. Outside the world save. Survives a wipe.</td>
+</tr>
+</tbody>
+</table></div><p>Hard rule: if a vehicle is removed from every type list while it still has a room, players can no longer enter that RV. The room stays reserved until an admin Dissociates it. The script must be re-added to a type and the vehicle re-associated before it works again.</p></section><section class="wiki-section"><h3 id="context-menu-link-this-car-to-a-room">Context menu: link this car to a room</h3><p>Right-click a supported vehicle from outside. Admins and moderators.</p><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>When it shows</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Associate → Random room</td>
+<td>No room assigned</td>
+<td>Next free slot</td>
+</tr>
+<tr>
+<td>Associate → Choose room…</td>
+<td>No room assigned</td>
+<td>Filter by region (Main / Update 1 / Update 2), search coordinates, pick a numbered room</td>
+</tr>
+<tr>
+<td>Dissociate</td>
+<td>Room already assigned</td>
+<td>Frees the slot</td>
+</tr>
+</tbody>
+</table></div><p>Known issue: on a pre-existing world the first right-click can show Associate on a vehicle that already has a room, if that chunk has not loaded since the manager was installed. Second right-click shows Dissociate. No data is lost.</p></section><section class="wiki-section"><h3 id="linked-vehicles-tab-what-is-already-linked">Linked Vehicles tab: what is already linked</h3><p>Columns: Vehicle ID, Name, Vehicle Position, RV Type, Room Position, Linked At, Last Enter, Last Exit. Sortable. Tooltip shows the full value.</p><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teleport to Vehicle</td>
+<td>Admin goes to the last known world position</td>
+</tr>
+<tr>
+<td>Teleport to Room</td>
+<td>Admin goes into the interior</td>
+</tr>
+<tr>
+<td>Dissociate</td>
+<td>Frees the room</td>
+</tr>
+<tr>
+<td>Force Idle Check</td>
+<td>Runs the idle cleaner now instead of waiting for the hourly cycle</td>
+</tr>
+</tbody>
+</table></div><p>Filter matches name, vehicle ID, type, room position, vehicle position, and the three dates. Type <code>-</code> to find empty fields (never entered).</p></section><section class="wiki-section"><h3 id="sandbox-switches">Sandbox switches</h3><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Require Admin to Associate Rooms</td>
+<td>OFF</td>
+<td>ON: only admins and moderators can associate. A player who tries to enter an RV with no room is blocked before the teleport and gets an on-screen message. They stay in the world until an admin links it.</td>
+</tr>
+<tr>
+<td>Idle Cleanup Days</td>
+<td>0 (off)</td>
+<td>Dissociates rooms not entered for that many real-world days. Uses Last Enter, or Linked At if never entered. Runs on world load and about every 60 minutes.</td>
+</tr>
+</tbody>
+</table></div><p>Every dissociation, idle or manual, is logged to <code>~/Zomboid/Lua/RVM/idle_YYYY-MM-DD_HH-MM-SS.txt</code>. One file per server session. Log has vehicle ID, name, type, room position, vehicle position, and dates.</p></section><section class="wiki-section"><h2 id="admin-checklist-for-a-new-car-or-truck">Admin checklist for a new car or truck</h2><ol>
+<li>Confirm the vehicle mod is on the server. Orange badge means the script will not work.</li>
+<li>Add <code>Base.ScriptName</code> to one type only. Pick the type that matches the room size you want.</li>
+<li>Do not remove it from that type later unless you also Dissociate any live room.</li>
+<li>If Require Admin to Associate is ON, right-click the spawned vehicle and Associate (random or a chosen slot). If it is OFF, the first player enter does this.</li>
+<li>Check Linked Vehicles. Teleport to Room if you need to confirm the slot.</li>
+<li>To take the interior away: Dissociate. Removing the script alone leaves the room reserved and blocks entry.</li>
+</ol></section><section class="wiki-section"><h2 id="sources">Sources</h2><ul>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3543229299" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3543229299</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3618427553" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3618427553</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3622163276" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3622163276</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3704055215" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3704055215</a></li>
+<li><a href="https://github.com/M1ckeyKnox/B42-RV-Interior-Integration-Code/blob/main/RVIntegrationCode.lua" rel="noopener noreferrer" target="_blank">https://github.com/M1ckeyKnox/B42-RV-Interior-Integration-Code/blob/main/RVIntegrationCode.lua</a></li>
+</ul></section></div>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>CrocProPlayer</p>
+      <nav class="channels" aria-label="Channels">
+        <a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+(function () {
+  var input = document.getElementById("wiki-search");
+  var count = document.getElementById("wiki-search-count");
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".wiki-section"));
+  var savedOpen = null;
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    if (!q) {
+      sections.forEach(function (section) {
+        section.hidden = false;
+        if (section.tagName === "DETAILS" && savedOpen) section.open = savedOpen[section.id] === true;
+      });
+      savedOpen = null;
+      count.textContent = "";
+      return;
+    }
+    if (!savedOpen) {
+      savedOpen = {};
+      sections.forEach(function (section) {
+        if (section.tagName === "DETAILS") savedOpen[section.id] = section.open;
+      });
+    }
+    var n = 0;
+    sections.forEach(function (section) {
+      var match = section.textContent.toLowerCase().indexOf(q) !== -1;
+      section.hidden = !match;
+      if (match) {
+        n += 1;
+        if (section.tagName === "DETAILS") section.open = true;
+      }
+    });
+    count.textContent = n === 0 ? "No matches" : (n + " section" + (n === 1 ? "" : "s"));
+  }
+  input.addEventListener("input", apply);
+  var expand = document.getElementById("wiki-expand");
+  var collapse = document.getElementById("wiki-collapse");
+  function eachRecipe(open) {
+    document.querySelectorAll("details.recipe").forEach(function (item) { item.open = open; });
+  }
+  if (expand) expand.addEventListener("click", function () { eachRecipe(true); });
+  if (collapse) collapse.addEventListener("click", function () { eachRecipe(false); });
+  function openTarget(el) {
+    if (!el) return;
+    var details = el.tagName === "DETAILS" ? el : (el.closest ? el.closest("details") : null);
+    if (details) details.open = true;
+  }
+  document.querySelectorAll(".wiki-toc a").forEach(function (anchor) {
+    anchor.addEventListener("click", function () {
+      var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+      openTarget(document.getElementById(id));
+    });
+  });
+  function openHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    openTarget(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+  }
+  openHash();
+  window.addEventListener("hashchange", openHash);
+})();
+</script>
+
+</body>
+</html>

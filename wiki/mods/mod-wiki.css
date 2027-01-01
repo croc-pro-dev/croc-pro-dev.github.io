@@ -1,0 +1,187 @@
+.wiki-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wiki-toc {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--bg-card-2);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}
+
+.wiki-toc-title {
+  margin: 0 0 0.45rem;
+  color: var(--sand-hover);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wiki-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wiki-toc ul ul {
+  margin: 0.15rem 0 0.4rem;
+  padding-left: 0.85rem;
+}
+
+.wiki-toc a {
+  display: block;
+  padding: 0.12rem 0;
+  color: var(--mint);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.wiki-toc a:hover,
+.wiki-toc a:focus-visible {
+  color: var(--sand-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.wiki-content,
+.wiki-section,
+details.recipe {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wiki-intro {
+  color: var(--muted);
+}
+
+.wiki-steam {
+  overflow-wrap: anywhere;
+}
+
+.wiki-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin: 0 0 1.1rem;
+  min-width: 0;
+}
+
+.wiki-search label {
+  font-weight: 700;
+}
+
+.wiki-search input[type="search"] {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.4rem 0.65rem;
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  font: inherit;
+}
+
+#wiki-search-count {
+  color: var(--sand);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.wiki-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.wiki-actions button {
+  padding: 0.28rem 0.7rem;
+  color: var(--ink);
+  background: var(--sand);
+  border: 2px solid var(--sand);
+  border-radius: 0.45rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wiki-actions button:hover,
+.wiki-actions button:focus-visible {
+  background: var(--sand-hover);
+  border-color: var(--sand-hover);
+}
+
+details.recipe {
+  margin: 0.75rem 0;
+  padding: 0.35rem 0.8rem 0.55rem;
+  background: var(--bg-card-2);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+}
+
+details.recipe summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 700;
+}
+
+details.recipe summary h3 {
+  display: inline;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.wiki-section[hidden] {
+  display: none !important;
+}
+
+.wiki-badge {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.1rem 0 0.5rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--sand);
+  background: var(--bg-elev);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.mod-body a + a {
+  margin-left: 0.8rem;
+}
+
+.wiki-content a,
+.wiki-steam a {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1100px) {
+  .wiki-layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .wiki-toc {
+    position: sticky;
+    top: 0.75rem;
+    max-height: calc(100vh - 1.5rem);
+    overflow: auto;
+  }
+}
