@@ -773,13 +773,15 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
     }
     if (scroll) {
       var target = document.getElementById(hash);
-      if (target) {
-        var bar = document.querySelector(".topbar");
-        var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
-        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-        window.scrollTo(0, Math.max(0, top));
-      }
+      if (target) scrollToEl(target);
     }
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    var bar = document.querySelector(".topbar");
+    var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo(0, Math.max(0, top));
   }
   function setOpen(item, open) {
     item.classList.toggle("open", open);
@@ -788,8 +790,13 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
   }
   tabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      clearSearch();
       var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
+      if (document.body.classList.contains("searching")) {
+        if (!view || !view.classList.contains("has-match")) return;
+        scrollToEl(view.querySelector(".search-group"));
+        return;
+      }
+      clearSearch();
       var heading = view ? view.querySelector(".card-title") : null;
       var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
       activate(view, hash, false);
@@ -821,6 +828,16 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
     if (!anchor) return;
     var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
     if (!viewFor(id)) return;
+    if (document.body.classList.contains("searching") && anchor.closest(".section-nav")) {
+      event.preventDefault();
+      var section = document.getElementById(id);
+      var group = viewFor(id);
+      if (!section || !group || !group.classList.contains("has-match")) return;
+      if (section.closest(".wiki-miss")) return;
+      revealTarget(section);
+      scrollToEl(section);
+      return;
+    }
     event.preventDefault();
     clearSearch();
     revealTarget(document.getElementById(id));
@@ -1041,7 +1058,32 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
   var count = document.getElementById("wiki-search-count");
   var savedOpen = null;
   var savedViewId = null;
+  function removeSearchChrome() {
+    document.querySelectorAll(".search-group").forEach(function (el) { el.remove(); });
+    document.querySelectorAll(".wiki-hit").forEach(function (el) { el.classList.remove("wiki-hit"); });
+    document.querySelectorAll(".tab-count").forEach(function (el) { el.remove(); });
+    tabs.forEach(function (btn) { btn.classList.remove("tab-empty"); });
+  }
+  function tabTitle(btn) {
+    var text = "";
+    Array.prototype.forEach.call(btn.childNodes, function (node) {
+      if (node.nodeType === Node.TEXT_NODE) text += node.nodeValue;
+    });
+    return text.replace(/^\s*\d+\.\s*/, "").trim();
+  }
+  function isRendered(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.getClientRects().length === 0) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true })) return false;
+    return true;
+  }
+  function outermostOf(list) {
+    return list.filter(function (el) {
+      return !list.some(function (other) { return other !== el && other.contains(el); });
+    });
+  }
   function restoreSearchState() {
+    removeSearchChrome();
     clearMarks(document);
     clearMisses(document);
     if (savedOpen) {
@@ -1056,6 +1098,7 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
   }
   function applySearch() {
     var words = queryWords(input.value);
+    removeSearchChrome();
     clearMarks(document);
     clearMisses(document);
     views.forEach(function (view) { view.classList.remove("has-match"); });
@@ -1073,9 +1116,9 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
       var activeNow = document.querySelector("main .view.active");
       savedViewId = activeNow ? activeNow.id : null;
     }
-    var total = 0;
+    var pending = new Map();
     views.forEach(function (view) {
-      var matched = 0;
+      var bucket = [];
       view.querySelectorAll(".card").forEach(function (card) {
         var entries = entryNodes(card);
         var subheads = Array.prototype.filter.call(card.querySelectorAll("h3, h4"), function (el) {
@@ -1083,13 +1126,15 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
         });
         var title = card.querySelector("h2.card-title, h3.card-title");
         var shownHeads = new Set();
+        var matchingEntries = [];
         entries.forEach(function (entry) {
           var ok = textMatches(entry.textContent, words);
           entry.classList.toggle("wiki-miss", !ok);
           if (!ok) return;
-          matched += 1;
+          matchingEntries.push(entry);
           if (entry.classList.contains("wiki-item")) setOpen(entry, true);
         });
+        var countedEntries = outermostOf(matchingEntries);
         var ordered = subheads.map(function (el) { return { kind: "h", el: el, hit: false }; });
         entries.forEach(function (el) {
           if (!el.classList.contains("wiki-miss")) ordered.push({ kind: "e", el: el });
@@ -1112,8 +1157,8 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
           head.classList.toggle("wiki-miss", !keep);
           if (keep && textMatches(head.textContent, words) && entries.every(function (entry) {
             return entry.classList.contains("wiki-miss") || byPosition(entry, head) < 0;
-          })) {
-            matched += 1;
+          }) && !countedEntries.some(function (entry) { return entry.contains(head); })) {
+            countedEntries.push(head);
           }
         });
         card.querySelectorAll(".table-wrap").forEach(function (wrap) {
@@ -1136,9 +1181,10 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
         if (title) {
           var titleHit = textMatches(title.textContent, words);
           title.classList.toggle("wiki-miss", !(titleHit || keepCard));
-          if (titleHit && !keepCard) matched += 1;
+          if (titleHit && !keepCard) countedEntries.push(title);
           if (titleHit) keepCard = true;
         }
+        countedEntries.forEach(function (el) { bucket.push(el); });
         card.classList.toggle("wiki-miss", !keepCard);
         if (keepCard) {
           if (title && !title.classList.contains("wiki-miss")) highlightWithin(title, words);
@@ -1166,18 +1212,51 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
         if (!card.classList.contains("wiki-miss")) viewHit = true;
       });
       view.classList.toggle("has-match", viewHit);
-      total += matched;
+      pending.set(view, bucket);
     });
     var steam = document.querySelector(".wiki-steam");
     if (steam) {
       var steamHit = textMatches(steam.textContent, words);
       steam.classList.toggle("wiki-miss", !steamHit);
-      if (steamHit) {
-        total += 1;
-        highlightWithin(steam, words);
-      }
+      if (steamHit) highlightWithin(steam, words);
     }
     document.body.classList.add("searching");
+    var total = 0;
+    views.forEach(function (view) {
+      var seen = [];
+      (pending.get(view) || []).forEach(function (el) {
+        if (seen.indexOf(el) !== -1) return;
+        if (seen.some(function (other) { return other.contains(el); })) return;
+        if (!isRendered(el)) return;
+        seen.push(el);
+      });
+      var btn = null;
+      tabs.forEach(function (tab) {
+        if (tab.getAttribute("data-tab") === view.getAttribute("data-view")) btn = tab;
+      });
+      if (!seen.length) view.classList.remove("has-match");
+      else view.classList.add("has-match");
+      seen.forEach(function (el) { el.classList.add("wiki-hit"); });
+      if (seen.length) {
+        var header = document.createElement("div");
+        header.className = "search-group";
+        var label = btn ? tabTitle(btn) : "";
+        header.textContent = label + ": " + seen.length + (seen.length === 1 ? " result" : " results");
+        view.insertBefore(header, view.firstChild);
+      }
+      if (btn) {
+        var span = document.createElement("span");
+        span.className = "tab-count";
+        span.textContent = " (" + seen.length + ")";
+        btn.appendChild(span);
+        btn.classList.toggle("tab-empty", seen.length === 0);
+      }
+      total += seen.length;
+    });
+    if (steam && !steam.classList.contains("wiki-miss") && isRendered(steam)) {
+      steam.classList.add("wiki-hit");
+      total += 1;
+    }
     var active = document.querySelector("main .view.active");
     if (active && !active.classList.contains("has-match")) {
       var first = null;
