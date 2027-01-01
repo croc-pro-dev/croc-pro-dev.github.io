@@ -301,6 +301,7 @@ PL_BY_SLUG = {
         "groups": [
             {"label": "Przegląd", "sections": ["Co może dostać wnętrze"]},
             {"label": "Konfiguracja", "sections": ["Kolejność ładowania i linie serwera", "Jak pomieszczenie zostaje przypięte"]},
+            {"label": "Pojazdy", "sections": ["Pojazdy z wnętrzem"]},
             {
                 "label": "Admin",
                 "sections": [
@@ -1226,26 +1227,45 @@ def rv_interior_page_js(script):
 
 
 def page_js(lang, slug=None):
-    if lang == "en":
-        script = PAGE_JS
-        if slug == "rv-interior-rules":
-            script = rv_interior_page_js(script)
-        return script
-    if lang != "pl":
+    if lang not in ("en", "pl"):
         raise SystemExit(f"unknown lang {lang}")
     script = PAGE_JS
-    script = _replace_once(
-        script,
-        'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase();',
-        'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase().replace(/ł/g, "l");',
-        "foldText",
-    )
-    script = _replace_once(
-        script,
-        "folded += piece.toLowerCase();",
-        'var low = piece.toLowerCase();\n          if (low === "ł") low = "l";\n          folded += low;',
-        "foldMap",
-    )
+    if slug == "rv-interior-rules":
+        script = rv_interior_page_js(script)
+    if lang == "en":
+        return script
+    if slug == "rv-interior-rules":
+        script = _replace_once(
+            script,
+            'return rvFoldDims(value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase()).replace(/[^\\p{L}\\p{N}\\s]+/gu, "");',
+            'return rvFoldDims(value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase().replace(/ł/g, "l")).replace(/[^\\p{L}\\p{N}\\s]+/gu, "");',
+            "foldText",
+        )
+        script = _replace_once(
+            script,
+            "var low = piece.toLowerCase();\n          var u = 0;",
+            'var low = piece.toLowerCase();\n          if (low === "ł") low = "l";\n          var u = 0;',
+            "foldMap",
+        )
+        script = _replace_once(
+            script,
+            'countEl.textContent = shown + " of " + total + " vehicles";',
+            'countEl.textContent = shown + " z " + total + " pojazdów";',
+            "rv vehicle count",
+        )
+    else:
+        script = _replace_once(
+            script,
+            'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase();',
+            'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase().replace(/ł/g, "l");',
+            "foldText",
+        )
+        script = _replace_once(
+            script,
+            "folded += piece.toLowerCase();",
+            'var low = piece.toLowerCase();\n          if (low === "ł") low = "l";\n          folded += low;',
+            "foldMap",
+        )
     script = _replace_once(
         script,
         """    if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
@@ -1774,6 +1794,14 @@ COLUMN_GUIDES_PL = {
         ("Option", "Opcja sandboxa dla RV Interior Manager."),
         ("Default", "Wartość, gdy nic nie zmieniasz. 0 przy Auto-Dissociate After Idle Days oznacza wyłączenie."),
         ("Effect", "Co opcja zmienia: kto może wiązać pomieszczenia i kiedy bezczynne pomieszczenie jest zwalniane."),
+    ),
+    ("Nazwa", "Mod", "Autor", "Rozmiar pomieszczenia", "Gra solo", "Skrypt"): (
+        ("Nazwa", "Nazwa, którą gra wyświetla dla danego skryptu. Gdy wersja pojazdu przypisana do zawodu nie ma własnego tekstu, nazwą jest karoseria, którą widać, na przykład Franklin Valuline lub Chevalier Step Van. Kilka pozycji pokazuje zamiast tego identyfikator skryptu, na przykład ArmoredMotorhome."),
+        ("Mod", "Skąd pochodzi pojazd: Vanilla, czyli podstawowa gra, albo mod, który go dodaje, z linkiem do jego strony w Steam Workshop. '85 Chevrolet Step-Van i '85 Chevrolet Step-Van Expanded są w jednym pakiecie Steam Workshop, więc mają ten sam link."),
+        ("Autor", "Kto stworzył pojazd. The Indie Stone tworzy podstawową grę. W przypadku modów podano autorów wymienionych na Steam Workshop lub w plikach moda, a jeśli ich nie ma, konto Steam, które opublikowało mod. Przy portach zachowano zarówno pierwotnych autorów, jak i autorów wymienionych w modzie."),
+        ("Rozmiar pomieszczenia", "Wymiary wnętrza w polach, szerokość na długość. Sortowanie według powierzchni, a potem szerokości."),
+        ("Gra solo", "Jak wejść do środka, grając samemu. Usiądź w środku oznacza, że najpierw zajmujesz miejsce w pojeździe. Tylne drzwi oznaczają, że wchodzisz od tyłu albo zajmujesz miejsce w pojeździe."),
+        ("Skrypt", "Nazwa skryptu pojazdu, używana w polu piaskownicy i do tworzenia pojazdu przez admina."),
     ),
     ("Co", "Na starcie", "Co z tego masz"): (
         ("Co", "Część Wounds Overhaul albo grupa przedmiotów."),
@@ -2584,7 +2612,7 @@ RV_SIZE_CHIPS = tuple(sorted((
     "4 x 11",
     "4 x 12",
 ), key=lambda label: (int(label.split(" x ")[0]) * int(label.split(" x ")[1]), int(label.split(" x ")[0]), int(label.split(" x ")[1]))))
-RV_GROUP_COUNTS = {"Other mod": 8, "Vanilla": 98, "KI5": 57}
+RV_GROUP_COUNTS = {"Other mod": 9, "Vanilla": 98, "KI5": 57}
 RV_KI5_IDS = (
     "2566953935",
     "2625625421",
@@ -2598,7 +2626,7 @@ RV_KI5_IDS = (
 )
 RV_AUTHOR_BY_ID = {workshop_id: "KI5" for workshop_id in RV_KI5_IDS}
 RV_AUTHOR_BY_ID.update({
-    "3402493701": "iBrRus, Aragon, Troy Mc'Clure",
+    "3403314193": "iBrRus, Beathoven",
     "3409472393": "Lexx, Wipe, Beathoven",
     "3429308511": "喵了个球（Working！）",
     "3649632887": "ressam",
@@ -2607,7 +2635,7 @@ RV_AUTHOR_BY_ID.update({
 RV_AUTHOR_COUNTS = {
     "The Indie Stone": 98,
     "KI5": 57,
-    "iBrRus, Aragon, Troy Mc'Clure": 1,
+    "iBrRus, Beathoven": 2,
     "Lexx, Wipe, Beathoven": 3,
     "喵了个球（Working！）": 1,
     "ressam": 1,
@@ -2643,6 +2671,10 @@ def load_rv_vehicles():
                 group = "Other mod"
                 width, length = 4, 12
                 size = "4 x 12"
+            elif title == "Other mods":
+                group = "Other mod"
+                size = None
+                width = length = None
             elif title == "Vanilla":
                 group = "Vanilla"
                 size = None
@@ -2656,8 +2688,8 @@ def load_rv_vehicles():
             continue
         if line.startswith("### "):
             title = line[4:].strip()
-            if group not in ("Vanilla", "KI5"):
-                raise SystemExit(f"rv vehicles: size heading outside Vanilla/KI5 line {line_no}")
+            if group not in ("Vanilla", "KI5", "Other mod"):
+                raise SystemExit(f"rv vehicles: size heading outside Vanilla/KI5/Other mods line {line_no}")
             match = re.fullmatch(r"(\d+)\s*x\s*(\d+)", title)
             if not match:
                 raise SystemExit(f"rv vehicles: bad size heading {title!r} line {line_no}")
@@ -2790,28 +2822,73 @@ def _rv_external(soup, href, text):
     return anchor
 
 
-def inject_rv_vehicles(root, soup):
+def inject_rv_vehicles(root, soup, lang):
+    if lang == "en":
+        admin_heading = "What an admin can do"
+        section_heading = "Vehicles with an interior"
+        intro = "The 4 x 12 room is the largest. In this list, no vanilla vehicle and no KI5 vehicle uses it. Its vehicles are seven trailers and one motorhome from other authors. The base RV mod also gives the '88 Navistar box trucks and the '88 W900 a 4 x 12 room, and Expansion Part 2 moves those trucks to a 3 x 11 room. Those '88 trucks are not included in this list."
+        browse_lead = "Browse "
+        browse_link = "all of KI5's Project Zomboid Workshop items"
+        author_aria = "Author"
+        author_chips = (
+            ("All authors", "all", True),
+            ("The Indie Stone", "The Indie Stone", False),
+            ("KI5", "KI5", False),
+            ("Other authors", "other", False),
+        )
+        size_aria = "Room size"
+        all_sizes = "All sizes"
+        headers = (
+            ("Name", None),
+            ("Mod", None),
+            ("Author", None),
+            ("Room size", "size"),
+            ("Alone", None),
+            ("Script", None),
+        )
+        alone_labels = None
+    elif lang == "pl":
+        admin_heading = "Co może zrobić admin"
+        section_heading = "Pojazdy z wnętrzem"
+        intro = "Pomieszczenie 4 x 12 jest największe. Na tej liście nie korzysta z niego żaden pojazd z podstawowej gry ani żaden pojazd KI5. Korzysta z niego siedem przyczep i jeden kamper od innych autorów. Podstawowy mod RV przypisuje też ciężarówki skrzyniowe '88 Navistar i '88 W900 do pomieszczenia 4 x 12, a Expansion Part 2 przenosi te ciężarówki do pomieszczenia 3 x 11. Tych ciężarówek '88 nie ma na tej liście."
+        browse_lead = "Przeglądaj "
+        browse_link = "wszystkie mody KI5 do Project Zomboid w Workshop"
+        author_aria = "Autor"
+        author_chips = (
+            ("Wszyscy autorzy", "all", True),
+            ("The Indie Stone", "The Indie Stone", False),
+            ("KI5", "KI5", False),
+            ("Inni autorzy", "other", False),
+        )
+        size_aria = "Rozmiar pomieszczenia"
+        all_sizes = "Wszystkie rozmiary"
+        headers = (
+            ("Nazwa", None),
+            ("Mod", None),
+            ("Autor", None),
+            ("Rozmiar pomieszczenia", "size"),
+            ("Gra solo", None),
+            ("Skrypt", None),
+        )
+        alone_labels = {"Rear door": "Tylne drzwi", "Sit inside": "Usiądź w środku"}
+    else:
+        raise SystemExit(f"rv vehicles: unknown lang {lang}")
     rows = load_rv_vehicles()
     target = None
     for heading in root.find_all("h2"):
-        if heading.get_text(" ", strip=True) == "What an admin can do":
+        if heading.get_text(" ", strip=True) == admin_heading:
             target = heading
             break
     if target is None:
-        raise SystemExit("rv-interior-rules: missing heading What an admin can do")
+        raise SystemExit(f"rv-interior-rules: missing heading {admin_heading}")
     nodes = []
     heading = soup.new_tag("h2")
-    heading.string = "Vehicles with an interior"
+    heading.string = section_heading
     nodes.append(heading)
-    nodes.append(
-        _rv_paragraph(
-            soup,
-            "The 4 x 12 room is the largest. In this list, no vanilla vehicle and no KI5 vehicle uses it. Its vehicles are seven trailers and one motorhome from other authors. The base RV mod also gives the '88 Navistar box trucks and the '88 W900 a 4 x 12 room, and Expansion Part 2 moves those trucks to a 3 x 11 room. Those '88 trucks are not included in this list.",
-        )
-    )
+    nodes.append(_rv_paragraph(soup, intro))
     ki5 = soup.new_tag("p")
-    ki5.append("Browse ")
-    ki5.append(_rv_external(soup, RV_KI5_PROFILE, "all of KI5's Project Zomboid Workshop items"))
+    ki5.append(browse_lead)
+    ki5.append(_rv_external(soup, RV_KI5_PROFILE, browse_link))
     ki5.append(".")
     nodes.append(ki5)
     filters = soup.new_tag("div")
@@ -2819,38 +2896,32 @@ def inject_rv_vehicles(root, soup):
     group_row = soup.new_tag("div")
     group_row["class"] = ["chips"]
     group_row["role"] = "group"
-    group_row["aria-label"] = "Author"
-    group_row.append(_rv_chip(soup, "All authors", "data-rv-author", "all", True))
-    group_row.append(_rv_chip(soup, "The Indie Stone", "data-rv-author", "The Indie Stone", False))
-    group_row.append(_rv_chip(soup, "KI5", "data-rv-author", "KI5", False))
-    group_row.append(_rv_chip(soup, "Other authors", "data-rv-author", "other", False))
+    group_row["aria-label"] = author_aria
+    for label, value, pressed in author_chips:
+        group_row.append(_rv_chip(soup, label, "data-rv-author", value, pressed))
     filters.append(group_row)
     size_row = soup.new_tag("div")
     size_row["class"] = ["chips"]
     size_row["role"] = "group"
-    size_row["aria-label"] = "Room size"
-    size_row.append(_rv_chip(soup, "All sizes", "data-rv-size", "all", True))
+    size_row["aria-label"] = size_aria
+    size_row.append(_rv_chip(soup, all_sizes, "data-rv-size", "all", True))
     for label in RV_SIZE_CHIPS:
         size_row.append(_rv_chip(soup, label, "data-rv-size", label, False))
     filters.append(size_row)
     count = soup.new_tag("p")
     count["id"] = "rv-vehicle-count"
     count["aria-live"] = "polite"
-    count.string = f"{len(rows)} of {len(rows)} vehicles"
+    if lang == "pl":
+        count.string = f"{len(rows)} z {len(rows)} pojazdów"
+    else:
+        count.string = f"{len(rows)} of {len(rows)} vehicles"
     filters.append(count)
     nodes.append(filters)
     table = soup.new_tag("table")
     table["id"] = "rv-vehicles"
     thead = soup.new_tag("thead")
     head_row = soup.new_tag("tr")
-    for label, sort_key in (
-        ("Name", None),
-        ("Mod", None),
-        ("Author", None),
-        ("Room size", "size"),
-        ("Alone", None),
-        ("Script", None),
-    ):
+    for label, sort_key in headers:
         cell = soup.new_tag("th")
         cell.string = label
         if sort_key:
@@ -2881,7 +2952,12 @@ def inject_rv_vehicles(root, soup):
         size_td.string = row["size"]
         tr.append(size_td)
         alone_td = soup.new_tag("td")
-        alone_td.string = row["alone"]
+        alone = row["alone"]
+        if alone_labels is not None:
+            if alone not in alone_labels:
+                raise SystemExit(f"rv vehicles: no Polish alone label for {alone!r}")
+            alone = alone_labels[alone]
+        alone_td.string = alone
         tr.append(alone_td)
         script_td = soup.new_tag("td")
         code = soup.new_tag("code")
@@ -2936,8 +3012,7 @@ def build_one(page, lang):
     mark_warnings(root)
     if page["slug"] == "rv-interior-rules":
         inject_rv_how(root, lang)
-        if lang == "en":
-            inject_rv_vehicles(root, soup)
+        inject_rv_vehicles(root, soup, lang)
     h1_text = None
     for child in list(root.children):
         if getattr(child, "name", None) == "h1":
