@@ -1064,7 +1064,7 @@ def assert_faithful(slug, source_text, page_html):
     page_text = squash_text(soup.get_text(" ", strip=True))
     missing = []
     for line in meaningful_lines(source_text):
-        needle = squash_text(line.replace("**", "").replace("`", "").replace("*", ""))
+        needle = squash_text(re.sub(r"\[([^\]]*)\]\(#[^)]*\)", r"\1", line).replace("**", "").replace("`", "").replace("*", ""))
         if len(needle) < 8:
             continue
         if needle not in page_text:
