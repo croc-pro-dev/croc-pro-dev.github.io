@@ -155,7 +155,7 @@ PAGES = [
                 "sections": [
                     ["Cooking", "Gotowanie"],
                     ["Meat", "Mięso"],
-                    ["Seasonings", "Przyprawy"],
+                    ["Spices", "Przyprawy"],
                     ["Assembled dishes", "Dania składane"],
                 ],
             },
@@ -163,24 +163,24 @@ PAGES = [
                 "label": "Baking and dairy",
                 "sections": [
                     ["Baking", "Pieczenie"],
-                    ["Dairy and cheese", "Nabiał i sery"],
-                    ["Toaster", "Toster"],
+                    ["Dairy and cheeses", "Nabiał i sery"],
                     ["Drying", "Suszenie"],
+                    ["Toaster", "Toster"],
                 ],
             },
             {
                 "label": "Drinks and fermentation",
                 "sections": [
-                    ["Fermentation", "Fermentacja", "Fermentacja, piwo i wino"],
+                    ["Fermentation, beer and wine", "Fermentacja", "Fermentacja, piwo i wino"],
                     ["Drinks", "Napoje"],
                 ],
             },
             {
                 "label": "Other recipes",
                 "sections": [
-                    ["Opening, cutting and plating", "Otwieranie, krojenie i nakładanie"],
-                    ["Vessels and workshop", "Naczynia i warsztat"],
-                    ["Game recipes the mod extends", "Przepisy gry, które mod rozszerza"],
+                    ["Opening, slicing and plating", "Otwieranie, krojenie i nakładanie"],
+                    ["Containers and workshop", "Naczynia i warsztat"],
+                    ["Game recipes that the mod extends", "Przepisy gry, które mod rozszerza"],
                     ["Dishes you add food to", "Dania, do których dokładasz jedzenie"],
                 ],
             },
@@ -277,8 +277,14 @@ PAGE_JS = r"""<script>
       }
     }
   }
+  function setOpen(item, open) {
+    item.classList.toggle("open", open);
+    var head = item.querySelector(".wiki-head");
+    if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+  }
   tabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
+      clearSearch();
       var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
       var heading = view ? view.querySelector(".card-title") : null;
       var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
@@ -288,10 +294,11 @@ PAGE_JS = r"""<script>
   function revealTarget(el) {
     if (!el) return;
     var item = el.closest ? el.closest(".wiki-item") : null;
-    if (item) item.classList.add("open");
+    if (item) setOpen(item, true);
   }
   function openHash(scroll) {
     if (!location.hash || location.hash.length < 2) return;
+    clearSearch();
     var id = decodeURIComponent(location.hash.slice(1));
     var el = document.getElementById(id);
     var view = viewFor(id);
@@ -300,11 +307,18 @@ PAGE_JS = r"""<script>
     activate(view, id, scroll);
   }
   document.addEventListener("click", function (event) {
+    var head = event.target.closest ? event.target.closest("button.wiki-head") : null;
+    if (head) {
+      var item = head.closest(".wiki-item");
+      if (item) setOpen(item, !item.classList.contains("open"));
+      return;
+    }
     var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
     if (!anchor) return;
     var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
     if (!viewFor(id)) return;
     event.preventDefault();
+    clearSearch();
     revealTarget(document.getElementById(id));
     activate(viewFor(id), id, true);
   });
@@ -384,18 +398,16 @@ PAGE_JS = r"""<script>
       document.body.classList.remove("searching");
       views.forEach(function (view) { view.classList.remove("has-match"); });
       if (savedOpen) {
-        document.querySelectorAll(".wiki-item").forEach(function (item) {
-          item.classList.toggle("open", savedOpen[item.id] === true);
-        });
+        savedOpen.forEach(function (open, item) { setOpen(item, open); });
         savedOpen = null;
       }
       count.textContent = "";
       return;
     }
     if (!savedOpen) {
-      savedOpen = {};
+      savedOpen = new Map();
       document.querySelectorAll(".wiki-item").forEach(function (item) {
-        if (item.id) savedOpen[item.id] = item.classList.contains("open");
+        savedOpen.set(item, item.classList.contains("open"));
       });
     }
     var n = 0;
@@ -406,7 +418,7 @@ PAGE_JS = r"""<script>
       if (seen > 0) any = true;
       n += seen;
       view.querySelectorAll(".wiki-item").forEach(function (item) {
-        if (item.textContent.toLowerCase().indexOf(q) !== -1) item.classList.add("open");
+        if (item.textContent.toLowerCase().indexOf(q) !== -1) setOpen(item, true);
       });
     });
     var steam = document.querySelector(".wiki-steam");
@@ -414,18 +426,23 @@ PAGE_JS = r"""<script>
     document.body.classList.toggle("searching", any);
     count.textContent = n === 0 ? "No matches" : (n + (n === 1 ? " match" : " matches"));
   }
+  function clearSearch() {
+    if (!input || !input.value.trim()) return;
+    input.value = "";
+    applySearch();
+  }
   input.addEventListener("input", applySearch);
 
   var expand = document.getElementById("wiki-expand");
   var collapse = document.getElementById("wiki-collapse");
   if (expand) {
     expand.addEventListener("click", function () {
-      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.add("open"); });
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, true); });
     });
   }
   if (collapse) {
     collapse.addEventListener("click", function () {
-      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.remove("open"); });
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, false); });
     });
   }
 })();
@@ -662,6 +679,7 @@ def wrap_recipes(soup, nodes):
             button = soup.new_tag("button")
             button["type"] = "button"
             button["class"] = ["wiki-head"]
+            button["aria-expanded"] = "false"
             label = soup.new_tag("span")
             label.append(node)
             chev = soup.new_tag("span")
@@ -770,22 +788,24 @@ def assign_sections(slug, sections, groups, mode):
             if alias in alias_map:
                 raise SystemExit(f"{slug}: duplicate heading alias {alias!r}")
             alias_map[alias] = slot_index
-    extras = []
+    unmatched = []
     for section in sections:
         slot_index = alias_map.get(norm_heading(heading_text(section)))
         if slot_index is None:
-            extras.append(section)
+            unmatched.append(heading_text(section))
             continue
         slot = slots[slot_index]
         if slot["section"] is not None:
             raise SystemExit(f"{slug}: repeated heading {heading_text(section)!r}")
         slot["section"] = section
+    if unmatched:
+        fail_group_match(
+            slug,
+            "h2 matches no group",
+            [slot["primary"] for slot in slots],
+            unmatched,
+        )
     open_slots = [slot for slot in slots if slot["section"] is None]
-    if open_slots and len(open_slots) == len(extras):
-        for slot, section in zip(open_slots, extras):
-            slot["section"] = section
-        extras = []
-        open_slots = []
     if open_slots:
         missing = [slot["primary"] for slot in open_slots]
         fail_group_match(
@@ -798,8 +818,6 @@ def assign_sections(slug, sections, groups, mode):
     buckets = [[] for _ in groups]
     for slot in slots:
         buckets[slot["group"]].append(slot["section"])
-    if extras:
-        buckets[-1].extend(extras)
     assigned = []
     for group, chunk in zip(groups, buckets):
         chunk.sort(key=lambda section: order[id(section)])

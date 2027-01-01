@@ -781,8 +781,14 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
       }
     }
   }
+  function setOpen(item, open) {
+    item.classList.toggle("open", open);
+    var head = item.querySelector(".wiki-head");
+    if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+  }
   tabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
+      clearSearch();
       var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
       var heading = view ? view.querySelector(".card-title") : null;
       var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
@@ -792,10 +798,11 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
   function revealTarget(el) {
     if (!el) return;
     var item = el.closest ? el.closest(".wiki-item") : null;
-    if (item) item.classList.add("open");
+    if (item) setOpen(item, true);
   }
   function openHash(scroll) {
     if (!location.hash || location.hash.length < 2) return;
+    clearSearch();
     var id = decodeURIComponent(location.hash.slice(1));
     var el = document.getElementById(id);
     var view = viewFor(id);
@@ -804,11 +811,18 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
     activate(view, id, scroll);
   }
   document.addEventListener("click", function (event) {
+    var head = event.target.closest ? event.target.closest("button.wiki-head") : null;
+    if (head) {
+      var item = head.closest(".wiki-item");
+      if (item) setOpen(item, !item.classList.contains("open"));
+      return;
+    }
     var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
     if (!anchor) return;
     var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
     if (!viewFor(id)) return;
     event.preventDefault();
+    clearSearch();
     revealTarget(document.getElementById(id));
     activate(viewFor(id), id, true);
   });
@@ -888,18 +902,16 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
       document.body.classList.remove("searching");
       views.forEach(function (view) { view.classList.remove("has-match"); });
       if (savedOpen) {
-        document.querySelectorAll(".wiki-item").forEach(function (item) {
-          item.classList.toggle("open", savedOpen[item.id] === true);
-        });
+        savedOpen.forEach(function (open, item) { setOpen(item, open); });
         savedOpen = null;
       }
       count.textContent = "";
       return;
     }
     if (!savedOpen) {
-      savedOpen = {};
+      savedOpen = new Map();
       document.querySelectorAll(".wiki-item").forEach(function (item) {
-        if (item.id) savedOpen[item.id] = item.classList.contains("open");
+        savedOpen.set(item, item.classList.contains("open"));
       });
     }
     var n = 0;
@@ -910,7 +922,7 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
       if (seen > 0) any = true;
       n += seen;
       view.querySelectorAll(".wiki-item").forEach(function (item) {
-        if (item.textContent.toLowerCase().indexOf(q) !== -1) item.classList.add("open");
+        if (item.textContent.toLowerCase().indexOf(q) !== -1) setOpen(item, true);
       });
     });
     var steam = document.querySelector(".wiki-steam");
@@ -918,18 +930,23 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
     document.body.classList.toggle("searching", any);
     count.textContent = n === 0 ? "No matches" : (n + (n === 1 ? " match" : " matches"));
   }
+  function clearSearch() {
+    if (!input || !input.value.trim()) return;
+    input.value = "";
+    applySearch();
+  }
   input.addEventListener("input", applySearch);
 
   var expand = document.getElementById("wiki-expand");
   var collapse = document.getElementById("wiki-collapse");
   if (expand) {
     expand.addEventListener("click", function () {
-      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.add("open"); });
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, true); });
     });
   }
   if (collapse) {
     collapse.addEventListener("click", function () {
-      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.remove("open"); });
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, false); });
     });
   }
 })();
