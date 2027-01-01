@@ -6,94 +6,82 @@
   <title>Companion Dogs | CrocProPlayer</title>
   <meta name="description" content="Taming, care, orders, breeds and vet care for Companion Dogs and its breed packs.">
   <link rel="icon" type="image/png" href="../../assets/croc-logo.png">
-  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/wiki-nav.css">
   <link rel="stylesheet" href="mod-wiki.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container bar">
-      <a class="brand" href="../../index.html">
-        <img src="../../assets/croc-logo.png" width="36" height="36" alt="">
-        CrocProPlayer
-      </a>
-      <nav class="primary" aria-label="Navigation">
-        <ul>
-          <li><a href="../../index.html">Home</a></li>
-          <li><a href="../../project-zomboid.html" aria-current="page">Project Zomboid</a></li>
-          <li><a href="../../oxygen-not-included.html">Oxygen Not Included</a></li>
-          <li><a href="../../obs-tts.html">OBS TTS</a></li>
-          <li class="ext"><a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-          <li><a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a></li>
-        </ul>
-      </nav>
-      <nav class="lang" aria-label="Language">
-        <span aria-current="true" lang="en">EN</span>
-        <a href="../../pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <div class="container">
-      <p><a href="../../project-zomboid.html">← Project Zomboid</a></p>
-      <div class="wiki-layout">
-        <nav class="wiki-toc" aria-label="Contents">
-<p class="wiki-toc-title">Contents</p>
-<ul>
-<li><a href="#mods">Mods</a>
-</li>
-<li><a href="#getting-a-dog">Getting a dog</a>
-</li>
-<li><a href="#daily-care">Daily care</a>
-</li>
-<li><a href="#orders">Orders</a>
-</li>
-<li><a href="#skills">Skills</a>
-<ul>
-<li><a href="#hunting">Hunting</a></li>
-<li><a href="#tricks">Tricks</a></li>
-</ul>
-</li>
-<li><a href="#breeds">Breeds</a>
-</li>
-<li><a href="#wolves">Wolves</a>
-<ul>
-<li><a href="#how-to-tame-one">How to tame one</a></li>
-<li><a href="#how-it-compares-with-a-dog">How it compares with a dog</a></li>
-</ul>
-</li>
-<li><a href="#breeding">Breeding</a>
-</li>
-<li><a href="#gear">Gear</a>
-</li>
-<li><a href="#vet-care">Vet care</a>
-<ul>
-<li><a href="#what-to-give">What to give</a></li>
-<li><a href="#protection-you-can-give-a-healthy-dog">Protection you can give a healthy dog</a></li>
-<li><a href="#how-to-make-the-remedies">How to make the remedies</a></li>
-</ul>
-</li>
-<li><a href="#sandbox">Sandbox</a>
-</li>
-<li><a href="#a-short-way-to-start">A short way to start</a>
-</li>
-</ul>
+<body class="mod-wiki-page">
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Home</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<span aria-current="true" lang="en">EN</span> <a href="../../pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
 </nav>
-        <article class="wiki-content">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Free Wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Project Zomboid Build 42 streams, deep-dive testing &amp; custom Steam Workshop mods.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Watch on Twitch
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          PZ Workshop Mods
+        </a>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐕</div>
+        <div>
           <h1>Companion Dogs</h1>
-          <p class="wiki-intro">Taming, care, orders, breeds and vet care for your dogs.</p>
-          <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3740052292" target="_blank" rel="noopener noreferrer">Companion Dogs [BETA]</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3762296152" target="_blank" rel="noopener noreferrer">CD: Rottweiler</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3770795385" target="_blank" rel="noopener noreferrer">CD: Doberman</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3779327129" target="_blank" rel="noopener noreferrer">CD: Labrador</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3808688990" target="_blank" rel="noopener noreferrer">CD: Belgian Malinois</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3787202559" target="_blank" rel="noopener noreferrer">CD: Pug</a></p>
-          
-          <div class="wiki-search">
-            <label for="wiki-search">Search this page</label>
-            <input type="search" id="wiki-search">
-            <span id="wiki-search-count" aria-live="polite"></span>
-          </div>
-          <div id="wiki-body"><h1 id="companion-dogs">Companion Dogs</h1><p>A player guide for Companion Dogs and its breed add-ons. Turn on the base mod, then any breed packs you want. The dogs follow you, warn you, fight, hunt, and need care. Every advantage has a cost.</p><p>The set works in single player, co-op, and on a dedicated server, and it is safe to add to a save you already have. In co-op, the host turns the mods on from the main-menu Mods list. Turning them on only inside the co-op game leaves the dog without its body. On a dedicated server, each player enables the mods on their own game.</p><p>Leave a breed pack enabled if that breed is still alive in the save. Taking it off strands those dogs.</p><section class="wiki-section"><h2 id="mods">Mods</h2><div class="table-scroll"><table>
+          <div class="sub">Taming, care, orders, breeds and vet care for your dogs.</div>
+          <p class="wiki-published">Published: <time datetime="2026-11-15">15 Nov 2026</time></p>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">Companion Dogs [BETA]</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Primary sections">
+      <button class="tab-btn active" data-tab="overview" role="tab" type="button" aria-selected="true">1. Overview</button>
+      <button class="tab-btn" data-tab="mods" role="tab" type="button" aria-selected="false">2. Mods</button>
+      <button class="tab-btn" data-tab="getting-a-dog" role="tab" type="button" aria-selected="false">3. Getting a dog</button>
+      <button class="tab-btn" data-tab="daily-care" role="tab" type="button" aria-selected="false">4. Daily care</button>
+      <button class="tab-btn" data-tab="orders" role="tab" type="button" aria-selected="false">5. Orders</button>
+      <button class="tab-btn" data-tab="skills" role="tab" type="button" aria-selected="false">6. Skills</button>
+      <button class="tab-btn" data-tab="breeds" role="tab" type="button" aria-selected="false">7. Breeds</button>
+      <button class="tab-btn" data-tab="wolves" role="tab" type="button" aria-selected="false">8. Wolves</button>
+      <button class="tab-btn" data-tab="breeding" role="tab" type="button" aria-selected="false">9. Breeding</button>
+      <button class="tab-btn" data-tab="gear" role="tab" type="button" aria-selected="false">10. Gear</button>
+      <button class="tab-btn" data-tab="vet-care" role="tab" type="button" aria-selected="false">11. Vet care</button>
+      <button class="tab-btn" data-tab="sandbox" role="tab" type="button" aria-selected="false">12. Sandbox</button>
+      <button class="tab-btn" data-tab="a-short-way-to-start" role="tab" type="button" aria-selected="false">13. A short way to start</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3740052292" target="_blank" rel="noopener noreferrer">Companion Dogs [BETA]</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3762296152" target="_blank" rel="noopener noreferrer">CD: Rottweiler</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3770795385" target="_blank" rel="noopener noreferrer">CD: Doberman</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3779327129" target="_blank" rel="noopener noreferrer">CD: Labrador</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3808688990" target="_blank" rel="noopener noreferrer">CD: Belgian Malinois</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3787202559" target="_blank" rel="noopener noreferrer">CD: Pug</a></p>
+  <div class="controls-bar page-search">
+    <label for="wiki-search">Search this page</label>
+    <input id="wiki-search" class="input search-input" type="search" placeholder="Search this page">
+    <span id="wiki-search-count" aria-live="polite"></span>
+  </div>
+  <section class="view active" data-view="overview" id="view-overview"><div class="card"><div class="card-header"><div><h2 class="card-title" id="overview">Overview</h2></div></div><p>A player guide for Companion Dogs and its breed add-ons. Turn on the base mod, then any breed packs you want. The dogs follow you, warn you, fight, hunt, and need care. Every advantage has a cost.</p><p>The set works in single player, co-op, and on a dedicated server, and it is safe to add to a save you already have. In co-op, the host turns the mods on from the main-menu Mods list. Turning them on only inside the co-op game leaves the dog without its body. On a dedicated server, each player enables the mods on their own game.</p><p class="warning-banner">Leave a breed pack enabled if that breed is still alive in the save. Taking it off strands those dogs.</p></div></section>
+<section class="view" data-view="mods" id="view-mods"><div class="card"><div class="card-header"><div><h2 class="card-title" id="mods">Mods</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Mod</th>
-<th>What you get</th>
+<th class="sortable">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What you get<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -122,11 +110,12 @@
 <td>A house dog. Common in homes, pet shops, and clinics.</td>
 </tr>
 </tbody>
-</table></div><p>The breed packs need the base mod. Enable the base mod first.</p></section><section class="wiki-section"><h2 id="getting-a-dog">Getting a dog</h2><p>Feed a stray until it trusts you. Trust starts empty and fills as you feed it. At the default setting it tames at a full bar of trust. Right-click the dog to feed it, water it, and, once it is yours, to give orders.</p><p>A wolf is the exception while Aggressive animals is on. It will not take food until you have beaten it and waited out the bandage. That path is under Wolves.</p><p>There is no limit on how many companions you can keep, unless you set one in the sandbox.</p><div class="table-scroll"><table>
+</table></div><p>The breed packs need the base mod. Enable the base mod first.</p></div></section>
+<section class="view" data-view="getting-a-dog" id="view-getting-a-dog"><div class="card"><div class="card-header"><div><h2 class="card-title" id="getting-a-dog">Getting a dog</h2></div></div><p>Feed a stray until it trusts you. Trust starts empty and fills as you feed it. At the default setting it tames at a full bar of trust. Right-click the dog to feed it, water it, and, once it is yours, to give orders.</p><p>A wolf is the exception while Aggressive animals is on. It will not take food until you have beaten it and waited out the bandage. That path is under Wolves.</p><p>There is no limit on how many companions you can keep, unless you set one in the sandbox.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-2">Filter table</label><input class="input search-input table-filter" id="table-filter-2" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Breed</th>
-<th>Where to look</th>
+<th class="sortable">Breed<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Where to look<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -175,11 +164,13 @@
 <td>Houses, about as often as a Caramelo. Pet shops and veterinary clinics.</td>
 </tr>
 </tbody>
-</table></div><p>A sandbox slider scales how often animals appear. Set it to zero and no new strays appear. Dogs already with you stay.</p></section><section class="wiki-section"><h2 id="daily-care">Daily care</h2><p>A dog gets hungry, thirsty, and lonely. Loyalty falls through the day, and it falls faster if the dog is hungry or thirsty. Feed it and spend time with it. A Pug is the exception: its bond does not fade on its own, so a long absence does not cost you that dog.</p><p>Dogs need meat or other protein every few days. Skip that and the dog becomes Weak: it hits softer and obeys less.</p><p>Barking warns you and can draw zombies. You can trip over a dog if you run into it. Name tags over their heads can be turned off.</p><p>Petting, and sleeping beside the dog, eases boredom. After a night with the dog nearby you can wake Well Rested: panic, stress, sadness, and boredom fade for a couple of hours, and you tire more slowly.</p><p>If the dog dies, you grieve. The weight fades with time.</p></section><section class="wiki-section"><h2 id="orders">Orders</h2><p>Open the dog's menu, or bind the orders in the mod's settings. Nothing is bound until you pick the keys.</p><div class="table-scroll"><table>
+</table></div><p>A sandbox slider scales how often animals appear. Set it to zero and no new strays appear. Dogs already with you stay.</p></div></section>
+<section class="view" data-view="daily-care" id="view-daily-care"><div class="card"><div class="card-header"><div><h2 class="card-title" id="daily-care">Daily care</h2></div></div><p>A dog gets hungry, thirsty, and lonely. Loyalty falls through the day, and it falls faster if the dog is hungry or thirsty. Feed it and spend time with it. A Pug is the exception: its bond does not fade on its own, so a long absence does not cost you that dog.</p><p>Dogs need meat or other protein every few days. Skip that and the dog becomes Weak: it hits softer and obeys less.</p><p>Barking warns you and can draw zombies. You can trip over a dog if you run into it. Name tags over their heads can be turned off.</p><p>Petting, and sleeping beside the dog, eases boredom. After a night with the dog nearby you can wake Well Rested: panic, stress, sadness, and boredom fade for a couple of hours, and you tire more slowly.</p><p>If the dog dies, you grieve. The weight fades with time.</p></div></section>
+<section class="view" data-view="orders" id="view-orders"><div class="card"><div class="card-header"><div><h2 class="card-title" id="orders">Orders</h2></div></div><p>Open the dog's menu, or bind the orders in the mod's settings. Nothing is bound until you pick the keys.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-3">Filter table</label><input class="input search-input table-filter" id="table-filter-3" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Order</th>
-<th>What it does</th>
+<th class="sortable">Order<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What it does<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -236,11 +227,12 @@
 <td>Pet the dog.</td>
 </tr>
 </tbody>
-</table></div><p>A Pug is stuck on Alert. Quiet and Silent are not available for it, and its bark is louder than the other breeds, so it warns you and the dead.</p><p>An untrained dog can ignore an order. That gets rarer as Obedience rises. The sandbox can turn that refusal off by turning skills or tricks off.</p></section><section class="wiki-section"><h2 id="skills">Skills</h2><p>Each skill runs from 0 to 10. The sandbox skill rate starts at half speed, so training takes a while. A breed learns some skills faster than others. The table in Breeds says which.</p><div class="table-scroll"><table>
+</table></div><p>A Pug is stuck on Alert. Quiet and Silent are not available for it, and its bark is louder than the other breeds, so it warns you and the dead.</p><p>An untrained dog can ignore an order. That gets rarer as Obedience rises. The sandbox can turn that refusal off by turning skills or tricks off.</p></div></section>
+<section class="view" data-view="skills" id="view-skills"><div class="card"><div class="card-header"><div><h2 class="card-title" id="skills">Skills</h2></div></div><p>Each skill runs from 0 to 10. The sandbox skill rate starts at half speed, so training takes a while. A breed learns some skills faster than others. The table in Breeds says which.</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Skill</th>
-<th>What it changes</th>
+<th class="sortable">Skill<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What it changes<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -265,11 +257,11 @@
 <td>How well it settles livestock. The wolf does not learn this.</td>
 </tr>
 </tbody>
-</table></div><p>Training comes from use. Combat rises when the dog strikes and when it drops a zombie. Scent rises when it detects something. Obedience rises when it follows a command. Hunting rises from pointing game and from foraging. Herding rises from tending animals in a pen, and from killing zombies in that area.</p></section><section class="wiki-section"><h3 id="hunting">Hunting</h3><div class="table-scroll"><table>
+</table></div><p>Training comes from use. Combat rises when the dog strikes and when it drops a zombie. Scent rises when it detects something. Obedience rises when it follows a command. Hunting rises from pointing game and from foraging. Herding rises from tending animals in a pen, and from killing zombies in that area.</p><h3 id="hunting">Hunting</h3><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Hunting level</th>
-<th>What the dog can do</th>
+<th class="sortable">Hunting level<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What the dog can do<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -286,12 +278,12 @@
 <td>Takes deer and brings the body back.</td>
 </tr>
 </tbody>
-</table></div><p>A Labrador brings the kill back from its first hunt, and it often turns up with something else it found: a bone, a feather, twigs, or wild eggs.</p></section><section class="wiki-section"><h3 id="tricks">Tricks</h3><p>Tricks use the Obedience level. Turn them off in the sandbox if they feel too strong.</p><div class="table-scroll"><table>
+</table></div><p>A Labrador brings the kill back from its first hunt, and it often turns up with something else it found: a bone, a feather, twigs, or wild eggs.</p><h3 id="tricks">Tricks</h3><p>Tricks use the Obedience level. Turn them off in the sandbox if they feel too strong.</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Trick</th>
-<th>Obedience</th>
-<th>What you do</th>
+<th class="sortable">Trick<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Obedience<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What you do<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -316,13 +308,14 @@
 <td>Hold the item so the dog learns it. While you sleep it searches once a day. Rarer items take longer. It needs saddlebags to bring anything home.</td>
 </tr>
 </tbody>
-</table></div></section><section class="wiki-section"><h2 id="breeds">Breeds</h2><p>Stay close, keep the dog fed and loyal, and its moodle appears. Let it go hungry, thirsty, or disloyal and the bonus stops. Most breed bonuses also stop if the dog is sick. The bonus lingers a short while after the dog walks out of reach.</p><div class="table-scroll"><table>
+</table></div></div></section>
+<section class="view" data-view="breeds" id="view-breeds"><div class="card"><div class="card-header"><div><h2 class="card-title" id="breeds">Breeds</h2></div></div><p>Stay close, keep the dog fed and loyal, and its moodle appears. Let it go hungry, thirsty, or disloyal and the bonus stops. Most breed bonuses also stop if the dog is sick. The bonus lingers a short while after the dog walks out of reach.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-7">Filter table</label><input class="input search-input table-filter" id="table-filter-7" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Breed</th>
-<th>Good at</th>
-<th>Weak at</th>
-<th>Bonus while it is with you</th>
+<th class="sortable">Breed<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Good at<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Weak at<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Bonus while it is with you<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -393,17 +386,18 @@
 <td>Your Shadow. Unhappiness, boredom, and stress fade faster than with any other dog. A panting Pug in the heat gives no comfort until it cools down.</td>
 </tr>
 </tbody>
-</table></div><p>The Caramelo is the default dog when a breed is not named. Wolves and dogs do not breed with each other.</p></section><section class="wiki-section"><h2 id="wolves">Wolves</h2><p>Gray Wolves live in forests, in a pack of one to three. With Aggressive animals on, a wild wolf growls and then attacks. The right-click name says Hostile, and Feed is not on that menu. Turn Aggressive animals off and a wolf is just another stray: feed it until the trust bar fills.</p></section><section class="wiki-section"><h3 id="how-to-tame-one">How to tame one</h3><ol>
+</table></div><p>The Caramelo is the default dog when a breed is not named. Wolves and dogs do not breed with each other.</p></div></section>
+<section class="view" data-view="wolves" id="view-wolves"><div class="card"><div class="card-header"><div><h2 class="card-title" id="wolves">Wolves</h2></div></div><p>Gray Wolves live in forests, in a pack of one to three. With Aggressive animals on, a wild wolf growls and then attacks. The right-click name says Hostile, and Feed is not on that menu. Turn Aggressive animals off and a wolf is just another stray: feed it until the trust bar fills.</p><h3 id="how-to-tame-one">How to tame one</h3><ol>
 <li>Fight it. About one in ten falls alive instead of dying. The name changes to Downed. The rest die, and that wolf is gone. The sandbox chance is 10%.</li>
 <li>Stand next to it and choose Treat wound, then a bandage. Finish off on the same menu kills it. Leave it with no bandage and it bleeds out.</li>
 <li>Wait. The name says Recovering, and it still will not eat. A sterile bandage, or a clean bandage used with disinfectant, is the short wait. A plain bandage is the normal one. A dirty bandage is the long one.</li>
 <li>When it stands, it stops attacking. It already has 40 trust. At the default tame setting the bar is 100, so feed the rest. Right-click Feed. The message shows the bar, such as 40/100. A bigger meal fills more of it. Food an animal should not eat lowers trust.</li>
 <li>When the bar fills, it is yours.</li>
-</ol><div class="table-scroll"><table>
+</ol><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Bandage</th>
-<th>Wait, at the default settings</th>
+<th class="sortable">Bandage<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Wait, at the default settings<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -424,12 +418,14 @@
 <td>Dies in 6 hours</td>
 </tr>
 </tbody>
-</table></div><p>Those hours are the sandbox settings for a beaten wolf. Raise the chance it falls alive if the one-in-ten roll is too harsh.</p><p>Forest packs come back about a month after the last wolf there is dead or taken in. The sandbox can make that sooner, later, or never. Set the pack frequency to zero and no new packs appear.</p></section><section class="wiki-section"><h3 id="how-it-compares-with-a-dog">How it compares with a dog</h3><p>A tamed wolf is a fighter and a hunter in one animal. It is a poor student. It never herds, and it never has pups.</p><p>The bite matches a German Shepherd and a Rottweiler, and it learns Combat as fast as they do. It stays in a long fight, and it is usually a little stronger, so the hit often lands harder than theirs. A Doberman starts softer and, fully trained, catches a Shepherd. A strong wolf still hits harder. A Rottweiler is as hard to rattle, and your own swings cost less while it fights beside you.</p><p>It learns Hunting as fast as a Golden Retriever or a Labrador. Small game comes at Hunting 3. Deer, and bringing the body back, come at 6. A Labrador brings every kill home from the first hunt. A Retriever also helps you forage.</p><p>The nose is better than a house dog's. A Husky or a Belgian Malinois learns it faster, and the Malinois marks a zombie you cannot see.</p><p>Obedience is the slow skill. It ignores orders longer than any dog, so the tricks come late. A Pug learns obedience twice as fast as any other breed. A Shepherd, a Collie, or a Doberman is quick.</p><p>Saddlebags are the ordinary ones. The wolf is strong, so they hold a fair load. A Husky carries more.</p><p>It does not breed, with wolves or with your dogs. A Caramelo has the bigger litters.</p><p>Pack Bond is the reason to keep one. While it is fed, loyal, and close, wild wolves leave you alone unless you attack them. Panic eases a little, and Running and Lightfooted come faster, at the same pace a Retriever speeds your foraging. A Shepherd eases panic more. No dog keeps a wild pack off you.</p><p>Take a wolf when you want the fight and the hunt together, and you will spend the bandage wait to get it. Take a Shepherd or a Rottweiler when you want that fight from an animal that already trusts food, and that listens. Take a Labrador when the hunt is the whole point.</p></section><section class="wiki-section"><h2 id="breeding">Breeding</h2><p>Two adult dogs with the same owner can breed if both are fed, loyal, healthy, and not on cooldown, and you still have room for a puppy. They roll the chance about once a day while they are loaded near you. At the default that chance is small, a pregnancy lasts a few days, and a puppy takes about three months to grow up.</p><p>You can also start a breeding from the menu when the same conditions are met. Litters are small. A Caramelo's litter is a little larger. The wolf does not breed.</p></section><section class="wiki-section"><h2 id="gear">Gear</h2><div class="table-scroll"><table>
+</table></div><p>Those hours are the sandbox settings for a beaten wolf. Raise the chance it falls alive if the one-in-ten roll is too harsh.</p><p>Forest packs come back about a month after the last wolf there is dead or taken in. The sandbox can make that sooner, later, or never. Set the pack frequency to zero and no new packs appear.</p><h3 id="how-it-compares-with-a-dog">How it compares with a dog</h3><p>A tamed wolf is a fighter and a hunter in one animal. It is a poor student. It never herds, and it never has pups.</p><p>The bite matches a German Shepherd and a Rottweiler, and it learns Combat as fast as they do. It stays in a long fight, and it is usually a little stronger, so the hit often lands harder than theirs. A Doberman starts softer and, fully trained, catches a Shepherd. A strong wolf still hits harder. A Rottweiler is as hard to rattle, and your own swings cost less while it fights beside you.</p><p>It learns Hunting as fast as a Golden Retriever or a Labrador. Small game comes at Hunting 3. Deer, and bringing the body back, come at 6. A Labrador brings every kill home from the first hunt. A Retriever also helps you forage.</p><p>The nose is better than a house dog's. A Husky or a Belgian Malinois learns it faster, and the Malinois marks a zombie you cannot see.</p><p>Obedience is the slow skill. It ignores orders longer than any dog, so the tricks come late. A Pug learns obedience twice as fast as any other breed. A Shepherd, a Collie, or a Doberman is quick.</p><p>Saddlebags are the ordinary ones. The wolf is strong, so they hold a fair load. A Husky carries more.</p><p>It does not breed, with wolves or with your dogs. A Caramelo has the bigger litters.</p><p>Pack Bond is the reason to keep one. While it is fed, loyal, and close, wild wolves leave you alone unless you attack them. Panic eases a little, and Running and Lightfooted come faster, at the same pace a Retriever speeds your foraging. A Shepherd eases panic more. No dog keeps a wild pack off you.</p><p>Take a wolf when you want the fight and the hunt together, and you will spend the bandage wait to get it. Take a Shepherd or a Rottweiler when you want that fight from an animal that already trusts food, and that listens. Take a Labrador when the hunt is the whole point.</p></div></section>
+<section class="view" data-view="breeding" id="view-breeding"><div class="card"><div class="card-header"><div><h2 class="card-title" id="breeding">Breeding</h2></div></div><p>Two adult dogs with the same owner can breed if both are fed, loyal, healthy, and not on cooldown, and you still have room for a puppy. They roll the chance about once a day while they are loaded near you. At the default that chance is small, a pregnancy lasts a few days, and a puppy takes about three months to grow up.</p><p>You can also start a breeding from the menu when the same conditions are met. Litters are small. A Caramelo's litter is a little larger. The wolf does not breed.</p></div></section>
+<section class="view" data-view="gear" id="view-gear"><div class="card"><div class="card-header"><div><h2 class="card-title" id="gear">Gear</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Item</th>
-<th>How to get it</th>
-<th>What it is for</th>
+<th class="sortable">Item<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">How to get it<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What it is for<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -449,11 +445,12 @@
 <td>Food.</td>
 </tr>
 </tbody>
-</table></div></section><section class="wiki-section"><h2 id="vet-care">Vet care</h2><p>On by default. Open the dog's status window and use the Health tab, or right-click the dog and choose Treat wound. The remedy has to be in your inventory. The menu shows it by name. First Aid and Animal Care make a course shorter and make protection last longer. Treating a real illness also raises loyalty.</p><p>By default, illness and hunger do not kill the dog. Health stops at a sliver instead of hitting zero. Turn on "Illness and neglect can kill" if you want that. A dog on Stay heals faster than a dog that is following you. A dog in a fight does not heal. Sleeping doubles health recovery.</p><p>A bandage, a poultice, and a medicine are different jobs. A bandage holds a cut. A poultice speeds healing. A medicine runs a course and clears the illness when the course ends.</p></section><section class="wiki-section"><h3 id="what-to-give">What to give</h3><div class="table-scroll"><table>
+</table></div></div></section>
+<section class="view" data-view="vet-care" id="view-vet-care"><div class="card"><div class="card-header"><div><h2 class="card-title" id="vet-care">Vet care</h2></div></div><p>On by default. Open the dog's status window and use the Health tab, or right-click the dog and choose Treat wound. The remedy has to be in your inventory. The menu shows it by name. First Aid and Animal Care make a course shorter and make protection last longer. Treating a real illness also raises loyalty.</p><p>By default, illness and hunger do not kill the dog. Health stops at a sliver instead of hitting zero. Turn on "Illness and neglect can kill" if you want that. A dog on Stay heals faster than a dog that is following you. A dog in a fight does not heal. Sleeping doubles health recovery.</p><p>A bandage, a poultice, and a medicine are different jobs. A bandage holds a cut. A poultice speeds healing. A medicine runs a course and clears the illness when the course ends.</p><h3 id="what-to-give">What to give</h3><div class="controls-bar"><label class="table-filter-label" for="table-filter-10">Filter table</label><input class="input search-input table-filter" id="table-filter-10" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Problem</th>
-<th>What you do</th>
+<th class="sortable">Problem<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What you do<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -514,12 +511,12 @@
 <td>From a bite in a fight. They stress the dog for about 2 days and can turn into an allergy, then go quiet and stay on the dog until you treat them. Ticks are harsher than fleas. Flea and tick medicine clears them in about 12 hours. Insect repellent takes about 10 hours. A flea and tick shampoo bath clears them at once. Tweezers pull them off immediately. They come back in about 6 hours unless the dog has medicine or repellent.</td>
 </tr>
 </tbody>
-</table></div></section><section class="wiki-section"><h3 id="protection-you-can-give-a-healthy-dog">Protection you can give a healthy dog</h3><p>Give these before the dog is sick. The Health menu offers them when they apply.</p><div class="table-scroll"><table>
+</table></div><h3 id="protection-you-can-give-a-healthy-dog">Protection you can give a healthy dog</h3><p>Give these before the dog is sick. The Health menu offers them when they apply.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-11">Filter table</label><input class="input search-input table-filter" id="table-filter-11" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Item</th>
-<th>What it prevents</th>
-<th>How long</th>
+<th class="sortable">Item<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What it prevents<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">How long<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -594,11 +591,11 @@
 <td>About 3 days</td>
 </tr>
 </tbody>
-</table></div><p>A vaccine already covers the herbal immunity. Giving elderberry syrup or an immune powder to a vaccinated dog does nothing extra. Systemic balance tincture is not immunity. For about 3 days, wounds and illnesses that pass on their own heal about half again as fast.</p></section><section class="wiki-section"><h3 id="how-to-make-the-remedies">How to make the remedies</h3><p>Everyone starts knowing these recipes. Turn that off in the sandbox and you need the Home Vet magazine, found in pet shops, bookstores, magazine racks, libraries, and living rooms.</p><p>Clinic medicines are found in pharmacies, clinics, bathrooms, pet shops, and farm sheds. The vaccine is mostly in a veterinary clinic. A grass tuft is the plain grass you already forage. Plantain poultice, comfrey poultice, wild garlic poultice, splint, tweezers, bandage, and disinfectant are vanilla items.</p><p>A bath needs the shampoo or the herbal bath, about a liter of water in a container, and a cloth: ripped sheets, a towel, a dishcloth, or a sponge.</p><div class="table-scroll"><table>
+</table></div><p>A vaccine already covers the herbal immunity. Giving elderberry syrup or an immune powder to a vaccinated dog does nothing extra. Systemic balance tincture is not immunity. For about 3 days, wounds and illnesses that pass on their own heal about half again as fast.</p><h3 id="how-to-make-the-remedies">How to make the remedies</h3><p>Everyone starts knowing these recipes. Turn that off in the sandbox and you need the Home Vet magazine, found in pet shops, bookstores, magazine racks, libraries, and living rooms.</p><p>Clinic medicines are found in pharmacies, clinics, bathrooms, pet shops, and farm sheds. The vaccine is mostly in a veterinary clinic. A grass tuft is the plain grass you already forage. Plantain poultice, comfrey poultice, wild garlic poultice, splint, tweezers, bandage, and disinfectant are vanilla items.</p><p>A bath needs the shampoo or the herbal bath, about a liter of water in a container, and a cloth: ripped sheets, a towel, a dishcloth, or a sponge.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-12">Filter table</label><input class="input search-input table-filter" id="table-filter-12" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Remedy</th>
-<th>You need</th>
+<th class="sortable">Remedy<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">You need<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -675,12 +672,13 @@
 <td>Rose geranium oil, eucalyptus, thyme, an empty bottle</td>
 </tr>
 </tbody>
-</table></div><p>Herbs themselves turn up with spices, homestead stores, farm crates, and dry goods in kitchens. Aloe, rose geranium, and eucalyptus also show up in gardening crates. Aloe can be in vegetable stands and fridges.</p></section><section class="wiki-section"><h2 id="sandbox">Sandbox</h2><p>All of these sit on the Companion Dogs page. The starting value is what you get if you change nothing.</p><div class="table-scroll"><table>
+</table></div><p>Herbs themselves turn up with spices, homestead stores, farm crates, and dry goods in kitchens. Aloe, rose geranium, and eucalyptus also show up in gardening crates. Aloe can be in vegetable stands and fridges.</p></div></section>
+<section class="view" data-view="sandbox" id="view-sandbox"><div class="card"><div class="card-header"><div><h2 class="card-title" id="sandbox">Sandbox</h2></div></div><p>All of these sit on the Companion Dogs page. The starting value is what you get if you change nothing.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-13">Filter table</label><input class="input search-input table-filter" id="table-filter-13" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Setting</th>
-<th>Starts</th>
-<th>What to do with it</th>
+<th class="sortable">Setting<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Starts<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What to do with it<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -865,7 +863,8 @@
 <td>Each has its own chance if you want a harsher or gentler vet.</td>
 </tr>
 </tbody>
-</table></div></section><section class="wiki-section"><h2 id="a-short-way-to-start">A short way to start</h2><ol>
+</table></div></div></section>
+<section class="view" data-view="a-short-way-to-start" id="view-a-short-way-to-start"><div class="card"><div class="card-header"><div><h2 class="card-title" id="a-short-way-to-start">A short way to start</h2></div></div><ol>
 <li>Enable Companion Dogs, plus the breed packs you want.</li>
 <li>Find a stray in a house, or a Shepherd at a police station if you want a fighter.</li>
 <li>Feed it until it trusts you.</li>
@@ -873,81 +872,197 @@
 <li>Tell it to follow, and leave Alert on if you want the warning.</li>
 <li>Train Obedience to 1 and send it to a spot. Distract comes at 3. Sniffing comes at 5. Fetching in its sleep comes at 10, after you sew saddlebags.</li>
 <li>Open the status window when it limps, refuses food, or looks weak.</li>
-</ol><p>A wolf is a separate job. Beat one, bandage it, wait, then feed the rest of the trust bar. What you get for that is under Wolves.</p></section></div>
-        </article>
-      </div>
-    </div>
-  </main>
-  <footer class="site-footer">
-    <div class="container">
-      <p>CrocProPlayer</p>
-      <nav class="channels" aria-label="Channels">
-        <a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
-      </nav>
-    </div>
-  </footer>
-  <script>
+</ol><p>A wolf is a separate job. Beat one, bandage it, wait, then feed the rest of the trust bar. What you get for that is under Wolves.</p></div></section>
+</main>
+<script>
 (function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var views = Array.prototype.slice.call(document.querySelectorAll("main .view"));
+  function viewFor(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    if (el.classList.contains("view")) return el;
+    return el.closest ? el.closest(".view") : null;
+  }
+  function activate(view, hash, scroll) {
+    if (!view) return;
+    var tabId = view.getAttribute("data-view");
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === tabId;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    views.forEach(function (item) {
+      item.classList.toggle("active", item === view);
+    });
+    if (hash) {
+      var next = "#" + hash;
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    if (scroll) {
+      var target = document.getElementById(hash);
+      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+    }
+  }
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
+      var heading = view ? view.querySelector(".card-title") : null;
+      var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
+      activate(view, hash, false);
+    });
+  });
+  function revealTarget(el) {
+    if (!el) return;
+    var item = el.closest ? el.closest(".wiki-item") : null;
+    if (item) item.classList.add("open");
+  }
+  function openHash(scroll) {
+    if (!location.hash || location.hash.length < 2) return;
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = document.getElementById(id);
+    var view = viewFor(id);
+    if (!view) return;
+    revealTarget(el);
+    activate(view, id, scroll);
+  }
+  document.addEventListener("click", function (event) {
+    var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
+    if (!anchor) return;
+    var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+    if (!viewFor(id)) return;
+    event.preventDefault();
+    revealTarget(document.getElementById(id));
+    activate(viewFor(id), id, true);
+  });
+  openHash(true);
+  window.addEventListener("hashchange", function () { openHash(true); });
+
+  function cellText(row, index) {
+    var cell = row.cells[index];
+    return cell ? cell.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  document.querySelectorAll("th.sortable").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var table = th.closest("table");
+      var tbody = table && table.tBodies[0];
+      if (!tbody) return;
+      var index = th.cellIndex;
+      var rows = Array.prototype.slice.call(tbody.rows);
+      var numeric = rows.length > 0 && rows.every(function (row) {
+        return /^-?\d+(?:\.\d+)?$/.test(cellText(row, index));
+      });
+      var desc = th.classList.contains("sort-asc");
+      table.querySelectorAll("th.sortable").forEach(function (other) {
+        other.classList.remove("sort-asc", "sort-desc");
+        other.removeAttribute("aria-sort");
+        var arrow = other.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = "";
+      });
+      th.classList.add(desc ? "sort-desc" : "sort-asc");
+      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      var mark = th.querySelector(".sort-arrow");
+      if (mark) mark.textContent = desc ? "\u25bc" : "\u25b2";
+      rows.sort(function (a, b) {
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });
+      rows.forEach(function (row) { tbody.appendChild(row); });
+    });
+  });
+
+  document.querySelectorAll(".table-filter").forEach(function (input) {
+    input.addEventListener("input", function () {
+      var bar = input.closest(".controls-bar");
+      var wrap = bar ? bar.nextElementSibling : null;
+      var table = wrap ? wrap.querySelector("table") : null;
+      if (!table || !table.tBodies[0]) return;
+      var q = input.value.trim().toLowerCase();
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = q.length > 0 && row.textContent.toLowerCase().indexOf(q) === -1;
+      });
+    });
+  });
+
   var input = document.getElementById("wiki-search");
   var count = document.getElementById("wiki-search-count");
-  var sections = Array.prototype.slice.call(document.querySelectorAll(".wiki-section"));
   var savedOpen = null;
-  function apply() {
+  function hits(text, q) {
+    var n = 0;
+    var from = 0;
+    while (q) {
+      var at = text.indexOf(q, from);
+      if (at < 0) break;
+      n += 1;
+      from = at + q.length;
+    }
+    return n;
+  }
+  function applySearch() {
     var q = input.value.trim().toLowerCase();
     if (!q) {
-      sections.forEach(function (section) {
-        section.hidden = false;
-        if (section.tagName === "DETAILS" && savedOpen) section.open = savedOpen[section.id] === true;
-      });
-      savedOpen = null;
+      document.body.classList.remove("searching");
+      views.forEach(function (view) { view.classList.remove("has-match"); });
+      if (savedOpen) {
+        document.querySelectorAll(".wiki-item").forEach(function (item) {
+          item.classList.toggle("open", savedOpen[item.id] === true);
+        });
+        savedOpen = null;
+      }
       count.textContent = "";
       return;
     }
     if (!savedOpen) {
       savedOpen = {};
-      sections.forEach(function (section) {
-        if (section.tagName === "DETAILS") savedOpen[section.id] = section.open;
+      document.querySelectorAll(".wiki-item").forEach(function (item) {
+        if (item.id) savedOpen[item.id] = item.classList.contains("open");
       });
     }
     var n = 0;
-    sections.forEach(function (section) {
-      var match = section.textContent.toLowerCase().indexOf(q) !== -1;
-      section.hidden = !match;
-      if (match) {
-        n += 1;
-        if (section.tagName === "DETAILS") section.open = true;
-      }
+    var any = false;
+    views.forEach(function (view) {
+      var seen = hits(view.textContent.toLowerCase(), q);
+      view.classList.toggle("has-match", seen > 0);
+      if (seen > 0) any = true;
+      n += seen;
+      view.querySelectorAll(".wiki-item").forEach(function (item) {
+        if (item.textContent.toLowerCase().indexOf(q) !== -1) item.classList.add("open");
+      });
     });
-    count.textContent = n === 0 ? "No matches" : (n + " section" + (n === 1 ? "" : "s"));
+    var steam = document.querySelector(".wiki-steam");
+    if (steam) n += hits(steam.textContent.toLowerCase(), q);
+    document.body.classList.toggle("searching", any);
+    count.textContent = n === 0 ? "No matches" : (n + (n === 1 ? " match" : " matches"));
   }
-  input.addEventListener("input", apply);
+  input.addEventListener("input", applySearch);
+
   var expand = document.getElementById("wiki-expand");
   var collapse = document.getElementById("wiki-collapse");
-  function eachRecipe(open) {
-    document.querySelectorAll("details.recipe").forEach(function (item) { item.open = open; });
-  }
-  if (expand) expand.addEventListener("click", function () { eachRecipe(true); });
-  if (collapse) collapse.addEventListener("click", function () { eachRecipe(false); });
-  function openTarget(el) {
-    if (!el) return;
-    var details = el.tagName === "DETAILS" ? el : (el.closest ? el.closest("details") : null);
-    if (details) details.open = true;
-  }
-  document.querySelectorAll(".wiki-toc a").forEach(function (anchor) {
-    anchor.addEventListener("click", function () {
-      var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
-      openTarget(document.getElementById(id));
+  if (expand) {
+    expand.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.add("open"); });
     });
-  });
-  function openHash() {
-    if (!location.hash || location.hash.length < 2) return;
-    openTarget(document.getElementById(decodeURIComponent(location.hash.slice(1))));
   }
-  openHash();
-  window.addEventListener("hashchange", openHash);
+  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.remove("open"); });
+    });
+  }
 })();
 </script>
 
+<nav class="croc-bar croc-bar-end" aria-label="Croc links">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Home</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
 </body>
 </html>

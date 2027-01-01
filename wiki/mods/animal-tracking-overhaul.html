@@ -6,69 +6,74 @@
   <title>Animal Tracking Overhaul | CrocProPlayer</title>
   <meta name="description" content="Search the woods and fields for Wild Dung and follow the scent to a nearby animal.">
   <link rel="icon" type="image/png" href="../../assets/croc-logo.png">
-  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/wiki-nav.css">
   <link rel="stylesheet" href="mod-wiki.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container bar">
-      <a class="brand" href="../../index.html">
-        <img src="../../assets/croc-logo.png" width="36" height="36" alt="">
-        CrocProPlayer
-      </a>
-      <nav class="primary" aria-label="Navigation">
-        <ul>
-          <li><a href="../../index.html">Home</a></li>
-          <li><a href="../../project-zomboid.html" aria-current="page">Project Zomboid</a></li>
-          <li><a href="../../oxygen-not-included.html">Oxygen Not Included</a></li>
-          <li><a href="../../obs-tts.html">OBS TTS</a></li>
-          <li class="ext"><a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-          <li><a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a></li>
-        </ul>
-      </nav>
-      <nav class="lang" aria-label="Language">
-        <span aria-current="true" lang="en">EN</span>
-        <a href="../../pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <div class="container">
-      <p><a href="../../project-zomboid.html">← Project Zomboid</a></p>
-      <div class="wiki-layout">
-        <nav class="wiki-toc" aria-label="Contents">
-<p class="wiki-toc-title">Contents</p>
-<ul>
-<li><a href="#the-mod">The mod</a>
-</li>
-<li><a href="#how-a-find-works">How a find works</a>
-</li>
-<li><a href="#animals">Animals</a>
-</li>
-<li><a href="#sandbox">Sandbox</a>
-</li>
-<li><a href="#if-the-line-never-comes">If the line never comes</a>
-</li>
-<li><a href="#a-short-way-to-start">A short way to start</a>
-</li>
-</ul>
+<body class="mod-wiki-page">
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Home</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<span aria-current="true" lang="en">EN</span> <a href="../../pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
 </nav>
-        <article class="wiki-content">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Free Wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Project Zomboid Build 42 streams, deep-dive testing &amp; custom Steam Workshop mods.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Watch on Twitch
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          PZ Workshop Mods
+        </a>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐾</div>
+        <div>
           <h1>Animal Tracking Overhaul</h1>
-          <p class="wiki-intro">Search the woods and fields for Wild Dung. Picking it up while foraging places one animal nearby and your character says which way it is. The animal is a normal animal from the base game, out past the usual herds and dens.</p>
-          <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3800487942" target="_blank" rel="noopener noreferrer">Animal Tracking Overhaul</a></p>
-          
-          <div class="wiki-search">
-            <label for="wiki-search">Search this page</label>
-            <input type="search" id="wiki-search">
-            <span id="wiki-search-count" aria-live="polite"></span>
-          </div>
-          <div id="wiki-body"><h1 id="animal-tracking-overhaul">Animal Tracking Overhaul</h1><p>It is safe to add to a save you already have. On a server, the host turns it on from the main-menu Mods list, and each player turns it on too, so the direction line appears.</p><section class="wiki-section"><h2 id="the-mod">The mod</h2><div class="table-scroll"><table>
+          <div class="sub">Search the woods and fields for Wild Dung. Picking it up while foraging places one animal nearby and your character says which way it is. The animal is a normal animal from the base game, out past the usual herds and dens.</div>
+          <p class="wiki-published">Published: <time datetime="2026-12-28">28 Dec 2026</time></p>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">Animal Tracking Overhaul</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Primary sections">
+      <button class="tab-btn active" data-tab="the-mod" role="tab" type="button" aria-selected="true">1. The mod</button>
+      <button class="tab-btn" data-tab="how-a-find-works" role="tab" type="button" aria-selected="false">2. How a find works</button>
+      <button class="tab-btn" data-tab="animals" role="tab" type="button" aria-selected="false">3. Animals</button>
+      <button class="tab-btn" data-tab="sandbox" role="tab" type="button" aria-selected="false">4. Sandbox</button>
+      <button class="tab-btn" data-tab="if-the-line-never-comes" role="tab" type="button" aria-selected="false">5. If the line never comes</button>
+      <button class="tab-btn" data-tab="a-short-way-to-start" role="tab" type="button" aria-selected="false">6. A short way to start</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3800487942" target="_blank" rel="noopener noreferrer">Animal Tracking Overhaul</a></p>
+  <div class="controls-bar page-search">
+    <label for="wiki-search">Search this page</label>
+    <input id="wiki-search" class="input search-input" type="search" placeholder="Search this page">
+    <span id="wiki-search-count" aria-live="polite"></span>
+  </div>
+  <section class="view active" data-view="the-mod" id="view-the-mod"><div class="card"><p>It is safe to add to a save you already have. On a server, the host turns it on from the main-menu Mods list, and each player turns it on too, so the direction line appears.</p><div class="card-header"><div><h2 class="card-title" id="the-mod">The mod</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Mod</th>
-<th>What you get</th>
+<th class="sortable">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">What you get<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -77,13 +82,15 @@
 <td>Wild Dung in the foraging search, one nearby animal when you take it, and a spoken direction.</td>
 </tr>
 </tbody>
-</table></div></section><section class="wiki-section"><h2 id="how-a-find-works">How a find works</h2><p>Turn on search mode in woods, deep woods, fields, or on a farm. Wild Dung is an animal find. You need no foraging level, and it can show in any month and any weather. It only appears outdoors.</p><p>Take it from the ground during that search. One animal is placed on the same floor you are standing on. Your character says a line such as "The scent trails northeast." The line is only a direction: east, west, north, south, or one of the four diagonals. It does not name the animal or the distance.</p><p>The animal is already there when the line is spoken. In multiplayer, other people can see the animal. The direction is said for the player who picked up the dung.</p><p>Moving that dung between bags later does not call another animal. One dung, one try.</p><p>The walk is never a few steps. The animal sits at least fifteen tiles off your east-west line and at least fifteen tiles off your north-south line, so the shortest walk is about twenty tiles. The sandbox number is the farthest it can sit on either of those lines. A diagonal walk is longer than that number. At the starting value of 80, a long diagonal is a little over a hundred tiles.</p></section><section class="wiki-section"><h2 id="animals">Animals</h2><p>Each of the eight animals is equally likely. For that animal, each life stage is equally likely, and then each breed on its row is equally likely.</p><div class="table-scroll"><table>
+</table></div></div></section>
+<section class="view" data-view="how-a-find-works" id="view-how-a-find-works"><div class="card"><div class="card-header"><div><h2 class="card-title" id="how-a-find-works">How a find works</h2></div></div><p>Turn on search mode in woods, deep woods, fields, or on a farm. Wild Dung is an animal find. You need no foraging level, and it can show in any month and any weather. It only appears outdoors.</p><p>Take it from the ground during that search. One animal is placed on the same floor you are standing on. Your character says a line such as "The scent trails northeast." The line is only a direction: east, west, north, south, or one of the four diagonals. It does not name the animal or the distance.</p><p>The animal is already there when the line is spoken. In multiplayer, other people can see the animal. The direction is said for the player who picked up the dung.</p><p>Moving that dung between bags later does not call another animal. One dung, one try.</p><p>The walk is never a few steps. The animal sits at least fifteen tiles off your east-west line and at least fifteen tiles off your north-south line, so the shortest walk is about twenty tiles. The sandbox number is the farthest it can sit on either of those lines. A diagonal walk is longer than that number. At the starting value of 80, a long diagonal is a little over a hundred tiles.</p></div></section>
+<section class="view" data-view="animals" id="view-animals"><div class="card"><div class="card-header"><div><h2 class="card-title" id="animals">Animals</h2></div></div><p>Each of the eight animals is equally likely. For that animal, each life stage is equally likely, and then each breed on its row is equally likely.</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Animal</th>
-<th>Names you can meet</th>
-<th>Breeds</th>
-<th>Once it is there</th>
+<th class="sortable">Animal<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Names you can meet<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Breeds<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Once it is there<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -136,12 +143,13 @@
 <td>Stays. You can pick up any of the three. Same food, water, and zone needs.</td>
 </tr>
 </tbody>
-</table></div><p>The turkey hen uses the same name, Hen, as a chicken. The breed on the info panel tells them apart.</p><p>Mice, rats, and animals added by other mods are outside this list.</p></section><section class="wiki-section"><h2 id="sandbox">Sandbox</h2><p>The page is Animal Tracking Overhaul.</p><div class="table-scroll"><table>
+</table></div><p>The turkey hen uses the same name, Hen, as a chicken. The breed on the info panel tells them apart.</p><p>Mice, rats, and animals added by other mods are outside this list.</p></div></section>
+<section class="view" data-view="sandbox" id="view-sandbox"><div class="card"><div class="card-header"><div><h2 class="card-title" id="sandbox">Sandbox</h2></div></div><p>The page is Animal Tracking Overhaul.</p><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Setting</th>
-<th>Starts at</th>
-<th>When to change it</th>
+<th class="sortable">Setting<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">Starts at<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable">When to change it<span aria-hidden="true" class="sort-arrow"></span></th>
 </tr>
 </thead>
 <tbody>
@@ -156,87 +164,205 @@
 <td>Scarce makes Wild Dung less common. Abundant makes it more common.</td>
 </tr>
 </tbody>
-</table></div></section><section class="wiki-section"><h2 id="if-the-line-never-comes">If the line never comes</h2><p>You still keep the dung. The animal is skipped when the chosen square is a solid wall, or when the map has not loaded that far. A search from a roof or an upper floor often ends this way, because the animal is placed on that same floor.</p><p>Forage on the ground. If your character stays quiet, that dung will not try again.</p></section><section class="wiki-section"><h2 id="a-short-way-to-start">A short way to start</h2><ol>
+</table></div></div></section>
+<section class="view" data-view="if-the-line-never-comes" id="view-if-the-line-never-comes"><div class="card"><div class="card-header"><div><h2 class="card-title" id="if-the-line-never-comes">If the line never comes</h2></div></div><p>You still keep the dung. The animal is skipped when the chosen square is a solid wall, or when the map has not loaded that far. A search from a roof or an upper floor often ends this way, because the animal is placed on that same floor.</p><p>Forage on the ground. If your character stays quiet, that dung will not try again.</p></div></section>
+<section class="view" data-view="a-short-way-to-start" id="view-a-short-way-to-start"><div class="card"><div class="card-header"><div><h2 class="card-title" id="a-short-way-to-start">A short way to start</h2></div></div><ol>
 <li>Turn the mod on. On a server, the host turns it on, and you turn it on locally.</li>
 <li>Leave the range at 80 and the dung at Normal, or set them before you play.</li>
 <li>Search woods, deep woods, fields, or a farm, outdoors, on the ground floor.</li>
 <li>Pick up Wild Dung.</li>
 <li>Walk the way your character says. Look about twenty tiles out, and farther if the line was a diagonal.</li>
-</ol></section></div>
-        </article>
-      </div>
-    </div>
-  </main>
-  <footer class="site-footer">
-    <div class="container">
-      <p>CrocProPlayer</p>
-      <nav class="channels" aria-label="Channels">
-        <a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
-      </nav>
-    </div>
-  </footer>
-  <script>
+</ol></div></section>
+</main>
+<script>
 (function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var views = Array.prototype.slice.call(document.querySelectorAll("main .view"));
+  function viewFor(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    if (el.classList.contains("view")) return el;
+    return el.closest ? el.closest(".view") : null;
+  }
+  function activate(view, hash, scroll) {
+    if (!view) return;
+    var tabId = view.getAttribute("data-view");
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === tabId;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    views.forEach(function (item) {
+      item.classList.toggle("active", item === view);
+    });
+    if (hash) {
+      var next = "#" + hash;
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    if (scroll) {
+      var target = document.getElementById(hash);
+      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+    }
+  }
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
+      var heading = view ? view.querySelector(".card-title") : null;
+      var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
+      activate(view, hash, false);
+    });
+  });
+  function revealTarget(el) {
+    if (!el) return;
+    var item = el.closest ? el.closest(".wiki-item") : null;
+    if (item) item.classList.add("open");
+  }
+  function openHash(scroll) {
+    if (!location.hash || location.hash.length < 2) return;
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = document.getElementById(id);
+    var view = viewFor(id);
+    if (!view) return;
+    revealTarget(el);
+    activate(view, id, scroll);
+  }
+  document.addEventListener("click", function (event) {
+    var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
+    if (!anchor) return;
+    var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+    if (!viewFor(id)) return;
+    event.preventDefault();
+    revealTarget(document.getElementById(id));
+    activate(viewFor(id), id, true);
+  });
+  openHash(true);
+  window.addEventListener("hashchange", function () { openHash(true); });
+
+  function cellText(row, index) {
+    var cell = row.cells[index];
+    return cell ? cell.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  document.querySelectorAll("th.sortable").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var table = th.closest("table");
+      var tbody = table && table.tBodies[0];
+      if (!tbody) return;
+      var index = th.cellIndex;
+      var rows = Array.prototype.slice.call(tbody.rows);
+      var numeric = rows.length > 0 && rows.every(function (row) {
+        return /^-?\d+(?:\.\d+)?$/.test(cellText(row, index));
+      });
+      var desc = th.classList.contains("sort-asc");
+      table.querySelectorAll("th.sortable").forEach(function (other) {
+        other.classList.remove("sort-asc", "sort-desc");
+        other.removeAttribute("aria-sort");
+        var arrow = other.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = "";
+      });
+      th.classList.add(desc ? "sort-desc" : "sort-asc");
+      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      var mark = th.querySelector(".sort-arrow");
+      if (mark) mark.textContent = desc ? "\u25bc" : "\u25b2";
+      rows.sort(function (a, b) {
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });
+      rows.forEach(function (row) { tbody.appendChild(row); });
+    });
+  });
+
+  document.querySelectorAll(".table-filter").forEach(function (input) {
+    input.addEventListener("input", function () {
+      var bar = input.closest(".controls-bar");
+      var wrap = bar ? bar.nextElementSibling : null;
+      var table = wrap ? wrap.querySelector("table") : null;
+      if (!table || !table.tBodies[0]) return;
+      var q = input.value.trim().toLowerCase();
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = q.length > 0 && row.textContent.toLowerCase().indexOf(q) === -1;
+      });
+    });
+  });
+
   var input = document.getElementById("wiki-search");
   var count = document.getElementById("wiki-search-count");
-  var sections = Array.prototype.slice.call(document.querySelectorAll(".wiki-section"));
   var savedOpen = null;
-  function apply() {
+  function hits(text, q) {
+    var n = 0;
+    var from = 0;
+    while (q) {
+      var at = text.indexOf(q, from);
+      if (at < 0) break;
+      n += 1;
+      from = at + q.length;
+    }
+    return n;
+  }
+  function applySearch() {
     var q = input.value.trim().toLowerCase();
     if (!q) {
-      sections.forEach(function (section) {
-        section.hidden = false;
-        if (section.tagName === "DETAILS" && savedOpen) section.open = savedOpen[section.id] === true;
-      });
-      savedOpen = null;
+      document.body.classList.remove("searching");
+      views.forEach(function (view) { view.classList.remove("has-match"); });
+      if (savedOpen) {
+        document.querySelectorAll(".wiki-item").forEach(function (item) {
+          item.classList.toggle("open", savedOpen[item.id] === true);
+        });
+        savedOpen = null;
+      }
       count.textContent = "";
       return;
     }
     if (!savedOpen) {
       savedOpen = {};
-      sections.forEach(function (section) {
-        if (section.tagName === "DETAILS") savedOpen[section.id] = section.open;
+      document.querySelectorAll(".wiki-item").forEach(function (item) {
+        if (item.id) savedOpen[item.id] = item.classList.contains("open");
       });
     }
     var n = 0;
-    sections.forEach(function (section) {
-      var match = section.textContent.toLowerCase().indexOf(q) !== -1;
-      section.hidden = !match;
-      if (match) {
-        n += 1;
-        if (section.tagName === "DETAILS") section.open = true;
-      }
+    var any = false;
+    views.forEach(function (view) {
+      var seen = hits(view.textContent.toLowerCase(), q);
+      view.classList.toggle("has-match", seen > 0);
+      if (seen > 0) any = true;
+      n += seen;
+      view.querySelectorAll(".wiki-item").forEach(function (item) {
+        if (item.textContent.toLowerCase().indexOf(q) !== -1) item.classList.add("open");
+      });
     });
-    count.textContent = n === 0 ? "No matches" : (n + " section" + (n === 1 ? "" : "s"));
+    var steam = document.querySelector(".wiki-steam");
+    if (steam) n += hits(steam.textContent.toLowerCase(), q);
+    document.body.classList.toggle("searching", any);
+    count.textContent = n === 0 ? "No matches" : (n + (n === 1 ? " match" : " matches"));
   }
-  input.addEventListener("input", apply);
+  input.addEventListener("input", applySearch);
+
   var expand = document.getElementById("wiki-expand");
   var collapse = document.getElementById("wiki-collapse");
-  function eachRecipe(open) {
-    document.querySelectorAll("details.recipe").forEach(function (item) { item.open = open; });
-  }
-  if (expand) expand.addEventListener("click", function () { eachRecipe(true); });
-  if (collapse) collapse.addEventListener("click", function () { eachRecipe(false); });
-  function openTarget(el) {
-    if (!el) return;
-    var details = el.tagName === "DETAILS" ? el : (el.closest ? el.closest("details") : null);
-    if (details) details.open = true;
-  }
-  document.querySelectorAll(".wiki-toc a").forEach(function (anchor) {
-    anchor.addEventListener("click", function () {
-      var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
-      openTarget(document.getElementById(id));
+  if (expand) {
+    expand.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.add("open"); });
     });
-  });
-  function openHash() {
-    if (!location.hash || location.hash.length < 2) return;
-    openTarget(document.getElementById(decodeURIComponent(location.hash.slice(1))));
   }
-  openHash();
-  window.addEventListener("hashchange", openHash);
+  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.remove("open"); });
+    });
+  }
 })();
 </script>
 
+<nav class="croc-bar croc-bar-end" aria-label="Croc links">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Home</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
 </body>
 </html>

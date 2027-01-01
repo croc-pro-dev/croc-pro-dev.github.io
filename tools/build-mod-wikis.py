@@ -12,6 +12,7 @@ SRC = Path("/workspace/croc-site-src/mod-wikis")
 OUT = ROOT / "wiki" / "mods"
 EM = "\u2014"
 URL_RE = re.compile(r"https?://[^\s<>\"')\]]+")
+LIST_RE = re.compile(r"([-*+]|\d+\.)\s+")
 
 PAGES = [
     {
@@ -23,6 +24,8 @@ PAGES = [
         "steam": [("Croc's DIY Deep Cycle Batteries recipes", "3837952144")],
         "collapsible": False,
         "strip_first_paragraph": False,
+        "icon": "\U0001f50b",
+        "published": ("2026-11-11", "11 Nov 2026"),
     },
     {
         "slug": "animal-tracking-overhaul",
@@ -33,6 +36,8 @@ PAGES = [
         "steam": [("Animal Tracking Overhaul", "3800487942")],
         "collapsible": False,
         "strip_first_paragraph": True,
+        "icon": "\U0001f43e",
+        "published": ("2026-12-28", "28 Dec 2026"),
     },
     {
         "slug": "companion-dogs",
@@ -50,6 +55,8 @@ PAGES = [
         ],
         "collapsible": False,
         "strip_first_paragraph": False,
+        "icon": "\U0001f415",
+        "published": ("2026-11-15", "15 Nov 2026"),
     },
     {
         "slug": "rv-interior-rules",
@@ -65,6 +72,8 @@ PAGES = [
         ],
         "collapsible": False,
         "strip_first_paragraph": False,
+        "icon": "\U0001f690",
+        "published": ("2026-10-04", "4 Oct 2026"),
     },
     {
         "slug": "vanilla-foods-expanded",
@@ -75,6 +84,8 @@ PAGES = [
         "steam": [("Vanilla Foods Expanded", "3577903007")],
         "collapsible": True,
         "strip_first_paragraph": False,
+        "icon": "\U0001f372",
+        "published": ("2026-12-19", "19 Dec 2026"),
     },
     {
         "slug": "wounds-overhaul",
@@ -85,8 +96,214 @@ PAGES = [
         "steam": [("Wounds Overhaul [B42]", "3775026731")],
         "collapsible": False,
         "strip_first_paragraph": False,
+        "icon": "\U0001fa79",
+        "published": ("2026-12-28", "28 Dec 2026"),
     },
 ]
+
+PROMO = """    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Free Wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Project Zomboid Build 42 streams, deep-dive testing &amp; custom Steam Workshop mods.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Watch on Twitch
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          PZ Workshop Mods
+        </a>
+      </div>
+    </div>
+"""
+
+PAGE_JS = r"""<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var views = Array.prototype.slice.call(document.querySelectorAll("main .view"));
+  function viewFor(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    if (el.classList.contains("view")) return el;
+    return el.closest ? el.closest(".view") : null;
+  }
+  function activate(view, hash, scroll) {
+    if (!view) return;
+    var tabId = view.getAttribute("data-view");
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === tabId;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    views.forEach(function (item) {
+      item.classList.toggle("active", item === view);
+    });
+    if (hash) {
+      var next = "#" + hash;
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    if (scroll) {
+      var target = document.getElementById(hash);
+      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+    }
+  }
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
+      var heading = view ? view.querySelector(".card-title") : null;
+      var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
+      activate(view, hash, false);
+    });
+  });
+  function revealTarget(el) {
+    if (!el) return;
+    var item = el.closest ? el.closest(".wiki-item") : null;
+    if (item) item.classList.add("open");
+  }
+  function openHash(scroll) {
+    if (!location.hash || location.hash.length < 2) return;
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = document.getElementById(id);
+    var view = viewFor(id);
+    if (!view) return;
+    revealTarget(el);
+    activate(view, id, scroll);
+  }
+  document.addEventListener("click", function (event) {
+    var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
+    if (!anchor) return;
+    var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+    if (!viewFor(id)) return;
+    event.preventDefault();
+    revealTarget(document.getElementById(id));
+    activate(viewFor(id), id, true);
+  });
+  openHash(true);
+  window.addEventListener("hashchange", function () { openHash(true); });
+
+  function cellText(row, index) {
+    var cell = row.cells[index];
+    return cell ? cell.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  document.querySelectorAll("th.sortable").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var table = th.closest("table");
+      var tbody = table && table.tBodies[0];
+      if (!tbody) return;
+      var index = th.cellIndex;
+      var rows = Array.prototype.slice.call(tbody.rows);
+      var numeric = rows.length > 0 && rows.every(function (row) {
+        return /^-?\d+(?:\.\d+)?$/.test(cellText(row, index));
+      });
+      var desc = th.classList.contains("sort-asc");
+      table.querySelectorAll("th.sortable").forEach(function (other) {
+        other.classList.remove("sort-asc", "sort-desc");
+        other.removeAttribute("aria-sort");
+        var arrow = other.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = "";
+      });
+      th.classList.add(desc ? "sort-desc" : "sort-asc");
+      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      var mark = th.querySelector(".sort-arrow");
+      if (mark) mark.textContent = desc ? "\u25bc" : "\u25b2";
+      rows.sort(function (a, b) {
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });
+      rows.forEach(function (row) { tbody.appendChild(row); });
+    });
+  });
+
+  document.querySelectorAll(".table-filter").forEach(function (input) {
+    input.addEventListener("input", function () {
+      var bar = input.closest(".controls-bar");
+      var wrap = bar ? bar.nextElementSibling : null;
+      var table = wrap ? wrap.querySelector("table") : null;
+      if (!table || !table.tBodies[0]) return;
+      var q = input.value.trim().toLowerCase();
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = q.length > 0 && row.textContent.toLowerCase().indexOf(q) === -1;
+      });
+    });
+  });
+
+  var input = document.getElementById("wiki-search");
+  var count = document.getElementById("wiki-search-count");
+  var savedOpen = null;
+  function hits(text, q) {
+    var n = 0;
+    var from = 0;
+    while (q) {
+      var at = text.indexOf(q, from);
+      if (at < 0) break;
+      n += 1;
+      from = at + q.length;
+    }
+    return n;
+  }
+  function applySearch() {
+    var q = input.value.trim().toLowerCase();
+    if (!q) {
+      document.body.classList.remove("searching");
+      views.forEach(function (view) { view.classList.remove("has-match"); });
+      if (savedOpen) {
+        document.querySelectorAll(".wiki-item").forEach(function (item) {
+          item.classList.toggle("open", savedOpen[item.id] === true);
+        });
+        savedOpen = null;
+      }
+      count.textContent = "";
+      return;
+    }
+    if (!savedOpen) {
+      savedOpen = {};
+      document.querySelectorAll(".wiki-item").forEach(function (item) {
+        if (item.id) savedOpen[item.id] = item.classList.contains("open");
+      });
+    }
+    var n = 0;
+    var any = false;
+    views.forEach(function (view) {
+      var seen = hits(view.textContent.toLowerCase(), q);
+      view.classList.toggle("has-match", seen > 0);
+      if (seen > 0) any = true;
+      n += seen;
+      view.querySelectorAll(".wiki-item").forEach(function (item) {
+        if (item.textContent.toLowerCase().indexOf(q) !== -1) item.classList.add("open");
+      });
+    });
+    var steam = document.querySelector(".wiki-steam");
+    if (steam) n += hits(steam.textContent.toLowerCase(), q);
+    document.body.classList.toggle("searching", any);
+    count.textContent = n === 0 ? "No matches" : (n + (n === 1 ? " match" : " matches"));
+  }
+  input.addEventListener("input", applySearch);
+
+  var expand = document.getElementById("wiki-expand");
+  var collapse = document.getElementById("wiki-collapse");
+  if (expand) {
+    expand.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.add("open"); });
+    });
+  }
+  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { item.classList.remove("open"); });
+    });
+  }
+})();
+</script>
+"""
 
 
 def replace_em_dashes(text):
@@ -108,6 +325,26 @@ def replace_em_dashes(text):
             line = re.sub(r"[ \t]*" + EM + r"[ \t]*", ", ", line)
         out.append(line)
     return "".join(out), heading_n, other_n
+
+
+def loosen_lists(text):
+    lines = text.splitlines(keepends=True)
+    out = []
+    in_fence = False
+    for line in lines:
+        stripped = line.lstrip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+        if not in_fence and LIST_RE.match(stripped):
+            previous = ""
+            for earlier in reversed(out):
+                if earlier.strip():
+                    previous = earlier.strip()
+                    break
+            if previous and not LIST_RE.match(previous) and not previous.startswith("|") and not previous.startswith("```"):
+                out.append("\n")
+        out.append(line)
+    return "".join(out)
 
 
 def slugify(value):
@@ -163,50 +400,165 @@ def mark_external_links(scope):
             anchor["rel"] = "noopener noreferrer"
 
 
-def wrap_tables(scope):
-    for table in scope.find_all("table"):
-        parent = table.parent
-        if parent and parent.name == "div" and "table-scroll" in parent.get("class", []):
+def mark_warnings(scope):
+    for para in scope.find_all("p"):
+        text = para.get_text(" ", strip=True)
+        if text.startswith("Do not") or text.startswith("Leave a breed pack enabled"):
+            classes = list(para.get("class") or [])
+            if "warning-banner" not in classes:
+                classes.append("warning-banner")
+            para["class"] = classes
+
+
+def column_explained(table):
+    node = table.previous_sibling
+    while isinstance(node, NavigableString) and not str(node).strip():
+        node = node.previous_sibling
+    if getattr(node, "name", None) != "p":
+        return None
+    text = node.get_text(" ", strip=True)
+    if not re.search(r"\bcolumns?\b", text, re.I):
+        return None
+    headers = [th.get_text(" ", strip=True) for th in table.find_all("th")]
+    headers = [header for header in headers if header]
+    if len(headers) < 2:
+        return None
+    low = text.lower()
+    if not all(header.lower() in low for header in headers):
+        return None
+    return node
+
+
+def column_guide(soup, table, note):
+    headers = [th.get_text(" ", strip=True) for th in table.find_all("th")]
+    text = note.get_text(" ", strip=True)
+    guide = soup.new_tag("div")
+    guide["class"] = ["column-guide"]
+    title = soup.new_tag("h3")
+    title.string = "Column guide"
+    guide.append(title)
+    dl = soup.new_tag("dl")
+    explained = 0
+    for header in headers:
+        if not header:
             continue
-        wrapper = scope.new_tag("div", attrs={"class": "table-scroll"})
-        table.wrap(wrapper)
+        match = re.search(re.escape(header) + r"\s*(?:[:=]| is | means )\s*([^.;]+)", text, re.I)
+        if not match:
+            continue
+        detail = match.group(1).strip(" ,")
+        if not detail or detail.lower() == header.lower():
+            continue
+        dt = soup.new_tag("dt")
+        dt.string = header
+        dd = soup.new_tag("dd")
+        dd.string = detail
+        dl.append(dt)
+        dl.append(dd)
+        explained += 1
+    if explained == 0:
+        return None
+    guide.append(dl)
+    return guide
 
 
-def ensure_heading_ids(sections):
-    used = set()
-    for sec in sections:
-        heading = sec["heading"]
+def enhance_tables(root, soup):
+    tables = root.find_all("table")
+    for index, table in enumerate(tables, 1):
+        note = column_explained(table)
+        for th in table.find_all("th"):
+            classes = list(th.get("class") or [])
+            if "sortable" not in classes:
+                classes.append("sortable")
+            th["class"] = classes
+            if th.find("span", class_="sort-arrow") is None:
+                arrow = soup.new_tag("span")
+                arrow["class"] = ["sort-arrow"]
+                arrow["aria-hidden"] = "true"
+                th.append(arrow)
+        body = table.find("tbody")
+        rows = body.find_all("tr", recursive=False) if body else []
+        guide = column_guide(soup, table, note) if note is not None else None
+        wrap = soup.new_tag("div")
+        wrap["class"] = ["table-wrap"]
+        table.wrap(wrap)
+        if len(rows) > 8:
+            bar = soup.new_tag("div")
+            bar["class"] = ["controls-bar"]
+            field_id = f"table-filter-{index}"
+            label = soup.new_tag("label")
+            label["for"] = field_id
+            label["class"] = ["table-filter-label"]
+            label.string = "Filter table"
+            field = soup.new_tag("input")
+            field["id"] = field_id
+            field["class"] = ["input", "search-input", "table-filter"]
+            field["type"] = "search"
+            field["placeholder"] = "Filter this table"
+            bar.append(label)
+            bar.append(field)
+            wrap.insert_before(bar)
+        if guide is not None:
+            wrap.insert_after(guide)
+
+
+def ensure_heading_ids(headings, used):
+    for heading in headings:
         current = heading.get("id") or ""
         if current and current not in used:
             used.add(current)
             continue
-        base = slugify(heading.get_text(" ", strip=True))
-        if current and current in used:
-            base = slugify(current) or base
+        base = slugify(heading.get_text(" ", strip=True)) or "section"
         heading["id"] = unique_id(base, used)
 
 
-def build_body(html_fragment, collapsible, intro, strip_first_paragraph):
-    soup = BeautifulSoup('<div id="md-root">' + html_fragment + "</div>", "html.parser")
-    root = soup.select_one("#md-root")
-    linkify_urls(root)
-    mark_external_links(root)
-    wrap_tables(root)
-    if strip_first_paragraph:
-        expected = " ".join(intro.split())
-        for child in list(root.children):
-            if getattr(child, "name", None) != "p":
-                continue
-            found = " ".join(child.get_text().split())
-            if found != expected:
-                raise SystemExit(
-                    "intro paragraph does not match the first body paragraph:\n"
-                    + found
-                )
-            child.extract()
-            break
+def preamble_is_long(nodes):
+    text_len = 0
+    has_table = False
+    for node in nodes:
+        if not getattr(node, "name", None):
+            text_len += len(str(node).strip())
+            continue
+        if node.name == "table" or node.select_one("table"):
+            has_table = True
+        text_len += len(node.get_text(" ", strip=True))
+    return has_table or text_len > 480
+
+
+def wrap_recipes(soup, nodes):
+    out = []
+    index = 0
+    while index < len(nodes):
+        node = nodes[index]
+        if getattr(node, "name", None) == "h3":
+            item = soup.new_tag("div")
+            item["class"] = ["wiki-item"]
+            button = soup.new_tag("button")
+            button["type"] = "button"
+            button["class"] = ["wiki-head"]
+            label = soup.new_tag("span")
+            label.append(node)
+            chev = soup.new_tag("span")
+            chev["class"] = ["wiki-chev"]
+            chev["aria-hidden"] = "true"
+            chev.string = "\u25b8"
+            button.append(label)
+            button.append(chev)
+            body = soup.new_tag("div")
+            body["class"] = ["wiki-body"]
+            index += 1
+            while index < len(nodes) and getattr(nodes[index], "name", None) != "h3":
+                body.append(nodes[index])
+                index += 1
+            item.append(button)
+            item.append(body)
+            out.append(item)
         else:
-            raise SystemExit("no paragraph to move into the intro")
+            out.append(node)
+            index += 1
+    return out
+
+
+def take_nodes(root):
     nodes = []
     for child in list(root.contents):
         if isinstance(child, NavigableString) and not str(child).strip():
@@ -216,77 +568,98 @@ def build_body(html_fragment, collapsible, intro, strip_first_paragraph):
     sections = []
     current = None
     for node in nodes:
-        name = getattr(node, "name", None)
-        if name in {"h2", "h3"}:
-            current = {"heading": node, "level": name, "rest": []}
+        if getattr(node, "name", None) == "h2":
+            current = {"heading": node, "rest": []}
             sections.append(current)
         elif current is None:
             preamble.append(node)
         else:
             current["rest"].append(node)
-    ensure_heading_ids(sections)
-    toc = []
-    for sec in sections:
-        heading = sec["heading"]
-        toc.append((sec["level"], heading["id"], heading.get_text(" ", strip=True)))
-    container = soup.new_tag("div", id="wiki-body")
-    for node in preamble:
-        container.append(node)
-    for sec in sections:
-        heading = sec["heading"]
-        if collapsible and sec["level"] == "h3":
-            details = soup.new_tag("details")
-            details["class"] = ["recipe", "wiki-section"]
-            details["id"] = heading["id"]
-            del heading["id"]
-            summary = soup.new_tag("summary")
-            summary.append(heading)
-            details.append(summary)
-            for node in sec["rest"]:
-                details.append(node)
-            container.append(details)
-        else:
-            section = soup.new_tag("section")
-            section["class"] = "wiki-section"
-            section.append(heading)
-            for node in sec["rest"]:
-                section.append(node)
-            container.append(section)
-    return str(container), toc, soup
+    return preamble, sections
 
 
-def render_toc(toc):
-    parts = [
-        '<nav class="wiki-toc" aria-label="Contents">',
-        '<p class="wiki-toc-title">Contents</p>',
-        "<ul>",
-    ]
-    open_h2 = False
-    open_sub = False
-    for level, hid, text in toc:
-        link = f'<a href="#{html.escape(hid, quote=True)}">{html.escape(text)}</a>'
-        if level == "h2":
-            if open_sub:
-                parts.append("</ul>")
-                open_sub = False
-            if open_h2:
-                parts.append("</li>")
-            parts.append(f"<li>{link}")
-            open_h2 = True
-        else:
-            if not open_h2:
-                parts.append(f"<li>{link}</li>")
-                continue
-            if not open_sub:
-                parts.append("<ul>")
-                open_sub = True
-            parts.append(f"<li>{link}</li>")
-    if open_sub:
-        parts.append("</ul>")
-    if open_h2:
-        parts.append("</li>")
-    parts.append("</ul>")
-    parts.append("</nav>")
+def build_views(soup, preamble, sections, collapsible):
+    used = set()
+    long = bool(preamble) and preamble_is_long(preamble)
+    if long or not sections:
+        used.add("overview")
+    headings = []
+    for sec in sections:
+        headings.append(sec["heading"])
+        for node in sec["rest"]:
+            if getattr(node, "name", None) == "h3":
+                headings.append(node)
+    ensure_heading_ids(headings, used)
+    if collapsible:
+        for sec in sections:
+            sec["rest"] = wrap_recipes(soup, sec["rest"])
+    tabs = []
+    if preamble and (long or not sections):
+        heading = soup.new_tag("h2")
+        heading["id"] = "overview"
+        heading["class"] = ["card-title"]
+        heading.string = "Overview"
+        tabs.append(("overview", "Overview", heading, [], preamble))
+    for sec in sections:
+        heading = sec["heading"]
+        classes = list(heading.get("class") or [])
+        if "card-title" not in classes:
+            classes.append("card-title")
+        heading["class"] = classes
+        lead = preamble if (sec is sections[0] and preamble and not long) else []
+        tabs.append((heading["id"], heading.get_text(" ", strip=True), heading, lead, sec["rest"]))
+    views = []
+    buttons = []
+    for index, (hid, title, heading, lead, rest) in enumerate(tabs, 1):
+        section = soup.new_tag("section")
+        classes = ["view"]
+        if index == 1:
+            classes.append("active")
+        section["class"] = classes
+        section["id"] = "view-" + hid
+        section["data-view"] = hid
+        card = soup.new_tag("div")
+        card["class"] = ["card"]
+        for node in lead:
+            card.append(node)
+        header = soup.new_tag("div")
+        header["class"] = ["card-header"]
+        holder = soup.new_tag("div")
+        holder.append(heading)
+        header.append(holder)
+        card.append(header)
+        for node in rest:
+            card.append(node)
+        section.append(card)
+        views.append(section)
+        buttons.append((hid, f"{index}. {title}", index == 1))
+    return views, buttons
+
+
+def strip_intro_paragraph(root, intro):
+    expected = " ".join(intro.split())
+    for child in list(root.children):
+        if getattr(child, "name", None) != "p":
+            continue
+        found = " ".join(child.get_text().split())
+        if found != expected:
+            raise SystemExit(
+                "intro paragraph does not match the first body paragraph:\n" + found
+            )
+        child.decompose()
+        return
+    raise SystemExit("no paragraph to move into the intro")
+
+
+def render_tabs(buttons):
+    parts = ['    <nav class="tabs" role="tablist" aria-label="Primary sections">']
+    for hid, label, active in buttons:
+        classes = "tab-btn active" if active else "tab-btn"
+        selected = "true" if active else "false"
+        parts.append(
+            f'      <button class="{classes}" data-tab="{html.escape(hid, quote=True)}" role="tab" type="button" aria-selected="{selected}">{html.escape(label)}</button>'
+        )
+    parts.append("    </nav>")
     return "\n".join(parts)
 
 
@@ -300,90 +673,19 @@ def steam_line(links):
     return '<p class="wiki-steam">Steam Workshop: ' + ", ".join(anchors) + "</p>"
 
 
-def intro_html(intro):
-    chunks = [part.strip() for part in intro.split("\n\n") if part.strip()]
-    return "\n".join(
-        f'<p class="wiki-intro">{html.escape(part)}</p>' for part in chunks
-    )
-
-
 def actions_html(collapsible):
     if not collapsible:
         return ""
-    return """<div class="wiki-actions">
-        <button type="button" id="wiki-expand">Expand all</button>
-        <button type="button" id="wiki-collapse">Collapse all</button>
-      </div>
-      """
+    return """
+        <button type="button" class="btn" id="wiki-expand">Expand All</button>
+        <button type="button" class="btn" id="wiki-collapse">Collapse All</button>"""
 
 
-PAGE_JS = """<script>
-(function () {
-  var input = document.getElementById("wiki-search");
-  var count = document.getElementById("wiki-search-count");
-  var sections = Array.prototype.slice.call(document.querySelectorAll(".wiki-section"));
-  var savedOpen = null;
-  function apply() {
-    var q = input.value.trim().toLowerCase();
-    if (!q) {
-      sections.forEach(function (section) {
-        section.hidden = false;
-        if (section.tagName === "DETAILS" && savedOpen) section.open = savedOpen[section.id] === true;
-      });
-      savedOpen = null;
-      count.textContent = "";
-      return;
-    }
-    if (!savedOpen) {
-      savedOpen = {};
-      sections.forEach(function (section) {
-        if (section.tagName === "DETAILS") savedOpen[section.id] = section.open;
-      });
-    }
-    var n = 0;
-    sections.forEach(function (section) {
-      var match = section.textContent.toLowerCase().indexOf(q) !== -1;
-      section.hidden = !match;
-      if (match) {
-        n += 1;
-        if (section.tagName === "DETAILS") section.open = true;
-      }
-    });
-    count.textContent = n === 0 ? "No matches" : (n + " section" + (n === 1 ? "" : "s"));
-  }
-  input.addEventListener("input", apply);
-  var expand = document.getElementById("wiki-expand");
-  var collapse = document.getElementById("wiki-collapse");
-  function eachRecipe(open) {
-    document.querySelectorAll("details.recipe").forEach(function (item) { item.open = open; });
-  }
-  if (expand) expand.addEventListener("click", function () { eachRecipe(true); });
-  if (collapse) collapse.addEventListener("click", function () { eachRecipe(false); });
-  function openTarget(el) {
-    if (!el) return;
-    var details = el.tagName === "DETAILS" ? el : (el.closest ? el.closest("details") : null);
-    if (details) details.open = true;
-  }
-  document.querySelectorAll(".wiki-toc a").forEach(function (anchor) {
-    anchor.addEventListener("click", function () {
-      var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
-      openTarget(document.getElementById(id));
-    });
-  });
-  function openHash() {
-    if (!location.hash || location.hash.length < 2) return;
-    openTarget(document.getElementById(decodeURIComponent(location.hash.slice(1))));
-  }
-  openHash();
-  window.addEventListener("hashchange", openHash);
-})();
-</script>
-"""
-
-
-def render_page(page, body_html, toc):
-    title = page["title"]
-    return f"""<!DOCTYPE html>
+def render_page(page, views_html, buttons, h1_text):
+    title = h1_text or page["title"]
+    iso, shown = page["published"]
+    pill = page["steam"][0][0]
+    doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -391,66 +693,58 @@ def render_page(page, body_html, toc):
   <title>{html.escape(title)} | CrocProPlayer</title>
   <meta name="description" content="{html.escape(page["description"], quote=True)}">
   <link rel="icon" type="image/png" href="../../assets/croc-logo.png">
-  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/wiki-nav.css">
   <link rel="stylesheet" href="mod-wiki.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container bar">
-      <a class="brand" href="../../index.html">
-        <img src="../../assets/croc-logo.png" width="36" height="36" alt="">
-        CrocProPlayer
-      </a>
-      <nav class="primary" aria-label="Navigation">
-        <ul>
-          <li><a href="../../index.html">Home</a></li>
-          <li><a href="../../project-zomboid.html" aria-current="page">Project Zomboid</a></li>
-          <li><a href="../../oxygen-not-included.html">Oxygen Not Included</a></li>
-          <li><a href="../../obs-tts.html">OBS TTS</a></li>
-          <li class="ext"><a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-          <li><a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a></li>
-        </ul>
-      </nav>
-      <nav class="lang" aria-label="Language">
-        <span aria-current="true" lang="en">EN</span>
-        <a href="../../pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <div class="container">
-      <p><a href="../../project-zomboid.html">← Project Zomboid</a></p>
-      <div class="wiki-layout">
-        {render_toc(toc)}
-        <article class="wiki-content">
+<body class="mod-wiki-page">
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../../project-zomboid.html">\u2190 Project Zomboid</a>
+<a href="../../index.html">Home</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<span aria-current="true" lang="en">EN</span> <a href="../../pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
+</nav>
+<header class="topbar">
+  <div class="topbar-inner">
+{PROMO}
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">{page["icon"]}</div>
+        <div>
           <h1>{html.escape(title)}</h1>
-          {intro_html(page["intro"])}
-          {steam_line(page["steam"])}
-          {actions_html(page["collapsible"])}
-          <div class="wiki-search">
-            <label for="wiki-search">Search this page</label>
-            <input type="search" id="wiki-search">
-            <span id="wiki-search-count" aria-live="polite"></span>
-          </div>
-          {body_html}
-        </article>
+          <div class="sub">{html.escape(page["intro"])}</div>
+          <p class="wiki-published">Published: <time datetime="{html.escape(iso, quote=True)}">{html.escape(shown)}</time></p>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">{html.escape(pill)}</span>
       </div>
     </div>
-  </main>
-  <footer class="site-footer">
-    <div class="container">
-      <p>CrocProPlayer</p>
-      <nav class="channels" aria-label="Channels">
-        <a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
-      </nav>
-    </div>
-  </footer>
-  {PAGE_JS}
+{render_tabs(buttons)}
+  </div>
+</header>
+<main class="container">
+  {steam_line(page["steam"])}
+  <div class="controls-bar page-search">
+    <label for="wiki-search">Search this page</label>
+    <input id="wiki-search" class="input search-input" type="search" placeholder="Search this page">
+    <span id="wiki-search-count" aria-live="polite"></span>{actions_html(page["collapsible"])}
+  </div>
+  @@VIEWS@@
+</main>
+{PAGE_JS}
+<nav class="croc-bar croc-bar-end" aria-label="Croc links">
+<a href="../../project-zomboid.html">\u2190 Project Zomboid</a>
+<a href="../../index.html">Home</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
 </body>
 </html>
 """
+    return doc.replace("@@VIEWS@@", views_html)
 
 
 def convert_markdown(text):
@@ -519,17 +813,32 @@ def build_one(page):
     source = Path(page["source"])
     raw = source.read_text(encoding="utf-8")
     replaced, heading_n, other_n = replace_em_dashes(raw)
-    fragment = convert_markdown(replaced)
-    body_html, toc, _soup = build_body(
-        fragment,
-        page["collapsible"],
-        page["intro"],
-        page["strip_first_paragraph"],
-    )
-    page_html = render_page(page, body_html, toc)
+    fragment = convert_markdown(loosen_lists(replaced))
+    soup = BeautifulSoup('<div id="md-root">' + fragment + "</div>", "html.parser")
+    root = soup.select_one("#md-root")
+    linkify_urls(root)
+    mark_external_links(root)
+    mark_warnings(root)
+    h1_text = None
+    for child in list(root.children):
+        if getattr(child, "name", None) == "h1":
+            h1_text = child.get_text(" ", strip=True)
+            child.decompose()
+            break
+    if page["strip_first_paragraph"]:
+        strip_intro_paragraph(root, page["intro"])
+    enhance_tables(root, soup)
+    preamble, sections = take_nodes(root)
+    views, buttons = build_views(soup, preamble, sections, page["collapsible"])
+    views_html = "\n".join(str(view) for view in views)
+    page_html = render_page(page, views_html, buttons, h1_text)
     assert_faithful(page["slug"], replaced, page_html)
     if page["strip_first_paragraph"]:
         assert_faithful(page["slug"], page["intro"], page_html)
+    if page_html.count("<h1") != 1:
+        raise SystemExit(f"{page['slug']}: expected one h1, found {page_html.count('<h1')}")
+    if f'datetime="{page["published"][0]}"' not in page_html:
+        raise SystemExit(f"{page['slug']}: publication date missing")
     return page_html, heading_n, other_n
 
 
