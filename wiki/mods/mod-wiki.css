@@ -465,6 +465,7 @@
 
   body.mod-wiki-page table{
     width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
     font-size: 12.5px;
     background: var(--bg-elev);
@@ -474,7 +475,15 @@
     padding: 8px 10px;
     border-bottom: 1px solid var(--border);
     text-align: left;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+
+  body.mod-wiki-page td code,
+  body.mod-wiki-page th code,
+  body.mod-wiki-page .mono{
+    overflow-wrap: anywhere;
   }
 
   body.mod-wiki-page th{
@@ -958,6 +967,50 @@ html.js body.mod-wiki-page.searching .wiki-miss {
 
 html:not(.js) body.mod-wiki-page .wiki-body {
   display: block;
+}
+
+@media (max-width: 700px) {
+  body.mod-wiki-page .table-wrap {
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+  }
+
+  body.mod-wiki-page .table-wrap table,
+  body.mod-wiki-page .table-wrap tbody,
+  body.mod-wiki-page .table-wrap tr,
+  body.mod-wiki-page .table-wrap td {
+    display: block;
+    width: 100%;
+  }
+
+  body.mod-wiki-page .table-wrap thead {
+    display: none;
+  }
+
+  body.mod-wiki-page .table-wrap tr {
+    margin: 0 0 10px;
+    padding: 4px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+  }
+
+  body.mod-wiki-page .table-wrap td {
+    border-bottom: none;
+    padding: 6px 10px;
+  }
+
+  body.mod-wiki-page .table-wrap td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
 }
 
 body.mod-wiki-page .search-input {

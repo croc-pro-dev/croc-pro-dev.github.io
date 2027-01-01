@@ -864,9 +864,46 @@ def column_guide(soup, table, note):
     return guide
 
 
+def header_labels(table):
+    header_row = None
+    thead = table.find("thead")
+    if thead:
+        rows = thead.find_all("tr")
+        if rows:
+            header_row = rows[-1]
+    if header_row is None:
+        first = table.find("tr")
+        if first and first.find("th"):
+            header_row = first
+    if header_row is None:
+        return []
+    labels = []
+    for cell in header_row.find_all(["th", "td"], recursive=False):
+        text = cell.get_text(" ", strip=True)
+        span = int(cell.get("colspan") or 1)
+        labels.extend([text] * max(1, span))
+    return labels
+
+
+def label_body_cells(table):
+    labels = header_labels(table)
+    if not labels:
+        return
+    for row in table.find_all("tr"):
+        if row.find("th"):
+            continue
+        index = 0
+        for cell in row.find_all("td", recursive=False):
+            if index < len(labels) and labels[index] and not cell.get("data-label"):
+                cell["data-label"] = labels[index]
+            span = int(cell.get("colspan") or 1)
+            index += max(1, span)
+
+
 def enhance_tables(root, soup):
     tables = root.find_all("table")
     for index, table in enumerate(tables, 1):
+        label_body_cells(table)
         note = column_explained(table)
         for th in table.find_all("th"):
             classes = list(th.get("class") or [])

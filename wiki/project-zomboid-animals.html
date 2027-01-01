@@ -469,6 +469,7 @@
 
   table {
     width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
     font-size: 12.5px;
     background: var(--bg-elev);
@@ -478,7 +479,13 @@
     padding: 8px 10px;
     border-bottom: 1px solid var(--border);
     text-align: left;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+
+  td.mono, th.mono, .mono, td code, th code {
+    overflow-wrap: anywhere;
   }
 
   th {
