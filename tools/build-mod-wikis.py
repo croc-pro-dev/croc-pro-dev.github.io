@@ -969,15 +969,18 @@ RV_VEHICLE_FILTER_JS = """
     });
     countEl.textContent = shown + " of " + total + " vehicles";
   }
-  var rvGroupFilter = "all";
+  var rvAuthorFilter = "all";
   var rvSizeFilter = "all";
   function rvApplyVehicleFilters() {
     var table = document.getElementById("rv-vehicles");
     if (!table || !table.tBodies[0]) return;
     Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
-      var groupOk = rvGroupFilter === "all" || row.getAttribute("data-group") === rvGroupFilter;
+      var author = row.getAttribute("data-author");
+      var authorOk = rvAuthorFilter === "all"
+        || (rvAuthorFilter === "other" && author !== "The Indie Stone" && author !== "KI5")
+        || author === rvAuthorFilter;
       var sizeOk = rvSizeFilter === "all" || row.getAttribute("data-size") === rvSizeFilter;
-      row.hidden = !(groupOk && sizeOk);
+      row.hidden = !(authorOk && sizeOk);
     });
   }
   function rvPressChips(selector, chosen) {
@@ -987,10 +990,10 @@ RV_VEHICLE_FILTER_JS = """
       other.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
-  document.querySelectorAll("[data-rv-group]").forEach(function (btn) {
+  document.querySelectorAll("[data-rv-author]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      rvGroupFilter = btn.getAttribute("data-rv-group");
-      rvPressChips("[data-rv-group]", btn);
+      rvAuthorFilter = btn.getAttribute("data-rv-author");
+      rvPressChips("[data-rv-author]", btn);
       rvApplyVehicleFilters();
       applySearch();
     });
@@ -1010,24 +1013,106 @@ def rv_interior_page_js(script):
     script = _replace_once(
         script,
         'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase();',
-        'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase().replace(/[^\\p{L}\\p{N}\\s]+/gu, "");',
+        'return rvFoldDims(value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase()).replace(/[^\\p{L}\\p{N}\\s]+/gu, "");',
         "rv foldText",
     )
     script = _replace_once(
         script,
-        """        if (!/\\p{M}/u.test(piece)) {
+        "  function foldText(value) {",
+        """  function rvFoldDims(value) {
+    return value.replace(/(\\d)\\s*[x\\u00d7]\\s*(?=\\d)/g, "$1x");
+  }
+  function foldText(value) {""",
+        "rv dim helper",
+    )
+    script = _replace_once(
+        script,
+        """  function foldMap(text) {
+    var folded = "";
+    var map = [];
+    var i = 0;
+    while (i < text.length) {
+      var cp = text.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      var nfd = ch.normalize("NFD");
+      var j = 0;
+      while (j < nfd.length) {
+        var dcp = nfd.codePointAt(j);
+        var piece = String.fromCodePoint(dcp);
+        if (!/\\p{M}/u.test(piece)) {
           folded += piece.toLowerCase();
           map.push(i);
-        }""",
-        """        if (!/\\p{M}/u.test(piece)) {
+        }
+        j += dcp > 65535 ? 2 : 1;
+      }
+      i += cp > 65535 ? 2 : 1;
+    }
+    return { folded: folded, map: map };
+  }""",
+        """  function foldMap(text) {
+    var lowered = "";
+    var origin = [];
+    var i = 0;
+    while (i < text.length) {
+      var cp = text.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      var nfd = ch.normalize("NFD");
+      var j = 0;
+      while (j < nfd.length) {
+        var dcp = nfd.codePointAt(j);
+        var piece = String.fromCodePoint(dcp);
+        if (!/\\p{M}/u.test(piece)) {
           var low = piece.toLowerCase();
-          if (/[^\\p{L}\\p{N}\\s]/u.test(low)) {
-            j += dcp > 65535 ? 2 : 1;
-            continue;
+          var u = 0;
+          while (u < low.length) {
+            lowered += low.charAt(u);
+            origin.push(i);
+            u += 1;
           }
-          folded += low;
-          map.push(i);
-        }""",
+        }
+        j += dcp > 65535 ? 2 : 1;
+      }
+      i += cp > 65535 ? 2 : 1;
+    }
+    var dimText = "";
+    var dimOrigin = [];
+    var re = /(\\d)\\s*[x\\u00d7]\\s*(?=\\d)/g;
+    var last = 0;
+    var match;
+    while ((match = re.exec(lowered)) !== null) {
+      var p = last;
+      while (p < match.index) {
+        dimText += lowered.charAt(p);
+        dimOrigin.push(origin[p]);
+        p += 1;
+      }
+      dimText += match[1];
+      dimOrigin.push(origin[match.index]);
+      var rel = lowered.slice(match.index).search(/[x\\u00d7]/);
+      var xPos = match.index + rel;
+      dimText += "x";
+      dimOrigin.push(origin[xPos]);
+      last = re.lastIndex;
+    }
+    var q = last;
+    while (q < lowered.length) {
+      dimText += lowered.charAt(q);
+      dimOrigin.push(origin[q]);
+      q += 1;
+    }
+    var folded = "";
+    var map = [];
+    var k = 0;
+    while (k < dimText.length) {
+      var outCh = dimText.charAt(k);
+      if (!/[^\\p{L}\\p{N}\\s]/u.test(outCh)) {
+        folded += outCh;
+        map.push(dimOrigin[k]);
+      }
+      k += 1;
+    }
+    return { folded: folded, map: map };
+  }""",
         "rv foldMap",
     )
     script = _replace_once(
@@ -1119,6 +1204,23 @@ def rv_interior_page_js(script):
         + """})();
 """,
         "rv vehicle filters",
+    )
+    script = _replace_once(
+        script,
+        """      if (!seen.length) view.classList.remove("has-match");
+      else view.classList.add("has-match");""",
+        """      if (!seen.length) view.classList.remove("has-match");
+      else view.classList.add("has-match");
+      if (!seen.length && view.id === "view-vehicles" && (rvAuthorFilter !== "all" || rvSizeFilter !== "all")) {
+        var rvFilters = view.querySelector("#rv-vehicle-filters");
+        if (rvFilters) {
+          rvFilters.classList.remove("wiki-miss");
+          var rvHolder = rvFilters.closest(".card");
+          if (rvHolder) rvHolder.classList.remove("wiki-miss");
+          view.classList.add("has-match");
+        }
+      }""",
+        "rv filters stay reachable",
     )
     return script
 
@@ -1431,10 +1533,10 @@ COLUMN_GUIDES = {
         ("Default", "Value when you change nothing. 0 on Auto-Dissociate After Idle Days means off."),
         ("Effect", "What the option changes for who may link rooms, and when an idle room is freed."),
     ),
-    ("Name", "Mod", "Group", "Room size", "Alone", "Script"): (
-        ("Name", "The name the game shows for that vehicle. Profession copies without their own name use the body name, such as Franklin Valuline."),
-        ("Mod", "Where the vehicle comes from: Vanilla, or the mod that adds it, linked to its Steam Workshop page."),
-        ("Group", "Vanilla, KI5, or Other mod for the 4 x 12 vehicles from mods outside vanilla and KI5."),
+    ("Name", "Mod", "Author", "Room size", "Alone", "Script"): (
+        ("Name", "The name the game shows for that script. When a profession copy has no text of its own, the name is the body you see on it, such as Franklin Valuline or Chevalier Step Van. A few entries show the script identifier instead, such as ArmoredMotorhome."),
+        ("Mod", "Where the vehicle comes from: Vanilla, the base game, or the mod that adds it, linked to its Steam Workshop page. Both '85 Chevrolet Step-Van and '85 Chevrolet Step-Van Expanded come in one Steam Workshop item, so they share the same link."),
+        ("Author", "Who made the vehicle. The Indie Stone makes the vanilla game; for mods, this is the author credited on Steam Workshop or in the mod files, or otherwise the Steam account that published the mod. For ports, both the original authors and the mod's listed authors are kept."),
         ("Room size", "The interior room in tiles, width by length. Sorting goes by area, then by width."),
         ("Alone", "How you get in when playing alone. Sit inside means you get into a seat first. Rear door means you use the back, or a seat."),
         ("Script", "The vehicle script name, as used in the sandbox box and by the admin spawn."),
@@ -2466,9 +2568,7 @@ RV_HOW_HTML_PL = """
 
 
 RV_VEHICLE_SRC = SRC / "rv-vehicles.en.md"
-# Chip order is width then length, the sequence named for the Vehicles tab.
-# The table and the Room size header sort by area, then width, then name.
-RV_SIZE_CHIPS = (
+RV_SIZE_CHIPS = tuple(sorted((
     "2 x 2",
     "2 x 3",
     "2 x 4",
@@ -2483,12 +2583,46 @@ RV_SIZE_CHIPS = (
     "4 x 8",
     "4 x 11",
     "4 x 12",
-)
-RV_GROUP_CHIPS = ("Vanilla", "KI5", "Other mod")
+), key=lambda label: (int(label.split(" x ")[0]) * int(label.split(" x ")[1]), int(label.split(" x ")[0]), int(label.split(" x ")[1]))))
 RV_GROUP_COUNTS = {"Other mod": 8, "Vanilla": 98, "KI5": 57}
+RV_KI5_IDS = (
+    "2566953935",
+    "2625625421",
+    "2952802178",
+    "2969343830",
+    "3110911330",
+    "3330403100",
+    "3570973322",
+    "3614034284",
+    "3670064951",
+)
+RV_AUTHOR_BY_ID = {workshop_id: "KI5" for workshop_id in RV_KI5_IDS}
+RV_AUTHOR_BY_ID.update({
+    "3402493701": "iBrRus, Aragon, Troy Mc'Clure",
+    "3409472393": "Lexx, Wipe, Beathoven",
+    "3429308511": "喵了个球（Working！）",
+    "3649632887": "ressam",
+    "3683878228": "Filibuster Rhymes, NWBear",
+})
+RV_AUTHOR_COUNTS = {
+    "The Indie Stone": 98,
+    "KI5": 57,
+    "iBrRus, Aragon, Troy Mc'Clure": 1,
+    "Lexx, Wipe, Beathoven": 3,
+    "喵了个球（Working！）": 1,
+    "ressam": 1,
+    "Filibuster Rhymes, NWBear": 2,
+}
 RV_KI5_PROFILE = "https://steamcommunity.com/id/KI5/myworkshopfiles/?appid=108600"
 RV_LINK_RE = re.compile(r"^\[(.*)\]\((https?://[^)\s]+)\)$")
 RV_RULE_RE = re.compile(r":?-{3,}:?")
+
+
+def _rv_workshop_id(url, line_no):
+    match = re.search(r"[?&]id=(\d+)", url)
+    if not match:
+        raise SystemExit(f"rv vehicles: no workshop id line {line_no}: {url}")
+    return match.group(1)
 
 
 def load_rv_vehicles():
@@ -2559,6 +2693,8 @@ def load_rv_vehicles():
         script = script_match.group(1)
         if mod_cell == "Vanilla":
             mod_name, mod_url = "Vanilla", None
+            workshop_id = None
+            author = "The Indie Stone"
         else:
             link = RV_LINK_RE.fullmatch(mod_cell)
             if not link:
@@ -2569,11 +2705,17 @@ def load_rv_vehicles():
             mod_url = link.group(2)
             if not mod_name:
                 raise SystemExit(f"rv vehicles: empty mod name line {line_no}")
+            workshop_id = _rv_workshop_id(mod_url, line_no)
+            if workshop_id not in RV_AUTHOR_BY_ID:
+                raise SystemExit(f"rv vehicles: unknown workshop id {workshop_id} line {line_no}")
+            author = RV_AUTHOR_BY_ID[workshop_id]
         rows.append(
             {
                 "name": name,
                 "mod": mod_name,
                 "url": mod_url,
+                "workshop_id": workshop_id,
+                "author": author,
                 "group": group,
                 "size": size,
                 "width": width,
@@ -2598,6 +2740,18 @@ def load_rv_vehicles():
         seen.add(script)
     if counts != RV_GROUP_COUNTS:
         raise SystemExit(f"rv vehicles: group counts {counts}, expected {RV_GROUP_COUNTS}")
+    author_counts = {}
+    seen_ids = set()
+    for row in rows:
+        author_counts[row["author"]] = author_counts.get(row["author"], 0) + 1
+        if row["workshop_id"]:
+            seen_ids.add(row["workshop_id"])
+    if author_counts != RV_AUTHOR_COUNTS:
+        raise SystemExit(f"rv vehicles: author counts {author_counts}, expected {RV_AUTHOR_COUNTS}")
+    if seen_ids != set(RV_AUTHOR_BY_ID):
+        missing = sorted(set(RV_AUTHOR_BY_ID) - seen_ids)
+        extra = sorted(seen_ids - set(RV_AUTHOR_BY_ID))
+        raise SystemExit(f"rv vehicles: workshop id mismatch missing={missing} extra={extra}")
     if dupes or len(scripts) != len(seen):
         raise SystemExit(f"rv vehicles: duplicate scripts: {dupes}")
     if sizes != set(RV_SIZE_CHIPS):
@@ -2652,18 +2806,12 @@ def inject_rv_vehicles(root, soup):
     nodes.append(
         _rv_paragraph(
             soup,
-            "The name is the specific text the game has for that script. When a profession copy has no text of its own, the name is the body you see on it, such as Franklin Valuline or Chevalier Step Van. The script is the name the sandbox box and admin spawn use.",
-        )
-    )
-    nodes.append(
-        _rv_paragraph(
-            soup,
-            "The 4 x 12 room is the largest. No vanilla vehicle uses it, and no KI5 vehicle in this list uses it. The vehicles that do are trailers and a motorhome from other mods, shown with the group Other mod. The base RV mod also lists the '88 Navistar box trucks and the '88 W900 on this size, and Expansion Part 2 moves those onto a 3 x 11 room. Those two KI5 packs are not part of this list.",
+            "The 4 x 12 room is the largest. In this list, no vanilla vehicle and no KI5 vehicle uses it. Its vehicles are seven trailers and one motorhome from other authors. The base RV mod also gives the '88 Navistar box trucks and the '88 W900 a 4 x 12 room, and Expansion Part 2 moves those trucks to a 3 x 11 room. Those '88 trucks are not included in this list.",
         )
     )
     ki5 = soup.new_tag("p")
-    ki5.append("Each KI5 mod name links to its Steam page. All of KI5's Project Zomboid workshop items are on ")
-    ki5.append(_rv_external(soup, RV_KI5_PROFILE, "that profile"))
+    ki5.append("Browse ")
+    ki5.append(_rv_external(soup, RV_KI5_PROFILE, "all of KI5's Project Zomboid Workshop items"))
     ki5.append(".")
     nodes.append(ki5)
     filters = soup.new_tag("div")
@@ -2671,16 +2819,17 @@ def inject_rv_vehicles(root, soup):
     group_row = soup.new_tag("div")
     group_row["class"] = ["chips"]
     group_row["role"] = "group"
-    group_row["aria-label"] = "Group"
-    group_row.append(_rv_chip(soup, "All", "data-rv-group", "all", True))
-    for label in RV_GROUP_CHIPS:
-        group_row.append(_rv_chip(soup, label, "data-rv-group", label, False))
+    group_row["aria-label"] = "Author"
+    group_row.append(_rv_chip(soup, "All authors", "data-rv-author", "all", True))
+    group_row.append(_rv_chip(soup, "The Indie Stone", "data-rv-author", "The Indie Stone", False))
+    group_row.append(_rv_chip(soup, "KI5", "data-rv-author", "KI5", False))
+    group_row.append(_rv_chip(soup, "Other authors", "data-rv-author", "other", False))
     filters.append(group_row)
     size_row = soup.new_tag("div")
     size_row["class"] = ["chips"]
     size_row["role"] = "group"
     size_row["aria-label"] = "Room size"
-    size_row.append(_rv_chip(soup, "All", "data-rv-size", "all", True))
+    size_row.append(_rv_chip(soup, "All sizes", "data-rv-size", "all", True))
     for label in RV_SIZE_CHIPS:
         size_row.append(_rv_chip(soup, label, "data-rv-size", label, False))
     filters.append(size_row)
@@ -2697,7 +2846,7 @@ def inject_rv_vehicles(root, soup):
     for label, sort_key in (
         ("Name", None),
         ("Mod", None),
-        ("Group", None),
+        ("Author", None),
         ("Room size", "size"),
         ("Alone", None),
         ("Script", None),
@@ -2712,7 +2861,7 @@ def inject_rv_vehicles(root, soup):
     tbody = soup.new_tag("tbody")
     for row in rows:
         tr = soup.new_tag("tr")
-        tr["data-group"] = row["group"]
+        tr["data-author"] = row["author"]
         tr["data-size"] = row["size"]
         tr["data-area"] = str(row["area"])
         tr["data-width"] = str(row["width"])
@@ -2725,9 +2874,9 @@ def inject_rv_vehicles(root, soup):
         else:
             mod_td.string = row["mod"]
         tr.append(mod_td)
-        group_td = soup.new_tag("td")
-        group_td.string = row["group"]
-        tr.append(group_td)
+        author_td = soup.new_tag("td")
+        author_td.string = row["author"]
+        tr.append(author_td)
         size_td = soup.new_tag("td")
         size_td.string = row["size"]
         tr.append(size_td)
