@@ -1665,6 +1665,31 @@ def assert_faithful(slug, source_text, page_html):
         raise SystemExit(f"{slug}: {len(missing)} source lines missing from the page:\n{preview}")
 
 
+RV_HOW_HTML = """
+<h3>How the mod works</h3>
+<p>The interior is a separate room on a hidden part of the map. Entering teleports you into that room. Leaving teleports you back to the vehicle.</p>
+<p>To get in, stand behind the trunk on some vehicles, or sit in a seat on others. Press V to open the radial menu and choose "Get In To RV". When entry is through the trunk, the trunk must not be locked.</p>
+<p>To get out, right-click and choose "Get Out From RV" at the bottom of the menu. If you entered from a seat, you are put back into that seat when you leave.</p>
+<p>The interior has a built-in electrical system that depends on the vehicle battery. On entering, a generator in the interior is switched on only if the vehicle battery has charge, or a nearby vehicle or trailer with charge does.</p>
+<p>The Workshop page lists rain collectors on the RV roof. A sink interior has a roof rain collector that can be plumbed.</p>
+<p>Each interior type has a fixed number of room slots. In the base mod each of the 7 types has 38 slots. A vehicle gets a free slot of its type. The entry option is not offered when that vehicle has no room and every slot of its type is already used. With RV Interior Manager, assigning fails with "No free rooms" when none are free.</p>
+<p>An admin can Dissociate a vehicle in RV Interior Manager, which frees its room. The sandbox option Auto-Dissociate After Idle Days starts at 0, which is off. Set above 0 and it frees rooms that were not entered for that many real days. The check runs when the world loads and about every 60 minutes. A freed room can be linked to another vehicle on its own when a player enters a vehicle that has no room, if Require Admin to Associate Rooms is off. An admin can also link one by hand with Associate, using a random room or a chosen room.</p>
+<p>When you leave, the mod removes zombies standing within 5 tiles just outside the interior, and dead bodies in and around it.</p>
+"""
+
+
+def inject_rv_how(root):
+    wrapper = BeautifulSoup('<div id="rv-how">' + RV_HOW_HTML + "</div>", "html.parser")
+    box = wrapper.select_one("#rv-how")
+    first = root.find("table")
+    if first is None or box is None:
+        raise SystemExit("rv-interior-rules: mods table missing, cannot add How the mod works")
+    for node in list(box.contents):
+        if isinstance(node, NavigableString) and not str(node).strip():
+            continue
+        first.insert_before(node)
+
+
 def build_one(page):
     source = Path(page["source"])
     raw = source.read_text(encoding="utf-8")
@@ -1675,6 +1700,8 @@ def build_one(page):
     linkify_urls(root)
     mark_external_links(root)
     mark_warnings(root)
+    if page["slug"] == "rv-interior-rules":
+        inject_rv_how(root)
     h1_text = None
     for child in list(root.children):
         if getattr(child, "name", None) == "h1":
