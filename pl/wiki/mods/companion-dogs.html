@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Companion Dogs | CrocProPlayer</title>
+  <meta name="description" content="Oswajanie, opieka, polecenia, rasy i opieka weterynaryjna w Companion Dogs i paczkach ras.">
+  <link rel="alternate" hreflang="en" href="../../../wiki/mods/companion-dogs.html">
+  <link rel="alternate" hreflang="pl" href="companion-dogs.html">
+  <link rel="alternate" hreflang="x-default" href="../../../wiki/mods/companion-dogs.html">
+  <link rel="icon" type="image/png" href="../../../assets/croc-logo.png">
+  <link rel="stylesheet" href="../../../assets/wiki-nav.css">
+  <link rel="stylesheet" href="../../../wiki/mods/mod-wiki.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="mod-wiki-page">
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<a href="../../../wiki/mods/companion-dogs.html" hreflang="en" lang="en">EN</a> <span aria-current="true" lang="pl">PL</span>
+</nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Darmowe wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Transmisje Project Zomboid Build 42, szczegółowe testy i własne mody w Steam Workshop.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Oglądaj na Twitchu
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          Mody PZ w Workshopie
+        </a>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐕</div>
+        <div>
+          <h1>Companion Dogs</h1>
+          <div class="sub">Oswajanie, opieka, polecenia, rasy i opieka weterynaryjna twoich psów.</div>
+          <p class="wiki-published">Opublikowano: <time datetime="2026-11-15">15 listopada 2026</time></p>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">Companion Dogs [BETA]</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Główne sekcje">
+      <button class="tab-btn active" data-tab="przeglad" role="tab" type="button" aria-selected="true">1. Przegląd</button>
+      <button class="tab-btn" data-tab="opieka-i-polecenia" role="tab" type="button" aria-selected="false">2. Opieka i polecenia</button>
+      <button class="tab-btn" data-tab="rasy-i-rozmnazanie" role="tab" type="button" aria-selected="false">3. Rasy i rozmnażanie</button>
+      <button class="tab-btn" data-tab="opieka-weterynaryjna" role="tab" type="button" aria-selected="false">4. Opieka weterynaryjna</button>
+      <button class="tab-btn" data-tab="piaskownica-i-start" role="tab" type="button" aria-selected="false">5. Piaskownica i start</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3740052292" target="_blank" rel="noopener noreferrer">Companion Dogs [BETA]</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3762296152" target="_blank" rel="noopener noreferrer">CD: Rottweiler</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3770795385" target="_blank" rel="noopener noreferrer">CD: Doberman</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3779327129" target="_blank" rel="noopener noreferrer">CD: Labrador</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3808688990" target="_blank" rel="noopener noreferrer">CD: Belgian Malinois</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3787202559" target="_blank" rel="noopener noreferrer">CD: Pug</a></p>
+  <div class="controls-bar page-search">
+    <label for="wiki-search">Szukaj na tej stronie</label>
+    <input id="wiki-search" class="input search-input" type="search" placeholder="Szukaj na tej stronie">
+    <span id="wiki-search-count" aria-live="polite"></span>
+  </div>
+  <section class="view active" data-view="przeglad" id="view-przeglad"><nav aria-label="W tej zakładce" class="section-nav"><a href="#overview">Przegląd</a><a href="#mody">Mody</a><a href="#jak-zdobyc-psa">Jak zdobyć psa</a></nav><div class="card"><p>Poradnik dla gracza do moda Companion Dogs i jego dodatków z rasami. Włącz podstawowy mod, a potem dowolne paczki ras. Psy chodzą za tobą, ostrzegają cię, walczą, polują i potrzebują opieki. Każda zaleta ma swoją cenę.</p><p>Zestaw działa w grze jednoosobowej, w co-opie i na serwerze dedykowanym, a do zapisu, który już masz, można go bezpiecznie dodać. W co-opie gospodarz włącza mody na liście modów w menu głównym. Włączenie ich tylko w trakcie gry co-op sprawia, że pies zostaje bez ciała. Na serwerze dedykowanym każdy gracz włącza mody we własnej grze.</p><p class="warning-banner">Zostaw paczkę rasy włączoną, jeśli ta rasa nadal żyje w zapisie. Wyłączenie jej zostawia te psy bez opieki.</p><div class="card-header"><div><h2 class="card-title" id="overview">Przegląd</h2></div></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="mody">Mody</h2></div></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Nazwa moda.">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co ten mod dodaje do gry.">What you get<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mod">Companion Dogs</td>
+<td data-label="What you get">Podstawa. Caramelo, German Shepherd, Golden Retriever, Husky, Border Collie i Gray Wolf. Miski, sakwy, opieka weterynaryjna, rozmnażanie i lista sztuczek.</td>
+</tr>
+<tr>
+<td data-label="Mod">CD: Rottweiler</td>
+<td data-label="What you get">Pies stróżujący do magazynów i na podwórka.</td>
+</tr>
+<tr>
+<td data-label="Mod">CD: Doberman</td>
+<td data-label="What you get">Pies do zadań z bronią, przy posterunkach policji i obiektach wojskowych.</td>
+</tr>
+<tr>
+<td data-label="Mod">CD: Labrador</td>
+<td data-label="What you get">Pies myśliwski, który przynosi zdobycz.</td>
+</tr>
+<tr>
+<td data-label="Mod">CD: Belgian Malinois</td>
+<td data-label="What you get">Pies wykrywający, przy posterunkach policji i obiektach wojskowych.</td>
+</tr>
+<tr>
+<td data-label="Mod">CD: Pug</td>
+<td data-label="What you get">Pies domowy. Częsty w domach, sklepach zoologicznych i klinikach.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Mod</dt><dd>Nazwa moda.</dd><dt>What you get</dt><dd>Co ten mod dodaje do gry.</dd></dl></div><p>Paczki ras wymagają podstawowego moda. Najpierw włącz podstawowy mod.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="jak-zdobyc-psa">Jak zdobyć psa</h2></div></div><p>Karm bezpańskiego psa, aż ci zaufa. Zaufanie zaczyna od zera i rośnie, gdy go karmisz. Przy ustawieniu domyślnym pies zostaje oswojony, gdy pasek zaufania jest pełny. Kliknij psa prawym przyciskiem, żeby go nakarmić, napoić, a gdy już jest twój, żeby wydawać mu polecenia.</p><p>Wilk jest wyjątkiem, dopóki włączone jest Aggressive animals. Nie przyjmie jedzenia, dopóki go nie pokonasz i nie odczekasz, aż zadziała bandaż. Ta droga jest opisana w części Wilki.</p><p>Nie ma limitu liczby towarzyszy, chyba że ustawisz go w piaskownicy.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-2">Filtruj tabelę</label><input class="input search-input table-filter" id="table-filter-2" placeholder="Filtruj tę tabelę" type="search"/></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Rasa psa z podstawowego moda albo z paczki ras.">Breed<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Miejsca, w których tę rasę można znaleźć.">Where to look<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Breed">Caramelo</td>
+<td data-label="Where to look">Domy. Codzienny bezpański pies.</td>
+</tr>
+<tr>
+<td data-label="Breed">Golden Retriever</td>
+<td data-label="Where to look">Domy, rzadziej niż Caramelo.</td>
+</tr>
+<tr>
+<td data-label="Breed">German Shepherd</td>
+<td data-label="Where to look">Posterunki policji. Rzadko w domu.</td>
+</tr>
+<tr>
+<td data-label="Breed">Husky</td>
+<td data-label="Where to look">Domy zimą. Sklepy zoologiczne i kliniki weterynaryjne. Bardzo rzadko w domu przez resztę roku.</td>
+</tr>
+<tr>
+<td data-label="Breed">Border Collie</td>
+<td data-label="Where to look">Farmy. Rzadko w domu.</td>
+</tr>
+<tr>
+<td data-label="Breed">Gray Wolf</td>
+<td data-label="Where to look">Lasy, w watasze od jednego do trzech. Dziki, dopóki go nie przekonasz.</td>
+</tr>
+<tr>
+<td data-label="Breed">Rottweiler</td>
+<td data-label="Where to look">Magazyny, fabryki, warsztaty i złomowiska. Rzadko w domu.</td>
+</tr>
+<tr>
+<td data-label="Breed">Doberman</td>
+<td data-label="Where to look">Posterunki policji i obiekty wojskowe. Bardzo rzadko w domu.</td>
+</tr>
+<tr>
+<td data-label="Breed">Labrador</td>
+<td data-label="Where to look">Domy oraz chatki myśliwskie, obozy, przystanie i leśniczówki.</td>
+</tr>
+<tr>
+<td data-label="Breed">Belgian Malinois</td>
+<td data-label="Where to look">Posterunki policji i obiekty wojskowe. Bardzo rzadko w domu.</td>
+</tr>
+<tr>
+<td data-label="Breed">Pug</td>
+<td data-label="Where to look">Domy, mniej więcej tak często jak Caramelo. Sklepy zoologiczne i kliniki weterynaryjne.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Breed</dt><dd>Rasa psa z podstawowego moda albo z paczki ras.</dd><dt>Where to look</dt><dd>Miejsca, w których tę rasę można znaleźć.</dd></dl></div><p>Suwak w piaskownicy skaluje częstość pojawiania się zwierząt. Ustaw go na zero, a nie pojawią się nowe bezpańskie psy. Psy, które już są z tobą, zostają.</p></div></section>
+<section class="view" data-view="opieka-i-polecenia" id="view-opieka-i-polecenia"><nav aria-label="W tej zakładce" class="section-nav"><a href="#codzienna-opieka">Codzienna opieka</a><a href="#polecenia">Polecenia</a><a href="#umiejetnosci">Umiejętności</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="codzienna-opieka">Codzienna opieka</h2></div></div><p>Pies bywa głodny, spragniony i samotny. Lojalność spada w ciągu dnia, a szybciej, jeśli pies jest głodny albo spragniony. Karm go i spędzaj z nim czas. Pug jest wyjątkiem: jego więź nie słabnie sama, więc długa nieobecność nie kosztuje cię tego psa.</p><p>Psy potrzebują mięsa albo innego białka co kilka dni. Jeśli tego zabraknie, pies staje się Weak (słaby): uderza słabiej i mniej słucha.</p><p>Szczekanie ostrzega cię, ale może przyciągnąć zombie. Możesz się potknąć o psa, jeśli na niego wbiegniesz. Etykiety z imionami nad ich głowami można wyłączyć.</p><p>Głaskanie i spanie obok psa łagodzi nudę. Po nocy z psem w pobliżu możesz obudzić się Well Rested (wypoczęty): panika, stres, smutek i nuda słabną przez kilka godzin, a ty wolniej się męczysz.</p><p>Jeśli pies zginie, przeżywasz żałobę. Z czasem ten ciężar słabnie.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="polecenia">Polecenia</h2></div></div><p>Otwórz menu psa albo przypisz polecenia do klawiszy w ustawieniach moda. Nic nie jest przypisane, dopóki nie wybierzesz klawiszy.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-3">Filtruj tabelę</label><input class="input search-input table-filter" id="table-filter-3" placeholder="Filtruj tę tabelę" type="search"/></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Polecenie, które dajesz psu z menu prawego przycisku.">Order<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co pies robi przy tym poleceniu.">What it does<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Order">Come here</td>
+<td data-label="What it does">Przywołuje psa do ciebie.</td>
+</tr>
+<tr>
+<td data-label="Order">Follow</td>
+<td data-label="What it does">Idzie za tobą.</td>
+</tr>
+<tr>
+<td data-label="Order">Stay</td>
+<td data-label="What it does">Stoi w miejscu i przestaje za tobą chodzić.</td>
+</tr>
+<tr>
+<td data-label="Order">Guard</td>
+<td data-label="What it does">Zostaje na miejscu i atakuje zombie, które podejdą blisko.</td>
+</tr>
+<tr>
+<td data-label="Order">Bring</td>
+<td data-label="What it does">Gwizd przywołuje psa prosto do ciebie. Gwizd może przyciągnąć zombie.</td>
+</tr>
+<tr>
+<td data-label="Order">Attack nearest</td>
+<td data-label="What it does">Wysyła go na najbliższego zombie.</td>
+</tr>
+<tr>
+<td data-label="Order">Alert</td>
+<td data-label="What it does">Wyczuwa zombie z dużej odległości i szczeka. Szczekanie może przyciągnąć odległe zombie.</td>
+</tr>
+<tr>
+<td data-label="Order">Quiet</td>
+<td data-label="What it does">Wyczuwa zombie w pobliżu i milczy.</td>
+</tr>
+<tr>
+<td data-label="Order">Silent</td>
+<td data-label="What it does">Nie wydaje żadnego dźwięku ostrzegawczego.</td>
+</tr>
+<tr>
+<td data-label="Order">Auto-protect</td>
+<td data-label="What it does">Pilnuje cię, gdy czytasz, budujesz, jesz i wykonujesz inne prace w miejscu.</td>
+</tr>
+<tr>
+<td data-label="Order">Hunting</td>
+<td data-label="What it does">Włącza albo wyłącza tryb polowania.</td>
+</tr>
+<tr>
+<td data-label="Order">Status</td>
+<td data-label="What it does">Otwiera kartę psa: potrzeby, umiejętności, zdrowie.</td>
+</tr>
+<tr>
+<td data-label="Order">Pet</td>
+<td data-label="What it does">Głaszcze psa.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Order</dt><dd>Polecenie, które dajesz psu z menu prawego przycisku.</dd><dt>What it does</dt><dd>Co pies robi przy tym poleceniu.</dd></dl></div><p>Pug jest na stałe ustawiony na Alert. Quiet i Silent nie są dla niego dostępne, a jego szczekanie jest głośniejsze niż u innych ras, więc ostrzega ciebie i zmarłych.</p><p>Niewyszkolony pies może zignorować polecenie. Zdarza się to coraz rzadziej, gdy rośnie Obedience. Piaskownica może wyłączyć tę odmowę, wyłączając umiejętności albo sztuczki.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="umiejetnosci">Umiejętności</h2></div></div><p>Każda umiejętność ma poziom od 0 do 10. Tempo umiejętności w piaskownicy zaczyna od połowy prędkości, więc trening trochę trwa. Rasa uczy się niektórych umiejętności szybciej niż innych. Tabela w części Rasy mówi, których.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Umiejętność psa. Każda idzie od 0 do 10.">Skill<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co zmienia wyższy poziom tej umiejętności.">What it changes<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Skill">Scent</td>
+<td data-label="What it changes">Jak daleko pies wyczuwa zombie.</td>
+</tr>
+<tr>
+<td data-label="Skill">Combat</td>
+<td data-label="What it changes">Obrażenia i to, jak spokojny zostaje w walce.</td>
+</tr>
+<tr>
+<td data-label="Skill">Obedience</td>
+<td data-label="What it changes">Jak często przyjmuje polecenie i których sztuczek może się nauczyć.</td>
+</tr>
+<tr>
+<td data-label="Skill">Hunting</td>
+<td data-label="What it changes">Jaką zdobycz może upolować.</td>
+</tr>
+<tr>
+<td data-label="Skill">Herding</td>
+<td data-label="What it changes">Jak dobrze uspokaja zwierzęta hodowlane. Wilk się tego nie uczy.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Skill</dt><dd>Umiejętność psa. Każda idzie od 0 do 10.</dd><dt>What it changes</dt><dd>Co zmienia wyższy poziom tej umiejętności.</dd></dl></div><p>Trening przychodzi z używania. Combat rośnie, gdy pies uderza i gdy powala zombie. Scent rośnie, gdy coś wykryje. Obedience rośnie, gdy wykonuje polecenie. Hunting rośnie od wskazywania zwierzyny i od zbieractwa. Herding rośnie od opieki nad zwierzętami w zagrodzie i od zabijania zombie w tym obszarze.</p><h3 id="polowanie">Polowanie</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Poziom umiejętności Hunting psa, od 0 do 10.">Hunting level<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co pies potrafi upolować na tym poziomie.">What the dog can do<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hunting level">Na początku</td>
+<td data-label="What the dog can do">Wskazuje zwierzęta i wywęsza żaby oraz robaki. Nadal używasz trybu Search, żeby je zobaczyć.</td>
+</tr>
+<tr>
+<td data-label="Hunting level">3</td>
+<td data-label="What the dog can do">Poluje na drobną zwierzynę, na przykład króliki i szopy.</td>
+</tr>
+<tr>
+<td data-label="Hunting level">6</td>
+<td data-label="What the dog can do">Poluje na jelenie i przynosi ciało.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Hunting level</dt><dd>Poziom umiejętności Hunting psa, od 0 do 10.</dd><dt>What the dog can do</dt><dd>Co pies potrafi upolować na tym poziomie.</dd></dl></div><p>Labrador przynosi zdobycz już z pierwszego polowania i często wraca z czymś jeszcze, co znalazł: kością, piórem, gałązkami albo dzikimi jajami.</p><h3 id="sztuczki">Sztuczki</h3><p>Sztuczki korzystają z poziomu Obedience. Wyłącz je w piaskownicy, jeśli wydają ci się zbyt mocne.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Sztuczka, której pies może się nauczyć. Sztuczki używają poziomu Obedience.">Trick<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Poziom Obedience, którego sztuczka wymaga, od 0 do 10.">Obedience<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak uczysz tej sztuczki albo jak jej używasz.">What you do<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trick">Go to a spot</td>
+<td data-label="Obedience">1</td>
+<td data-label="What you do">Kliknij kratkę. Pies tam idzie i czeka.</td>
+</tr>
+<tr>
+<td data-label="Trick">Distract</td>
+<td data-label="Obedience">3</td>
+<td data-label="What you do">Pies ściąga zombie na siebie. To go stresuje.</td>
+</tr>
+<tr>
+<td data-label="Trick">Sniff out an item</td>
+<td data-label="Obedience">5</td>
+<td data-label="What you do">Przytrzymaj przedmiot, żeby pies poznał zapach. Później ostrzega cię i idzie do takiego przedmiotu w pobliżu. Możesz kazać mu zapomnieć.</td>
+</tr>
+<tr>
+<td data-label="Trick">Fetch while you sleep</td>
+<td data-label="Obedience">10</td>
+<td data-label="What you do">Przytrzymaj przedmiot, żeby pies go poznał. Gdy śpisz, szuka raz dziennie. Rzadsze przedmioty zajmują więcej czasu. Potrzebuje sakw, żeby cokolwiek przynieść.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Trick</dt><dd>Sztuczka, której pies może się nauczyć. Sztuczki używają poziomu Obedience.</dd><dt>Obedience</dt><dd>Poziom Obedience, którego sztuczka wymaga, od 0 do 10.</dd><dt>What you do</dt><dd>Jak uczysz tej sztuczki albo jak jej używasz.</dd></dl></div></div></section>
+<section class="view" data-view="rasy-i-rozmnazanie" id="view-rasy-i-rozmnazanie"><nav aria-label="W tej zakładce" class="section-nav"><a href="#rasy">Rasy</a><a href="#wilki">Wilki</a><a href="#rozmnazanie">Rozmnażanie</a><a href="#ekwipunek">Ekwipunek</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="rasy">Rasy</h2></div></div><p>Trzymaj się blisko, dbaj, żeby pies był najedzony i lojalny, a pojawi się jego nastrój (moodle). Jeśli będzie głodny, spragniony albo nielojalny, bonus znika. Większość bonusów ras znika też, gdy pies jest chory. Bonus utrzymuje się jeszcze chwilę po tym, jak pies odejdzie poza zasięg.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-7">Filtruj tabelę</label><input class="input search-input table-filter" id="table-filter-7" placeholder="Filtruj tę tabelę" type="search"/></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Rasa psa.">Breed<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="W czym ta rasa jest dobra albo czego uczy się dobrze.">Good at<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="W czym ta rasa jest słaba.">Weak at<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Premia, którą masz, gdy pies jest blisko, nakarmiony i lojalny. Większość premii rasowych znika też, gdy pies jest chory.">Bonus while it is with you<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Breed">Caramelo</td>
+<td data-label="Good at">Wytrzymały kundel domowy. Większe mioty niż u innych.</td>
+<td data-label="Weak at">Ugryzienie nie dobije zombie. Łatwo się stresuje.</td>
+<td data-label="Bonus while it is with you">Good Company. Smutek i nuda słabną.</td>
+</tr>
+<tr>
+<td data-label="Breed">German Shepherd</td>
+<td data-label="Good at">Walka i posłuszeństwo. Może powalić zombie.</td>
+<td data-label="Weak at"></td>
+<td data-label="Bonus while it is with you">Courage. Twoja panika słabnie.</td>
+</tr>
+<tr>
+<td data-label="Breed">Golden Retriever</td>
+<td data-label="Good at">Polowanie.</td>
+<td data-label="Weak at">Przeciętny wojownik.</td>
+<td data-label="Bonus while it is with you">Keen Nose. Dostrzegasz znaleziska zbierackie z dalszej odległości i szybciej uczysz się Foraging, Trapping i Aiming.</td>
+</tr>
+<tr>
+<td data-label="Breed">Husky</td>
+<td data-label="Good at">Węch, ex aequo najlepszy. Uniesie więcej w sakwach.</td>
+<td data-label="Weak at">Stresuje się w długiej walce.</td>
+<td data-label="Bonus while it is with you">Warmed. Szybciej uczysz się Strength, mniej się męczysz i jest ci cieplej w chłodzie.</td>
+</tr>
+<tr>
+<td data-label="Breed">Border Collie</td>
+<td data-label="Good at">Zaganianie zwierząt.</td>
+<td data-label="Weak at">Przeciętny wojownik.</td>
+<td data-label="Bonus while it is with you">Herding Instinct. Zwierzęta hodowlane w pobliżu się uspokajają, a ty szybciej uczysz się Animal Care i Farming.</td>
+</tr>
+<tr>
+<td data-label="Breed">Gray Wolf</td>
+<td data-label="Good at">Walka i polowanie naraz. Ugryzienie dorównuje owczarkowi, a Combat i Hunting uczy się tak szybko jak specjaliści.</td>
+<td data-label="Weak at">Najwolniej słucha. Nie rozmnaża się z twoimi psami i nie zagania zwierząt. Dziki wilk cię zaatakuje.</td>
+<td data-label="Bonus while it is with you">Pack Bond. Dzikie wilki zostawiają cię w spokoju, chyba że je zaatakujesz. Trochę mniej paniki. Szybciej rozwijasz Running i Lightfooted.</td>
+</tr>
+<tr>
+<td data-label="Breed">Rottweiler</td>
+<td data-label="Good at">Walka, na równi z owczarkiem. Nieustraszony.</td>
+<td data-label="Weak at"></td>
+<td data-label="Bonus while it is with you">Front Line. Gdy walczy obok ciebie, twoje ciosy wręcz zużywają mniej wytrzymałości.</td>
+</tr>
+<tr>
+<td data-label="Breed">Doberman</td>
+<td data-label="Good at">Uczy się walki tak szybko jak owczarek. Gdy Combat jest wysoki, ugryzienie dorównuje owczarkowi. Przyjmuje mniej obrażeń niż Rottweiler.</td>
+<td data-label="Weak at">Słaby, dopóki jego Combat nie jest wysoki.</td>
+<td data-label="Bonus while it is with you">Steady Aim. Stres opada, celowanie stabilizuje się szybciej po każdym strzale, a ty szybciej przeładowujesz.</td>
+</tr>
+<tr>
+<td data-label="Breed">Labrador</td>
+<td data-label="Good at">Polowanie, którego uczy się dwa razy szybciej. Obedience jest tuż za nim. Przynosi każdą zdobycz.</td>
+<td data-label="Weak at">Jeden z najgorszych wojowników. Tylko Pug gryzie słabiej. Nie powala, a bijatyka go stresuje.</td>
+<td data-label="Bonus while it is with you">Soft Mouth. Szybciej uczysz się Butchering i Short Blade.</td>
+</tr>
+<tr>
+<td data-label="Breed">Belgian Malinois</td>
+<td data-label="Good at">Węch, tak szybki jak u husky, i dobrze radzi sobie w walce.</td>
+<td data-label="Weak at"></td>
+<td data-label="Bonus while it is with you">K9 Scent. Strzałka wskazuje miejsce, gdzie ostatnio wyczuł najbliższego zombie, którego nie widzisz.</td>
+</tr>
+<tr>
+<td data-label="Breed">Pug</td>
+<td data-label="Good at">Obedience, dwa razy szybciej niż jakakolwiek inna rasa. Więź nie słabnie, gdy cię nie ma. Zauważa kłopoty wcześniej niż pozostałe.</td>
+<td data-label="Weak at">Najsłabsze ugryzienie. Nie zabije ani nie powali zombie. Pierwszy wpada w panikę. Nie nadąża, gdy sprintujesz. Uniesie prawie nic. Cierpi w upale. Zawsze szczeka: nie da się go uciszyć.</td>
+<td data-label="Bonus while it is with you">Your Shadow. Nieszczęście, nuda i stres słabną szybciej niż przy jakimkolwiek innym psie. Dyszący w upale Pug nie daje ukojenia, dopóki nie ostygnie.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Breed</dt><dd>Rasa psa.</dd><dt>Good at</dt><dd>W czym ta rasa jest dobra albo czego uczy się dobrze.</dd><dt>Weak at</dt><dd>W czym ta rasa jest słaba.</dd><dt>Bonus while it is with you</dt><dd>Premia, którą masz, gdy pies jest blisko, nakarmiony i lojalny. Większość premii rasowych znika też, gdy pies jest chory.</dd></dl></div><p>Caramelo to domyślny pies, gdy rasa nie jest podana. Wilki i psy nie rozmnażają się ze sobą.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="wilki">Wilki</h2></div></div><p>Gray Wolves żyją w lasach, w watasze od jednego do trzech. Gdy Aggressive animals jest włączone, dziki wilk warczy, a potem atakuje. Nazwa po kliknięciu prawym przyciskiem mówi Hostile, a Feed nie ma w tym menu. Wyłącz Aggressive animals, a wilk jest zwykłym bezpańskim zwierzęciem: karm go, aż pasek zaufania się zapełni.</p><h3 id="jak-go-oswoic">Jak go oswoić</h3><ol>
+<li>Walcz z nim. Mniej więcej jeden na dziesięć pada żywy zamiast zginąć. Nazwa zmienia się na Downed. Pozostałe giną i ten wilk przepada. Szansa w piaskownicy to 10%.</li>
+<li>Stań obok niego i wybierz Treat wound, a potem bandaż. Finish off w tym samym menu go zabija. Zostaw go bez bandaża, a wykrwawi się.</li>
+<li>Czekaj. Nazwa mówi Recovering, a on nadal nie będzie jadł. Sterylny bandaż albo czysty bandaż użyty ze środkiem odkażającym to krótkie czekanie. Zwykły bandaż to normalne czekanie. Brudny bandaż to długie czekanie.</li>
+<li>Gdy wstanie, przestaje atakować. Ma już 40 zaufania. Przy domyślnym ustawieniu oswajania pasek ma 100, więc dokarm resztę. Kliknij prawym przyciskiem Feed. Komunikat pokazuje pasek, na przykład 40/100. Większy posiłek zapełnia go bardziej. Jedzenie, którego zwierzę nie powinno jeść, obniża zaufanie.</li>
+<li>Gdy pasek się zapełni, wilk jest twój.</li>
+</ol><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Bandaż użyty po tym, jak pokonasz wilka.">Bandage<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak długo czekasz, przy domyślnych ustawieniach sandboxa, zanim tego wilka da się oswoić.">Wait, at the default settings<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bandage">Sterylny albo czysty bandaż plus środek odkażający</td>
+<td data-label="Wait, at the default settings">9 godzin</td>
+</tr>
+<tr>
+<td data-label="Bandage">Zwykły bandaż</td>
+<td data-label="Wait, at the default settings">12 godzin</td>
+</tr>
+<tr>
+<td data-label="Bandage">Brudny bandaż</td>
+<td data-label="Wait, at the default settings">15 godzin</td>
+</tr>
+<tr>
+<td data-label="Bandage">Brak</td>
+<td data-label="Wait, at the default settings">Ginie po 6 godzinach</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Bandage</dt><dd>Bandaż użyty po tym, jak pokonasz wilka.</dd><dt>Wait, at the default settings</dt><dd>Jak długo czekasz, przy domyślnych ustawieniach sandboxa, zanim tego wilka da się oswoić.</dd></dl></div><p>Te godziny to ustawienia piaskownicy dla pokonanego wilka. Zwiększ szansę, że padnie żywy, jeśli losowanie jeden na dziesięć jest zbyt surowe.</p><p>Watahy w lesie wracają mniej więcej miesiąc po tym, jak ostatni wilk w tym miejscu zginie albo zostanie oswojony. Piaskownica może to przyspieszyć, opóźnić albo wyłączyć. Ustaw częstość watah na zero, a nowe watahy się nie pojawią.</p><h3 id="porownanie-z-psem">Porównanie z psem</h3><p>Oswojony wilk to wojownik i myśliwy w jednym zwierzęciu. Jest słabym uczniem. Nigdy nie zagania zwierząt i nigdy nie ma szczeniąt.</p><p>Ugryzienie dorównuje German Shepherd i Rottweilerowi, a Combat uczy się tak szybko jak oni. Wytrzymuje długą walkę i zwykle jest trochę silniejszy, więc cios często trafia mocniej niż ich. Doberman zaczyna słabiej, a w pełni wyszkolony dorównuje owczarkowi. Silny wilk i tak uderza mocniej. Rottweilera równie trudno wytrącić z równowagi, a twoje własne ciosy kosztują mniej, gdy walczy obok ciebie.</p><p>Hunting uczy się tak szybko jak Golden Retriever albo Labrador. Drobna zwierzyna przychodzi przy Hunting 3. Jelenie i przynoszenie ciała przychodzą przy 6. Labrador przynosi każdą zdobycz już od pierwszego polowania. Retriever pomaga ci też w zbieractwie.</p><p>Węch jest lepszy niż u psa domowego. Husky albo Belgian Malinois uczy się go szybciej, a Malinois oznacza zombie, którego nie widzisz.</p><p>Obedience to wolna umiejętność. Ignoruje polecenia dłużej niż jakikolwiek pies, więc sztuczki przychodzą późno. Pug uczy się posłuszeństwa dwa razy szybciej niż jakakolwiek inna rasa. Owczarek, collie albo doberman uczą się szybko.</p><p>Sakwy są zwykłe. Wilk jest silny, więc mieszczą spory ładunek. Husky uniesie więcej.</p><p>Nie rozmnaża się, ani z wilkami, ani z twoimi psami. Caramelo ma większe mioty.</p><p>Pack Bond to powód, żeby go trzymać. Gdy jest najedzony, lojalny i blisko, dzikie wilki zostawiają cię w spokoju, chyba że je zaatakujesz. Panika trochę słabnie, a Running i Lightfooted rozwijają się szybciej, w tym samym tempie, w jakim Retriever przyspiesza twoje zbieractwo. Owczarek mocniej łagodzi panikę. Żaden pies nie trzyma od ciebie z daleka dzikiej watahy.</p><p>Weź wilka, gdy chcesz walki i polowania naraz i jesteś gotów przeczekać czas bandaża, żeby go zdobyć. Weź owczarka albo Rottweilera, gdy chcesz takiej walki od zwierzęcia, które już ufa jedzeniu i słucha. Weź labradora, gdy liczy się samo polowanie.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="rozmnazanie">Rozmnażanie</h2></div></div><p>Dwa dorosłe psy tego samego właściciela mogą się rozmnożyć, jeśli oba są najedzone, lojalne, zdrowe i nie są w okresie odnowienia, a ty masz jeszcze miejsce na szczenię. Szansa jest losowana mniej więcej raz dziennie, gdy są wczytane w pobliżu ciebie. Przy ustawieniu domyślnym ta szansa jest mała, ciąża trwa kilka dni, a szczenię dorasta około trzech miesięcy.</p><p>Możesz też rozpocząć rozmnażanie z menu, gdy spełnione są te same warunki. Mioty są małe. Miot Caramelo jest trochę większy. Wilk się nie rozmnaża.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="ekwipunek">Ekwipunek</h2></div></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Element ekwipunku psa.">Item<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Gdzie go znajdziesz albo jak go zrobisz.">How to get it<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co pies może z nim zrobić.">What it is for<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Item">Miska</td>
+<td data-label="How to get it">Rozbij na nią dowolny garnek, patelnię, czajnik, wiadro, kubek albo butelkę albo przerób waniliową miskę na wodę dla zwierzaka. Można ją też znaleźć w sklepach zoologicznych, magazynach spożywczych, sklepach ogrodniczych, na farmach i w kuchniach.</td>
+<td data-label="What it is for">Postaw jedzenie albo wodę dla psa.</td>
+</tr>
+<tr>
+<td data-label="Item">Sakwy</td>
+<td data-label="How to get it">Tailoring 1. Dwa paski skóry, igła i nić. Igła i nić zostają w ekwipunku. Można je też znaleźć w sklepach zoologicznych, sklepach kempingowych, szafkach myśliwskich i garażach.</td>
+<td data-label="What it is for">Pies niesie ładunek. Silniejszy pies uniesie więcej. Husky uniesie jeszcze więcej. Pug uniesie mało. Ustaw pojemność w piaskownicy na zero, a sakwy będą tylko ozdobą. Sztuczka przynoszenia podczas snu wymaga sakw.</td>
+</tr>
+<tr>
+<td data-label="Item">Mięso psa</td>
+<td data-label="How to get it">Wynik rozbioru.</td>
+<td data-label="What it is for">Jedzenie.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Item</dt><dd>Element ekwipunku psa.</dd><dt>How to get it</dt><dd>Gdzie go znajdziesz albo jak go zrobisz.</dd><dt>What it is for</dt><dd>Co pies może z nim zrobić.</dd></dl></div></div></section>
+<section class="view" data-view="opieka-weterynaryjna" id="view-opieka-weterynaryjna"><div class="card"><div class="card-header"><div><h2 class="card-title" id="opieka-weterynaryjna">Opieka weterynaryjna</h2></div></div><p>Domyślnie włączona. Otwórz okno statusu psa i użyj zakładki Health albo kliknij psa prawym przyciskiem i wybierz Treat wound. Lek musi być w twoim ekwipunku. Menu pokazuje go z nazwy. First Aid i Animal Care skracają kurację i wydłużają ochronę. Leczenie prawdziwej choroby podnosi też lojalność.</p><p>Domyślnie choroba i głód nie zabijają psa. Zdrowie zatrzymuje się na odrobinie zamiast spaść do zera. Włącz "Illness and neglect can kill", jeśli tego chcesz. Pies na Stay leczy się szybciej niż pies, który za tobą chodzi. Pies w walce się nie leczy. Sen podwaja odzyskiwanie zdrowia.</p><p>Bandaż, okład i lek to różne zadania. Bandaż zabezpiecza ranę. Okład przyspiesza gojenie. Lek prowadzi kurację i usuwa chorobę, gdy kuracja się kończy.</p><h3 id="co-podac">Co podać</h3><div class="controls-bar"><label class="table-filter-label" for="table-filter-10">Filtruj tabelę</label><input class="input search-input table-filter" id="table-filter-10" placeholder="Filtruj tę tabelę" type="search"/></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Choroba, uraz albo inny problem psa.">Problem<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Środek albo opieka, którą strona każe zastosować.">What you do<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Problem">Krwawienie</td>
+<td data-label="What you do">Zabandażuj ranę. Pozostawione bez opatrunku krwawienie ustaje po około 12 godzinach, a pies do tego czasu traci zdrowie.</td>
+</tr>
+<tr>
+<td data-label="Problem">Rana cięta</td>
+<td data-label="What you do">Zabandażuj ją. Otwarta rana goi się około 2 dni. Bandaż skraca to do około 1 dnia. Sterylny bandaż albo zwykły bandaż plus środek odkażający chroni przed zakażeniem. Brudny bandaż nadal przepuszcza trochę zakażenia. Okład z babki przyspiesza gojenie rany przez około dzień. Aloes działa trochę słabiej, ale też zmniejsza ryzyko zakażenia.</td>
+</tr>
+<tr>
+<td data-label="Problem">Skręcenie</td>
+<td data-label="What you do">Mija po około dniu, gdy pies się rusza, i po około 12 godzinach, jeśli zostaje w miejscu. Okład z żywokostu przyspiesza leczenie skręcenia albo złamania przez około dzień.</td>
+</tr>
+<tr>
+<td data-label="Problem">Złamanie</td>
+<td data-label="What you do">Około 3 dni i nadal wymaga opatrunku. Pies nie może biegać ani walczyć. Szyna zostaje do zrośnięcia kości i przyspiesza leczenie. Żywokost też pomaga.</td>
+</tr>
+<tr>
+<td data-label="Problem">Zakażenie rany</td>
+<td data-label="What you do">Mija samo po około 2 dniach. Po około 12 godzinach się pogarsza i wywołuje gorączkę, chyba że działają już antybiotyki albo czosnek. Bandaż nie leczy zakażenia. Antybiotyki z Companion Dogs usuwają je w około 12 godzin. Okład z dzikiego czosnku usuwa je w około dzień. Ludzkie antybiotyki robią to samo co psie tabletki, ale mogą rozstroić żołądek.</td>
+</tr>
+<tr>
+<td data-label="Problem">Gorączka</td>
+<td data-label="What you do">Towarzyszy poważnemu zakażeniu, grypie albo dirofilariozie. Mija, gdy mija jej przyczyna. Podawaj wodę. Pies chodzi wolniej.</td>
+</tr>
+<tr>
+<td data-label="Problem">Stan krytyczny</td>
+<td data-label="What you do">Zakażenie doprowadziło psa niemal do śmierci. Kładzie się i nie chce iść za tobą. Podaj antybiotyki i pozwól mu odpocząć. Wstaje, gdy jego zdrowie wzrośnie.</td>
+</tr>
+<tr>
+<td data-label="Problem">Zatrucie</td>
+<td data-label="What you do">Nakarmiłeś go czymś, czego zwierzę nie powinno jeść. Mija po kilku godzinach. Kępka trawy skraca je. Ziołowy detoks skraca je bardziej. Posiłki nie przywracają zdrowia, dopóki trwa, a bonus rasy jest wstrzymany.</td>
+</tr>
+<tr>
+<td data-label="Problem">Rozstrój żołądka</td>
+<td data-label="What you do">Złe jedzenie albo zła woda. Trwa około 1 do 2 dni i tylko wtedy, gdy pies nie jest spragniony. Pilnuj, żeby miska z wodą była pełna. Jeśli pragnienie przekroczy połowę, zegar zdrowienia się zatrzymuje. Pies dwa razy szybciej robi się głodny i spragniony. Kępka trawy skraca to o około 8 godzin. Herbata rumiankowa skraca o około 12 godzin i łagodzi też stres psa. Co 6 godzin rozstroju żołądka mogą pojawić się robaki, nawet jeśli pies jest zbyt spragniony, żeby zdrowieć.</td>
+</tr>
+<tr>
+<td data-label="Problem">Pasożyty jelitowe</td>
+<td data-label="What you do">Nigdy nie mijają same, a pies szybciej robi się głodny. Tabletka na odrobaczenie działa w około 4 godziny, a potem chroni przez około miesiąc. Ziołowy detoks zajmuje około 8 godzin i nie daje tak długiej ochrony.</td>
+</tr>
+<tr>
+<td data-label="Problem">Grypa</td>
+<td data-label="What you do">Trwa około 2 do 4 dni. Pies chodzi wolniej, ma gorączkę i potrzebuje więcej wody. Szczepionka kończy ją w około dzień. Ziołowe wsparcie dróg oddechowych też zajmuje około dnia i łagodzi gorączkę. Antybiotyki nie leczą grypy. Skracają pozostały czas. Zagłodzony pies może ją złapać, podobnie jak pies stojący obok chorego.</td>
+</tr>
+<tr>
+<td data-label="Problem">Dirofilarioza</td>
+<td data-label="What you do">Łapana na zewnątrz. Wejście do środka zeruje narażenie. Sama mija po kilku dniach i przez cały czas odbiera zdrowie. Pies chodzi wolno, ma gorączkę i odmawia poleceń. Lek na dirofilariozę usuwa ją w około 18 godzin. Ziołowy detoks usuwa ją w około 8 godzin.</td>
+</tr>
+<tr>
+<td data-label="Problem">Alergia skórna</td>
+<td data-label="What you do">Od mięsa, którego pies nie toleruje, albo od pcheł i kleszczy. Mija po około 12 do 24 godzinach. Pies chodzi wolniej i się stresuje. Lek na alergię usuwa ją w około 6 godzin. Kojąca kąpiel ziołowa usuwa ją od razu. Mieszanka na alergię zajmuje około 8 godzin, herbata na alergię około 9 godzin, a kojący płyn do skóry około 4 godzin. Przestań podawać mięso, na które reaguje. Alergia zostaje na całe życie i może dotyczyć drobiu, wołowiny, dziczyzny, dzikiej zwierzyny, ryb, kiełbasy, wieprzowiny, jaj albo owadów.</td>
+</tr>
+<tr>
+<td data-label="Problem">Pchły albo kleszcze</td>
+<td data-label="What you do">Od ugryzienia w walce. Stresują psa przez około 2 dni i mogą przerodzić się w alergię, potem cichną i zostają na psie, dopóki ich nie wyleczysz. Kleszcze są gorsze niż pchły. Lek na pchły i kleszcze usuwa je w około 12 godzin. Środek odstraszający owady zajmuje około 10 godzin. Kąpiel w szamponie na pchły i kleszcze usuwa je od razu. Pęseta zdejmuje je natychmiast. Wracają po około 6 godzinach, chyba że pies ma lek albo środek odstraszający.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Problem</dt><dd>Choroba, uraz albo inny problem psa.</dd><dt>What you do</dt><dd>Środek albo opieka, którą strona każe zastosować.</dd></dl></div><h3 id="ochrona-ktora-mozesz-dac-zdrowemu-psu">Ochrona, którą możesz dać zdrowemu psu</h3><p>Podawaj je, zanim pies zachoruje. Menu Health proponuje je, gdy mają zastosowanie.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-11">Filtruj tabelę</label><input class="input search-input table-filter" id="table-filter-11" placeholder="Filtruj tę tabelę" type="search"/></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Coś, co możesz dać zdrowemu psu, zanim zachoruje.">Item<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Rany albo choroby, przed którymi ten przedmiot chroni.">What it prevents<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak długo ta ochrona trwa. First Aid i Animal Care wydłużają ochronę.">How long<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Item">Szczepionka</td>
+<td data-label="What it prevents">Zakażone rany, rozstrój żołądka od złego jedzenia lub wody i grypę</td>
+<td data-label="How long">Około 3 miesięcy</td>
+</tr>
+<tr>
+<td data-label="Item">Syrop z czarnego bzu</td>
+<td data-label="What it prevents">Te same trzy</td>
+<td data-label="How long">Około 3 dni</td>
+</tr>
+<tr>
+<td data-label="Item">Proszek wspierający odporność</td>
+<td data-label="What it prevents">Te same trzy</td>
+<td data-label="How long">Około 4 dni</td>
+</tr>
+<tr>
+<td data-label="Item">Proszek równoważący odporność</td>
+<td data-label="What it prevents">Te same trzy</td>
+<td data-label="How long">Około 6 dni</td>
+</tr>
+<tr>
+<td data-label="Item">Tabletka na odrobaczenie</td>
+<td data-label="What it prevents">Robaki</td>
+<td data-label="How long">Około miesiąca</td>
+</tr>
+<tr>
+<td data-label="Item">Ziołowa nalewka na pasożyty</td>
+<td data-label="What it prevents">Robaki. Ta nie leczy robaków, które pies już ma.</td>
+<td data-label="How long">Około 10 dni</td>
+</tr>
+<tr>
+<td data-label="Item">Lek na dirofilariozę</td>
+<td data-label="What it prevents">Dirofilariozę</td>
+<td data-label="How long">Około miesiąca</td>
+</tr>
+<tr>
+<td data-label="Item">Lek na pchły i kleszcze</td>
+<td data-label="What it prevents">Pchły i kleszcze</td>
+<td data-label="How long">Około miesiąca</td>
+</tr>
+<tr>
+<td data-label="Item">Środek odstraszający owady</td>
+<td data-label="What it prevents">Pchły i kleszcze</td>
+<td data-label="How long">Około 3 dni</td>
+</tr>
+<tr>
+<td data-label="Item">Szampon na pchły i kleszcze</td>
+<td data-label="What it prevents">Pchły i kleszcze. Podaj go jako kąpiel.</td>
+<td data-label="How long">Około 2 tygodni</td>
+</tr>
+<tr>
+<td data-label="Item">Lek na alergię</td>
+<td data-label="What it prevents">Kolejną alergię skórną</td>
+<td data-label="How long">Około 2 dni</td>
+</tr>
+<tr>
+<td data-label="Item">Mieszanka na alergię</td>
+<td data-label="What it prevents">Kolejną alergię skórną</td>
+<td data-label="How long">Około 2 do 3 dni</td>
+</tr>
+<tr>
+<td data-label="Item">Herbata na alergię</td>
+<td data-label="What it prevents">Kolejną alergię skórną</td>
+<td data-label="How long">Około półtora dnia</td>
+</tr>
+<tr>
+<td data-label="Item">Kojący płyn do skóry</td>
+<td data-label="What it prevents">Kolejną alergię skórną</td>
+<td data-label="How long">Około 3 dni</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Item</dt><dd>Coś, co możesz dać zdrowemu psu, zanim zachoruje.</dd><dt>What it prevents</dt><dd>Rany albo choroby, przed którymi ten przedmiot chroni.</dd><dt>How long</dt><dd>Jak długo ta ochrona trwa. First Aid i Animal Care wydłużają ochronę.</dd></dl></div><p>Szczepionka już obejmuje ziołową odporność. Podanie syropu z czarnego bzu albo proszku na odporność zaszczepionemu psu nic więcej nie daje. Nalewka równoważąca organizm to nie odporność. Przez około 3 dni rany i choroby, które mijają same, goją się mniej więcej o połowę szybciej.</p><h3 id="jak-przygotowac-leki">Jak przygotować leki</h3><p>Każdy zna te przepisy od początku. Wyłącz to w piaskownicy, a będziesz potrzebować magazynu Home Vet, który można znaleźć w sklepach zoologicznych, księgarniach, na stojakach z magazynami, w bibliotekach i salonach.</p><p>Leki z kliniki można znaleźć w aptekach, klinikach, łazienkach, sklepach zoologicznych i szopach na farmach. Szczepionka jest głównie w klinice weterynaryjnej. Kępka trawy to zwykła trawa, którą już zbierasz. Okład z babki, okład z żywokostu, okład z dzikiego czosnku, szyna, pęseta, bandaż i środek odkażający to przedmioty z podstawowej gry.</p><p>Kąpiel wymaga szamponu albo kąpieli ziołowej, około litra wody w pojemniku i ściereczki: podartych prześcieradeł, ręcznika, ścierki albo gąbki.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-12">Filtruj tabelę</label><input class="input search-input table-filter" id="table-filter-12" placeholder="Filtruj tę tabelę" type="search"/></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Przepis weterynaryjny, który każdy zna od startu, chyba że to wyłączysz i użyjesz magazynu Home Vet.">Remedy<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Składniki i narzędzia, których przepis używa.">You need<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Remedy">Mieszanka na alergię</td>
+<td data-label="You need">Pokrzywy, nagietek, rumianek, korzeń lukrecji</td>
+</tr>
+<tr>
+<td data-label="Remedy">Herbata na alergię</td>
+<td data-label="You need">Pokrzywy, rumianek, świetlik</td>
+</tr>
+<tr>
+<td data-label="Remedy">Płyn do skóry</td>
+<td data-label="You need">Herbata rumiankowa, sok z aloesu, nalewka z nagietka, bandaż albo podarte prześcieradła</td>
+</tr>
+<tr>
+<td data-label="Remedy">Środek odstraszający owady</td>
+<td data-label="You need">Olejek z pelargonii</td>
+</tr>
+<tr>
+<td data-label="Remedy">Ziołowy detoks</td>
+<td data-label="You need">Mniszki, pokrzywy, czerwona koniczyna, imbir</td>
+</tr>
+<tr>
+<td data-label="Remedy">Nalewka na pasożyty</td>
+<td data-label="You need">Korzeń mahonii, łupina orzecha czarnego, piołun, pusta butelka</td>
+</tr>
+<tr>
+<td data-label="Remedy">Zioła na drogi oddechowe</td>
+<td data-label="You need">Moździerz, ślaz dziki, tymianek, dziewanna, korzeń lukrecji, eukaliptus, pusty słoik albo butelka</td>
+</tr>
+<tr>
+<td data-label="Remedy">Herbata rumiankowa</td>
+<td data-label="You need">Rumianek</td>
+</tr>
+<tr>
+<td data-label="Remedy">Olejek z pelargonii</td>
+<td data-label="You need">Pelargonia, pusta butelka</td>
+</tr>
+<tr>
+<td data-label="Remedy">Proszek na odporność</td>
+<td data-label="You need">Moździerz, traganek, jeżówka, owoce dzikiej róży, pusty słoik albo butelka</td>
+</tr>
+<tr>
+<td data-label="Remedy">Syrop z czarnego bzu</td>
+<td data-label="You need">Czarny bez, jeżówka, traganek, pusta butelka</td>
+</tr>
+<tr>
+<td data-label="Remedy">Proszek z wrośniaka różnobarwnego</td>
+<td data-label="You need">Moździerz i miska, wrośniak różnobarwny</td>
+</tr>
+<tr>
+<td data-label="Remedy">Proszek z traganka</td>
+<td data-label="You need">Moździerz i miska, traganek</td>
+</tr>
+<tr>
+<td data-label="Remedy">Proszek równoważący odporność</td>
+<td data-label="You need">Moździerz i miska, proszek z wrośniaka różnobarwnego, proszek z traganka</td>
+</tr>
+<tr>
+<td data-label="Remedy">Nalewka ogólnoustrojowa</td>
+<td data-label="You need">Moździerz, traganek, mniszki, pokrzywy, korzeń lukrecji, pusta butelka</td>
+</tr>
+<tr>
+<td data-label="Remedy">Kąpiel ziołowa</td>
+<td data-label="You need">Moździerz, nagietek, rumianek, pusty słoik albo butelka</td>
+</tr>
+<tr>
+<td data-label="Remedy">Sok z aloesu</td>
+<td data-label="You need">Nóż, aloes</td>
+</tr>
+<tr>
+<td data-label="Remedy">Szampon na pchły i kleszcze</td>
+<td data-label="You need">Olejek z pelargonii, eukaliptus, tymianek, pusta butelka</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Remedy</dt><dd>Przepis weterynaryjny, który każdy zna od startu, chyba że to wyłączysz i użyjesz magazynu Home Vet.</dd><dt>You need</dt><dd>Składniki i narzędzia, których przepis używa.</dd></dl></div><p>Same zioła pojawiają się przy przyprawach, w sklepach gospodarczych, w skrzyniach na farmach i przy produktach suchych w kuchniach. Aloes, pelargonia i eukaliptus pojawiają się też w skrzyniach ogrodniczych. Aloes może być na stoiskach z warzywami i w lodówkach.</p></div></section>
+<section class="view" data-view="piaskownica-i-start" id="view-piaskownica-i-start"><nav aria-label="W tej zakładce" class="section-nav"><a href="#piaskownica">Piaskownica</a><a href="#krotki-start">Krótki start</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="piaskownica">Piaskownica</h2></div></div><p>Wszystkie te opcje są na stronie Companion Dogs. Wartość początkowa to ta, którą dostajesz, jeśli nic nie zmienisz.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-13">Filtruj tabelę</label><input class="input search-input table-filter" id="table-filter-13" placeholder="Filtruj tę tabelę" type="search"/></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Opcja sandboxa na stronie Companion Dogs.">Setting<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Wartość na starcie, gdy nic nie zmieniasz.">Starts<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Kiedy strona każe ruszyć tę opcję.">What to do with it<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Setting">Zaufanie potrzebne do oswojenia</td>
+<td data-label="Starts">100</td>
+<td data-label="What to do with it">Zmniejsz, jeśli oswajanie wydaje się wolne.</td>
+</tr>
+<tr>
+<td data-label="Setting">Maks. zwierzaków na gracza</td>
+<td data-label="Starts">Bez limitu</td>
+<td data-label="What to do with it">Ustaw liczbę, jeśli chcesz limit.</td>
+</tr>
+<tr>
+<td data-label="Setting">Towarzysze walczą z zombie</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Wyłącz, jeśli psy mają tylko chodzić za tobą i ostrzegać.</td>
+</tr>
+<tr>
+<td data-label="Setting">Mnożnik obrażeń</td>
+<td data-label="Starts">Normal</td>
+<td data-label="What to do with it">Zero oznacza, że pies nie może już zabić zombie.</td>
+</tr>
+<tr>
+<td data-label="Setting">Potrzeby</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Wyłącz, żeby pominąć głód, pragnienie, lojalność i stres.</td>
+</tr>
+<tr>
+<td data-label="Setting">Tempo głodu i pragnienia</td>
+<td data-label="Starts">Normal</td>
+<td data-label="What to do with it">Zwiększ, jeśli chcesz, żeby jadły częściej.</td>
+</tr>
+<tr>
+<td data-label="Setting">Spadek lojalności dziennie</td>
+<td data-label="Starts">Zauważalny</td>
+<td data-label="What to do with it">Głodny pies traci lojalność szybciej. Pug ignoruje ten spadek.</td>
+</tr>
+<tr>
+<td data-label="Setting">Zwierzaki potrzebują białka</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Ile godzin mogą wytrzymać, zanim po trzech dniach zacznie się Weak.</td>
+</tr>
+<tr>
+<td data-label="Setting">Ostrzeżenia o zombie</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Ostrzegawcze szczekanie i warczenie.</td>
+</tr>
+<tr>
+<td data-label="Setting">Bonusy za głaskanie i sen</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Ulga w nudzie.</td>
+</tr>
+<tr>
+<td data-label="Setting">Well Rested</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Trwa 2 godziny po śnie w pobliżu psa.</td>
+</tr>
+<tr>
+<td data-label="Setting">Nastroje ras</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Własny bonus każdej rasy.</td>
+</tr>
+<tr>
+<td data-label="Setting">Mnożnik XP umiejętności</td>
+<td data-label="Starts">Połowa prędkości</td>
+<td data-label="What to do with it">Zwiększ, jeśli trening wydaje się wolny.</td>
+</tr>
+<tr>
+<td data-label="Setting">Opieka na farmie</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Zaganianie w zagrodach.</td>
+</tr>
+<tr>
+<td data-label="Setting">Sztuczki posłuszeństwa</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Lista sztuczek. Mocne na ruchliwym serwerze.</td>
+</tr>
+<tr>
+<td data-label="Setting">Hałas przyciąga zombie</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Szczekanie może przyciągnąć zmarłych.</td>
+</tr>
+<tr>
+<td data-label="Setting">Pokazuj etykiety z imionami</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Imiona unoszące się nad psami.</td>
+</tr>
+<tr>
+<td data-label="Setting">Mnożnik pojawiania się zwierząt</td>
+<td data-label="Starts">Normal</td>
+<td data-label="What to do with it">Zero zatrzymuje nowe bezpańskie psy i nowe wilki.</td>
+</tr>
+<tr>
+<td data-label="Setting">Dzikie zwierzęta są nieśmiertelne</td>
+<td data-label="Starts">Wyłączone</td>
+<td data-label="What to do with it">Włączone: dzikie zwierzęta nie przejmują się autami, ogniem i bronią.</td>
+</tr>
+<tr>
+<td data-label="Setting">Aggressive animals</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Dzikie wilki atakują. Wyłączone: zachowują się jak bezpańskie psy.</td>
+</tr>
+<tr>
+<td data-label="Setting">Szansa, że pokonany wilk padnie żywy</td>
+<td data-label="Starts">10%</td>
+<td data-label="What to do with it">Żebyś mógł go zabandażować i oswoić.</td>
+</tr>
+<tr>
+<td data-label="Setting">Godziny do śmierci powalonego wilka</td>
+<td data-label="Starts">6</td>
+<td data-label="What to do with it">Bez bandaża.</td>
+</tr>
+<tr>
+<td data-label="Setting">Godziny, po których zabandażowany wilk wstaje</td>
+<td data-label="Starts">12</td>
+<td data-label="What to do with it">Potem można go oswoić i przestaje atakować.</td>
+</tr>
+<tr>
+<td data-label="Setting">Częstość watah wilków</td>
+<td data-label="Starts">Normal</td>
+<td data-label="What to do with it">Zero zatrzymuje nowe watahy.</td>
+</tr>
+<tr>
+<td data-label="Setting">Dni przed powrotem watahy</td>
+<td data-label="Starts">30</td>
+<td data-label="What to do with it">Zero oznacza, że ten las zostaje pusty.</td>
+</tr>
+<tr>
+<td data-label="Setting">Chowaj zwierzaki, gdy właściciel się wyloguje</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Pies znika razem z tobą na serwerze.</td>
+</tr>
+<tr>
+<td data-label="Setting">Pojemność sakw</td>
+<td data-label="Starts">Normal</td>
+<td data-label="What to do with it">Zero sprawia, że sakwy są tylko ozdobą.</td>
+</tr>
+<tr>
+<td data-label="Setting">Rozmnażanie i szczenięta</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it"></td>
+</tr>
+<tr>
+<td data-label="Setting">Ciąża</td>
+<td data-label="Starts">4 dni</td>
+<td data-label="What to do with it"></td>
+</tr>
+<tr>
+<td data-label="Setting">Szczenię dorasta</td>
+<td data-label="Starts">90 dni</td>
+<td data-label="What to do with it"></td>
+</tr>
+<tr>
+<td data-label="Setting">Szansa, że pobliska para rozmnoży się danego dnia</td>
+<td data-label="Starts">5%</td>
+<td data-label="What to do with it">Zero wyłącza bierne rozmnażanie.</td>
+</tr>
+<tr>
+<td data-label="Setting">Zwierzaki mogą cię przewrócić</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it"></td>
+</tr>
+<tr>
+<td data-label="Setting">Opieka weterynaryjna</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Rany i choroby. Leki przestają pojawiać się w świecie, jeśli to wyłączysz. Miska i sakwy nadal się pojawiają.</td>
+</tr>
+<tr>
+<td data-label="Setting">Odblokuj wszystkie przepisy weterynaryjne</td>
+<td data-label="Starts">Włączone</td>
+<td data-label="What to do with it">Wyłączone: potrzebujesz magazynu Home Vet.</td>
+</tr>
+<tr>
+<td data-label="Setting">Choroba i zaniedbanie mogą zabić</td>
+<td data-label="Starts">Wyłączone</td>
+<td data-label="What to do with it"></td>
+</tr>
+<tr>
+<td data-label="Setting">Rana, skręcenie, robaki, zepsute jedzenie, grypa, dirofilarioza, alergia, pchły</td>
+<td data-label="Starts">Wszystkie włączone z małą szansą</td>
+<td data-label="What to do with it">Każde ma własną szansę, jeśli chcesz ostrzejszą albo łagodniejszą opiekę weterynaryjną.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Setting</dt><dd>Opcja sandboxa na stronie Companion Dogs.</dd><dt>Starts</dt><dd>Wartość na starcie, gdy nic nie zmieniasz.</dd><dt>What to do with it</dt><dd>Kiedy strona każe ruszyć tę opcję.</dd></dl></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="krotki-start">Krótki start</h2></div></div><ol>
+<li>Włącz Companion Dogs oraz paczki ras, które chcesz.</li>
+<li>Znajdź bezpańskiego psa w domu albo owczarka na posterunku policji, jeśli chcesz wojownika.</li>
+<li>Karm go, aż ci zaufa.</li>
+<li>Postaw miskę zrobioną z dowolnego garnka.</li>
+<li>Każ mu iść za tobą i zostaw Alert włączone, jeśli chcesz ostrzeżenia.</li>
+<li>Wytrenuj Obedience do 1 i wyślij go w wybrane miejsce. Distract przychodzi przy 3. Węszenie przychodzi przy 5. Przynoszenie podczas snu przychodzi przy 10, gdy uszyjesz sakwy.</li>
+<li>Otwórz okno statusu, gdy kuleje, odmawia jedzenia albo wygląda na słabego.</li>
+</ol><p>Wilk to osobne zadanie. Pokonaj go, zabandażuj, poczekaj, a potem dokarm resztę paska zaufania. Co z tego masz, opisuje część Wilki.</p></div></section>
+</main>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var views = Array.prototype.slice.call(document.querySelectorAll("main .view"));
+  function viewFor(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    if (el.classList.contains("view")) return el;
+    return el.closest ? el.closest(".view") : null;
+  }
+  function activate(view, hash, scroll) {
+    if (!view) return;
+    var tabId = view.getAttribute("data-view");
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === tabId;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    views.forEach(function (item) {
+      item.classList.toggle("active", item === view);
+    });
+    if (hash) {
+      var next = "#" + hash;
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    if (scroll) {
+      var target = document.getElementById(hash);
+      if (target) scrollToEl(target);
+    }
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    var bar = document.querySelector(".topbar");
+    var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo(0, Math.max(0, top));
+  }
+  function setOpen(item, open) {
+    item.classList.toggle("open", open);
+    var head = item.querySelector(".wiki-head");
+    if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
+      if (document.body.classList.contains("searching")) {
+        if (!view || !view.classList.contains("has-match")) return;
+        scrollToEl(view.querySelector(".search-group"));
+        return;
+      }
+      clearSearch();
+      var heading = view ? view.querySelector(".card-title") : null;
+      var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
+      activate(view, hash, false);
+    });
+  });
+  function revealTarget(el) {
+    if (!el) return;
+    var item = el.closest ? el.closest(".wiki-item") : null;
+    if (item) setOpen(item, true);
+  }
+  function openHash(scroll) {
+    if (!location.hash || location.hash.length < 2) return;
+    clearSearch();
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = document.getElementById(id);
+    var view = viewFor(id);
+    if (!view) return;
+    revealTarget(el);
+    activate(view, id, scroll);
+  }
+  document.addEventListener("click", function (event) {
+    var head = event.target.closest ? event.target.closest("button.wiki-head") : null;
+    if (head) {
+      var item = head.closest(".wiki-item");
+      if (item) setOpen(item, !item.classList.contains("open"));
+      return;
+    }
+    var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
+    if (!anchor) return;
+    var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+    if (!viewFor(id)) return;
+    if (document.body.classList.contains("searching") && anchor.closest(".section-nav")) {
+      event.preventDefault();
+      var section = document.getElementById(id);
+      var group = viewFor(id);
+      if (!section || !group || !group.classList.contains("has-match")) return;
+      if (section.closest(".wiki-miss")) return;
+      revealTarget(section);
+      scrollToEl(section);
+      return;
+    }
+    event.preventDefault();
+    clearSearch();
+    revealTarget(document.getElementById(id));
+    activate(viewFor(id), id, true);
+  });
+  openHash(true);
+  window.addEventListener("hashchange", function () { openHash(true); });
+
+  function cellText(row, index) {
+    var cell = row.cells[index];
+    return cell ? cell.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  document.querySelectorAll("th.sortable").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var table = th.closest("table");
+      var tbody = table && table.tBodies[0];
+      if (!tbody) return;
+      var index = th.cellIndex;
+      var rows = Array.prototype.slice.call(tbody.rows);
+      var numeric = rows.length > 0 && rows.every(function (row) {
+        return /^-?\d+(?:\.\d+)?$/.test(cellText(row, index));
+      });
+      var desc = th.classList.contains("sort-asc");
+      table.querySelectorAll("th.sortable").forEach(function (other) {
+        other.classList.remove("sort-asc", "sort-desc");
+        other.removeAttribute("aria-sort");
+        var arrow = other.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = "";
+      });
+      th.classList.add(desc ? "sort-desc" : "sort-asc");
+      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      var mark = th.querySelector(".sort-arrow");
+      if (mark) mark.textContent = desc ? "\u25bc" : "\u25b2";
+      rows.sort(function (a, b) {
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });
+      rows.forEach(function (row) { tbody.appendChild(row); });
+    });
+  });
+
+  function resultPhrase(n) {
+    var n10 = n % 10;
+    var n100 = n % 100;
+    var word = "wyników";
+    if (n === 1) word = "wynik";
+    else if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) word = "wyniki";
+    return n + " " + word;
+  }
+  function foldText(value) {
+    return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ł/g, "l");
+  }
+  function stemsOf(word) {
+    var list = [word];
+    function add(stem) {
+      if (stem && stem.length >= 3 && list.indexOf(stem) === -1) list.push(stem);
+    }
+    if (word.length >= 5 && word.slice(-3) === "ies") add(word.slice(0, -3) + "y");
+    if (word.length >= 4 && word.slice(-2) === "es") add(word.slice(0, -2));
+    if (word.length >= 4 && word.slice(-1) === "s" && word.slice(-2) !== "ss") add(word.slice(0, -1));
+    if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
+      add(word.slice(0, -1) + "ies");
+    }
+    if (word.length >= 5) {
+      var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
+      for (var pe = 0; pe < plEnds.length; pe++) {
+        var plEnd = plEnds[pe];
+        if (word.slice(-plEnd.length) === plEnd) {
+          var plStem = word.slice(0, -plEnd.length);
+          if (plStem.length >= 4) add(plStem);
+        }
+      }
+    }
+    return list;
+  }
+  function queryWords(raw) {
+    var folded = foldText(raw.trim());
+    if (!folded) return [];
+    return folded.split(/\s+/).filter(Boolean);
+  }
+  function textMatches(text, words) {
+    if (!words.length) return true;
+    var folded = foldText(text);
+    for (var i = 0; i < words.length; i++) {
+      var stems = stemsOf(words[i]);
+      var ok = false;
+      for (var j = 0; j < stems.length; j++) {
+        if (folded.indexOf(stems[j]) !== -1) { ok = true; break; }
+      }
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function foldMap(text) {
+    var folded = "";
+    var map = [];
+    var i = 0;
+    while (i < text.length) {
+      var cp = text.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      var nfd = ch.normalize("NFD");
+      var j = 0;
+      while (j < nfd.length) {
+        var dcp = nfd.codePointAt(j);
+        var piece = String.fromCodePoint(dcp);
+        if (!/\p{M}/u.test(piece)) {
+          var low = piece.toLowerCase();
+          if (low === "ł") low = "l";
+          folded += low;
+          map.push(i);
+        }
+        j += dcp > 65535 ? 2 : 1;
+      }
+      i += cp > 65535 ? 2 : 1;
+    }
+    return { folded: folded, map: map };
+  }
+  function matchRanges(text, words) {
+    var fm = foldMap(text);
+    var ranges = [];
+    words.forEach(function (word) {
+      stemsOf(word).forEach(function (stem) {
+        var from = 0;
+        while (stem && from < fm.folded.length) {
+          var at = fm.folded.indexOf(stem, from);
+          if (at < 0) break;
+          var start = fm.map[at];
+          var last = fm.map[at + stem.length - 1];
+          var endCp = text.codePointAt(last);
+          var end = last + (endCp > 65535 ? 2 : 1);
+          ranges.push([start, end]);
+          from = at + stem.length;
+        }
+      });
+    });
+    ranges.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    ranges.forEach(function (range) {
+      if (!merged.length || range[0] >= merged[merged.length - 1][1]) merged.push(range);
+      else if (range[1] > merged[merged.length - 1][1]) merged[merged.length - 1][1] = range[1];
+    });
+    return merged;
+  }
+  function clearMarks(scope) {
+    (scope || document).querySelectorAll("mark.hl").forEach(function (mark) {
+      var parent = mark.parentNode;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+      parent.normalize();
+    });
+  }
+  function paintText(node, words) {
+    var text = node.nodeValue;
+    var ranges = matchRanges(text, words);
+    if (!ranges.length) return;
+    var frag = document.createDocumentFragment();
+    var cursor = 0;
+    ranges.forEach(function (range) {
+      if (range[0] > cursor) frag.appendChild(document.createTextNode(text.slice(cursor, range[0])));
+      var mark = document.createElement("mark");
+      mark.className = "hl";
+      mark.textContent = text.slice(range[0], range[1]);
+      frag.appendChild(mark);
+      cursor = range[1];
+    });
+    if (cursor < text.length) frag.appendChild(document.createTextNode(text.slice(cursor)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function highlightWithin(root, words) {
+    if (!root || !words.length) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !/\S/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentNode;
+        if (!parent || !parent.closest) return NodeFilter.FILTER_REJECT;
+        var tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return NodeFilter.FILTER_REJECT;
+        if (parent.closest("mark")) return NodeFilter.FILTER_REJECT;
+        if (parent.closest(".wiki-miss")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) { paintText(node, words); });
+  }
+  function clearMisses(scope) {
+    (scope || document).querySelectorAll(".wiki-miss").forEach(function (el) {
+      el.classList.remove("wiki-miss");
+    });
+  }
+  function entryNodes(scope) {
+    var out = [];
+    scope.querySelectorAll(".wiki-item, p, li, pre, tbody tr").forEach(function (el) {
+      if (el.closest(".column-guide")) return;
+      if (el.classList.contains("wiki-item")) { out.push(el); return; }
+      if (el.closest(".wiki-item")) return;
+      if (el.tagName === "TR") {
+        if (el.closest("thead")) return;
+        out.push(el);
+        return;
+      }
+      if (el.closest("table")) return;
+      if (el.tagName === "P" && el.closest("li")) return;
+      out.push(el);
+    });
+    return out;
+  }
+  function byPosition(a, b) {
+    if (a === b) return 0;
+    var pos = a.compareDocumentPosition(b);
+    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  }
+
+  document.querySelectorAll(".table-filter").forEach(function (field) {
+    field.addEventListener("input", function () {
+      var bar = field.closest(".controls-bar");
+      var wrap = bar ? bar.nextElementSibling : null;
+      var table = wrap ? wrap.querySelector("table") : null;
+      if (!table || !table.tBodies[0]) return;
+      var words = queryWords(field.value);
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = words.length > 0 && !textMatches(row.textContent, words);
+      });
+    });
+  });
+
+  var input = document.getElementById("wiki-search");
+  var count = document.getElementById("wiki-search-count");
+  var savedOpen = null;
+  var savedViewId = null;
+  function removeSearchChrome() {
+    document.querySelectorAll(".search-group").forEach(function (el) { el.remove(); });
+    document.querySelectorAll(".wiki-hit").forEach(function (el) { el.classList.remove("wiki-hit"); });
+    document.querySelectorAll(".tab-count").forEach(function (el) { el.remove(); });
+    tabs.forEach(function (btn) { btn.classList.remove("tab-empty"); });
+  }
+  function tabTitle(btn) {
+    var text = "";
+    Array.prototype.forEach.call(btn.childNodes, function (node) {
+      if (node.nodeType === Node.TEXT_NODE) text += node.nodeValue;
+    });
+    return text.replace(/^\s*\d+\.\s*/, "").trim();
+  }
+  function isRendered(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.getClientRects().length === 0) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true })) return false;
+    return true;
+  }
+  function outermostOf(list) {
+    return list.filter(function (el) {
+      return !list.some(function (other) { return other !== el && other.contains(el); });
+    });
+  }
+  function restoreSearchState() {
+    removeSearchChrome();
+    clearMarks(document);
+    clearMisses(document);
+    if (savedOpen) {
+      savedOpen.forEach(function (open, item) { setOpen(item, open); });
+      savedOpen = null;
+    }
+    if (savedViewId) {
+      var previous = document.getElementById(savedViewId);
+      savedViewId = null;
+      if (previous) activate(previous, null, false);
+    }
+  }
+  function applySearch() {
+    var words = queryWords(input.value);
+    removeSearchChrome();
+    clearMarks(document);
+    clearMisses(document);
+    views.forEach(function (view) { view.classList.remove("has-match"); });
+    if (!words.length) {
+      document.body.classList.remove("searching");
+      restoreSearchState();
+      count.textContent = "";
+      return;
+    }
+    if (!savedOpen) {
+      savedOpen = new Map();
+      document.querySelectorAll(".wiki-item").forEach(function (item) {
+        savedOpen.set(item, item.classList.contains("open"));
+      });
+      var activeNow = document.querySelector("main .view.active");
+      savedViewId = activeNow ? activeNow.id : null;
+    }
+    var pending = new Map();
+    views.forEach(function (view) {
+      var bucket = [];
+      view.querySelectorAll(".card").forEach(function (card) {
+        var entries = entryNodes(card);
+        var subheads = Array.prototype.filter.call(card.querySelectorAll("h3, h4"), function (el) {
+          return !el.closest(".wiki-item");
+        });
+        var title = card.querySelector("h2.card-title, h3.card-title");
+        var shownHeads = new Set();
+        var matchingEntries = [];
+        entries.forEach(function (entry) {
+          var ok = textMatches(entry.textContent, words);
+          entry.classList.toggle("wiki-miss", !ok);
+          if (!ok) return;
+          matchingEntries.push(entry);
+          if (entry.classList.contains("wiki-item")) setOpen(entry, true);
+        });
+        var countedEntries = outermostOf(matchingEntries);
+        var ordered = subheads.map(function (el) { return { kind: "h", el: el, hit: false }; });
+        entries.forEach(function (el) {
+          if (!el.classList.contains("wiki-miss")) ordered.push({ kind: "e", el: el });
+        });
+        ordered.sort(function (a, b) { return byPosition(a.el, b.el); });
+        var stack = [];
+        ordered.forEach(function (node) {
+          if (node.kind === "h") {
+            var level = parseInt(node.el.tagName.slice(1), 10);
+            while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
+            node.self = textMatches(node.el.textContent, words);
+            stack.push({ level: level, node: node });
+            if (node.self) shownHeads.add(node.el);
+          } else {
+            stack.forEach(function (item) { item.node.hit = true; shownHeads.add(item.node.el); });
+          }
+        });
+        subheads.forEach(function (head) {
+          var keep = shownHeads.has(head);
+          head.classList.toggle("wiki-miss", !keep);
+          if (keep && textMatches(head.textContent, words) && entries.every(function (entry) {
+            return entry.classList.contains("wiki-miss") || byPosition(entry, head) < 0;
+          }) && !countedEntries.some(function (entry) { return entry.contains(head); })) {
+            countedEntries.push(head);
+          }
+        });
+        card.querySelectorAll(".table-wrap").forEach(function (wrap) {
+          var rows = wrap.querySelectorAll("tbody tr");
+          var anyRow = false;
+          rows.forEach(function (row) {
+            if (!row.classList.contains("wiki-miss")) anyRow = true;
+          });
+          if (!rows.length) anyRow = textMatches(wrap.textContent, words);
+          wrap.classList.toggle("wiki-miss", !anyRow);
+          var bar = wrap.previousElementSibling;
+          if (bar && bar.classList.contains("controls-bar")) bar.classList.toggle("wiki-miss", !anyRow);
+          var guide = wrap.nextElementSibling;
+          if (guide && guide.classList.contains("column-guide")) guide.classList.toggle("wiki-miss", !anyRow);
+        });
+        var keepCard = entries.some(function (entry) { return !entry.classList.contains("wiki-miss"); });
+        subheads.forEach(function (head) {
+          if (!head.classList.contains("wiki-miss")) keepCard = true;
+        });
+        if (title) {
+          var titleHit = textMatches(title.textContent, words);
+          title.classList.toggle("wiki-miss", !(titleHit || keepCard));
+          if (titleHit && !keepCard) countedEntries.push(title);
+          if (titleHit) keepCard = true;
+        }
+        countedEntries.forEach(function (el) { bucket.push(el); });
+        card.classList.toggle("wiki-miss", !keepCard);
+        if (keepCard) {
+          if (title && !title.classList.contains("wiki-miss")) highlightWithin(title, words);
+          entries.forEach(function (entry) {
+            if (!entry.classList.contains("wiki-miss")) highlightWithin(entry, words);
+          });
+          subheads.forEach(function (head) {
+            if (!head.classList.contains("wiki-miss")) highlightWithin(head, words);
+          });
+        }
+      });
+      view.querySelectorAll(".section-nav a").forEach(function (link) {
+        var id = decodeURIComponent((link.getAttribute("href") || "").slice(1));
+        var target = id ? document.getElementById(id) : null;
+        var miss = !target || !!target.closest(".wiki-miss");
+        link.classList.toggle("wiki-miss", miss);
+      });
+      var nav = view.querySelector(".section-nav");
+      if (nav) {
+        var live = nav.querySelector("a:not(.wiki-miss)");
+        nav.classList.toggle("wiki-miss", !live);
+      }
+      var viewHit = false;
+      view.querySelectorAll(".card").forEach(function (card) {
+        if (!card.classList.contains("wiki-miss")) viewHit = true;
+      });
+      view.classList.toggle("has-match", viewHit);
+      pending.set(view, bucket);
+    });
+    var steam = document.querySelector(".wiki-steam");
+    if (steam) {
+      var steamHit = textMatches(steam.textContent, words);
+      steam.classList.toggle("wiki-miss", !steamHit);
+      if (steamHit) highlightWithin(steam, words);
+    }
+    document.body.classList.add("searching");
+    var total = 0;
+    views.forEach(function (view) {
+      var seen = [];
+      (pending.get(view) || []).forEach(function (el) {
+        if (seen.indexOf(el) !== -1) return;
+        if (seen.some(function (other) { return other.contains(el); })) return;
+        if (!isRendered(el)) return;
+        seen.push(el);
+      });
+      var btn = null;
+      tabs.forEach(function (tab) {
+        if (tab.getAttribute("data-tab") === view.getAttribute("data-view")) btn = tab;
+      });
+      if (!seen.length) view.classList.remove("has-match");
+      else view.classList.add("has-match");
+      seen.forEach(function (el) { el.classList.add("wiki-hit"); });
+      if (seen.length) {
+        var header = document.createElement("div");
+        header.className = "search-group";
+        var label = btn ? tabTitle(btn) : "";
+        header.textContent = label + ": " + resultPhrase(seen.length);
+        view.insertBefore(header, view.firstChild);
+      }
+      if (btn) {
+        var span = document.createElement("span");
+        span.className = "tab-count";
+        span.textContent = " (" + seen.length + ")";
+        btn.appendChild(span);
+        btn.classList.toggle("tab-empty", seen.length === 0);
+      }
+      total += seen.length;
+    });
+    if (steam && !steam.classList.contains("wiki-miss") && isRendered(steam)) {
+      steam.classList.add("wiki-hit");
+      total += 1;
+    }
+    var active = document.querySelector("main .view.active");
+    if (active && !active.classList.contains("has-match")) {
+      var first = null;
+      views.some(function (view) {
+        if (view.classList.contains("has-match")) { first = view; return true; }
+        return false;
+      });
+      if (first) activate(first, null, false);
+    }
+    count.textContent = total === 0 ? "Brak wyników" : resultPhrase(total);
+  }
+  function clearSearch() {
+    if (!input || !input.value.trim()) return;
+    input.value = "";
+    applySearch();
+  }
+  input.addEventListener("input", applySearch);
+
+  var expand = document.getElementById("wiki-expand");
+  var collapse = document.getElementById("wiki-collapse");
+  if (expand) {
+    expand.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, true); });
+    });
+  }
+  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, false); });
+    });
+  }
+})();
+</script>
+
+<nav class="croc-bar croc-bar-end" aria-label="Linki Croc">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
+</body>
+</html>

@@ -223,6 +223,147 @@ PAGES = [
     },
 ]
 
+
+def relabel_groups(groups, labels):
+    if len(groups) != len(labels):
+        raise SystemExit(f"pl tab labels {len(labels)} != groups {len(groups)}")
+    return [{"label": label, "sections": group["sections"]} for group, label in zip(groups, labels)]
+
+
+PL_BY_SLUG = {
+    "diy-deep-cycle-batteries": {
+        "source": SRC / "diy-deep-cycle-batteries.pl.md",
+        "title": "DIY Deep Cycle Batteries: przepisy",
+        "description": "Przepisy moda Croc's DIY Deep Cycle Batteries: nowe akumulatory, naprawy i przewód elektryczny.",
+        "intro": "Przepisy moda Croc's DIY Deep Cycle Batteries: nowe akumulatory, naprawy i przewód elektryczny.",
+        "groups": [
+            {"label": "Przegląd", "sections": ["Umiejętność i stan", "Jak wytwarzać"]},
+            {
+                "label": "Przepisy wytwarzania",
+                "sections": [
+                    "Make 400Ah Deep Cycle Battery",
+                    "Make 200Ah Deep Cycle Battery",
+                    "Make Sport Car Battery",
+                    "Make Heavy-Duty Car Battery",
+                    "Make Standard Car Battery",
+                ],
+            },
+            {
+                "label": "Naprawy",
+                "sections": [
+                    "Repair Deep Cycle Battery (Full)",
+                    "Light Repair Deep Cycle Battery",
+                    "Naprawy akumulatorów samochodowych",
+                ],
+            },
+            {
+                "label": "Przewód elektryczny",
+                "sections": [
+                    "Make Electrical Wire from Rubber Gloves",
+                    "Put Wire in Roasting Pan",
+                    "Take Electrical Wire from Pan",
+                ],
+            },
+        ],
+    },
+    "animal-tracking-overhaul": {
+        "source": SRC / "animal-tracking-overhaul.pl.md",
+        "title": "Animal Tracking Overhaul",
+        "description": "Przeszukuj lasy i pola w poszukiwaniu Wild Dung i idź za zapachem do pobliskiego zwierzęcia.",
+        "intro": "Przeszukuj lasy i pola w poszukiwaniu dzikiego łajna (Wild Dung). Podniesienie go podczas zbieractwa umieszcza w pobliżu jedno zwierzę, a twoja postać mówi, w którą stronę ono jest. To zwykłe zwierzę z podstawowej gry, poza miejscami, gdzie zwykle żyją stada i nory.",
+        "strip_first_paragraph": True,
+        "groups": [
+            {"label": "Przegląd", "sections": ["Mod", "Jak działa znalezisko"]},
+            {"label": "Zwierzęta", "sections": ["Zwierzęta"]},
+            {"label": "Piaskownica", "sections": ["Piaskownica"]},
+            {"label": "Porady", "sections": ["Jeśli komunikat się nie pojawia", "Krótki start"]},
+        ],
+    },
+    "companion-dogs": {
+        "source": SRC / "companion-dogs.pl.md",
+        "title": "Companion Dogs",
+        "description": "Oswajanie, opieka, polecenia, rasy i opieka weterynaryjna w Companion Dogs i paczkach ras.",
+        "intro": "Oswajanie, opieka, polecenia, rasy i opieka weterynaryjna twoich psów.",
+        "groups": [
+            {"label": "Przegląd", "sections": ["Mody", "Jak zdobyć psa"]},
+            {"label": "Opieka i polecenia", "sections": ["Codzienna opieka", "Polecenia", "Umiejętności"]},
+            {"label": "Rasy i rozmnażanie", "sections": ["Rasy", "Wilki", "Rozmnażanie", "Ekwipunek"]},
+            {"label": "Opieka weterynaryjna", "sections": ["Opieka weterynaryjna"]},
+            {"label": "Piaskownica i start", "sections": ["Piaskownica", "Krótki start"]},
+        ],
+    },
+    "rv-interior-rules": {
+        "source": SRC / "rv-interior-rules.pl.md",
+        "title": "Zasady wnętrz RV: dodawanie pomieszczenia do auta lub ciężarówki",
+        "description": "Jak wnętrza RV są przypinane do aut i ciężarówek i co może zmienić admin.",
+        "intro": "Jak wnętrza RV są przypinane do aut i ciężarówek i co może zmienić admin.",
+        "groups": [
+            {"label": "Przegląd", "sections": ["Co może dostać wnętrze"]},
+            {"label": "Konfiguracja", "sections": ["Kolejność ładowania i linie serwera", "Jak pomieszczenie zostaje przypięte"]},
+            {
+                "label": "Admin",
+                "sections": [
+                    "Co może zrobić admin",
+                    "Lista kontrolna admina dla nowego auta lub ciężarówki",
+                    "Źródła",
+                ],
+            },
+        ],
+    },
+    "vanilla-foods-expanded": {
+        "source": SRC / "vanilla-foods-expanded.pl.md",
+        "title": "Vanilla Foods Expanded",
+        "description": "Wszystkie przepisy, które dodaje Vanilla Foods Expanded, od zakwasu i sera po piwo i wino.",
+        "intro": "Wszystkie przepisy, które dodaje mod, od zakwasu i sera po piwo i wino.",
+    },
+    "wounds-overhaul": {
+        "source": SRC / "wounds-overhaul.pl.md",
+        "title": "Wounds Overhaul",
+        "description": "Sepsa, krwotok, złamania, szwy i oparzenia oraz jak je leczyć.",
+        "intro": "Sepsa, krwotok, złamania, szwy i oparzenia oraz jak je leczyć.",
+        "groups": [
+            {
+                "label": "Przegląd",
+                "sections": [
+                    "Co jest włączone od razu",
+                    "Jak patrzeć i leczyć",
+                    "Gdzie to leży",
+                ],
+            },
+            {"label": "Krwotok i sepsa", "sections": ["Krwotok", "Sepsa"]},
+            {"label": "Urazy", "sections": ["Złamania", "Szycie, szkło i kula"]},
+            {
+                "label": "Oparzenia, odmrożenia i inne",
+                "sections": [
+                    "Oparzenia",
+                    "Odmrożenia i palce",
+                    "Leki, wątroba, nerki",
+                    "Omdlenie",
+                    "Krew do przetoczenia",
+                ],
+            },
+            {"label": "Ustawienia i start", "sections": ["Ustawienia", "Od czego zacząć"]},
+        ],
+    },
+}
+
+for _page in PAGES:
+    _pl = dict(PL_BY_SLUG[_page["slug"]])
+    if _page["slug"] == "vanilla-foods-expanded":
+        _pl["groups"] = relabel_groups(
+            _page["groups"],
+            ["Przegląd", "Gotowanie", "Pieczenie i nabiał", "Napoje i fermentacja", "Pozostałe przepisy"],
+        )
+    _page["pl"] = _pl
+
+PL_PUBLISHED = {
+    "2026-11-11": "11 listopada 2026",
+    "2026-12-28": "28 grudnia 2026",
+    "2026-11-15": "15 listopada 2026",
+    "2026-10-04": "4 października 2026",
+    "2026-12-19": "19 grudnia 2026",
+}
+
 PROMO = """    <div class="promo-bar">
       <div class="promo-copy">
         <span class="promo-badge">Free Wiki</span>
@@ -237,6 +378,25 @@ PROMO = """    <div class="promo-bar">
         <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
           PZ Workshop Mods
+        </a>
+      </div>
+    </div>
+"""
+
+PROMO_PL = """    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Darmowe wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Transmisje Project Zomboid Build 42, szczegółowe testy i własne mody w Steam Workshop.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Oglądaj na Twitchu
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          Mody PZ w Workshopie
         </a>
       </div>
     </div>
@@ -788,6 +948,79 @@ PAGE_JS = r"""<script>
 """
 
 
+def _replace_once(text, old, new, label):
+    count = text.count(old)
+    if count != 1:
+        raise SystemExit(f"page js {label}: expected 1 match, found {count}")
+    return text.replace(old, new, 1)
+
+
+def page_js(lang):
+    if lang == "en":
+        return PAGE_JS
+    if lang != "pl":
+        raise SystemExit(f"unknown lang {lang}")
+    script = PAGE_JS
+    script = _replace_once(
+        script,
+        'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase();',
+        'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase().replace(/ł/g, "l");',
+        "foldText",
+    )
+    script = _replace_once(
+        script,
+        "folded += piece.toLowerCase();",
+        'var low = piece.toLowerCase();\n          if (low === "ł") low = "l";\n          folded += low;',
+        "foldMap",
+    )
+    script = _replace_once(
+        script,
+        """    if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
+      add(word.slice(0, -1) + "ies");
+    }
+    return list;""",
+        """    if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
+      add(word.slice(0, -1) + "ies");
+    }
+    if (word.length >= 5) {
+      var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
+      for (var pe = 0; pe < plEnds.length; pe++) {
+        var plEnd = plEnds[pe];
+        if (word.slice(-plEnd.length) === plEnd) {
+          var plStem = word.slice(0, -plEnd.length);
+          if (plStem.length >= 4) add(plStem);
+        }
+      }
+    }
+    return list;""",
+        "stemsOf",
+    )
+    script = _replace_once(
+        script,
+        'header.textContent = label + ": " + seen.length + (seen.length === 1 ? " result" : " results");',
+        'header.textContent = label + ": " + resultPhrase(seen.length);',
+        "group count",
+    )
+    script = _replace_once(
+        script,
+        'count.textContent = total === 0 ? "No results" : (total + (total === 1 ? " result" : " results"));',
+        'count.textContent = total === 0 ? "Brak wyników" : resultPhrase(total);',
+        "total count",
+    )
+    helper = """  function resultPhrase(n) {
+    var n10 = n % 10;
+    var n100 = n % 100;
+    var word = "wyników";
+    if (n === 1) word = "wynik";
+    else if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) word = "wyniki";
+    return n + " " + word;
+  }
+"""
+    script = _replace_once(script, "  function foldText(value) {", helper + "  function foldText(value) {", "result helper")
+    return script
+
+
+
 def replace_em_dashes(text):
     heading_n = 0
     other_n = 0
@@ -885,7 +1118,12 @@ def mark_external_links(scope):
 def mark_warnings(scope):
     for para in scope.find_all("p"):
         text = para.get_text(" ", strip=True)
-        if text.startswith("Do not") or text.startswith("Leave a breed pack enabled"):
+        if (
+            text.startswith("Do not")
+            or text.startswith("Leave a breed pack enabled")
+            or text.startswith("Nie łącz")
+            or text.startswith("Zostaw paczkę rasy")
+        ):
             classes = list(para.get("class") or [])
             if "warning-banner" not in classes:
                 classes.append("warning-banner")
@@ -1126,6 +1364,240 @@ COLUMN_GUIDES = {
     ),
 }
 
+COLUMN_GUIDES_PL = {
+    ("Electrical", "Condition"): (
+        ("Electrical", "Twój poziom umiejętności Electrical w chwili wytworzenia akumulatora."),
+        ("Condition", "Stan nowego akumulatora przy tym poziomie Electrical, w procentach. Przy 10 zawsze jest 100%. Poniżej 10 los idzie od 15 + 7×poziom do 30 + 7×poziom i nie przekracza 99%."),
+    ),
+    ("Input", "Amount", "Notes"): (
+        ("Input", "Przedmiot, którego używa przepis."),
+        ("Amount", "Ile tego przedmiotu. Sama liczba to sztuki. Notatki i ilość mówią też o użyciach, całych pojemnikach albo litrach (L)."),
+        ("Notes", "Dodatkowa zasada dla tego wiersza, na przykład Kept, albo który pojemnik jest opakowaniem."),
+    ),
+    ("Repair", "Kept Tools", "Consumed"): (
+        ("Repair", "Która to naprawa."),
+        ("Kept Tools", "Narzędzia, które zostają po naprawie. Naprawy podnoszą tylko stan. Poziom naładowania zostaje bez zmian."),
+        ("Consumed", "Przedmioty, które naprawa zużywa."),
+    ),
+    ("Mod", "What you get"): (
+        ("Mod", "Nazwa moda."),
+        ("What you get", "Co ten mod dodaje do gry."),
+    ),
+    ("Animal", "Names you can meet", "Breeds", "Once it is there"): (
+        ("Animal", "Jedno z ośmiu zwierząt, które mod może umieścić. Każde zwierzę jest tak samo prawdopodobne."),
+        ("Names you can meet", "Etapy życia, które możesz spotkać. U danego zwierzęcia każdy etap życia jest tak samo prawdopodobny."),
+        ("Breeds", "Rasy w tym wierszu. Każda rasa jest tak samo prawdopodobna po wybraniu etapu życia."),
+        ("Once it is there", "Czy zostaje, czy ucieka, czy możesz je podnieść i czy potrzebuje jedzenia, wody i strefy dla zwierząt."),
+    ),
+    ("Setting", "Starts at", "When to change it"): (
+        ("Setting", "Opcja sandboxa na stronie Animal Tracking Overhaul."),
+        ("Starts at", "Wartość, gdy nic nie zmieniasz. Animal Spawning Range startuje od 80 kratek."),
+        ("When to change it", "Co robi suwak. Range to najdalsze miejsce, w którym zwierzę może stanąć na wschód, zachód, północ albo południe, w kratkach, od 40 do 100."),
+    ),
+    ("Breed", "Where to look"): (
+        ("Breed", "Rasa psa z podstawowego moda albo z paczki ras."),
+        ("Where to look", "Miejsca, w których tę rasę można znaleźć."),
+    ),
+    ("Order", "What it does"): (
+        ("Order", "Polecenie, które dajesz psu z menu prawego przycisku."),
+        ("What it does", "Co pies robi przy tym poleceniu."),
+    ),
+    ("Skill", "What it changes"): (
+        ("Skill", "Umiejętność psa. Każda idzie od 0 do 10."),
+        ("What it changes", "Co zmienia wyższy poziom tej umiejętności."),
+    ),
+    ("Hunting level", "What the dog can do"): (
+        ("Hunting level", "Poziom umiejętności Hunting psa, od 0 do 10."),
+        ("What the dog can do", "Co pies potrafi upolować na tym poziomie."),
+    ),
+    ("Trick", "Obedience", "What you do"): (
+        ("Trick", "Sztuczka, której pies może się nauczyć. Sztuczki używają poziomu Obedience."),
+        ("Obedience", "Poziom Obedience, którego sztuczka wymaga, od 0 do 10."),
+        ("What you do", "Jak uczysz tej sztuczki albo jak jej używasz."),
+    ),
+    ("Breed", "Good at", "Weak at", "Bonus while it is with you"): (
+        ("Breed", "Rasa psa."),
+        ("Good at", "W czym ta rasa jest dobra albo czego uczy się dobrze."),
+        ("Weak at", "W czym ta rasa jest słaba."),
+        ("Bonus while it is with you", "Premia, którą masz, gdy pies jest blisko, nakarmiony i lojalny. Większość premii rasowych znika też, gdy pies jest chory."),
+    ),
+    ("Bandage", "Wait, at the default settings"): (
+        ("Bandage", "Bandaż użyty po tym, jak pokonasz wilka."),
+        ("Wait, at the default settings", "Jak długo czekasz, przy domyślnych ustawieniach sandboxa, zanim tego wilka da się oswoić."),
+    ),
+    ("Item", "How to get it", "What it is for"): (
+        ("Item", "Element ekwipunku psa."),
+        ("How to get it", "Gdzie go znajdziesz albo jak go zrobisz."),
+        ("What it is for", "Co pies może z nim zrobić."),
+    ),
+    ("Problem", "What you do"): (
+        ("Problem", "Choroba, uraz albo inny problem psa."),
+        ("What you do", "Środek albo opieka, którą strona każe zastosować."),
+    ),
+    ("Item", "What it prevents", "How long"): (
+        ("Item", "Coś, co możesz dać zdrowemu psu, zanim zachoruje."),
+        ("What it prevents", "Rany albo choroby, przed którymi ten przedmiot chroni."),
+        ("How long", "Jak długo ta ochrona trwa. First Aid i Animal Care wydłużają ochronę."),
+    ),
+    ("Remedy", "You need"): (
+        ("Remedy", "Przepis weterynaryjny, który każdy zna od startu, chyba że to wyłączysz i użyjesz magazynu Home Vet."),
+        ("You need", "Składniki i narzędzia, których przepis używa."),
+    ),
+    ("Setting", "Starts", "What to do with it"): (
+        ("Setting", "Opcja sandboxa na stronie Companion Dogs."),
+        ("Starts", "Wartość na starcie, gdy nic nie zmieniasz."),
+        ("What to do with it", "Kiedy strona każe ruszyć tę opcję."),
+    ),
+    ("Mod", "Workshop ID", "Mod ID", "Map folder", "Role"): (
+        ("Mod", "Mod z Workshopu w tym zestawie."),
+        ("Workshop ID", "Id Steam Workshop, używane w linii WorkshopItems."),
+        ("Mod ID", "Id używane w linii Mods."),
+        ("Map folder", "Folder używany w linii Map. None znaczy, że ten mod nie dodaje folderu mapy."),
+        ("Role", "Co ten mod robi w zestawie i jakiego innego moda potrzebuje."),
+    ),
+    ("Source", "Rule"): (
+        ("Source", "Z którego moda jest zasada: podstawowy mod, rozszerzenie albo manager."),
+        ("Rule", "Jakim pojazdom ten mod może dać wnętrze, albo co zamiast tego robi manager."),
+    ),
+    ("Rule", "Detail"): (
+        ("Rule", "Zasada kolejności ładowania albo instalacji."),
+        ("Detail", "Co się psuje albo co wpisać w linie serwera, jeśli ją pominiesz."),
+    ),
+    ("Step", "Who", "What it does"): (
+        ("Step", "Jeden z dwóch kroków, które przypinają pomieszczenie. Rejestracja typu i powiązanie pomieszczenia to różne rzeczy."),
+        ("Who", "Kto wykonuje ten krok: autor moda, admin albo gracz."),
+        ("What it does", "Co krok zmienia. Rejestracja sprawia, że pojazd może dostać wnętrze. Powiązanie łączy ten pojazd z wolnym pomieszczeniem."),
+    ),
+    ("Entry", "Exit"): (
+        ("Entry", "Jak wejść, według podstawowego moda. Część pojazdów: stań za bagażnikiem, naciśnij V i wybierz Enter. Inne: najpierw usiądź na siedzeniu."),
+        ("Exit", "Jak wyjść i uwaga o zamku. Kliknij prawym przyciskiem w ziemię. Wyjście jest na dole. Bagażnik można zamknąć, żeby zablokować wejście."),
+    ),
+    ("Type key", "Example in the file"): (
+        ("Type key", "Nazwa typu wnętrza w pliku integracji."),
+        ("Example in the file", "Przykładowa nazwa skryptu dla tego typu. Format skryptu to Base.ScriptName."),
+    ),
+    ("Action", "Rule"): (
+        ("Action", "Kontrolka na zakładce Room Types."),
+        ("Rule", "Kiedy tej kontrolki można użyć i co wolno nią zmienić."),
+    ),
+    ("Action", "When it shows", "Effect"): (
+        ("Action", "Akcja z prawego przycisku na pojeździe."),
+        ("When it shows", "Kiedy ta akcja jest w menu."),
+        ("Effect", "Co robi z pomieszczeniem pojazdu."),
+    ),
+    ("Button", "Effect"): (
+        ("Button", "Przycisk na zakładce Linked Vehicles."),
+        ("Effect", "Co ten przycisk robi z wybranym powiązaniem."),
+    ),
+    ("Option", "Default", "Effect"): (
+        ("Option", "Opcja sandboxa dla RV Interior Manager."),
+        ("Default", "Wartość, gdy nic nie zmieniasz. 0 przy Auto-Dissociate After Idle Days oznacza wyłączenie."),
+        ("Effect", "Co opcja zmienia: kto może wiązać pomieszczenia i kiedy bezczynne pomieszczenie jest zwalniane."),
+    ),
+    ("Co", "Na starcie", "Co z tego masz"): (
+        ("Co", "Część Wounds Overhaul albo grupa przedmiotów."),
+        ("Na starcie", "Czy ta część jest włączona, gdy nic nie zmieniasz."),
+        ("Co z tego masz", "Co dodaje, albo czego brakuje, gdy jest wyłączona."),
+    ),
+    ("Pierwsza Pomoc", "Czas, gdy stoisz i nic cię nie spowalnia"): (
+        ("Pierwsza Pomoc", "Twój poziom Pierwszej Pomocy."),
+        ("Czas, gdy stoisz i nic cię nie spowalnia", "Jak długo trwa badanie na tym poziomie, gdy stoisz i nic innego nie spowalnia paska. Przy 0 to około 12 sekund."),
+    ),
+    ("Pierwsza Pomoc", "Co jest nazwane wprost"): (
+        ("Pierwsza Pomoc", "Twój poziom Pierwszej Pomocy."),
+        ("Co jest nazwane wprost", "Co badanie nazywa wprost na tym poziomie. Przy 0 dostajesz tylko ból i to, że coś jest nie tak."),
+    ),
+    ("Rzecz", "Gdzie", "Jak często"): (
+        ("Rzecz", "Przedmiot, z nazwą, której używa gra."),
+        ("Gdzie", "Pojemniki i pomieszczenia, w których może się pojawić."),
+        ("Jak często", "Jak często się tam pojawia. Maść jest tylko z wytwarzania."),
+    ),
+    ("Licznik", "Co czujesz, od Pierwszej Pomocy 1"): (
+        ("Licznik", "Licznik utraty krwi. 100 to około 40% krwi w ciele. Domyślne ciało ma 5 litrów. Utrata zdrowia od samej krwi zaczyna się przy 85, a 100 to koniec."),
+        ("Co czujesz, od Pierwszej Pomocy 1", "Odczucie nazwane przy tym liczniku, gdy Pierwsza Pomoc jest co najmniej 1. Poniżej 1 dostajesz tylko \"You feel weak and cold\"."),
+    ),
+    ("Czas", "Co się dzieje"): (
+        ("Czas", "Jak długo opaska uciskowa jest założona."),
+        ("Co się dzieje", "Co kończyna robi po tym czasie. Od 4 godzin tkanka poniżej zaczyna obumierać, dopóki jej nie poluzujesz."),
+    ),
+    ("Krew", "Po około", "Co widzisz"): (
+        ("Krew", "Ładunek sepsy we krwi. Wiersze to stopnie na tej skali."),
+        ("Po około", "Mniej więcej ile czasu zajmuje zignorowanej ranie dojście do tego stopnia."),
+        ("Co widzisz", "Komunikat i objawy na tym stopniu."),
+    ),
+    ("Kiedy łyk", "Co z tego"): (
+        ("Kiedy łyk", "Kiedy bierzesz następny łyk antybiotyku. Jedna dawka działa około 16 godzin. Pełna kuracja to 48 godzin pod lekiem, trzy dawki bez przerwy."),
+        ("Co z tego", "Czy ten czas to przedawkowanie, czy kuracja idzie dalej."),
+    ),
+    ("Zdarzenie", "Kiedy pęka noga", "Czego jeszcze trzeba"): (
+        ("Zdarzenie", "Uderzenie, które może złamać nogę, na przykład upadek, który zabrał zdrowie, albo potrącenie."),
+        ("Kiedy pęka noga", "Los albo szansa złamania przy tym zdarzeniu."),
+        ("Czego jeszcze trzeba", "Opcja sandboxa, która też musi być włączona, na przykład Bone Fracture."),
+    ),
+    ("Lądowanie", "Wysokość", "Uderzenie", "Część ciała", "Szansa złamania, zanim dojdą cechy"): (
+        ("Lądowanie", "Jak twarde było lądowanie, od braku bólu aż po twardsze lądowania."),
+        ("Wysokość", "Wysokość upadku w jednostkach gry. Ból zaczyna się przy 0,5. Wspinaczka i upadek ragdoll nie używają tego losu."),
+        ("Uderzenie", "Prędkość uderzenia, tak jak liczy ją gra, w metrach na sekundę."),
+        ("Część ciała", "Które części ciała to lądowanie może wylosować."),
+        ("Szansa złamania, zanim dojdą cechy", "Szansa złamania z tego lądowania, zanim zmienią ją cechy."),
+    ),
+    ("Co dokładasz", "Skutek"): (
+        ("Co dokładasz", "Dodatkowy ciężar albo inny warunek przy upadku."),
+        ("Skutek", "Jak to zmienia obrażenia od upadku albo szansę złamania."),
+    ),
+    ("Co robisz", "Skutek"): (
+        ("Co robisz", "Co robisz z otwartym złamaniem, na przykład chodzisz albo zakładasz szynę."),
+        ("Skutek", "Jak zmienia się rana. Szyna nie jest leczeniem kości."),
+    ),
+    ("Igła", "Sufit jakości", "Z imadłem do igieł"): (
+        ("Igła", "Igła. Mod bierze najlepszą igłę z torby. Sufit to narzędzie, nie umiejętność."),
+        ("Sufit jakości", "Najlepsza jakość szwu, do jakiej ta igła może dojść, w procentach."),
+        ("Z imadłem do igieł", "Ten sufit, gdy używasz też imadła do igieł. Imadło dodaje 10% i nie przekroczy 100%."),
+    ),
+    ("Jakość", "Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3"): (
+        ("Jakość", "Jakość szwu, w procentach."),
+        ("Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3", "Jak długo ten szew trzyma ciągły bieg, gdy Pierwsza Pomoc jest poniżej 3. Chód go nie zrywa. Od Pierwszej Pomocy 7 ten sam szew 50% trzyma około trzech godzin zamiast jednej."),
+    ),
+    ("Gdzie", "Jak często siedzi przy stawie i trzeba ją wyjąć"): (
+        ("Gdzie", "Część ciała, w której jest szkło albo kula."),
+        ("Jak często siedzi przy stawie i trzeba ją wyjąć", "Jak często siedzi przy stawie i trzeba ją wyjąć, zanim szyjesz."),
+    ),
+    ("Stopień", "Co to jest", "Leczenie"): (
+        ("Stopień", "Stopień oparzenia, od tego, jak duże oparzenie dała gra i jak długo jeszcze się palisz."),
+        ("Co to jest", "Jak ten stopień wygląda."),
+        ("Leczenie", "Jak się je leczy i mniej więcej ile to trwa."),
+    ),
+    ("", "Krem", "Maść ziołowa"): (
+        ("Co jest porównywane", "Wiersz: jak długo trzyma, zakażenie, ból albo użycia w tubce. Tabela zostawia ten nagłówek pusty."),
+        ("Krem", "Krem na oparzenia, ten, który już jest w świecie."),
+        ("Maść ziołowa", "Ziołowa maść na oparzenia, którą trzeba zrobić."),
+    ),
+    ("Od zacisku", "Co się dzieje"): (
+        ("Od zacisku", "Czas od chwili, gdy głębokie oparzenie zacisnęło się wokół ręki albo nogi."),
+        ("Co się dzieje", "Co robi kończyna. Po sześciu godzinach kończyna nie wraca."),
+    ),
+    ("Sposób", "Skutek"): (
+        ("Sposób", "Jak ogrzewasz rozmrożone odmrożenie. Wrzątek jest za gorący."),
+        ("Skutek", "Czy ta woda pomaga. Woda mniej więcej o cieple ciała jest właściwym sposobem."),
+    ),
+    ("Stopień, napis w grze", "Po rozmrożeniu"): (
+        ("Stopień, napis w grze", "Linia odmrożenia, którą pokazuje gra."),
+        ("Po rozmrożeniu", "Co ten stopień robi po rozmrożeniu i mniej więcej ile to trwa."),
+    ),
+    ("Lek", "Jedna dawka", "Bezpiecznie", "Już trucizna", "Jak długo działa"): (
+        ("Lek", "Lek."),
+        ("Jedna dawka", "Wielkość dawki na skali moda i próg trucizny."),
+        ("Bezpiecznie", "Ile możesz wziąć, nie przekraczając progu."),
+        ("Już trucizna", "Co liczy się jako zatrucie."),
+        ("Jak długo działa", "Mniej więcej jak długo działa jedna dawka."),
+    ),
+    ("Ustawienie", "Start", "Kiedy ruszyć"): (
+        ("Ustawienie", "Opcja sandboxa na stronie Wounds Overhaul. Gospodarz świata ustawia ją dla wszystkich."),
+        ("Start", "Wartość na starcie, gdy nic nie zmieniasz."),
+        ("Kiedy ruszyć", "Kiedy strona każe ruszyć ten suwak i co zmiana robi."),
+    ),
+}
+
 
 def column_explained(table):
     node = table.previous_sibling
@@ -1146,13 +1618,13 @@ def column_explained(table):
     return node
 
 
-def column_guide(soup, table, note):
+def column_guide(soup, table, note, lang):
     headers = [th.get_text(" ", strip=True) for th in table.find_all("th")]
     text = note.get_text(" ", strip=True)
     guide = soup.new_tag("div")
     guide["class"] = ["column-guide"]
     title = soup.new_tag("h3")
-    title.string = "Column guide"
+    title.string = "Column guide" if lang == "en" else "Objaśnienie kolumn"
     guide.append(title)
     dl = soup.new_tag("dl")
     explained = 0
@@ -1214,9 +1686,10 @@ def label_body_cells(table):
             index += max(1, span)
 
 
-def mapped_guide(soup, table):
+def mapped_guide(soup, table, lang):
     labels = header_labels(table)
-    spec = COLUMN_GUIDES.get(tuple(labels))
+    guides = COLUMN_GUIDES if lang == "en" else COLUMN_GUIDES_PL
+    spec = guides.get(tuple(labels))
     if spec is None:
         return None
     if len(spec) != len(labels):
@@ -1238,7 +1711,7 @@ def mapped_guide(soup, table):
     guide = soup.new_tag("div")
     guide["class"] = ["column-guide"]
     title = soup.new_tag("h3")
-    title.string = "Column guide"
+    title.string = "Column guide" if lang == "en" else "Objaśnienie kolumn"
     guide.append(title)
     dl = soup.new_tag("dl")
     for name, detail in spec:
@@ -1252,8 +1725,10 @@ def mapped_guide(soup, table):
     return guide
 
 
-def enhance_tables(root, soup):
+def enhance_tables(root, soup, lang):
     tables = root.find_all("table")
+    filter_label = "Filter table" if lang == "en" else "Filtruj tabelę"
+    filter_placeholder = "Filter this table" if lang == "en" else "Filtruj tę tabelę"
     for index, table in enumerate(tables, 1):
         label_body_cells(table)
         note = column_explained(table)
@@ -1269,9 +1744,9 @@ def enhance_tables(root, soup):
                 th.append(arrow)
         body = table.find("tbody")
         rows = body.find_all("tr", recursive=False) if body else []
-        guide = mapped_guide(soup, table)
+        guide = mapped_guide(soup, table, lang)
         if guide is None and note is not None:
-            guide = column_guide(soup, table, note)
+            guide = column_guide(soup, table, note, lang)
         if guide is None:
             raise SystemExit("no column guide for " + " | ".join(header_labels(table)))
         wrap = soup.new_tag("div")
@@ -1284,12 +1759,12 @@ def enhance_tables(root, soup):
             label = soup.new_tag("label")
             label["for"] = field_id
             label["class"] = ["table-filter-label"]
-            label.string = "Filter table"
+            label.string = filter_label
             field = soup.new_tag("input")
             field["id"] = field_id
             field["class"] = ["input", "search-input", "table-filter"]
             field["type"] = "search"
-            field["placeholder"] = "Filter this table"
+            field["placeholder"] = filter_placeholder
             bar.append(label)
             bar.append(field)
             wrap.insert_before(bar)
@@ -1502,7 +1977,7 @@ def make_card(soup, heading, lead, rest):
     return card
 
 
-def build_views(soup, preamble, sections, page):
+def build_views(soup, preamble, sections, page, lang):
     collapsible = page["collapsible"]
     used = set()
     long = bool(preamble) and preamble_is_long(preamble)
@@ -1542,7 +2017,7 @@ def build_views(soup, preamble, sections, page):
             heading = soup.new_tag("h2")
             heading["id"] = "overview"
             heading["class"] = ["card-title"]
-            heading.string = "Overview"
+            heading.string = "Overview" if lang == "en" else "Przegląd"
             cards.append(make_card(soup, heading, preamble, []))
             tab_headings.append(heading)
         for sec_index, sec in enumerate(chunk):
@@ -1556,7 +2031,7 @@ def build_views(soup, preamble, sections, page):
         if len(tab_headings) >= 2:
             nav = soup.new_tag("nav")
             nav["class"] = ["section-nav"]
-            nav["aria-label"] = "In this tab"
+            nav["aria-label"] = "In this tab" if lang == "en" else "W tej zakładce"
             for heading in tab_headings:
                 link = soup.new_tag("a", href="#" + heading["id"])
                 link.string = heading.get_text(" ", strip=True)
@@ -1586,8 +2061,9 @@ def strip_intro_paragraph(root, intro):
     raise SystemExit("no paragraph to move into the intro")
 
 
-def render_tabs(buttons):
-    parts = ['    <nav class="tabs" role="tablist" aria-label="Primary sections">']
+def render_tabs(buttons, lang):
+    tabs_label = "Primary sections" if lang == "en" else "Główne sekcje"
+    parts = [f'    <nav class="tabs" role="tablist" aria-label="{tabs_label}">']
     for hid, label, active in buttons:
         classes = "tab-btn active" if active else "tab-btn"
         selected = "true" if active else "false"
@@ -1608,71 +2084,112 @@ def steam_line(links):
     return '<p class="wiki-steam">Steam Workshop: ' + ", ".join(anchors) + "</p>"
 
 
-def actions_html(collapsible):
+def actions_html(collapsible, lang):
     if not collapsible:
         return ""
-    return """
-        <button type="button" class="btn" id="wiki-expand">Expand All</button>
-        <button type="button" class="btn" id="wiki-collapse">Collapse All</button>"""
+    expand = "Expand All" if lang == "en" else "Rozwiń wszystko"
+    collapse = "Collapse All" if lang == "en" else "Zwiń wszystko"
+    return f"""
+        <button type="button" class="btn" id="wiki-expand">{expand}</button>
+        <button type="button" class="btn" id="wiki-collapse">{collapse}</button>"""
 
 
-def render_page(page, views_html, buttons, h1_text):
+def render_page(page, views_html, buttons, h1_text, lang):
     title = h1_text or page["title"]
     iso, shown = page["published"]
     pill = page["steam"][0][0]
+    slug = page["slug"]
+    if lang == "en":
+        html_lang = "en"
+        assets = "../../assets"
+        page_css = "mod-wiki.css"
+        home_label = "Home"
+        end_label = "Croc links"
+        published_label = "Published"
+        search_label = "Search this page"
+        promo = PROMO
+        switch = (
+            f'<span aria-current="true" lang="en">EN</span> '
+            f'<a href="../../pl/wiki/mods/{slug}.html" hreflang="pl" lang="pl">PL</a>'
+        )
+        en_href = f"{slug}.html"
+        pl_href = f"../../pl/wiki/mods/{slug}.html"
+    elif lang == "pl":
+        html_lang = "pl"
+        assets = "../../../assets"
+        page_css = "../../../wiki/mods/mod-wiki.css"
+        home_label = "Strona główna"
+        end_label = "Linki Croc"
+        published_label = "Opublikowano"
+        shown = PL_PUBLISHED[iso]
+        search_label = "Szukaj na tej stronie"
+        promo = PROMO_PL
+        switch = (
+            f'<a href="../../../wiki/mods/{slug}.html" hreflang="en" lang="en">EN</a> '
+            f'<span aria-current="true" lang="pl">PL</span>'
+        )
+        en_href = f"../../../wiki/mods/{slug}.html"
+        pl_href = f"{slug}.html"
+    else:
+        raise SystemExit(f"unknown lang {lang}")
+    alternates = (
+        f'  <link rel="alternate" hreflang="en" href="{en_href}">\n'
+        f'  <link rel="alternate" hreflang="pl" href="{pl_href}">\n'
+        f'  <link rel="alternate" hreflang="x-default" href="{en_href}">\n'
+    )
     doc = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{html_lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} | CrocProPlayer</title>
   <meta name="description" content="{html.escape(page["description"], quote=True)}">
-  <link rel="icon" type="image/png" href="../../assets/croc-logo.png">
-  <link rel="stylesheet" href="../../assets/wiki-nav.css">
-  <link rel="stylesheet" href="mod-wiki.css">
+{alternates}  <link rel="icon" type="image/png" href="{assets}/croc-logo.png">
+  <link rel="stylesheet" href="{assets}/wiki-nav.css">
+  <link rel="stylesheet" href="{page_css}">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="mod-wiki-page">
 <nav class="croc-bar croc-bar-top" aria-label="Croc">
-<img src="../../assets/croc-logo.png" width="28" height="28" alt="">
+<img src="{assets}/croc-logo.png" width="28" height="28" alt="">
 <a href="../../project-zomboid.html">\u2190 Project Zomboid</a>
-<a href="../../index.html">Home</a>
+<a href="../../index.html">{home_label}</a>
 <a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
 <a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
-<span aria-current="true" lang="en">EN</span> <a href="../../pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
+{switch}
 </nav>
 <header class="topbar">
   <div class="topbar-inner">
-{PROMO}
+{promo}
     <div class="brand-row">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">{page["icon"]}</div>
         <div>
           <h1>{html.escape(title)}</h1>
           <div class="sub">{html.escape(page["intro"])}</div>
-          <p class="wiki-published">Published: <time datetime="{html.escape(iso, quote=True)}">{html.escape(shown)}</time></p>
+          <p class="wiki-published">{published_label}: <time datetime="{html.escape(iso, quote=True)}">{html.escape(shown)}</time></p>
         </div>
       </div>
       <div class="meta-pills">
         <span class="pill">{html.escape(pill)}</span>
       </div>
     </div>
-{render_tabs(buttons)}
+{render_tabs(buttons, lang)}
   </div>
 </header>
 <main class="container">
   {steam_line(page["steam"])}
   <div class="controls-bar page-search">
-    <label for="wiki-search">Search this page</label>
-    <input id="wiki-search" class="input search-input" type="search" placeholder="Search this page">
-    <span id="wiki-search-count" aria-live="polite"></span>{actions_html(page["collapsible"])}
+    <label for="wiki-search">{search_label}</label>
+    <input id="wiki-search" class="input search-input" type="search" placeholder="{search_label}">
+    <span id="wiki-search-count" aria-live="polite"></span>{actions_html(page["collapsible"], lang)}
   </div>
   @@VIEWS@@
 </main>
-{PAGE_JS}
-<nav class="croc-bar croc-bar-end" aria-label="Croc links">
+{page_js(lang)}
+<nav class="croc-bar croc-bar-end" aria-label="{end_label}">
 <a href="../../project-zomboid.html">\u2190 Project Zomboid</a>
-<a href="../../index.html">Home</a>
+<a href="../../index.html">{home_label}</a>
 <a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
 <a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
 </nav>
@@ -1756,9 +2273,22 @@ RV_HOW_HTML = """
 <p>Because the interior is a room, the game occasionally spawns random zombies inside. This is rare, but it happens. When you leave, the mod removes zombies standing within 5 tiles just outside the interior, and dead bodies in and around it.</p>
 """
 
+RV_HOW_HTML_PL = """
+<h3>Jak działa mod</h3>
+<p>Wnętrze to osobne pomieszczenie na ukrytej części mapy. Wejście teleportuje cię do tego pomieszczenia. Wyjście teleportuje cię z powrotem do pojazdu.</p>
+<p>Żeby wejść, na niektórych pojazdach stań za bagażnikiem, a na innych usiądź na siedzeniu. Naciśnij V, żeby otworzyć menu radialne, i wybierz "Get In To RV". Gdy wchodzisz przez bagażnik, bagażnik nie może być zamknięty.</p>
+<p>Żeby wyjść, kliknij prawym przyciskiem i wybierz "Get Out From RV" na dole menu. Jeśli wszedłeś z siedzenia, przy wyjściu wracasz na to siedzenie.</p>
+<p>Prąd: generator na dachu zasila wnętrze i zależy od akumulatora pojazdu. Przyczepa szuka pobliskiego pojazdu z akumulatorem, żeby dostać prąd.</p>
+<p>Woda: beczki na deszczówkę na dachu RV napełniają się, gdy pada. Wnętrze ze zlewem ma na dachu kolektor deszczówki, który można podłączyć do instalacji.</p>
+<p>Każdy typ wnętrza ma stałą liczbę miejsc na pomieszczenia. W podstawowym modzie każdy z 7 typów ma 38 miejsc. Pojazd dostaje wolne miejsce swojego typu. Opcja wejścia nie jest oferowana, gdy ten pojazd nie ma pomieszczenia, a wszystkie miejsca jego typu są już zajęte. W RV Interior Manager przypisanie kończy się komunikatem "No free rooms", gdy żadne nie jest wolne.</p>
+<p>Admin może użyć Dissociate na pojeździe w RV Interior Manager, co zwalnia jego pomieszczenie. Opcja sandboxa Auto-Dissociate After Idle Days startuje od 0, czyli jest wyłączona. Ustawiona powyżej 0 zwalnia pomieszczenia, do których nikt nie wchodził przez tyle rzeczywistych dni. Sprawdzenie uruchamia się przy wczytaniu świata i mniej więcej co 60 minut. Jeśli gracz rozbiera pojazd palnikiem, albo admin usuwa pojazd, jego pomieszczenie też zostaje zwolnione, ale zawartość pomieszczenia zostaje. Zwolnione pomieszczenie może samo połączyć się z innym pojazdem, gdy gracz wchodzi do pojazdu bez pomieszczenia, jeśli Require Admin to Associate Rooms jest wyłączone. Admin może też połączyć je ręcznie przez Associate, losowym pomieszczeniem albo wybranym.</p>
+<p>Ponieważ wnętrze jest pomieszczeniem, gra od czasu do czasu tworzy w środku losowe zombie. To rzadkie, ale się zdarza. Gdy wychodzisz, mod usuwa zombie stojące w odległości do 5 kratek tuż na zewnątrz wnętrza oraz ciała w nim i wokół niego.</p>
+"""
 
-def inject_rv_how(root):
-    wrapper = BeautifulSoup('<div id="rv-how">' + RV_HOW_HTML + "</div>", "html.parser")
+
+def inject_rv_how(root, lang):
+    html_text = RV_HOW_HTML if lang == "en" else RV_HOW_HTML_PL
+    wrapper = BeautifulSoup('<div id="rv-how">' + html_text + "</div>", "html.parser")
     box = wrapper.select_one("#rv-how")
     first = root.find("table")
     if first is None or box is None:
@@ -1769,7 +2299,23 @@ def inject_rv_how(root):
         first.insert_before(node)
 
 
-def build_one(page):
+def fix_fragment_links(page_html):
+    soup = BeautifulSoup(page_html, "html.parser")
+    ids = {el.get("id") for el in soup.find_all(id=True)}
+    for anchor in soup.find_all("a", href=True):
+        href = anchor["href"]
+        if not href.startswith("#") or len(href) < 2:
+            continue
+        target = href[1:]
+        if target in ids:
+            continue
+        folded = slugify(target)
+        if folded in ids:
+            page_html = page_html.replace('href="#' + target + '"', 'href="#' + folded + '"')
+    return page_html
+
+
+def build_one(page, lang):
     source = Path(page["source"])
     raw = source.read_text(encoding="utf-8")
     replaced, heading_n, other_n = replace_em_dashes(raw)
@@ -1780,7 +2326,7 @@ def build_one(page):
     mark_external_links(root)
     mark_warnings(root)
     if page["slug"] == "rv-interior-rules":
-        inject_rv_how(root)
+        inject_rv_how(root, lang)
     h1_text = None
     for child in list(root.children):
         if getattr(child, "name", None) == "h1":
@@ -1789,11 +2335,13 @@ def build_one(page):
             break
     if page["strip_first_paragraph"]:
         strip_intro_paragraph(root, page["intro"])
-    enhance_tables(root, soup)
+    enhance_tables(root, soup, lang)
     preamble, sections = take_nodes(root)
-    views, buttons = build_views(soup, preamble, sections, page)
+    views, buttons = build_views(soup, preamble, sections, page, lang)
     views_html = "\n".join(str(view) for view in views)
-    page_html = render_page(page, views_html, buttons, h1_text)
+    page_html = render_page(page, views_html, buttons, h1_text, lang)
+    if lang == "pl":
+        page_html = fix_fragment_links(page_html)
     assert_faithful(page["slug"], replaced, page_html)
     if page["strip_first_paragraph"]:
         assert_faithful(page["slug"], page["intro"], page_html)
@@ -1801,27 +2349,33 @@ def build_one(page):
         raise SystemExit(f"{page['slug']}: expected one h1, found {page_html.count('<h1')}")
     if f'datetime="{page["published"][0]}"' not in page_html:
         raise SystemExit(f"{page['slug']}: publication date missing")
+    if EM in page_html:
+        raise SystemExit(f"{page['slug']} ({lang}): em dash in output")
     return page_html, heading_n, other_n
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    out_pl = ROOT / "pl" / "wiki" / "mods"
+    out_pl.mkdir(parents=True, exist_ok=True)
     total_h = 0
     total_o = 0
     for page in PAGES:
-        source = Path(page["source"])
-        if not source.is_file():
-            print(f"skip {page['slug']}: source does not exist: {source}")
-            continue
-        page_html, heading_n, other_n = build_one(page)
-        dest = OUT / f"{page['slug']}.html"
-        dest.write_text(page_html, encoding="utf-8")
-        total_h += heading_n
-        total_o += other_n
-        print(
-            f"wrote {dest.relative_to(ROOT)}: "
-            f"{heading_n} em dash(es) in headings, {other_n} elsewhere"
-        )
+        for lang, dest_dir in (("en", OUT), ("pl", out_pl)):
+            local = page if lang == "en" else {**page, **page["pl"]}
+            source = Path(local["source"])
+            if not source.is_file():
+                print(f"skip {local['slug']} ({lang}): source does not exist: {source}")
+                continue
+            page_html, heading_n, other_n = build_one(local, lang)
+            dest = dest_dir / f"{local['slug']}.html"
+            dest.write_text(page_html, encoding="utf-8")
+            total_h += heading_n
+            total_o += other_n
+            print(
+                f"wrote {dest.relative_to(ROOT)}: "
+                f"{heading_n} em dash(es) in headings, {other_n} elsewhere"
+            )
     print(f"em dashes replaced: {total_h} in headings, {total_o} elsewhere, {total_h + total_o} total")
 
 

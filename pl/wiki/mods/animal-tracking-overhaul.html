@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animal Tracking Overhaul | CrocProPlayer</title>
+  <meta name="description" content="Przeszukuj lasy i pola w poszukiwaniu Wild Dung i idź za zapachem do pobliskiego zwierzęcia.">
+  <link rel="alternate" hreflang="en" href="../../../wiki/mods/animal-tracking-overhaul.html">
+  <link rel="alternate" hreflang="pl" href="animal-tracking-overhaul.html">
+  <link rel="alternate" hreflang="x-default" href="../../../wiki/mods/animal-tracking-overhaul.html">
+  <link rel="icon" type="image/png" href="../../../assets/croc-logo.png">
+  <link rel="stylesheet" href="../../../assets/wiki-nav.css">
+  <link rel="stylesheet" href="../../../wiki/mods/mod-wiki.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="mod-wiki-page">
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<a href="../../../wiki/mods/animal-tracking-overhaul.html" hreflang="en" lang="en">EN</a> <span aria-current="true" lang="pl">PL</span>
+</nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Darmowe wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Transmisje Project Zomboid Build 42, szczegółowe testy i własne mody w Steam Workshop.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Oglądaj na Twitchu
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          Mody PZ w Workshopie
+        </a>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐾</div>
+        <div>
+          <h1>Animal Tracking Overhaul</h1>
+          <div class="sub">Przeszukuj lasy i pola w poszukiwaniu dzikiego łajna (Wild Dung). Podniesienie go podczas zbieractwa umieszcza w pobliżu jedno zwierzę, a twoja postać mówi, w którą stronę ono jest. To zwykłe zwierzę z podstawowej gry, poza miejscami, gdzie zwykle żyją stada i nory.</div>
+          <p class="wiki-published">Opublikowano: <time datetime="2026-12-28">28 grudnia 2026</time></p>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">Animal Tracking Overhaul</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Główne sekcje">
+      <button class="tab-btn active" data-tab="przeglad" role="tab" type="button" aria-selected="true">1. Przegląd</button>
+      <button class="tab-btn" data-tab="zwierzeta" role="tab" type="button" aria-selected="false">2. Zwierzęta</button>
+      <button class="tab-btn" data-tab="piaskownica" role="tab" type="button" aria-selected="false">3. Piaskownica</button>
+      <button class="tab-btn" data-tab="porady" role="tab" type="button" aria-selected="false">4. Porady</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3800487942" target="_blank" rel="noopener noreferrer">Animal Tracking Overhaul</a></p>
+  <div class="controls-bar page-search">
+    <label for="wiki-search">Szukaj na tej stronie</label>
+    <input id="wiki-search" class="input search-input" type="search" placeholder="Szukaj na tej stronie">
+    <span id="wiki-search-count" aria-live="polite"></span>
+  </div>
+  <section class="view active" data-view="przeglad" id="view-przeglad"><nav aria-label="W tej zakładce" class="section-nav"><a href="#mod">Mod</a><a href="#jak-dziaa-znalezisko">Jak działa znalezisko</a></nav><div class="card"><p>Mod można bezpiecznie dodać do zapisu, który już masz. Na serwerze gospodarz włącza go na liście modów w menu głównym, a każdy gracz włącza go także u siebie, żeby pojawiał się komunikat o kierunku.</p><div class="card-header"><div><h2 class="card-title" id="mod">Mod</h2></div></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Nazwa moda.">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co ten mod dodaje do gry.">What you get<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mod">Animal Tracking Overhaul</td>
+<td data-label="What you get">Wild Dung podczas zbieractwa, jedno zwierzę w pobliżu po jego podniesieniu i wypowiedziany kierunek.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Mod</dt><dd>Nazwa moda.</dd><dt>What you get</dt><dd>Co ten mod dodaje do gry.</dd></dl></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="jak-dziaa-znalezisko">Jak działa znalezisko</h2></div></div><p>Włącz tryb przeszukiwania w lesie, głębokim lesie, na polach albo na farmie. Wild Dung to znalezisko związane ze zwierzętami. Nie potrzebujesz żadnego poziomu zbieractwa, a łajno może pojawić się w każdym miesiącu i przy każdej pogodzie. Pojawia się tylko na zewnątrz.</p><p>Podnieś je z ziemi podczas tego przeszukiwania. Jedno zwierzę zostaje umieszczone na tym samym piętrze, na którym stoisz. Twoja postać mówi zdanie w rodzaju "The scent trails northeast." (zapach prowadzi na północny wschód). Zdanie podaje tylko kierunek: wschód, zachód, północ, południe albo jedną z czterech przekątnych. Nie mówi, jakie to zwierzę ani jak daleko jest.</p><p>Zwierzę już tam jest, gdy pada zdanie. W trybie wieloosobowym inni gracze też widzą to zwierzę. Kierunek słyszy gracz, który podniósł łajno.</p><p>Późniejsze przekładanie tego łajna między torbami nie przywołuje kolejnego zwierzęcia. Jedno łajno, jedna próba.</p><p>Droga nigdy nie jest krótka. Zwierzę stoi co najmniej piętnaście kratek od twojej linii wschód-zachód i co najmniej piętnaście kratek od twojej linii północ-południe, więc najkrótsza droga to około dwudziestu kratek. Liczba z piaskownicy to najdalsza odległość, w jakiej zwierzę może stać na którejkolwiek z tych linii. Droga po przekątnej jest dłuższa niż ta liczba. Przy wartości początkowej 80 długa przekątna ma trochę ponad sto kratek.</p></div></section>
+<section class="view" data-view="zwierzeta" id="view-zwierzeta"><div class="card"><div class="card-header"><div><h2 class="card-title" id="zwierzeta">Zwierzęta</h2></div></div><p>Każde z ośmiu zwierząt jest tak samo prawdopodobne. Dla danego zwierzęcia każdy etap życia jest tak samo prawdopodobny, a potem każda rasa w jego wierszu jest tak samo prawdopodobna.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Jedno z ośmiu zwierząt, które mod może umieścić. Każde zwierzę jest tak samo prawdopodobne.">Animal<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Etapy życia, które możesz spotkać. U danego zwierzęcia każdy etap życia jest tak samo prawdopodobny.">Names you can meet<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Rasy w tym wierszu. Każda rasa jest tak samo prawdopodobna po wybraniu etapu życia.">Breeds<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Czy zostaje, czy ucieka, czy możesz je podnieść i czy potrzebuje jedzenia, wody i strefy dla zwierząt.">Once it is there<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Animal">Chicken</td>
+<td data-label="Names you can meet">Chick, Hen, Cockerel</td>
+<td data-label="Breeds">Leghorn, Rhode Island Red</td>
+<td data-label="Once it is there">Zostaje. Możesz podnieść każde z trzech. Potrzebuje jedzenia, wody i strefy hodowlanej, inaczej się błąka.</td>
+</tr>
+<tr>
+<td data-label="Animal">Cow</td>
+<td data-label="Names you can meet">Calf, Cow, Bull</td>
+<td data-label="Breeds">Angus, Holstein, Simmental</td>
+<td data-label="Once it is there">Zostaje. Możesz podnieść cielę. Krowa i byk zostają na ziemi. Te same potrzeby: jedzenie, woda i strefa.</td>
+</tr>
+<tr>
+<td data-label="Animal">Deer</td>
+<td data-label="Names you can meet">Fawn, Doe, Buck</td>
+<td data-label="Breeds">White-Tailed</td>
+<td data-label="Once it is there">Ucieka. To dzikie zwierzę, więc nie potrzebuje jedzenia ani wody.</td>
+</tr>
+<tr>
+<td data-label="Animal">Pig</td>
+<td data-label="Names you can meet">Piglet, Sow, Boar</td>
+<td data-label="Breeds">American Landrace, Large Black</td>
+<td data-label="Once it is there">Zostaje. Możesz podnieść prosię. Maciora i knur zostają na ziemi. Te same potrzeby: jedzenie, woda i strefa.</td>
+</tr>
+<tr>
+<td data-label="Animal">Rabbit</td>
+<td data-label="Names you can meet">Baby Rabbit (Kitten), Female Rabbit (Doe), Male Rabbit (Buck)</td>
+<td data-label="Breeds">Appalachian, Cottontail, Swamp</td>
+<td data-label="Once it is there">Ucieka. To dzikie zwierzę, więc nie potrzebuje jedzenia ani wody.</td>
+</tr>
+<tr>
+<td data-label="Animal">Raccoon</td>
+<td data-label="Names you can meet">Baby Raccoon (Kit), Female Raccoon (Sow), Male Raccoon (Boar)</td>
+<td data-label="Breeds">Gray</td>
+<td data-label="Once it is there">Ucieka. To dzikie zwierzę. Możesz je podnieść, jeśli do niego dojdziesz.</td>
+</tr>
+<tr>
+<td data-label="Animal">Sheep</td>
+<td data-label="Names you can meet">Lamb, Ewe, Ram</td>
+<td data-label="Breeds">East Friesian, Rambouillet, Suffolk</td>
+<td data-label="Once it is there">Zostaje. Możesz podnieść jagnię. Owca i tryk zostają na ziemi. Te same potrzeby: jedzenie, woda i strefa.</td>
+</tr>
+<tr>
+<td data-label="Animal">Turkey</td>
+<td data-label="Names you can meet">Poult, Hen, Tom</td>
+<td data-label="Breeds">Meleagris</td>
+<td data-label="Once it is there">Zostaje. Możesz podnieść każde z trzech. Te same potrzeby: jedzenie, woda i strefa.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Animal</dt><dd>Jedno z ośmiu zwierząt, które mod może umieścić. Każde zwierzę jest tak samo prawdopodobne.</dd><dt>Names you can meet</dt><dd>Etapy życia, które możesz spotkać. U danego zwierzęcia każdy etap życia jest tak samo prawdopodobny.</dd><dt>Breeds</dt><dd>Rasy w tym wierszu. Każda rasa jest tak samo prawdopodobna po wybraniu etapu życia.</dd><dt>Once it is there</dt><dd>Czy zostaje, czy ucieka, czy możesz je podnieść i czy potrzebuje jedzenia, wody i strefy dla zwierząt.</dd></dl></div><p>Indyczka ma tę samą nazwę, Hen, co kura. Odróżnia je rasa na panelu informacji.</p><p>Myszy, szczury i zwierzęta dodane przez inne mody nie należą do tej listy.</p></div></section>
+<section class="view" data-view="piaskownica" id="view-piaskownica"><div class="card"><div class="card-header"><div><h2 class="card-title" id="piaskownica">Piaskownica</h2></div></div><p>Strona nazywa się Animal Tracking Overhaul.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Opcja sandboxa na stronie Animal Tracking Overhaul.">Setting<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Wartość, gdy nic nie zmieniasz. Animal Spawning Range startuje od 80 kratek.">Starts at<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co robi suwak. Range to najdalsze miejsce, w którym zwierzę może stanąć na wschód, zachód, północ albo południe, w kratkach, od 40 do 100.">When to change it<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Setting">Animal Spawning Range</td>
+<td data-label="Starts at">80</td>
+<td data-label="When to change it">Najdalsza odległość, w jakiej zwierzę może stać na wschód, zachód, północ albo południe, w kratkach. Suwak działa od 40 do 100. Zmniejsz ją, żeby droga była krótsza. Przekątna i tak może być dłuższa niż ta liczba.</td>
+</tr>
+<tr>
+<td data-label="Setting">Dung Rarity</td>
+<td data-label="Starts at">Normal</td>
+<td data-label="When to change it">Scarce sprawia, że Wild Dung jest rzadsze. Abundant sprawia, że jest częstsze.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Setting</dt><dd>Opcja sandboxa na stronie Animal Tracking Overhaul.</dd><dt>Starts at</dt><dd>Wartość, gdy nic nie zmieniasz. Animal Spawning Range startuje od 80 kratek.</dd><dt>When to change it</dt><dd>Co robi suwak. Range to najdalsze miejsce, w którym zwierzę może stanąć na wschód, zachód, północ albo południe, w kratkach, od 40 do 100.</dd></dl></div></div></section>
+<section class="view" data-view="porady" id="view-porady"><nav aria-label="W tej zakładce" class="section-nav"><a href="#jesli-komunikat-sie-nie-pojawia">Jeśli komunikat się nie pojawia</a><a href="#krotki-start">Krótki start</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="jesli-komunikat-sie-nie-pojawia">Jeśli komunikat się nie pojawia</h2></div></div><p>Łajno i tak zostaje u ciebie. Zwierzę jest pomijane, gdy wybrana kratka to lita ściana albo gdy mapa nie wczytała się tak daleko. Przeszukiwanie z dachu albo z wyższego piętra często tak się kończy, bo zwierzę jest umieszczane na tym samym piętrze.</p><p>Zbieraj na parterze. Jeśli twoja postać nic nie powie, to łajno nie spróbuje ponownie.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="krotki-start">Krótki start</h2></div></div><ol>
+<li>Włącz mod. Na serwerze włącza go gospodarz, a ty włączasz go u siebie.</li>
+<li>Zostaw zasięg 80 i łajno na Normal albo ustaw je przed grą.</li>
+<li>Przeszukuj las, głęboki las, pola albo farmę, na zewnątrz, na parterze.</li>
+<li>Podnieś Wild Dung.</li>
+<li>Idź w stronę, którą poda twoja postać. Szukaj około dwudziestu kratek dalej, a jeśli kierunek był po przekątnej, jeszcze dalej.</li>
+</ol></div></section>
+</main>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var views = Array.prototype.slice.call(document.querySelectorAll("main .view"));
+  function viewFor(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    if (el.classList.contains("view")) return el;
+    return el.closest ? el.closest(".view") : null;
+  }
+  function activate(view, hash, scroll) {
+    if (!view) return;
+    var tabId = view.getAttribute("data-view");
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === tabId;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    views.forEach(function (item) {
+      item.classList.toggle("active", item === view);
+    });
+    if (hash) {
+      var next = "#" + hash;
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    if (scroll) {
+      var target = document.getElementById(hash);
+      if (target) scrollToEl(target);
+    }
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    var bar = document.querySelector(".topbar");
+    var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo(0, Math.max(0, top));
+  }
+  function setOpen(item, open) {
+    item.classList.toggle("open", open);
+    var head = item.querySelector(".wiki-head");
+    if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
+      if (document.body.classList.contains("searching")) {
+        if (!view || !view.classList.contains("has-match")) return;
+        scrollToEl(view.querySelector(".search-group"));
+        return;
+      }
+      clearSearch();
+      var heading = view ? view.querySelector(".card-title") : null;
+      var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
+      activate(view, hash, false);
+    });
+  });
+  function revealTarget(el) {
+    if (!el) return;
+    var item = el.closest ? el.closest(".wiki-item") : null;
+    if (item) setOpen(item, true);
+  }
+  function openHash(scroll) {
+    if (!location.hash || location.hash.length < 2) return;
+    clearSearch();
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = document.getElementById(id);
+    var view = viewFor(id);
+    if (!view) return;
+    revealTarget(el);
+    activate(view, id, scroll);
+  }
+  document.addEventListener("click", function (event) {
+    var head = event.target.closest ? event.target.closest("button.wiki-head") : null;
+    if (head) {
+      var item = head.closest(".wiki-item");
+      if (item) setOpen(item, !item.classList.contains("open"));
+      return;
+    }
+    var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
+    if (!anchor) return;
+    var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+    if (!viewFor(id)) return;
+    if (document.body.classList.contains("searching") && anchor.closest(".section-nav")) {
+      event.preventDefault();
+      var section = document.getElementById(id);
+      var group = viewFor(id);
+      if (!section || !group || !group.classList.contains("has-match")) return;
+      if (section.closest(".wiki-miss")) return;
+      revealTarget(section);
+      scrollToEl(section);
+      return;
+    }
+    event.preventDefault();
+    clearSearch();
+    revealTarget(document.getElementById(id));
+    activate(viewFor(id), id, true);
+  });
+  openHash(true);
+  window.addEventListener("hashchange", function () { openHash(true); });
+
+  function cellText(row, index) {
+    var cell = row.cells[index];
+    return cell ? cell.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  document.querySelectorAll("th.sortable").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var table = th.closest("table");
+      var tbody = table && table.tBodies[0];
+      if (!tbody) return;
+      var index = th.cellIndex;
+      var rows = Array.prototype.slice.call(tbody.rows);
+      var numeric = rows.length > 0 && rows.every(function (row) {
+        return /^-?\d+(?:\.\d+)?$/.test(cellText(row, index));
+      });
+      var desc = th.classList.contains("sort-asc");
+      table.querySelectorAll("th.sortable").forEach(function (other) {
+        other.classList.remove("sort-asc", "sort-desc");
+        other.removeAttribute("aria-sort");
+        var arrow = other.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = "";
+      });
+      th.classList.add(desc ? "sort-desc" : "sort-asc");
+      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      var mark = th.querySelector(".sort-arrow");
+      if (mark) mark.textContent = desc ? "\u25bc" : "\u25b2";
+      rows.sort(function (a, b) {
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });
+      rows.forEach(function (row) { tbody.appendChild(row); });
+    });
+  });
+
+  function resultPhrase(n) {
+    var n10 = n % 10;
+    var n100 = n % 100;
+    var word = "wyników";
+    if (n === 1) word = "wynik";
+    else if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) word = "wyniki";
+    return n + " " + word;
+  }
+  function foldText(value) {
+    return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ł/g, "l");
+  }
+  function stemsOf(word) {
+    var list = [word];
+    function add(stem) {
+      if (stem && stem.length >= 3 && list.indexOf(stem) === -1) list.push(stem);
+    }
+    if (word.length >= 5 && word.slice(-3) === "ies") add(word.slice(0, -3) + "y");
+    if (word.length >= 4 && word.slice(-2) === "es") add(word.slice(0, -2));
+    if (word.length >= 4 && word.slice(-1) === "s" && word.slice(-2) !== "ss") add(word.slice(0, -1));
+    if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
+      add(word.slice(0, -1) + "ies");
+    }
+    if (word.length >= 5) {
+      var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
+      for (var pe = 0; pe < plEnds.length; pe++) {
+        var plEnd = plEnds[pe];
+        if (word.slice(-plEnd.length) === plEnd) {
+          var plStem = word.slice(0, -plEnd.length);
+          if (plStem.length >= 4) add(plStem);
+        }
+      }
+    }
+    return list;
+  }
+  function queryWords(raw) {
+    var folded = foldText(raw.trim());
+    if (!folded) return [];
+    return folded.split(/\s+/).filter(Boolean);
+  }
+  function textMatches(text, words) {
+    if (!words.length) return true;
+    var folded = foldText(text);
+    for (var i = 0; i < words.length; i++) {
+      var stems = stemsOf(words[i]);
+      var ok = false;
+      for (var j = 0; j < stems.length; j++) {
+        if (folded.indexOf(stems[j]) !== -1) { ok = true; break; }
+      }
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function foldMap(text) {
+    var folded = "";
+    var map = [];
+    var i = 0;
+    while (i < text.length) {
+      var cp = text.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      var nfd = ch.normalize("NFD");
+      var j = 0;
+      while (j < nfd.length) {
+        var dcp = nfd.codePointAt(j);
+        var piece = String.fromCodePoint(dcp);
+        if (!/\p{M}/u.test(piece)) {
+          var low = piece.toLowerCase();
+          if (low === "ł") low = "l";
+          folded += low;
+          map.push(i);
+        }
+        j += dcp > 65535 ? 2 : 1;
+      }
+      i += cp > 65535 ? 2 : 1;
+    }
+    return { folded: folded, map: map };
+  }
+  function matchRanges(text, words) {
+    var fm = foldMap(text);
+    var ranges = [];
+    words.forEach(function (word) {
+      stemsOf(word).forEach(function (stem) {
+        var from = 0;
+        while (stem && from < fm.folded.length) {
+          var at = fm.folded.indexOf(stem, from);
+          if (at < 0) break;
+          var start = fm.map[at];
+          var last = fm.map[at + stem.length - 1];
+          var endCp = text.codePointAt(last);
+          var end = last + (endCp > 65535 ? 2 : 1);
+          ranges.push([start, end]);
+          from = at + stem.length;
+        }
+      });
+    });
+    ranges.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    ranges.forEach(function (range) {
+      if (!merged.length || range[0] >= merged[merged.length - 1][1]) merged.push(range);
+      else if (range[1] > merged[merged.length - 1][1]) merged[merged.length - 1][1] = range[1];
+    });
+    return merged;
+  }
+  function clearMarks(scope) {
+    (scope || document).querySelectorAll("mark.hl").forEach(function (mark) {
+      var parent = mark.parentNode;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+      parent.normalize();
+    });
+  }
+  function paintText(node, words) {
+    var text = node.nodeValue;
+    var ranges = matchRanges(text, words);
+    if (!ranges.length) return;
+    var frag = document.createDocumentFragment();
+    var cursor = 0;
+    ranges.forEach(function (range) {
+      if (range[0] > cursor) frag.appendChild(document.createTextNode(text.slice(cursor, range[0])));
+      var mark = document.createElement("mark");
+      mark.className = "hl";
+      mark.textContent = text.slice(range[0], range[1]);
+      frag.appendChild(mark);
+      cursor = range[1];
+    });
+    if (cursor < text.length) frag.appendChild(document.createTextNode(text.slice(cursor)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function highlightWithin(root, words) {
+    if (!root || !words.length) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !/\S/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentNode;
+        if (!parent || !parent.closest) return NodeFilter.FILTER_REJECT;
+        var tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return NodeFilter.FILTER_REJECT;
+        if (parent.closest("mark")) return NodeFilter.FILTER_REJECT;
+        if (parent.closest(".wiki-miss")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) { paintText(node, words); });
+  }
+  function clearMisses(scope) {
+    (scope || document).querySelectorAll(".wiki-miss").forEach(function (el) {
+      el.classList.remove("wiki-miss");
+    });
+  }
+  function entryNodes(scope) {
+    var out = [];
+    scope.querySelectorAll(".wiki-item, p, li, pre, tbody tr").forEach(function (el) {
+      if (el.closest(".column-guide")) return;
+      if (el.classList.contains("wiki-item")) { out.push(el); return; }
+      if (el.closest(".wiki-item")) return;
+      if (el.tagName === "TR") {
+        if (el.closest("thead")) return;
+        out.push(el);
+        return;
+      }
+      if (el.closest("table")) return;
+      if (el.tagName === "P" && el.closest("li")) return;
+      out.push(el);
+    });
+    return out;
+  }
+  function byPosition(a, b) {
+    if (a === b) return 0;
+    var pos = a.compareDocumentPosition(b);
+    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  }
+
+  document.querySelectorAll(".table-filter").forEach(function (field) {
+    field.addEventListener("input", function () {
+      var bar = field.closest(".controls-bar");
+      var wrap = bar ? bar.nextElementSibling : null;
+      var table = wrap ? wrap.querySelector("table") : null;
+      if (!table || !table.tBodies[0]) return;
+      var words = queryWords(field.value);
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = words.length > 0 && !textMatches(row.textContent, words);
+      });
+    });
+  });
+
+  var input = document.getElementById("wiki-search");
+  var count = document.getElementById("wiki-search-count");
+  var savedOpen = null;
+  var savedViewId = null;
+  function removeSearchChrome() {
+    document.querySelectorAll(".search-group").forEach(function (el) { el.remove(); });
+    document.querySelectorAll(".wiki-hit").forEach(function (el) { el.classList.remove("wiki-hit"); });
+    document.querySelectorAll(".tab-count").forEach(function (el) { el.remove(); });
+    tabs.forEach(function (btn) { btn.classList.remove("tab-empty"); });
+  }
+  function tabTitle(btn) {
+    var text = "";
+    Array.prototype.forEach.call(btn.childNodes, function (node) {
+      if (node.nodeType === Node.TEXT_NODE) text += node.nodeValue;
+    });
+    return text.replace(/^\s*\d+\.\s*/, "").trim();
+  }
+  function isRendered(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.getClientRects().length === 0) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true })) return false;
+    return true;
+  }
+  function outermostOf(list) {
+    return list.filter(function (el) {
+      return !list.some(function (other) { return other !== el && other.contains(el); });
+    });
+  }
+  function restoreSearchState() {
+    removeSearchChrome();
+    clearMarks(document);
+    clearMisses(document);
+    if (savedOpen) {
+      savedOpen.forEach(function (open, item) { setOpen(item, open); });
+      savedOpen = null;
+    }
+    if (savedViewId) {
+      var previous = document.getElementById(savedViewId);
+      savedViewId = null;
+      if (previous) activate(previous, null, false);
+    }
+  }
+  function applySearch() {
+    var words = queryWords(input.value);
+    removeSearchChrome();
+    clearMarks(document);
+    clearMisses(document);
+    views.forEach(function (view) { view.classList.remove("has-match"); });
+    if (!words.length) {
+      document.body.classList.remove("searching");
+      restoreSearchState();
+      count.textContent = "";
+      return;
+    }
+    if (!savedOpen) {
+      savedOpen = new Map();
+      document.querySelectorAll(".wiki-item").forEach(function (item) {
+        savedOpen.set(item, item.classList.contains("open"));
+      });
+      var activeNow = document.querySelector("main .view.active");
+      savedViewId = activeNow ? activeNow.id : null;
+    }
+    var pending = new Map();
+    views.forEach(function (view) {
+      var bucket = [];
+      view.querySelectorAll(".card").forEach(function (card) {
+        var entries = entryNodes(card);
+        var subheads = Array.prototype.filter.call(card.querySelectorAll("h3, h4"), function (el) {
+          return !el.closest(".wiki-item");
+        });
+        var title = card.querySelector("h2.card-title, h3.card-title");
+        var shownHeads = new Set();
+        var matchingEntries = [];
+        entries.forEach(function (entry) {
+          var ok = textMatches(entry.textContent, words);
+          entry.classList.toggle("wiki-miss", !ok);
+          if (!ok) return;
+          matchingEntries.push(entry);
+          if (entry.classList.contains("wiki-item")) setOpen(entry, true);
+        });
+        var countedEntries = outermostOf(matchingEntries);
+        var ordered = subheads.map(function (el) { return { kind: "h", el: el, hit: false }; });
+        entries.forEach(function (el) {
+          if (!el.classList.contains("wiki-miss")) ordered.push({ kind: "e", el: el });
+        });
+        ordered.sort(function (a, b) { return byPosition(a.el, b.el); });
+        var stack = [];
+        ordered.forEach(function (node) {
+          if (node.kind === "h") {
+            var level = parseInt(node.el.tagName.slice(1), 10);
+            while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
+            node.self = textMatches(node.el.textContent, words);
+            stack.push({ level: level, node: node });
+            if (node.self) shownHeads.add(node.el);
+          } else {
+            stack.forEach(function (item) { item.node.hit = true; shownHeads.add(item.node.el); });
+          }
+        });
+        subheads.forEach(function (head) {
+          var keep = shownHeads.has(head);
+          head.classList.toggle("wiki-miss", !keep);
+          if (keep && textMatches(head.textContent, words) && entries.every(function (entry) {
+            return entry.classList.contains("wiki-miss") || byPosition(entry, head) < 0;
+          }) && !countedEntries.some(function (entry) { return entry.contains(head); })) {
+            countedEntries.push(head);
+          }
+        });
+        card.querySelectorAll(".table-wrap").forEach(function (wrap) {
+          var rows = wrap.querySelectorAll("tbody tr");
+          var anyRow = false;
+          rows.forEach(function (row) {
+            if (!row.classList.contains("wiki-miss")) anyRow = true;
+          });
+          if (!rows.length) anyRow = textMatches(wrap.textContent, words);
+          wrap.classList.toggle("wiki-miss", !anyRow);
+          var bar = wrap.previousElementSibling;
+          if (bar && bar.classList.contains("controls-bar")) bar.classList.toggle("wiki-miss", !anyRow);
+          var guide = wrap.nextElementSibling;
+          if (guide && guide.classList.contains("column-guide")) guide.classList.toggle("wiki-miss", !anyRow);
+        });
+        var keepCard = entries.some(function (entry) { return !entry.classList.contains("wiki-miss"); });
+        subheads.forEach(function (head) {
+          if (!head.classList.contains("wiki-miss")) keepCard = true;
+        });
+        if (title) {
+          var titleHit = textMatches(title.textContent, words);
+          title.classList.toggle("wiki-miss", !(titleHit || keepCard));
+          if (titleHit && !keepCard) countedEntries.push(title);
+          if (titleHit) keepCard = true;
+        }
+        countedEntries.forEach(function (el) { bucket.push(el); });
+        card.classList.toggle("wiki-miss", !keepCard);
+        if (keepCard) {
+          if (title && !title.classList.contains("wiki-miss")) highlightWithin(title, words);
+          entries.forEach(function (entry) {
+            if (!entry.classList.contains("wiki-miss")) highlightWithin(entry, words);
+          });
+          subheads.forEach(function (head) {
+            if (!head.classList.contains("wiki-miss")) highlightWithin(head, words);
+          });
+        }
+      });
+      view.querySelectorAll(".section-nav a").forEach(function (link) {
+        var id = decodeURIComponent((link.getAttribute("href") || "").slice(1));
+        var target = id ? document.getElementById(id) : null;
+        var miss = !target || !!target.closest(".wiki-miss");
+        link.classList.toggle("wiki-miss", miss);
+      });
+      var nav = view.querySelector(".section-nav");
+      if (nav) {
+        var live = nav.querySelector("a:not(.wiki-miss)");
+        nav.classList.toggle("wiki-miss", !live);
+      }
+      var viewHit = false;
+      view.querySelectorAll(".card").forEach(function (card) {
+        if (!card.classList.contains("wiki-miss")) viewHit = true;
+      });
+      view.classList.toggle("has-match", viewHit);
+      pending.set(view, bucket);
+    });
+    var steam = document.querySelector(".wiki-steam");
+    if (steam) {
+      var steamHit = textMatches(steam.textContent, words);
+      steam.classList.toggle("wiki-miss", !steamHit);
+      if (steamHit) highlightWithin(steam, words);
+    }
+    document.body.classList.add("searching");
+    var total = 0;
+    views.forEach(function (view) {
+      var seen = [];
+      (pending.get(view) || []).forEach(function (el) {
+        if (seen.indexOf(el) !== -1) return;
+        if (seen.some(function (other) { return other.contains(el); })) return;
+        if (!isRendered(el)) return;
+        seen.push(el);
+      });
+      var btn = null;
+      tabs.forEach(function (tab) {
+        if (tab.getAttribute("data-tab") === view.getAttribute("data-view")) btn = tab;
+      });
+      if (!seen.length) view.classList.remove("has-match");
+      else view.classList.add("has-match");
+      seen.forEach(function (el) { el.classList.add("wiki-hit"); });
+      if (seen.length) {
+        var header = document.createElement("div");
+        header.className = "search-group";
+        var label = btn ? tabTitle(btn) : "";
+        header.textContent = label + ": " + resultPhrase(seen.length);
+        view.insertBefore(header, view.firstChild);
+      }
+      if (btn) {
+        var span = document.createElement("span");
+        span.className = "tab-count";
+        span.textContent = " (" + seen.length + ")";
+        btn.appendChild(span);
+        btn.classList.toggle("tab-empty", seen.length === 0);
+      }
+      total += seen.length;
+    });
+    if (steam && !steam.classList.contains("wiki-miss") && isRendered(steam)) {
+      steam.classList.add("wiki-hit");
+      total += 1;
+    }
+    var active = document.querySelector("main .view.active");
+    if (active && !active.classList.contains("has-match")) {
+      var first = null;
+      views.some(function (view) {
+        if (view.classList.contains("has-match")) { first = view; return true; }
+        return false;
+      });
+      if (first) activate(first, null, false);
+    }
+    count.textContent = total === 0 ? "Brak wyników" : resultPhrase(total);
+  }
+  function clearSearch() {
+    if (!input || !input.value.trim()) return;
+    input.value = "";
+    applySearch();
+  }
+  input.addEventListener("input", applySearch);
+
+  var expand = document.getElementById("wiki-expand");
+  var collapse = document.getElementById("wiki-collapse");
+  if (expand) {
+    expand.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, true); });
+    });
+  }
+  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, false); });
+    });
+  }
+})();
+</script>
+
+<nav class="croc-bar croc-bar-end" aria-label="Linki Croc">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
+</body>
+</html>

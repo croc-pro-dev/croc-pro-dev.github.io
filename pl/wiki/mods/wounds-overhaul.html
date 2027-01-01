@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wounds Overhaul | CrocProPlayer</title>
+  <meta name="description" content="Sepsa, krwotok, złamania, szwy i oparzenia oraz jak je leczyć.">
+  <link rel="alternate" hreflang="en" href="../../../wiki/mods/wounds-overhaul.html">
+  <link rel="alternate" hreflang="pl" href="wounds-overhaul.html">
+  <link rel="alternate" hreflang="x-default" href="../../../wiki/mods/wounds-overhaul.html">
+  <link rel="icon" type="image/png" href="../../../assets/croc-logo.png">
+  <link rel="stylesheet" href="../../../assets/wiki-nav.css">
+  <link rel="stylesheet" href="../../../wiki/mods/mod-wiki.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="mod-wiki-page">
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<a href="../../../wiki/mods/wounds-overhaul.html" hreflang="en" lang="en">EN</a> <span aria-current="true" lang="pl">PL</span>
+</nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Darmowe wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Transmisje Project Zomboid Build 42, szczegółowe testy i własne mody w Steam Workshop.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Oglądaj na Twitchu
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          Mody PZ w Workshopie
+        </a>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🩹</div>
+        <div>
+          <h1>Wounds Overhaul</h1>
+          <div class="sub">Sepsa, krwotok, złamania, szwy i oparzenia oraz jak je leczyć.</div>
+          <p class="wiki-published">Opublikowano: <time datetime="2026-12-28">28 grudnia 2026</time></p>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">Wounds Overhaul [B42]</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Główne sekcje">
+      <button class="tab-btn active" data-tab="przeglad" role="tab" type="button" aria-selected="true">1. Przegląd</button>
+      <button class="tab-btn" data-tab="krwotok-i-sepsa" role="tab" type="button" aria-selected="false">2. Krwotok i sepsa</button>
+      <button class="tab-btn" data-tab="urazy" role="tab" type="button" aria-selected="false">3. Urazy</button>
+      <button class="tab-btn" data-tab="oparzenia-odmrozenia-i-inne" role="tab" type="button" aria-selected="false">4. Oparzenia, odmrożenia i inne</button>
+      <button class="tab-btn" data-tab="ustawienia-i-start" role="tab" type="button" aria-selected="false">5. Ustawienia i start</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3775026731" target="_blank" rel="noopener noreferrer">Wounds Overhaul [B42]</a></p>
+  <div class="controls-bar page-search">
+    <label for="wiki-search">Szukaj na tej stronie</label>
+    <input id="wiki-search" class="input search-input" type="search" placeholder="Szukaj na tej stronie">
+    <span id="wiki-search-count" aria-live="polite"></span>
+  </div>
+  <section class="view active" data-view="przeglad" id="view-przeglad"><nav aria-label="W tej zakładce" class="section-nav"><a href="#overview">Przegląd</a><a href="#co-jest-waczone-od-razu">Co jest włączone od razu</a><a href="#jak-patrzec-i-leczyc">Jak patrzeć i leczyć</a><a href="#gdzie-to-lezy">Gdzie to leży</a></nav><div class="card"><p>Wounds Overhaul zamienia zwykłą infekcję rany w chorobę, którą trzeba prowadzić. Jedna tabletka antybiotyku już nie gasi zakażenia. Brudna rana wchodzi do krwi, otwarte złamanie karmi je dalej, a szew jest tak dobry, jak słabszy koniec igły.</p><p>Można dołożyć go do istniejącego zapisu. Nie zmienia mapy. Włącza go gospodarz świata, z listy modów w menu głównym. Gracze na serwerze też muszą go mieć włączonego.</p><p class="warning-banner">Nie łącz go z innym modem, który też trzyma leczenie albo krew. Dwa takie mody będą sobie przeszkadzać.</p><p>Wyłączenie jednej choroby na stronie sandbox jej nie leczy. Zatrzymuje ją. Po włączeniu idzie dalej od tego miejsca.</p><p>Duża część nowszych napisów jest po angielsku, także przy polskiej grze. Poniżej te napisy są w cudzysłowie, tak jak widać je w menu.</p><p>Wirus z ugryzienia zostaje wirusem z gry. Antybiotyk leczy zakażenie rany, nie zakażenie Knoxa. Panel tylko nazywa jego stadium: wczesne, postępujące, zaawansowane.</p><div class="card-header"><div><h2 class="card-title" id="overview">Przegląd</h2></div></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="co-jest-waczone-od-razu">Co jest włączone od razu</h2></div></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Część Wounds Overhaul albo grupa przedmiotów.">Co<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Czy ta część jest włączona, gdy nic nie zmieniasz.">Na starcie<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co dodaje, albo czego brakuje, gdy jest wyłączona.">Co z tego masz<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Co">Wounds Overhaul</td>
+<td data-label="Na starcie">jeden mod</td>
+<td data-label="Co z tego masz">badanie, sepsa, złamania, krew jako osłabienie, oparzenia, odmrożenia, palce, postrzał, szycie z bliska</td>
+</tr>
+<tr>
+<td data-label="Co">Przedmioty do krwi</td>
+<td data-label="Na starcie">wyłączone</td>
+<td data-label="Co z tego masz">worki, zestaw do przetoczenia i test grupy nie pojawiają się w świecie</td>
+</tr>
+<tr>
+<td data-label="Co">Omdlenie z upływu krwi</td>
+<td data-label="Na starcie">wyłączone</td>
+<td data-label="Co z tego masz">tracisz siły, ale nie padąsz na ziemię</td>
+</tr>
+<tr>
+<td data-label="Co">Szycie 3D przedramienia</td>
+<td data-label="Na starcie">wyłączone</td>
+<td data-label="Co z tego masz">zwykłe zszywanie zostaje na płaskim zbliżeniu</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Co</dt><dd>Część Wounds Overhaul albo grupa przedmiotów.</dd><dt>Na starcie</dt><dd>Czy ta część jest włączona, gdy nic nie zmieniasz.</dd><dt>Co z tego masz</dt><dd>Co dodaje, albo czego brakuje, gdy jest wyłączona.</dd></dl></div><p>Krem na oparzenia jest w świecie od razu. Maść ziołowa nie. Trzeba ją zrobić.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="jak-patrzec-i-leczyc">Jak patrzeć i leczyć</h2></div></div><p>Otwórz zdrowie. Ciało jest barwione tym, jak źle jest, a nie nazwą rany. Ból mówi gdzie. Nazwa pojawia się po obejrzeniu.</p><p>Lewy przycisk na kończynie to badanie. Prawy to leczenie. Przycisk badania nazywa się <strong>ZBADAJ</strong>.</p><p>Dopóki nie obejrzysz, masz „Coś tu jest nie tak” i nie położysz opatrunku. Szyja jest wyjątkiem: rozcięta zabija zwykłym krwotokiem w niecałą minutę, więc leczy się ją od razu.</p><p>Bandaż zasłania rodzaj rany, szwy i zakażenie. Widać opatrunek, złamaną kość i to, czy boli. Pod bandażem napis idzie od spokoju, przez pobolewanie, do „gorąco, pulsuje”. Rana obejrzana przed zabandażowaniem zostaje w pamięci. Po zdjęciu opatrunku nie badaj jej drugi raz od zera.</p><p>Cudze szybkie okno zdrowia, jeśli taki mod jest w świecie, też czeka na badanie.</p><h3 id="ile-trwa-spojrzenie">Ile trwa spojrzenie</h3><p>Pierwsza Pomoc skraca badanie i sama z niego rośnie.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Twój poziom Pierwszej Pomocy.">Pierwsza Pomoc<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak długo trwa badanie na tym poziomie, gdy stoisz i nic innego nie spowalnia paska. Przy 0 to około 12 sekund.">Czas, gdy stoisz i nic cię nie spowalnia<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Pierwsza Pomoc">0</td>
+<td data-label="Czas, gdy stoisz i nic cię nie spowalnia">około 12 sekund</td>
+</tr>
+<tr>
+<td data-label="Pierwsza Pomoc">4</td>
+<td data-label="Czas, gdy stoisz i nic cię nie spowalnia">około 7 sekund</td>
+</tr>
+<tr>
+<td data-label="Pierwsza Pomoc">6</td>
+<td data-label="Czas, gdy stoisz i nic cię nie spowalnia">około 5 sekund</td>
+</tr>
+<tr>
+<td data-label="Pierwsza Pomoc">10</td>
+<td data-label="Czas, gdy stoisz i nic cię nie spowalnia">około 3 sekund</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Pierwsza Pomoc</dt><dd>Twój poziom Pierwszej Pomocy.</dd><dt>Czas, gdy stoisz i nic cię nie spowalnia</dt><dd>Jak długo trwa badanie na tym poziomie, gdy stoisz i nic innego nie spowalnia paska. Przy 0 to około 12 sekund.</dd></dl></div><p>Ponowne spojrzenie na kończynę, którą już znasz, jest o jedną czwartą krótsze. Nowa rana na znanej ręce nie dostaje tej zniżki.</p><p>Poniżej Pierwszej Pomocy 4 badanie zatrzymuje cię w miejscu. Od 4 możesz iść i patrzeć, ale pasek idzie wtedy dużo wolniej. Nogi, stopy i pachwiny zawsze wymagają stania.</p><p>Ból rąk, smutek, alkohol i przegrzanie wydłużają każdy pasek w grze, także ten. Jeśli badanie ciągnie się w minuty, przerwij je i zrób na stojąco, gdy ręce mniej bolą. Mod sam uznaje spojrzenie dłuższe niż około 45 sekund prawdziwego czasu za podejrzane i tylko je zapisuje. Nie skraca go.</p><h3 id="co-umiesz-przeczytac">Co umiesz przeczytać</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Twój poziom Pierwszej Pomocy.">Pierwsza Pomoc<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co badanie nazywa wprost na tym poziomie. Przy 0 dostajesz tylko ból i to, że coś jest nie tak.">Co jest nazwane wprost<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Pierwsza Pomoc">0</td>
+<td data-label="Co jest nazwane wprost">ból i to, że coś jest nie tak</td>
+</tr>
+<tr>
+<td data-label="Pierwsza Pomoc">1</td>
+<td data-label="Co jest nazwane wprost">utrata krwi</td>
+</tr>
+<tr>
+<td data-label="Pierwsza Pomoc">2</td>
+<td data-label="Co jest nazwane wprost">złamanie otwarte, żebra, czaszka, miednica</td>
+</tr>
+<tr>
+<td data-label="Pierwsza Pomoc">3</td>
+<td data-label="Co jest nazwane wprost">sepsa, zatrucie, wątroba, nerki</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Pierwsza Pomoc</dt><dd>Twój poziom Pierwszej Pomocy.</dd><dt>Co jest nazwane wprost</dt><dd>Co badanie nazywa wprost na tym poziomie. Przy 0 dostajesz tylko ból i to, że coś jest nie tak.</dd></dl></div><p>Poniżej trójki sepsa to „Coś jest nie tak”, a narządy to gorzki smak, brak apetytu i żółte dłonie.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="gdzie-to-lezy">Gdzie to leży</h2></div></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Przedmiot, z nazwą, której używa gra.">Rzecz<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Pojemniki i pomieszczenia, w których może się pojawić.">Gdzie<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak często się tam pojawia. Maść jest tylko z wytwarzania.">Jak często<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Rzecz">Krem na oparzenia, w grze <strong>Burn cream</strong></td>
+<td data-label="Gdzie">półki apteki, magazyn szpitala i kliniki, izba, magazyn wojskowy, skrzynia pomocy</td>
+<td data-label="Jak często">apteka częściej, łazienka rzadko</td>
+</tr>
+<tr>
+<td data-label="Rzecz">Maść, w grze <strong>Herbal burn salve</strong></td>
+<td data-label="Gdzie">nigdzie</td>
+<td data-label="Jak często">tylko rzemiosło</td>
+</tr>
+<tr>
+<td data-label="Rzecz">Antybiotyk</td>
+<td data-label="Gdzie">tam, gdzie w grze bez moda</td>
+<td data-label="Jak często">jedna znaleziona sztuka to cztery dawki, nie jeden łyk</td>
+</tr>
+<tr>
+<td data-label="Rzecz">Worek, zestaw do przetoczenia, test grupy</td>
+<td data-label="Gdzie">klinika i magazyn medyczny</td>
+<td data-label="Jak często">tylko gdy gospodarz włączy przedmioty do krwi. Test jest rzadszy</td>
+</tr>
+<tr>
+<td data-label="Rzecz">Defibrylator</td>
+<td data-label="Gdzie">magazyn medyczny, klinika, karetka</td>
+<td data-label="Jak często">tylko gdy gospodarz włączy omdlenie. W karetce częściej</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Rzecz</dt><dd>Przedmiot, z nazwą, której używa gra.</dd><dt>Gdzie</dt><dd>Pojemniki i pomieszczenia, w których może się pojawić.</dd><dt>Jak często</dt><dd>Jak często się tam pojawia. Maść jest tylko z wytwarzania.</dd></dl></div><p>Maść: moździerz, trzy babki albo żywokosty, smalec albo masło. Przepis jest od razu w medycynie. W menu nazywa się <strong>Make Herbal Burn Salve</strong>.</p><p>Suwak częstotliwości przedmiotów medycznych mnoży też krem, nawet gdy worki z krwią są wyłączone. Zero zabiera krem ze świata.</p></div></section>
+<section class="view" data-view="krwotok-i-sepsa" id="view-krwotok-i-sepsa"><nav aria-label="W tej zakładce" class="section-nav"><a href="#krwotok">Krwotok</a><a href="#sepsa">Sepsa</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="krwotok">Krwotok</h2></div></div><p>Zwykły bandaż zatrzymuje spadek zdrowia z krwawienia. Ten mod zostawia potem słabość, bo krwi ubyło. Żaden lek jej nie oddaje. Oddaje jedzenie i czas, gdy już nic nie krwawi.</p><p>Licznik 100 to około 40% krwi z organizmu. Przy domyślnym ustawieniu każdy ma 5 litrów. Koniec jest przy 100. Spadek zdrowia z samej utraty krwi zaczyna się przy 85.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Licznik utraty krwi. 100 to około 40% krwi w ciele. Domyślne ciało ma 5 litrów. Utrata zdrowia od samej krwi zaczyna się przy 85, a 100 to koniec.">Licznik<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title='Odczucie nazwane przy tym liczniku, gdy Pierwsza Pomoc jest co najmniej 1. Poniżej 1 dostajesz tylko "You feel weak and cold".'>Co czujesz, od Pierwszej Pomocy 1<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Licznik">25</td>
+<td data-label="Co czujesz, od Pierwszej Pomocy 1">ubyło trochę krwi</td>
+</tr>
+<tr>
+<td data-label="Licznik">50</td>
+<td data-label="Co czujesz, od Pierwszej Pomocy 1">bladość i zawroty</td>
+</tr>
+<tr>
+<td data-label="Licznik">75</td>
+<td data-label="Co czujesz, od Pierwszej Pomocy 1">mocne osłabienie, blisko omdlenia</td>
+</tr>
+<tr>
+<td data-label="Licznik">85</td>
+<td data-label="Co czujesz, od Pierwszej Pomocy 1">zaczyna schodzić zdrowie</td>
+</tr>
+<tr>
+<td data-label="Licznik">100</td>
+<td data-label="Co czujesz, od Pierwszej Pomocy 1">koniec</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Licznik</dt><dd>Licznik utraty krwi. 100 to około 40% krwi w ciele. Domyślne ciało ma 5 litrów. Utrata zdrowia od samej krwi zaczyna się przy 85, a 100 to koniec.</dd><dt>Co czujesz, od Pierwszej Pomocy 1</dt><dd>Odczucie nazwane przy tym liczniku, gdy Pierwsza Pomoc jest co najmniej 1. Poniżej 1 dostajesz tylko "You feel weak and cold".</dd></dl></div><p>Poniżej jedynki jest tylko „Czujesz słabość i zimno”.</p><p>Jedna nieopatrzona głęboka rana dochodzi do progu zdrowia w około trzy i pół godziny. Zadrapanie prawie nie liczy się. Zwykłe cięcie jest wolniejsze od głębokiej rany. Postrzał i głęboka rana szyi są szybsze.</p><p>Opatrunek na ranie, która wciąż krwawi, zwalnia utratę krwi o połowę. Dłoń przyciśnięta do rany zwalnia ją do jednej czwartej i nie zamyka zwykłego spadku zdrowia. Trzymaj, dopóki nie masz bandaża. Ręce są zajęte.</p><h3 id="opaska-uciskowa">Opaska uciskowa</h3><p>Na ramieniu albo udzie, wysoko. Zatrzymuje krwawienie wszystkiego poniżej.</p><p>Nadaje się niezałożony pas, lina, lina z prześcieradła, bandaż, paski skóry, paski dżinsu albo podarte prześcieradła.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Jak długo opaska uciskowa jest założona.">Czas<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co kończyna robi po tym czasie. Od 4 godzin tkanka poniżej zaczyna obumierać, dopóki jej nie poluzujesz.">Co się dzieje<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Czas">do 2 godzin</td>
+<td data-label="Co się dzieje">boli coraz mocniej, krew poniżej stoi</td>
+</tr>
+<tr>
+<td data-label="Czas">od 2 godzin</td>
+<td data-label="Co się dzieje">kończyna drętwieje</td>
+</tr>
+<tr>
+<td data-label="Czas">od 4 godzin</td>
+<td data-label="Co się dzieje">tkanka poniżej zaczyna umierać: zakażenie i spadek zdrowia, dopóki jej nie poluzujesz</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Czas</dt><dd>Jak długo opaska uciskowa jest założona.</dd><dt>Co się dzieje</dt><dd>Co kończyna robi po tym czasie. Od 4 godzin tkanka poniżej zaczyna obumierać, dopóki jej nie poluzujesz.</dd></dl></div><p>Po poluzowaniu wraca około 60% wstrzymanego krwawienia. Reszta zdążyła się zsiąść. Poluzuj, zanim miną cztery godziny, i miej opatrunek w ręku.</p><p>Głód obcina odbudowę krwi o połowę. Najedzenie dokłada trochę ponad zwykłe tempo. Szybkie leczenie przyspiesza ją o połowę, wolne zwalnia do około dwóch trzecich. Przy jedzeniu duży ubytek wraca w około dobę. Głodny czeka wyraźnie dłużej.</p><p>Dopóki krew jeszcze ucieka, ciało prawie nie goi się samo.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="sepsa">Sepsa</h2></div></div><p>Brudna rana rośnie miejscowo, a od pewnego progu karmi krew. Ciało samo wygrywa z drobnym wsadem. Jeden w pełni zakażony zadrapaniec już ten próg przekracza, powoli. Kilka zadrapań po walce sumuje się. Głęboka rana i ugryzienie karmią w całości. Najgorsza rana na kończynie ustala jej wkład. Kończyny się dodają.</p><p>Goła głęboka rana dochodzi do progu, od którego mod ją przejmuje, w około cztery godziny. Gołe zadrapanie potrzebuje na to około pół doby. Czysty opatrunek wydłuża jedno i drugie.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Ładunek sepsy we krwi. Wiersze to stopnie na tej skali.">Krew<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Mniej więcej ile czasu zajmuje zignorowanej ranie dojście do tego stopnia.">Po około<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Komunikat i objawy na tym stopniu.">Co widzisz<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Krew">5</td>
+<td data-label="Po około">12 godzin, gdy rana jest zignorowana</td>
+<td data-label="Co widzisz">„Czujesz wyczerpanie.” Osłabienie, stan podgorączkowy</td>
+</tr>
+<tr>
+<td data-label="Krew">30</td>
+<td data-label="Po około">dalej, jeśli nic nie zrobisz</td>
+<td data-label="Co widzisz">„Gorączkujesz.” Od tej linii ciało samo już nie schodzi</td>
+</tr>
+<tr>
+<td data-label="Krew">55</td>
+<td data-label="Po około"></td>
+<td data-label="Co widzisz">„Ledwo stoisz na nogach.”</td>
+</tr>
+<tr>
+<td data-label="Krew">80</td>
+<td data-label="Po około">około 3 dni bez leczenia</td>
+<td data-label="Co widzisz">„Wszystko boli. Umierasz.” Zdrowie spada</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Krew</dt><dd>Ładunek sepsy we krwi. Wiersze to stopnie na tej skali.</dd><dt>Po około</dt><dd>Mniej więcej ile czasu zajmuje zignorowanej ranie dojście do tego stopnia.</dd><dt>Co widzisz</dt><dd>Komunikat i objawy na tym stopniu.</dd></dl></div><p>Poniżej gorączki czysta rana może zejść sama. Od gorączki w dół idzie tylko działający antybiotyk. To jest ta choroba, nie wirus z ugryzienia.</p><h3 id="opatrunek-i-srodek-odkazajacy">Opatrunek i środek odkażający</h3><p>Świeży bandaż spowalnia wzrost zakażenia na otwartej ranie. Przy Pierwszej Pomocy 0 zostaje około 40% tempa, przy 10 około 15%. Liczy się Pierwsza Pomoc rannego, nie lekarza, który zakłada opatrunek.</p><p>Zgniły bandaż, ten z zerowym życiem opatrunku, przestaje pomagać. Nie robi rany gorszej niż goła skóra. Na ranie już zamkniętej zgniły opatrunek zatrzymuje czyszczenie w miejscu. Zdejmij go.</p><p>Środek odkażający na otwartej ranie tylko spowalnia wzrost. Nie cofa zakażenia, które już siedzi. Na ranie zamkniętej przyspiesza czyszczenie. Pełna butelka daje pełny skutek. Chusteczka daje mniej. Wylany środek schodzi w ciągu około godziny.</p><p>Świeży bandaż nasączony alkoholem albo wysterylizowana szmata liczą się jak pełna butelka przez całe życie opatrunku. Zgniły już nie.</p><p>Zamknięta, oczyszczona rana schodzi z pełnego zakażenia w około dobę. Nigdy nieczyszczona potrzebuje około dwóch dób. Szybkie leczenie skraca ten czas, wolne go wydłuża.</p><h3 id="kuracja">Kuracja</h3><p>Jedna dawka działa około 16 godzin. Pełna kuracja to 48 godzin pod lekiem, czyli trzy dawki bez dziury. Butelka ma cztery łyki: kuracja i jeden zapas.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Kiedy bierzesz następny łyk antybiotyku. Jedna dawka działa około 16 godzin. Pełna kuracja to 48 godzin pod lekiem, trzy dawki bez przerwy.">Kiedy łyk<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Czy ten czas to przedawkowanie, czy kuracja idzie dalej.">Co z tego<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Kiedy łyk">wcześniej niż około 5 godzin po poprzednim</td>
+<td data-label="Co z tego">przedawkowanie. Próg jest niski właśnie przy antybiotyku</td>
+</tr>
+<tr>
+<td data-label="Kiedy łyk">między około 5 a 16 godzin</td>
+<td data-label="Co z tego">kuracja idzie do przodu</td>
+</tr>
+<tr>
+<td data-label="Kiedy łyk">po 16 godzinach</td>
+<td data-label="Co z tego">lek zszedł, a zdobyte godziny cofają się jedna na godzinę zwłoki</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Kiedy łyk</dt><dd>Kiedy bierzesz następny łyk antybiotyku. Jedna dawka działa około 16 godzin. Pełna kuracja to 48 godzin pod lekiem, trzy dawki bez przerwy.</dd><dt>Co z tego</dt><dd>Czy ten czas to przedawkowanie, czy kuracja idzie dalej.</dd></dl></div><p>W trakcie kuracji, dopóki rana jest zakażona, zostajesz lekko chory. To przypomnienie, że tabletka ściągnęła gorączkę, a nie skończyła roboty. Napis „Infekcja została pokonana” pojawia się po 48 godzinach pod działającym lekiem. Wtedy rany są czyszczone, a samopoczucie może jeszcze chwilę zostać na pierwszym stadium.</p><p>Alkohol w trakcie kuracji obciąża wątrobę około pięć razy mocniej niż alkohol sam. Woda pomaga: nawodniony człowiek usuwa nadmiar leku około dwa razy szybciej.</p><p>Odporny wolniej łapie zakażenie i mocniej je zbija. Podatny na chorobę robi odwrotnie, około jednej trzeciej w drugą stronę.</p></div></section>
+<section class="view" data-view="urazy" id="view-urazy"><nav aria-label="W tej zakładce" class="section-nav"><a href="#zamania">Złamania</a><a href="#szycie-szko-i-kula">Szycie, szkło i kula</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="zamania">Złamania</h2></div></div><h3 id="skad-peka-kosc">Skąd pęka kość</h3><p>Mod sam kości nie łamie. Bierze złamanie, które postawiła gra. Przy wyłączonych <strong>Złamaniach kości</strong> nic nie pęka. W presecie Początek ta opcja jest wyłączona. Apokalipsa, Epidemia, Zagłada i 6 miesięcy później zostawiają ją włączoną.</p><p>Opis opcji wspomina obrażenia od zombie. Atak zostawia zadrapanie, rozcięcie albo ugryzienie. Kość zostaje cała.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Uderzenie, które może złamać nogę, na przykład upadek, który zabrał zdrowie, albo potrącenie.">Zdarzenie<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Los albo szansa złamania przy tym zdarzeniu.">Kiedy pęka noga<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Opcja sandboxa, która też musi być włączona, na przykład Bone Fracture.">Czego jeszcze trzeba<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Zdarzenie">upadek, który zabrał zdrowie</td>
+<td data-label="Kiedy pęka noga">rzut, niżej</td>
+<td data-label="Czego jeszcze trzeba">Złamania kości</td>
+</tr>
+<tr>
+<td data-label="Zdarzenie">potrącenie</td>
+<td data-label="Kiedy pęka noga">11 na 100 dla trafionej części. Udo, goleń i stopa dostają drugie, osobne 61 na 100</td>
+<td data-label="Czego jeszcze trzeba">Złamania kości i <strong>Obrażenia gracza potrąconego pojazdem</strong> powyżej „Brak”</td>
+</tr>
+<tr>
+<td data-label="Zdarzenie">wypadek w aucie</td>
+<td data-label="Kiedy pęka noga">1 na 10, gdy ta część dostała powyżej 50 obrażeń. Szyja i krocze dostają głęboką ranę</td>
+<td data-label="Czego jeszcze trzeba">Złamania kości i włączone <strong>Obrażenia postaci od kolizji</strong></td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Zdarzenie</dt><dd>Uderzenie, które może złamać nogę, na przykład upadek, który zabrał zdrowie, albo potrącenie.</dd><dt>Kiedy pęka noga</dt><dd>Los albo szansa złamania przy tym zdarzeniu.</dd><dt>Czego jeszcze trzeba</dt><dd>Opcja sandboxa, która też musi być włączona, na przykład Bone Fracture.</dd></dl></div><h4 id="upadek">Upadek</h4><p>Wspinaczka i upadek ragdoll nie wchodzą w ten rzut. Ból zaczyna się od wysokości 0,5. Wysokość jest w jednostkach gry. Obok jest prędkość uderzenia, tak jak liczy ją gra.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Jak twarde było lądowanie, od braku bólu aż po twardsze lądowania.">Lądowanie<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Wysokość upadku w jednostkach gry. Ból zaczyna się przy 0,5. Wspinaczka i upadek ragdoll nie używają tego losu.">Wysokość<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Prędkość uderzenia, tak jak liczy ją gra, w metrach na sekundę.">Uderzenie<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Które części ciała to lądowanie może wylosować.">Część ciała<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Szansa złamania z tego lądowania, zanim zmienią ją cechy.">Szansa złamania, zanim dojdą cechy<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Lądowanie">jeszcze bez bólu</td>
+<td data-label="Wysokość">poniżej 0,5</td>
+<td data-label="Uderzenie">poniżej około 5,5 m/s</td>
+<td data-label="Część ciała">żadna</td>
+<td data-label="Szansa złamania, zanim dojdą cechy">żadna</td>
+</tr>
+<tr>
+<td data-label="Lądowanie">lekkie</td>
+<td data-label="Wysokość">od 0,5</td>
+<td data-label="Uderzenie">od około 5,5 m/s</td>
+<td data-label="Część ciała">tylko udo, goleń albo stopa</td>
+<td data-label="Szansa złamania, zanim dojdą cechy">od około 18 w górę</td>
+</tr>
+<tr>
+<td data-label="Lądowanie">twarde</td>
+<td data-label="Wysokość">od 1,5</td>
+<td data-label="Uderzenie">około 9,5 m/s</td>
+<td data-label="Część ciała">w połowie rzutów noga albo stopa, w połowie dowolna część ciała</td>
+<td data-label="Szansa złamania, zanim dojdą cechy">około 55</td>
+</tr>
+<tr>
+<td data-label="Lądowanie">ciężkie</td>
+<td data-label="Wysokość">od 2,5</td>
+<td data-label="Uderzenie">około 12 m/s</td>
+<td data-label="Część ciała">dowolna część, i drugi taki sam rzut</td>
+<td data-label="Szansa złamania, zanim dojdą cechy">około 90</td>
+</tr>
+<tr>
+<td data-label="Lądowanie">śmiertelne</td>
+<td data-label="Wysokość">od 3,5</td>
+<td data-label="Uderzenie">około 14,5 m/s</td>
+<td data-label="Część ciała">jak przy ciężkim</td>
+<td data-label="Szansa złamania, zanim dojdą cechy">pewne, jeśli upadek zabrał zdrowie</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Lądowanie</dt><dd>Jak twarde było lądowanie, od braku bólu aż po twardsze lądowania.</dd><dt>Wysokość</dt><dd>Wysokość upadku w jednostkach gry. Ból zaczyna się przy 0,5. Wspinaczka i upadek ragdoll nie używają tego losu.</dd><dt>Uderzenie</dt><dd>Prędkość uderzenia, tak jak liczy ją gra, w metrach na sekundę.</dd><dt>Część ciała</dt><dd>Które części ciała to lądowanie może wylosować.</dd><dt>Szansa złamania, zanim dojdą cechy</dt><dd>Szansa złamania z tego lądowania, zanim zmienią ją cechy.</dd></dl></div><p>Szansa rośnie z kwadratem tego, jak twarde było lądowanie wobec twardego progu. Między progami idzie płynnie.</p><p>Rzut na kość startuje wtedy, gdy upadek zabrał zdrowie, i tym pewniej, im więcej go zabrał. Mały ubytek często zostawia sam ból.</p><p>Rzadki rzut kasuje ten ubytek przy upadku poniżej śmiertelnego. Jest to 1 na 80 przy Zwinności 0 i 1 na 70 przy Zwinności 10. Na trawie, ziemi i podobnej naturalnej podłodze obrażenia są o jedną piątą mniejsze i jest druga próba, 1 na 65. Przy Zwinności 10 ta druga próba to 1 na 55. Śmiertelny upadek, którego ten rzut nie złapie, zabiera zdrowie w całości.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Dodatkowy ciężar albo inny warunek przy upadku.">Co dokładasz<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak to zmienia obrażenia od upadku albo szansę złamania.">Skutek<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Co dokładasz">wolnego udźwigu zostało mniej niż 2</td>
+<td data-label="Skutek">szansa złamania rośnie o 20 pomnożone przez to, jak pełny jest udźwig</td>
+</tr>
+<tr>
+<td data-label="Co dokładasz">plecak pełny albo cięższy</td>
+<td data-label="Skutek">obrażenia upadku rosną razem z obciążeniem, najwyżej do 1,8 raza</td>
+</tr>
+<tr>
+<td data-label="Co dokładasz">Otyłość albo Wychudzony</td>
+<td data-label="Skutek">szansa +20, obrażenia upadku około 1,4 raza</td>
+</tr>
+<tr>
+<td data-label="Co dokładasz">Nadwaga albo Znaczna niedowaga</td>
+<td data-label="Skutek">szansa +10, obrażenia około 1,2 raza</td>
+</tr>
+<tr>
+<td data-label="Co dokładasz">Kondycja powyżej 4</td>
+<td data-label="Skutek">szansa w dół o 1,5 za każdy poziom ponad 4</td>
+</tr>
+<tr>
+<td data-label="Co dokładasz">Kondycja i Zwinność</td>
+<td data-label="Skutek">obrażenia upadku w dół o około 5% za poziom, nie niżej niż do jednej dziesiątej</td>
+</tr>
+<tr>
+<td data-label="Co dokładasz">Zwinność</td>
+<td data-label="Skutek">szansa złamania w dół o 1,5 za poziom</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Co dokładasz</dt><dd>Dodatkowy ciężar albo inny warunek przy upadku.</dd><dt>Skutek</dt><dd>Jak to zmienia obrażenia od upadku albo szansę złamania.</dd></dl></div><p>Jeden rzut kończy się jedną rzeczą. Najpierw złamanie. Gdy szansa na nie nie wystarczy, próg o 10 wyżej daje głęboką ranę. Dalej zostaje sztywność. Ciężki upadek losuje dwa razy. Ta sama noga dostaje złamanie i otwartą skórę wtedy, gdy oba rzuty wskażą właśnie ją.</p><p>Szybka regeneracja skraca czas złamania z upadku do trzech piątych. Powolna regeneracja wydłuża go do 1,8 raza. <strong>Dotkliwość obrażeń</strong> na Niskiej skraca go o połowę, na Wysokiej wydłuża o połowę.</p><h4 id="potracenie-i-wypadek">Potrącenie i wypadek</h4><p>Potrącenie losuje kilka części ciała, tym więcej, im mocniejsze uderzenie. Noga przy obrażeniach powyżej 10 ma obie szanse z tabeli. Mogą paść obie. Ten sam cios może więc złamać kość i otworzyć skórę. Mod prowadzi to wtedy jako kość przez skórę.</p><p>W aucie twardsze uderzenie trafia w więcej miejsc. Zwykle jedno. Od wyższego progu jedno albo dwa. Od jeszcze wyższego dwa albo trzy. Gdy część dostała powyżej 40 i padnie 1 na 12, jest głęboka rana, a złamanie tej części odpada. Inaczej, powyżej 50, zostaje 1 na 10 na złamanie. Szyja i krocze przy tym rzucie dostają głęboką ranę.</p><h3 id="kosc-przez-skore">Kość przez skórę</h3><p>Dotyczy rąk i nóg, i tylko wtedy, gdy w świecie w ogóle pękają kości. Czaszka, żebra i miednica idą inną drogą.</p><p>Rana istnieje, gdy jest i złamanie, i otwarta skóra. Zaczyna się od razu: zdrowie schodzi od pierwszej godziny, gojenie ciała jest przycięte, a kość karmi zakażenie mocniej niż zadrapanie.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Co robisz z otwartym złamaniem, na przykład chodzisz albo zakładasz szynę.">Co robisz<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak zmienia się rana. Szyna nie jest leczeniem kości.">Skutek<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Co robisz">chodzisz bez szyny</td>
+<td data-label="Skutek">co godzinę jest gorzej, a gorsza kość mocniej karmi sepsę</td>
+</tr>
+<tr>
+<td data-label="Co robisz">szyna</td>
+<td data-label="Skutek">ciężar schodzi w dół, ale przy otwartej skórze nie znika. Kość wciąż karmi zakażenie, tylko słabiej</td>
+</tr>
+<tr>
+<td data-label="Co robisz">świeży opatrunek</td>
+<td data-label="Skutek">ten dodatkowy posiew spada do jednej czwartej. Umiejętność tego nie zmienia</td>
+</tr>
+<tr>
+<td data-label="Co robisz">zgniły opatrunek</td>
+<td data-label="Skutek">posiew z kości zostaje w całości</td>
+</tr>
+<tr>
+<td data-label="Co robisz">lek przeciwbólowy</td>
+<td data-label="Skutek">ból spada. Kość, zakażenie i spadek zdrowia zostają</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Co robisz</dt><dd>Co robisz z otwartym złamaniem, na przykład chodzisz albo zakładasz szynę.</dd><dt>Skutek</dt><dd>Jak zmienia się rana. Szyna nie jest leczeniem kości.</dd></dl></div><p>Szyna nie jest leczeniem kości. Kość puszcza ten stan, gdy zwykły czas złamania dobiegnie końca i skóra nie jest już otwarta.</p><h3 id="zebra-czaszka-miednica">Żebra, czaszka, miednica</h3><p>Szyny na to nie ma. Siedzenie przyspiesza zwykły zrost o wyraźną część tego, co zostało, około 8% na godzinę siedzenia. Bieg dokłada czas z powrotem, około 5% na godzinę, bardzo boli i zdejmuje kondycję.</p><p>Lek przeciwbólowy tylko ścina ból. Przy biegu ból jest dużo wyższy niż przy staniu.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="szycie-szko-i-kula">Szycie, szkło i kula</h2></div></div><h3 id="co-wyjac-zanim-szyjesz">Co wyjąć, zanim szyjesz</h3><p>Szkło: wyciągasz każdy odłamek prosto i powoli. Zboczenie z linii tnie. Szarpnięcie łamie odłamek i zostawia kawałek. W menu, gdy minigra jest włączona, robisz to sam. Wyłączona minigra oddaje zwykłe wyjęcie.</p><p>Poszarpany brzeg: <strong>Wyrównaj brzegi rany</strong>. Pierwsza Pomoc 2, skalpel albo nożyczki. Tnij wzdłuż martwej krawędzi. Za szeroko schodzi żywa skóra, za wąsko zostaje martwa. Czyste cięcie uspokaja rękę przy szyciu i daje lepsze zamknięcie. Pęseta pomaga brzegowi leżeć.</p><h3 id="iga">Igła</h3><p>Szycie otwiera zbliżenie. Naciskasz znacznik, przeciągasz, puszczasz na drugim. Liczą się oba końce. Pudło na jednym zeruje szew, choćby drugi był idealny.</p><p>Ręka trzęsie się mocno na zerze. Od Pierwszej Pomocy 6 prawie stoi, ale celować trzeba nadal. Od 3 między twoimi szwami dokłada się jeden dodatkowy i szew trzyma mocniej. Od 7 dokładają się dwa.</p><p>Sufit daje narzędzie, nie umiejętność. Mod bierze najlepszą igłę z torby.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Igła. Mod bierze najlepszą igłę z torby. Sufit to narzędzie, nie umiejętność.">Igła<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Najlepsza jakość szwu, do jakiej ta igła może dojść, w procentach.">Sufit jakości<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Ten sufit, gdy używasz też imadła do igieł. Imadło dodaje 10% i nie przekroczy 100%.">Z imadłem do igieł<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Igła">chirurgiczna</td>
+<td data-label="Sufit jakości">100%</td>
+<td data-label="Z imadłem do igieł">100%</td>
+</tr>
+<tr>
+<td data-label="Igła">stalowa do szycia</td>
+<td data-label="Sufit jakości">90%</td>
+<td data-label="Z imadłem do igieł">100%</td>
+</tr>
+<tr>
+<td data-label="Igła">kuta, żelazna</td>
+<td data-label="Sufit jakości">80%</td>
+<td data-label="Z imadłem do igieł">90%</td>
+</tr>
+<tr>
+<td data-label="Igła">mosiężna</td>
+<td data-label="Sufit jakości">70%</td>
+<td data-label="Z imadłem do igieł">80%</td>
+</tr>
+<tr>
+<td data-label="Igła">kościana albo nieznana</td>
+<td data-label="Sufit jakości">60%</td>
+<td data-label="Z imadłem do igieł">70%</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Igła</dt><dd>Igła. Mod bierze najlepszą igłę z torby. Sufit to narzędzie, nie umiejętność.</dd><dt>Sufit jakości</dt><dd>Najlepsza jakość szwu, do jakiej ta igła może dojść, w procentach.</dd><dt>Z imadłem do igieł</dt><dd>Ten sufit, gdy używasz też imadła do igieł. Imadło dodaje 10% i nie przekroczy 100%.</dd></dl></div><p>Imadło dokłada 10% i nie przeskoczy 100%. Kościanej igły nie zrobi chirurgiczną.</p><p>Odejście w połowie albo wcześniej zostawia ranę otwartą. Igła i nić i tak schodzą. Ostatni szew zapisuje się od razu. Zamknięcie okna po skończonej robocii już jej nie kasuje.</p><p>Słabe zamknięcie puszcza przy biegu i walce. Chodzenie go nie zrywa.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Jakość szwu, w procentach.">Jakość<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak długo ten szew trzyma ciągły bieg, gdy Pierwsza Pomoc jest poniżej 3. Chód go nie zrywa. Od Pierwszej Pomocy 7 ten sam szew 50% trzyma około trzech godzin zamiast jednej.">Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Jakość">0%</td>
+<td data-label="Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3">około 8 minut</td>
+</tr>
+<tr>
+<td data-label="Jakość">25%</td>
+<td data-label="Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3">około 20 minut</td>
+</tr>
+<tr>
+<td data-label="Jakość">50%</td>
+<td data-label="Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3">około godziny</td>
+</tr>
+<tr>
+<td data-label="Jakość">75%</td>
+<td data-label="Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3">około 8 godzin</td>
+</tr>
+<tr>
+<td data-label="Jakość">90%</td>
+<td data-label="Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3">praktycznie trzyma</td>
+</tr>
+<tr>
+<td data-label="Jakość">100%</td>
+<td data-label="Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3">nie puszcza od wysiłku</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Jakość</dt><dd>Jakość szwu, w procentach.</dd><dt>Jak długo trzyma ciągły bieg, przy Pierwszej Pomocy poniżej 3</dt><dd>Jak długo ten szew trzyma ciągły bieg, gdy Pierwsza Pomoc jest poniżej 3. Chód go nie zrywa. Od Pierwszej Pomocy 7 ten sam szew 50% trzyma około trzech godzin zamiast jednej.</dd></dl></div><p>Od Pierwszej Pomocy 7 ten sam szew 50% trzyma około trzech godzin biegu zamiast jednej.</p><p>Poniżej około 55% szew trzyma się raczej przyzwyczajeniem. Zły ścieg boli mocniej niż czysty, a tępa igła boli mocniej niż chirurgiczna.</p><p>Nici wyjmuje się, gdy rana jest zamknięta. Za wcześnie rozchodzi się z powrotem. Panel pisze wtedy po angielsku <strong>too early to remove</strong>. Gdy można, pisze <strong>can be removed</strong>. Zostawione ponad trzy doby po tym terminie karmią zakażenie. Opatrunek obcina to ryzyko o połowę. Napis <strong>Stitches left in too long</strong> znaczy: wyjmij.</p><p>Gołe szwy goją się wolniej i łatwiej łapią zakażenie. Nakryj je.</p><p>Na zwłokach nie starszych niż trzy doby można ćwiczyć szycie, przycinanie i wyjmowanie kuli. Trzy takie sesje szycia i przycinania na jedno ciało. Doświadczenie to trzy czwarte prawdziwego. Menu jest po angielsku: <strong>Practise on the body</strong>.</p><p>Zwykłe głębokie rany obu przedramion można zszywać w widoku 3D. Ta opcja startuje wyłączona.</p><h3 id="postrza">Postrzał</h3><p>Kula na wylot to zwykła głęboka rana. Kula, która została, jest losowana raz i nie wędruje przy drugim spojrzeniu.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Część ciała, w której jest szkło albo kula.">Gdzie<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak często siedzi przy stawie i trzeba ją wyjąć, zanim szyjesz.">Jak często siedzi przy stawie i trzeba ją wyjąć<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Gdzie">dłoń, stopa</td>
+<td data-label="Jak często siedzi przy stawie i trzeba ją wyjąć">trochę częściej niż co drugi raz</td>
+</tr>
+<tr>
+<td data-label="Gdzie">przedramię, goleń</td>
+<td data-label="Jak często siedzi przy stawie i trzeba ją wyjąć">około dwóch na pięć</td>
+</tr>
+<tr>
+<td data-label="Gdzie">ramię</td>
+<td data-label="Jak często siedzi przy stawie i trzeba ją wyjąć">około jednego na trzy</td>
+</tr>
+<tr>
+<td data-label="Gdzie">udo</td>
+<td data-label="Jak często siedzi przy stawie i trzeba ją wyjąć">około jednego na cztery</td>
+</tr>
+<tr>
+<td data-label="Gdzie">tułów, głowa, szyja, pachwina</td>
+<td data-label="Jak często siedzi przy stawie i trzeba ją wyjąć">około jednego na pięć</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Gdzie</dt><dd>Część ciała, w której jest szkło albo kula.</dd><dt>Jak często siedzi przy stawie i trzeba ją wyjąć</dt><dd>Jak często siedzi przy stawie i trzeba ją wyjąć, zanim szyjesz.</dd></dl></div><p>Reszta zostaje w tkance. Tej się nie wykopuje.</p><p>Kulę przy stawie wyjmujesz pęsetą, szczypcami albo kombinerkami, wzdłuż linii. Zejście z linii rwie mięsień. Zanim jej nie ma, rana się na niej nie zamknie.</p><p>Kulę w tkance tamponujesz bandażem albo podartymi szmatami i jedziesz kurację, aż ciało zamknie się nad nią. Postrzału się nie zszywa. Menu mówi to po polsku.</p><p>Autor oznacza postrzały jako niesprawdzone na serwerze. Badanie, leczenie, szycie i leki sprawdzał.</p></div></section>
+<section class="view" data-view="oparzenia-odmrozenia-i-inne" id="view-oparzenia-odmrozenia-i-inne"><nav aria-label="W tej zakładce" class="section-nav"><a href="#oparzenia">Oparzenia</a><a href="#odmrozenia-i-palce">Odmrożenia i palce</a><a href="#leki-watroba-nerki">Leki, wątroba, nerki</a><a href="#omdlenie">Omdlenie</a><a href="#krew-do-przetoczenia">Krew do przetoczenia</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="oparzenia">Oparzenia</h2></div></div><p>Stopień bierze się z tego, jak duże oparzenie dała gra, i z tego, jak długo jeszcze się palisz. Każde około dwie minuty w ogniu dokłada stopień. Drugie podpalenie tej samej części też go pogłębia.</p><p>Świeże oparzenie pierwszego albo drugiego stopnia, którego nikt nie schłodził, ma około jednej trzeciej szansy zejść stopień głębiej po pół godzinie.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Stopień oparzenia, od tego, jak duże oparzenie dała gra i jak długo jeszcze się palisz.">Stopień<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak ten stopień wygląda.">Co to jest<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak się je leczy i mniej więcej ile to trwa.">Leczenie<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Stopień">1</td>
+<td data-label="Co to jest">czerwona skóra</td>
+<td data-label="Leczenie">schodzi w około dobę. Nie zakaża się</td>
+</tr>
+<tr>
+<td data-label="Stopień">2</td>
+<td data-label="Co to jest">pęcherze</td>
+<td data-label="Leczenie">potrzebuje opatrunku. Goły ledwo schodzi. Pęcherz pęka szybciej przy biegu, wolniej pod bandażem. Pęknięty jest drogą dla zakażenia</td>
+</tr>
+<tr>
+<td data-label="Stopień">3</td>
+<td data-label="Co to jest">martwa skóra</td>
+<td data-label="Leczenie">prawie nie schodzi i karmi sepsę, dopóki jej nie wytniesz</td>
+</tr>
+<tr>
+<td data-label="Stopień">4</td>
+<td data-label="Co to jest">do kości</td>
+<td data-label="Leczenie">to samo, po wycięciu jeszcze wolniej</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Stopień</dt><dd>Stopień oparzenia, od tego, jak duże oparzenie dała gra i jak długo jeszcze się palisz.</dd><dt>Co to jest</dt><dd>Jak ten stopień wygląda.</dd><dt>Leczenie</dt><dd>Jak się je leczy i mniej więcej ile to trwa.</dd></dl></div><p>Schłodzenie w ciągu pierwszych 20 minut zatrzymuje to pogłębienie i zdejmuje część bólu. Potrzeba butelki z czystą wodą, około jednej trzeciej litra. Późniejsza woda już stopnia nie cofa.</p><p>Od drugiego stopnia chce ci się pić. Im głębiej i im więcej kończyn, tym mocniej.</p><h3 id="masc">Maść</h3><p><strong>Put ointment on the burn.</strong> Krem albo maść. Rozprowadź po całym oparzeniu. Po pęcherzach lekko.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Wiersz: jak długo trzyma, zakażenie, ból albo użycia w tubce. Tabela zostawia ten nagłówek pusty."><span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Krem na oparzenia, ten, który już jest w świecie.">Krem<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Ziołowa maść na oparzenia, którą trzeba zrobić.">Maść ziołowa<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trzyma</td>
+<td data-label="Krem">około 12 godzin</td>
+<td data-label="Maść ziołowa">około 8 godzin</td>
+</tr>
+<tr>
+<td>Zakażenie</td>
+<td data-label="Krem">trzyma dużo lepiej</td>
+<td data-label="Maść ziołowa">słabiej</td>
+</tr>
+<tr>
+<td>Ból</td>
+<td data-label="Krem">trochę</td>
+<td data-label="Maść ziołowa">trochę mocniej</td>
+</tr>
+<tr>
+<td>Użyć w tubce</td>
+<td data-label="Krem">pięć</td>
+<td data-label="Maść ziołowa">cztery</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Co jest porównywane</dt><dd>Wiersz: jak długo trzyma, zakażenie, ból albo użycia w tubce. Tabela zostawia ten nagłówek pusty.</dd><dt>Krem</dt><dd>Krem na oparzenia, ten, który już jest w świecie.</dd><dt>Maść ziołowa</dt><dd>Ziołowa maść na oparzenia, którą trzeba zrobić.</dd></dl></div><p>Skutek jest taki, jaką część oparzenia naprawdę posmarowałeś.</p><h3 id="martwa-tkanka-obrecz-przeszczep">Martwa tkanka, obręcz, przeszczep</h3><p>Wycięcie martwej tkanki: Pierwsza Pomoc 3. Tniesz wokół każdego kawałka. Zejście z brzegu tnie żywą skórę. Póki cokolwiek zostaje, oparzenie prawie nie schodzi. Niechlujne cięcie zostawia brudniejsze podłoże i gorszy przeszczep.</p><p>Głębokie oparzenie naokoło ręki albo nogi może zacisnąć się od razu, w pierwszych minutach, nie po dniach. Trzeci stopień robi to około raz na trzy, czwarty około dwóch na trzy, a oparzenie złapane w ogniu dokłada jeszcze jedną piątą.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Czas od chwili, gdy głębokie oparzenie zacisnęło się wokół ręki albo nogi.">Od zacisku<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co robi kończyna. Po sześciu godzinach kończyna nie wraca.">Co się dzieje<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Od zacisku">1 godzina</td>
+<td data-label="Co się dzieje">kończyna puchnie</td>
+</tr>
+<tr>
+<td data-label="Od zacisku">3 godziny</td>
+<td data-label="Co się dzieje">poniżej jest zdrętwiała i zimna</td>
+</tr>
+<tr>
+<td data-label="Od zacisku">6 godzin</td>
+<td data-label="Co się dzieje">tkanka poniżej umiera</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Od zacisku</dt><dd>Czas od chwili, gdy głębokie oparzenie zacisnęło się wokół ręki albo nogi.</dd><dt>Co się dzieje</dt><dd>Co robi kończyna. Po sześciu godzinach kończyna nie wraca.</dd></dl></div><p>Nacięcie strupa wzdłuż, po angielsku <strong>Cut the eschar open</strong>, puszcza krew z powrotem. Pierwsza Pomoc 2, skalpel albo ostry nóż. Pełne wycięcie martwej skóry robi to samo. Po sześciu godzinach kończyna nie wraca.</p><p>Przez pierwsze trzy doby martwa kończyna zrzuca zdrowie i mocno karmi sepsę. Potem wolniej. Z modem, który umie odcinać kończyny, odcina się powyżej martwego. Bez niego zostaje ci martwa ręka albo noga.</p><p>Na oczyszczone głębokie oparzenie można przeszczepić skórę z uda albo ramienia. Pierwsza Pomoc 4 i skalpel. Po trzech dobach albo się przyjmuje, albo nie. Psuje je brudne pobranie, zakażenie i goły opatrunek. Udo, z którego zdjąłeś skórę, goi się samo jak zadrapanie.</p><p>Zagojone głębokie oparzenie zostawia ciasną bliznę. Trzeci stopień ciągnie około pięciu dni, czwarty około dziesięciu. Przyjęty przeszczep skraca to do około jednej trzeciej. Rozciąganie, nie częściej niż co cztery godziny, zdejmuje z tego około ośmiu godzin i przez godzinę boli. Ból blizny wydłuża zwykłe czynności, tak jak każdy ból rąk.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="odmrozenia-i-palce">Odmrożenia i palce</h2></div></div><p>Marzną dłonie i stopy, gdy skóra jest zimna, a powietrze przy tobie jest na mrozie albo niżej. Im zimniej i im mokrej, tym szybciej. Człowiek z cechą życia na dworze łapie to o połowę wolniej. Brakujący palec sprawia, że kikut marznie szybciej.</p><p>Na serwerze temperatura przychodzi od gospodarza. Gdy ten odczyt jest starszy niż kwadrans, mod traktuje skórę jako ciepłą i odmrożenia nie zaczyna.</p><p>Dopóki tkanka jest zmarznięta, prawie nie boli i nie zdrowieje. Decyduje rozmrożenie.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Jak ogrzewasz rozmrożone odmrożenie. Wrzątek jest za gorący.">Sposób<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Czy ta woda pomaga. Woda mniej więcej o cieple ciała jest właściwym sposobem.">Skutek<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Sposób">woda około ciepłoty ciała</td>
+<td data-label="Skutek">właściwa droga. Przez godzinę bardzo boli i nie pogłębia urazu</td>
+</tr>
+<tr>
+<td data-label="Sposób">woda ledwie letnia</td>
+<td data-label="Skutek">nic nie daje</td>
+</tr>
+<tr>
+<td data-label="Sposób">woda wyraźnie gorąca</td>
+<td data-label="Skutek">parzy zdrętwiałą skórę i dokłada oparzenie</td>
+</tr>
+<tr>
+<td data-label="Sposób">ogień albo zwykła izba</td>
+<td data-label="Skutek">może zejść stopień głębiej. Dotyczy drugiego i trzeciego stopnia, około raz na cztery</td>
+</tr>
+<tr>
+<td data-label="Sposób">ponowny mróz w ciągu 12 godzin</td>
+<td data-label="Skutek">stopień głębiej</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Sposób</dt><dd>Jak ogrzewasz rozmrożone odmrożenie. Wrzątek jest za gorący.</dd><dt>Skutek</dt><dd>Czy ta woda pomaga. Woda mniej więcej o cieple ciała jest właściwym sposobem.</dd></dl></div><p>Wrzątek jest za gorący. Szukaj wody ciepłej, nie gotującej się.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Linia odmrożenia, którą pokazuje gra.">Stopień, napis w grze<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co ten stopień robi po rozmrożeniu i mniej więcej ile to trwa.">Po rozmrożeniu<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Stopień, napis w grze"><strong>Frostbite, degree 1</strong></td>
+<td data-label="Po rozmrożeniu">czerwone i bolesne, schodzi w godziny</td>
+</tr>
+<tr>
+<td data-label="Stopień, napis w grze"><strong>Frostbite, degree 2</strong></td>
+<td data-label="Po rozmrożeniu">pęcherze, doby. Opatrunek pomaga</td>
+</tr>
+<tr>
+<td data-label="Stopień, napis w grze"><strong>Frostbite, degree 3</strong></td>
+<td data-label="Po rozmrożeniu">krwawe pęcherze, tygodnie, droga dla zakażenia</td>
+</tr>
+<tr>
+<td data-label="Stopień, napis w grze"><strong>Frostbite, degree 4</strong></td>
+<td data-label="Po rozmrożeniu">czarne. Prawie nie schodzi. Koniuszki palców umierają</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Stopień, napis w grze</dt><dd>Linia odmrożenia, którą pokazuje gra.</dd><dt>Po rozmrożeniu</dt><dd>Co ten stopień robi po rozmrożeniu i mniej więcej ile to trwa.</dd></dl></div><p>Krem albo maść na rozmrożonym odmrożeniu przyspieszają gojenie przez około 12 godzin. Menu: <strong>Put ointment on the frostbite</strong>.</p><h3 id="palec-i-paluch">Palec i paluch</h3><p>Czwarty stopień po rozmrożeniu czerni koniuszki. Linia między martwym a żywym pokazuje się po około trzech tygodniach. Wtedy można je odciąć. Zostawione same odpadają po około sześciu tygodniach, poszarpane.</p><p>Ugryzienie dłoni albo stopy miażdży jeden palec około raz na dziesięć. Głęboka rana około raz na dwadzieścia. Czasem przy głębokiej ranie schodzi drugi. Zmiażdżone schodzi od razu.</p><p>Martwe, trzymane mokro albo pod brudnym opatrunkiem przez około dwie godziny, przechodzi w mokrą zgorzel. Ta mocno karmi sepsę. Napis <strong>wet gangrene - take them off</strong>.</p><p>Odcięcie otwiera zbliżenie: najpierw skóra wzdłuż linii, potem kość. Kikuta goi się około pięciu dni, dwa razy dłużej, gdy zostało w niej martwe. Opatrunek skraca ten czas.</p><p>Strata zostaje. Kciuk psuje chwyt w minigrach mocniej niż inny palec. Kilka braków sumuje się, ale jest sufit. Brak palców u stóp boli przy biegu.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="leki-watroba-nerki">Leki, wątroba, nerki</h2></div></div><p>Każdy lek z tego moda ma poziom we krwi, czas połowiczy i próg. Poniżej progu działa. Powyżej truwa. Choroba nie kończy się razem z lekiem. Zostaje na wiele godzin, przy pełnym przedawkowaniu około pół doby. Pij wodę. Nawodnienie przyspiesza zejście nadmiaru około dwukrotnie, o ile nerki są zdrowe.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Lek.">Lek<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Wielkość dawki na skali moda i próg trucizny.">Jedna dawka<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Ile możesz wziąć, nie przekraczając progu.">Bezpiecznie<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co liczy się jako zatrucie.">Już trucizna<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Mniej więcej jak długo działa jedna dawka.">Jak długo działa<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Lek">antybiotyk</td>
+<td data-label="Jedna dawka">100, próg 165</td>
+<td data-label="Bezpiecznie">jedna, następna po około 5 godzinach</td>
+<td data-label="Już trucizna">druga za szybko, albo dwie naraz</td>
+<td data-label="Jak długo działa">około 16 godzin</td>
+</tr>
+<tr>
+<td data-label="Lek">lek przeciwbólowy</td>
+<td data-label="Jedna dawka">100, próg 250</td>
+<td data-label="Bezpiecznie">dwie naraz</td>
+<td data-label="Już trucizna">trzy naraz</td>
+<td data-label="Jak długo działa">około 12 godzin</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Lek</dt><dd>Lek.</dd><dt>Jedna dawka</dt><dd>Wielkość dawki na skali moda i próg trucizny.</dd><dt>Bezpiecznie</dt><dd>Ile możesz wziąć, nie przekraczając progu.</dd><dt>Już trucizna</dt><dd>Co liczy się jako zatrucie.</dd><dt>Jak długo działa</dt><dd>Mniej więcej jak długo działa jedna dawka.</dd></dl></div><p>Lek przeciwbólowy nie leczy złamania, sepsy ani krwi. Ścina ból o niecałą połowę.</p><p>Dwa różne leki naraz obciążają wątrobę, nawet gdy każdy z osobna jest pod swoim progiem. Jeden lek, choćby przedawkowany, tego składnika sam nie odpala. Alkohol przy jakimkolwiek leku we krwi jest dla wątroby dużo cięższy niż alkohol sam.</p><p>Wątroba schodzi, gdy dasz jej spokój. Ze zrujnowanej do czystej mija około dwunastu dni bez alkoholu i bez leków. Zrujnowana spowalnia zejście następnej dawki ponad dwukrotnie, więc kolejny próg przychodzi wcześniej.</p><p>Nerki psuje przedawkowanie, którego nie przepłukujesz. Im większe pragnienie w trakcie, tym gorzej. Lekki uraz schodzi w dni. Głęboki prawie stoi, a woda pomaga coraz słabiej. Od Pierwszej Pomocy 3 widać to w panelu. Poniżej zostaje gorzki smak i żółte dłonie. Narządy dają objawy dopiero, gdy uszkodzenie jest wyraźne, nie od drobnego śladu.</p><p>Jeśli w świecie jest mod od narkotyków, te używki też wchodzą w ten rachunek. Jedna dawka fentanylu mieści się pod kreską. Druga za szybko już nie. Trawka się nie liczy.</p><p>Jeśli inny mod podnosi pijaństwo jako skutek swojego leku, ten mod nie bierze tego za alkohol. Prawdziwy drink w trakcie tamtej kuracji też wtedy nie obciąża wątroby.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="omdlenie">Omdlenie</h2></div></div><p>Na starcie wyłączone. Włączone, autor oznacza je jako beta i niesprawdzone na serwerze.</p><p>Padąsz, gdy licznik krwi wejdzie w okolice 70–80. Dokładna kreska jest losowana raz na taki epizod. Wstajesz, gdy zejdzie do 60, albo sam, gdy krwawienie stoi: po pół godzinie leżenia, a przy liczniku 90 i wyżej po około dwóch godzinach.</p><p>Ocucenie przez kogoś stawia cię na około godzinę i nie oddaje krwi. Powyżej około 92 i tak padąsz z powrotem. Serce staje tylko wtedy, gdy wciąż krwawisz i jesteś daleko. Masaż daje czas i rzadko je uruchamia. Defibrylator uruchamia je naprawdę. Każdy wstrząs zjada jedną dziesiątą baterii, a każdy następny działa rzadziej. Bez masażu i bez defibrylatora zostaje około pół godziny.</p><p>Gdy ockniesz się sam i wciąż krwawisz, masz kilka minut na opatrunek. Bez niego znów zemdlejesz.</p><p>Stan na ziemi nie jest zapisywany. Wczytanie gry stawia cię na nogi. Dlatego po zrzuceniu połączenia nie zostajesz przykuty do podłogi, i dlatego omdlenie nie przeżywa wyjścia z serwera.</p><p>Leżącego można ciągnąć i włożyć do stojącego auta. Bieg, broń, schody i jazda każą puścić. Ciągnięcie szybko męczy.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="krew-do-przetoczenia">Krew do przetoczenia</h2></div></div><p>Na starcie wyłączone. Włączone, w klinikach i magazynach medycznych pojawiają się worek, zestaw i test grupy. Worek mieści jedną donację, 450 ml. Zużyty nie nadaje się drugi raz.</p><p>Grupa jest wylosowana raz i trzymana. Nikt jej nie zna, dopóki test nie powie. Oko czyta kartę z błędem: około 15% na zerze Pierwszej Pomocy, zero przy 8. Złą odpowiedź traktujesz jak pewną. Reakcja i tak idzie według prawdy, nie według napisu na worek. Próba krzyżowa rozstrzyga, czy ta krew pasuje do tej żyły.</p><p>O− pasuje każdemu. AB+ przyjmuje każdą. Odbiorca z minusem nie może dostać plusa. A bierze A i O, B bierze B i O.</p><p>Zła krew albo krew zsiadła daje około sześciu godzin choroby. W tym czasie wlana objętość się nie liczy. Krew pobrana od zakażonego Knoxem niesie wirusa, a na worku tego nie widać.</p><p>Ciepła krew wytrzymuje 8 godzin. Lodówka zatrzymuje zegar. Lodówka turystyczna rozciąga go sześciokrotnie. Powietrze o temperaturze 6°C albo niższej chroni krew, która nie leży przy ciele. Zamrażarka niszczy ją całą.</p><p>Pobranie od innego gracza jest osobnym przełącznikiem i startuje wyłączone. Włączone pozwala pobrać też od nieprzytomnego, który nie może odmówić. Autor oznacza to jako niesprawdzone na serwerze.</p><p>Jeśli w świecie są ludzie z moda, który zapełnia mapę postaciami, można prosić ich o krew, gdy przedmioty do krwi są włączone. Część odmawia. Wrogi nie dopuszcza do żyły. Leżący nie może odmówić, a jego ludzie, jeśli to widzą, biorą to za atak. Krew ze zwłok nadaje się przez około sześć godzin. Sześciu na dziesięciu powie grupę. Jeden na dziesięciu z nich pomyli się, i będzie powtarzał tę samą pomyłkę. Rozstrzyga test.</p><p>Jedna donacja zdejmuje dawcy wyraźny, ale nie ciężki udział krwi i tyle samo oddaje biorcy. Nie pobierzesz, gdy sam masz jej już za mało.</p></div></section>
+<section class="view" data-view="ustawienia-i-start" id="view-ustawienia-i-start"><nav aria-label="W tej zakładce" class="section-nav"><a href="#ustawienia">Ustawienia</a><a href="#od-czego-zaczac">Od czego zacząć</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="ustawienia">Ustawienia</h2></div></div><p>Strona nazywa się <strong>Wounds Overhaul</strong>. Gospodarz świata ustawia ją dla wszystkich. Niżej jest stan na starcie i to, kiedy ruszać suwak.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-22">Filtruj tabelę</label><input class="input search-input table-filter" id="table-filter-22" placeholder="Filtruj tę tabelę" type="search"/></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Opcja sandboxa na stronie Wounds Overhaul. Gospodarz świata ustawia ją dla wszystkich.">Ustawienie<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Wartość na starcie, gdy nic nie zmieniasz.">Start<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Kiedy strona każe ruszyć ten suwak i co zmiana robi.">Kiedy ruszyć<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Ustawienie">Sepsa</td>
+<td data-label="Start">włączona</td>
+<td data-label="Kiedy ruszyć">wyłącz, gdy chcesz zwykłą infekcję rany. Zatrzymuje, nie leczy</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Szybkość sepsy</td>
+<td data-label="Start">1</td>
+<td data-label="Kiedy ruszyć">w dół, gdy choroba zabija za szybko. Nie przyspiesza zdrowienia i nie skraca kuracji</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Długość kuracji</td>
+<td data-label="Start">1, czyli 48 godzin</td>
+<td data-label="Kiedy ruszyć">0,66 to dwie tabletki, 0,33 to jedna. W górę, gdy leków jest dużo</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Złamania otwarte</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">same nic nie złamią, gdy złamania kości w grze są wyłączone</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Złamania tułowia i głowy</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłączone goją się zwykłym licznikiem, bez kary za bieg</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Utrata krwi</td>
+<td data-label="Start">włączona</td>
+<td data-label="Kiedy ruszyć">wyłączone: bandaż i po bólu, bez wielodniowej słabości</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Szybkość utraty krwi</td>
+<td data-label="Start">1</td>
+<td data-label="Kiedy ruszyć">w górę krew schodzi szybciej. Progi omdlenia i śmierci zostają w tym samym miejscu licznika</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Szybkość odbudowy krwi</td>
+<td data-label="Start">1</td>
+<td data-label="Kiedy ruszyć">2 to dwa razy szybciej. Jedzenie i cechy dokładają się osobno</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Objętość krwi od wagi</td>
+<td data-label="Start">wyłączona</td>
+<td data-label="Kiedy ruszyć">włączone: lekki wykrwawia się szybciej, ciężki dostaje z worka mniejszy udział. Około 4,2 l przy 70 kg, 5 l przy 80, 5,8 l przy 90</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Zatrucia i narządy</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłączone: przedawkowanie trwa tylko tak długo, jak lek jest powyżej progu</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Zakres badania</td>
+<td data-label="Start">wszystko</td>
+<td data-label="Kiedy ruszyć">„Tylko to, czego nie czujesz” nazywa ranę widzianą na własne oczy. „Nic” jest jak gra bez moda</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Leczenie wymaga badania</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłącz, gdy chcesz opatrzyć w biegu i nazwać ranę później. Działa przy najostrzejszym badaniu</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Szyja bez badania</td>
+<td data-label="Start">włączona</td>
+<td data-label="Kiedy ruszyć">wyłącz, gdy szyja ma czekać jak reszta ciała</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Badanie w marszu</td>
+<td data-label="Start">od Pierwszej Pomocy 4</td>
+<td data-label="Kiedy ruszyć">0 pozwala iść od razu. 10 nie pozwala nigdy. Nogi i tak stoją</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Czas badania od liczby ran</td>
+<td data-label="Start">wyłączony</td>
+<td data-label="Kiedy ruszyć">włączone: jedno zadrapanie to połowa czasu, trzy urazy to pełny czas</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Prędkość badania</td>
+<td data-label="Start">1</td>
+<td data-label="Kiedy ruszyć">wyżej jest szybciej. Pierwsza Pomoc skraca czas osobno</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Bandaże zasłaniają ranę</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłączone: rodzaj rany widać przez opatrunek</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Szybkie panele zdrowia</td>
+<td data-label="Start">wymagają badania</td>
+<td data-label="Kiedy ruszyć">wyłącz na serwerze, gdzie rana szyi nie może czekać na drugi ekran</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Krwawienie: ucisk i opaska</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłączone: zostaje sam bandaż</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Oparzenia stopniami</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłączone: jedno oparzenie jak w grze. Krem wtedy nie trafia do łupów</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Głębokie oparzenia</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłączone: zostaje wycięcie martwej tkanki, bez obręczy, przeszczepu i blizny</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Odmrożenia</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłączone: zimno robi tylko to, co w grze</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Utrata palców</td>
+<td data-label="Start">włączona</td>
+<td data-label="Kiedy ruszyć">wyłączona: czwarty stopień nie zjada koniuszków</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Postrzały</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">wyłączone: kula działa jak w grze. Na serwerze ta część jest niesprawdzona</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Minigry z bliska</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">szycie, brzegi, kula, szkło, maść, wycinanie, nacięcie strupa, przeszczep, palce. Wyłączona minigra wraca do zwykłego paska</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Szycie 3D</td>
+<td data-label="Start">wyłączone</td>
+<td data-label="Kiedy ruszyć">włącz tylko zwykłe głębokie rany obu przedramion, jako próbę</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Ćwiczenie na zwłokach</td>
+<td data-label="Start">włączone</td>
+<td data-label="Kiedy ruszyć">ciało do trzech dni. Każda minigra musi być włączona osobno</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Przedmioty do krwi</td>
+<td data-label="Start">wyłączone</td>
+<td data-label="Kiedy ruszyć">włączone dokłada rzeczy do zapisu. Da się je potem wyrzucić razem z modem</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Częstotliwość tych przedmiotów</td>
+<td data-label="Start">1</td>
+<td data-label="Kiedy ruszyć">mnoży też krem i, przy omdleniu, defibrylator. 0 zabiera je z łupów</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Krew poza lodówką</td>
+<td data-label="Start">8 godzin</td>
+<td data-label="Kiedy ruszyć">w dół, gdy ma się psuć szybciej</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Pobieranie od innych graczy</td>
+<td data-label="Start">wyłączone</td>
+<td data-label="Kiedy ruszyć">włączone obejmuje nieprzytomnego. Niesprawdzone na serwerze</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Omdlenie</td>
+<td data-label="Start">wyłączone</td>
+<td data-label="Kiedy ruszyć">beta. Po wczytaniu gry leżący i tak wstaje</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Doświadczenie z tego moda</td>
+<td data-label="Start">1</td>
+<td data-label="Kiedy ruszyć">mnoży badanie, przycinanie, pobranie, próbę krzyżową i przetoczenie. Szycie i bandaż zostają przy doświadczeniu świata. 0 nic za te czynności nie płaci</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Rany w pixel arcie</td>
+<td data-label="Start">wyłączone</td>
+<td data-label="Kiedy ruszyć">ten sam układ, inny rysunek</td>
+</tr>
+<tr>
+<td data-label="Ustawienie">Dziennik diagnostyczny</td>
+<td data-label="Start">wyłączony</td>
+<td data-label="Kiedy ruszyć">pisze, czego mod żądał. Nie włącza oszustw. Plik rośnie</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Ustawienie</dt><dd>Opcja sandboxa na stronie Wounds Overhaul. Gospodarz świata ustawia ją dla wszystkich.</dd><dt>Start</dt><dd>Wartość na starcie, gdy nic nie zmieniasz.</dd><dt>Kiedy ruszyć</dt><dd>Kiedy strona każe ruszyć ten suwak i co zmiana robi.</dd></dl></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="od-czego-zaczac">Od czego zacząć</h2></div></div><ol>
+<li>Włącz mod. Na serwerze robi to gospodarz i zostawia stronę sandbox tak, jak ma być grane.</li>
+<li>Po walce otwórz zdrowie. Lewy przycisk na tym, co boli. Szyję opatrz od razu.</li>
+<li>Najpierw krew: dłoń na ranie, potem bandaż. Opaskę uciskową poluzuj przed czterema godzinami.</li>
+<li>Świeży opatrunek i środek odkażający albo sterylna szmata. Zgniły zmień, bo już nie pracuje.</li>
+<li>Gdy pojawi się „Czujesz wyczerpanie”, zacznij kurację, zanim przyjdzie gorączka. Następny łyk po około pięciu godzinach i zanim minie szesnaście. Trzy takie odcinki, bez długiej dziury. Pij wodę. Nie pij alkoholu na lekach.</li>
+<li>Kość przez skórę: szyna i czysty opatrunek. Żebra i czaszka: siedź. Bieg cofa zrost.</li>
+<li>Świeże oparzenie schłódź w ciągu dwudziestu minut. Trzeci i czwarty stopień wytnij. Obręcz naokoło kończyny nacij, zanim minie sześć godzin.</li>
+<li>Zmarzniętą dłoń rozmrażaj w ciepłej wodzie i nie pozwól jej zmarznąć drugi raz w ciągu dwunastu godzin.</li>
+<li>Postrzał tamponuj. Przy stawie najpierw wyjmij kulę. Nie zszywaj go.</li>
+<li>Szyj, gdy brzeg jest równy, i nie biegaj na słabym szwie. Nici wyjmij, gdy panel pozwoli, a nie trzy doby później.</li>
+</ol></div></section>
+</main>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var views = Array.prototype.slice.call(document.querySelectorAll("main .view"));
+  function viewFor(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    if (el.classList.contains("view")) return el;
+    return el.closest ? el.closest(".view") : null;
+  }
+  function activate(view, hash, scroll) {
+    if (!view) return;
+    var tabId = view.getAttribute("data-view");
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === tabId;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    views.forEach(function (item) {
+      item.classList.toggle("active", item === view);
+    });
+    if (hash) {
+      var next = "#" + hash;
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    if (scroll) {
+      var target = document.getElementById(hash);
+      if (target) scrollToEl(target);
+    }
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    var bar = document.querySelector(".topbar");
+    var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo(0, Math.max(0, top));
+  }
+  function setOpen(item, open) {
+    item.classList.toggle("open", open);
+    var head = item.querySelector(".wiki-head");
+    if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
+      if (document.body.classList.contains("searching")) {
+        if (!view || !view.classList.contains("has-match")) return;
+        scrollToEl(view.querySelector(".search-group"));
+        return;
+      }
+      clearSearch();
+      var heading = view ? view.querySelector(".card-title") : null;
+      var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
+      activate(view, hash, false);
+    });
+  });
+  function revealTarget(el) {
+    if (!el) return;
+    var item = el.closest ? el.closest(".wiki-item") : null;
+    if (item) setOpen(item, true);
+  }
+  function openHash(scroll) {
+    if (!location.hash || location.hash.length < 2) return;
+    clearSearch();
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = document.getElementById(id);
+    var view = viewFor(id);
+    if (!view) return;
+    revealTarget(el);
+    activate(view, id, scroll);
+  }
+  document.addEventListener("click", function (event) {
+    var head = event.target.closest ? event.target.closest("button.wiki-head") : null;
+    if (head) {
+      var item = head.closest(".wiki-item");
+      if (item) setOpen(item, !item.classList.contains("open"));
+      return;
+    }
+    var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
+    if (!anchor) return;
+    var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+    if (!viewFor(id)) return;
+    if (document.body.classList.contains("searching") && anchor.closest(".section-nav")) {
+      event.preventDefault();
+      var section = document.getElementById(id);
+      var group = viewFor(id);
+      if (!section || !group || !group.classList.contains("has-match")) return;
+      if (section.closest(".wiki-miss")) return;
+      revealTarget(section);
+      scrollToEl(section);
+      return;
+    }
+    event.preventDefault();
+    clearSearch();
+    revealTarget(document.getElementById(id));
+    activate(viewFor(id), id, true);
+  });
+  openHash(true);
+  window.addEventListener("hashchange", function () { openHash(true); });
+
+  function cellText(row, index) {
+    var cell = row.cells[index];
+    return cell ? cell.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  document.querySelectorAll("th.sortable").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var table = th.closest("table");
+      var tbody = table && table.tBodies[0];
+      if (!tbody) return;
+      var index = th.cellIndex;
+      var rows = Array.prototype.slice.call(tbody.rows);
+      var numeric = rows.length > 0 && rows.every(function (row) {
+        return /^-?\d+(?:\.\d+)?$/.test(cellText(row, index));
+      });
+      var desc = th.classList.contains("sort-asc");
+      table.querySelectorAll("th.sortable").forEach(function (other) {
+        other.classList.remove("sort-asc", "sort-desc");
+        other.removeAttribute("aria-sort");
+        var arrow = other.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = "";
+      });
+      th.classList.add(desc ? "sort-desc" : "sort-asc");
+      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      var mark = th.querySelector(".sort-arrow");
+      if (mark) mark.textContent = desc ? "\u25bc" : "\u25b2";
+      rows.sort(function (a, b) {
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });
+      rows.forEach(function (row) { tbody.appendChild(row); });
+    });
+  });
+
+  function resultPhrase(n) {
+    var n10 = n % 10;
+    var n100 = n % 100;
+    var word = "wyników";
+    if (n === 1) word = "wynik";
+    else if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) word = "wyniki";
+    return n + " " + word;
+  }
+  function foldText(value) {
+    return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ł/g, "l");
+  }
+  function stemsOf(word) {
+    var list = [word];
+    function add(stem) {
+      if (stem && stem.length >= 3 && list.indexOf(stem) === -1) list.push(stem);
+    }
+    if (word.length >= 5 && word.slice(-3) === "ies") add(word.slice(0, -3) + "y");
+    if (word.length >= 4 && word.slice(-2) === "es") add(word.slice(0, -2));
+    if (word.length >= 4 && word.slice(-1) === "s" && word.slice(-2) !== "ss") add(word.slice(0, -1));
+    if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
+      add(word.slice(0, -1) + "ies");
+    }
+    if (word.length >= 5) {
+      var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
+      for (var pe = 0; pe < plEnds.length; pe++) {
+        var plEnd = plEnds[pe];
+        if (word.slice(-plEnd.length) === plEnd) {
+          var plStem = word.slice(0, -plEnd.length);
+          if (plStem.length >= 4) add(plStem);
+        }
+      }
+    }
+    return list;
+  }
+  function queryWords(raw) {
+    var folded = foldText(raw.trim());
+    if (!folded) return [];
+    return folded.split(/\s+/).filter(Boolean);
+  }
+  function textMatches(text, words) {
+    if (!words.length) return true;
+    var folded = foldText(text);
+    for (var i = 0; i < words.length; i++) {
+      var stems = stemsOf(words[i]);
+      var ok = false;
+      for (var j = 0; j < stems.length; j++) {
+        if (folded.indexOf(stems[j]) !== -1) { ok = true; break; }
+      }
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function foldMap(text) {
+    var folded = "";
+    var map = [];
+    var i = 0;
+    while (i < text.length) {
+      var cp = text.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      var nfd = ch.normalize("NFD");
+      var j = 0;
+      while (j < nfd.length) {
+        var dcp = nfd.codePointAt(j);
+        var piece = String.fromCodePoint(dcp);
+        if (!/\p{M}/u.test(piece)) {
+          var low = piece.toLowerCase();
+          if (low === "ł") low = "l";
+          folded += low;
+          map.push(i);
+        }
+        j += dcp > 65535 ? 2 : 1;
+      }
+      i += cp > 65535 ? 2 : 1;
+    }
+    return { folded: folded, map: map };
+  }
+  function matchRanges(text, words) {
+    var fm = foldMap(text);
+    var ranges = [];
+    words.forEach(function (word) {
+      stemsOf(word).forEach(function (stem) {
+        var from = 0;
+        while (stem && from < fm.folded.length) {
+          var at = fm.folded.indexOf(stem, from);
+          if (at < 0) break;
+          var start = fm.map[at];
+          var last = fm.map[at + stem.length - 1];
+          var endCp = text.codePointAt(last);
+          var end = last + (endCp > 65535 ? 2 : 1);
+          ranges.push([start, end]);
+          from = at + stem.length;
+        }
+      });
+    });
+    ranges.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    ranges.forEach(function (range) {
+      if (!merged.length || range[0] >= merged[merged.length - 1][1]) merged.push(range);
+      else if (range[1] > merged[merged.length - 1][1]) merged[merged.length - 1][1] = range[1];
+    });
+    return merged;
+  }
+  function clearMarks(scope) {
+    (scope || document).querySelectorAll("mark.hl").forEach(function (mark) {
+      var parent = mark.parentNode;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+      parent.normalize();
+    });
+  }
+  function paintText(node, words) {
+    var text = node.nodeValue;
+    var ranges = matchRanges(text, words);
+    if (!ranges.length) return;
+    var frag = document.createDocumentFragment();
+    var cursor = 0;
+    ranges.forEach(function (range) {
+      if (range[0] > cursor) frag.appendChild(document.createTextNode(text.slice(cursor, range[0])));
+      var mark = document.createElement("mark");
+      mark.className = "hl";
+      mark.textContent = text.slice(range[0], range[1]);
+      frag.appendChild(mark);
+      cursor = range[1];
+    });
+    if (cursor < text.length) frag.appendChild(document.createTextNode(text.slice(cursor)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function highlightWithin(root, words) {
+    if (!root || !words.length) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !/\S/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentNode;
+        if (!parent || !parent.closest) return NodeFilter.FILTER_REJECT;
+        var tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return NodeFilter.FILTER_REJECT;
+        if (parent.closest("mark")) return NodeFilter.FILTER_REJECT;
+        if (parent.closest(".wiki-miss")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) { paintText(node, words); });
+  }
+  function clearMisses(scope) {
+    (scope || document).querySelectorAll(".wiki-miss").forEach(function (el) {
+      el.classList.remove("wiki-miss");
+    });
+  }
+  function entryNodes(scope) {
+    var out = [];
+    scope.querySelectorAll(".wiki-item, p, li, pre, tbody tr").forEach(function (el) {
+      if (el.closest(".column-guide")) return;
+      if (el.classList.contains("wiki-item")) { out.push(el); return; }
+      if (el.closest(".wiki-item")) return;
+      if (el.tagName === "TR") {
+        if (el.closest("thead")) return;
+        out.push(el);
+        return;
+      }
+      if (el.closest("table")) return;
+      if (el.tagName === "P" && el.closest("li")) return;
+      out.push(el);
+    });
+    return out;
+  }
+  function byPosition(a, b) {
+    if (a === b) return 0;
+    var pos = a.compareDocumentPosition(b);
+    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  }
+
+  document.querySelectorAll(".table-filter").forEach(function (field) {
+    field.addEventListener("input", function () {
+      var bar = field.closest(".controls-bar");
+      var wrap = bar ? bar.nextElementSibling : null;
+      var table = wrap ? wrap.querySelector("table") : null;
+      if (!table || !table.tBodies[0]) return;
+      var words = queryWords(field.value);
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = words.length > 0 && !textMatches(row.textContent, words);
+      });
+    });
+  });
+
+  var input = document.getElementById("wiki-search");
+  var count = document.getElementById("wiki-search-count");
+  var savedOpen = null;
+  var savedViewId = null;
+  function removeSearchChrome() {
+    document.querySelectorAll(".search-group").forEach(function (el) { el.remove(); });
+    document.querySelectorAll(".wiki-hit").forEach(function (el) { el.classList.remove("wiki-hit"); });
+    document.querySelectorAll(".tab-count").forEach(function (el) { el.remove(); });
+    tabs.forEach(function (btn) { btn.classList.remove("tab-empty"); });
+  }
+  function tabTitle(btn) {
+    var text = "";
+    Array.prototype.forEach.call(btn.childNodes, function (node) {
+      if (node.nodeType === Node.TEXT_NODE) text += node.nodeValue;
+    });
+    return text.replace(/^\s*\d+\.\s*/, "").trim();
+  }
+  function isRendered(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.getClientRects().length === 0) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true })) return false;
+    return true;
+  }
+  function outermostOf(list) {
+    return list.filter(function (el) {
+      return !list.some(function (other) { return other !== el && other.contains(el); });
+    });
+  }
+  function restoreSearchState() {
+    removeSearchChrome();
+    clearMarks(document);
+    clearMisses(document);
+    if (savedOpen) {
+      savedOpen.forEach(function (open, item) { setOpen(item, open); });
+      savedOpen = null;
+    }
+    if (savedViewId) {
+      var previous = document.getElementById(savedViewId);
+      savedViewId = null;
+      if (previous) activate(previous, null, false);
+    }
+  }
+  function applySearch() {
+    var words = queryWords(input.value);
+    removeSearchChrome();
+    clearMarks(document);
+    clearMisses(document);
+    views.forEach(function (view) { view.classList.remove("has-match"); });
+    if (!words.length) {
+      document.body.classList.remove("searching");
+      restoreSearchState();
+      count.textContent = "";
+      return;
+    }
+    if (!savedOpen) {
+      savedOpen = new Map();
+      document.querySelectorAll(".wiki-item").forEach(function (item) {
+        savedOpen.set(item, item.classList.contains("open"));
+      });
+      var activeNow = document.querySelector("main .view.active");
+      savedViewId = activeNow ? activeNow.id : null;
+    }
+    var pending = new Map();
+    views.forEach(function (view) {
+      var bucket = [];
+      view.querySelectorAll(".card").forEach(function (card) {
+        var entries = entryNodes(card);
+        var subheads = Array.prototype.filter.call(card.querySelectorAll("h3, h4"), function (el) {
+          return !el.closest(".wiki-item");
+        });
+        var title = card.querySelector("h2.card-title, h3.card-title");
+        var shownHeads = new Set();
+        var matchingEntries = [];
+        entries.forEach(function (entry) {
+          var ok = textMatches(entry.textContent, words);
+          entry.classList.toggle("wiki-miss", !ok);
+          if (!ok) return;
+          matchingEntries.push(entry);
+          if (entry.classList.contains("wiki-item")) setOpen(entry, true);
+        });
+        var countedEntries = outermostOf(matchingEntries);
+        var ordered = subheads.map(function (el) { return { kind: "h", el: el, hit: false }; });
+        entries.forEach(function (el) {
+          if (!el.classList.contains("wiki-miss")) ordered.push({ kind: "e", el: el });
+        });
+        ordered.sort(function (a, b) { return byPosition(a.el, b.el); });
+        var stack = [];
+        ordered.forEach(function (node) {
+          if (node.kind === "h") {
+            var level = parseInt(node.el.tagName.slice(1), 10);
+            while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
+            node.self = textMatches(node.el.textContent, words);
+            stack.push({ level: level, node: node });
+            if (node.self) shownHeads.add(node.el);
+          } else {
+            stack.forEach(function (item) { item.node.hit = true; shownHeads.add(item.node.el); });
+          }
+        });
+        subheads.forEach(function (head) {
+          var keep = shownHeads.has(head);
+          head.classList.toggle("wiki-miss", !keep);
+          if (keep && textMatches(head.textContent, words) && entries.every(function (entry) {
+            return entry.classList.contains("wiki-miss") || byPosition(entry, head) < 0;
+          }) && !countedEntries.some(function (entry) { return entry.contains(head); })) {
+            countedEntries.push(head);
+          }
+        });
+        card.querySelectorAll(".table-wrap").forEach(function (wrap) {
+          var rows = wrap.querySelectorAll("tbody tr");
+          var anyRow = false;
+          rows.forEach(function (row) {
+            if (!row.classList.contains("wiki-miss")) anyRow = true;
+          });
+          if (!rows.length) anyRow = textMatches(wrap.textContent, words);
+          wrap.classList.toggle("wiki-miss", !anyRow);
+          var bar = wrap.previousElementSibling;
+          if (bar && bar.classList.contains("controls-bar")) bar.classList.toggle("wiki-miss", !anyRow);
+          var guide = wrap.nextElementSibling;
+          if (guide && guide.classList.contains("column-guide")) guide.classList.toggle("wiki-miss", !anyRow);
+        });
+        var keepCard = entries.some(function (entry) { return !entry.classList.contains("wiki-miss"); });
+        subheads.forEach(function (head) {
+          if (!head.classList.contains("wiki-miss")) keepCard = true;
+        });
+        if (title) {
+          var titleHit = textMatches(title.textContent, words);
+          title.classList.toggle("wiki-miss", !(titleHit || keepCard));
+          if (titleHit && !keepCard) countedEntries.push(title);
+          if (titleHit) keepCard = true;
+        }
+        countedEntries.forEach(function (el) { bucket.push(el); });
+        card.classList.toggle("wiki-miss", !keepCard);
+        if (keepCard) {
+          if (title && !title.classList.contains("wiki-miss")) highlightWithin(title, words);
+          entries.forEach(function (entry) {
+            if (!entry.classList.contains("wiki-miss")) highlightWithin(entry, words);
+          });
+          subheads.forEach(function (head) {
+            if (!head.classList.contains("wiki-miss")) highlightWithin(head, words);
+          });
+        }
+      });
+      view.querySelectorAll(".section-nav a").forEach(function (link) {
+        var id = decodeURIComponent((link.getAttribute("href") || "").slice(1));
+        var target = id ? document.getElementById(id) : null;
+        var miss = !target || !!target.closest(".wiki-miss");
+        link.classList.toggle("wiki-miss", miss);
+      });
+      var nav = view.querySelector(".section-nav");
+      if (nav) {
+        var live = nav.querySelector("a:not(.wiki-miss)");
+        nav.classList.toggle("wiki-miss", !live);
+      }
+      var viewHit = false;
+      view.querySelectorAll(".card").forEach(function (card) {
+        if (!card.classList.contains("wiki-miss")) viewHit = true;
+      });
+      view.classList.toggle("has-match", viewHit);
+      pending.set(view, bucket);
+    });
+    var steam = document.querySelector(".wiki-steam");
+    if (steam) {
+      var steamHit = textMatches(steam.textContent, words);
+      steam.classList.toggle("wiki-miss", !steamHit);
+      if (steamHit) highlightWithin(steam, words);
+    }
+    document.body.classList.add("searching");
+    var total = 0;
+    views.forEach(function (view) {
+      var seen = [];
+      (pending.get(view) || []).forEach(function (el) {
+        if (seen.indexOf(el) !== -1) return;
+        if (seen.some(function (other) { return other.contains(el); })) return;
+        if (!isRendered(el)) return;
+        seen.push(el);
+      });
+      var btn = null;
+      tabs.forEach(function (tab) {
+        if (tab.getAttribute("data-tab") === view.getAttribute("data-view")) btn = tab;
+      });
+      if (!seen.length) view.classList.remove("has-match");
+      else view.classList.add("has-match");
+      seen.forEach(function (el) { el.classList.add("wiki-hit"); });
+      if (seen.length) {
+        var header = document.createElement("div");
+        header.className = "search-group";
+        var label = btn ? tabTitle(btn) : "";
+        header.textContent = label + ": " + resultPhrase(seen.length);
+        view.insertBefore(header, view.firstChild);
+      }
+      if (btn) {
+        var span = document.createElement("span");
+        span.className = "tab-count";
+        span.textContent = " (" + seen.length + ")";
+        btn.appendChild(span);
+        btn.classList.toggle("tab-empty", seen.length === 0);
+      }
+      total += seen.length;
+    });
+    if (steam && !steam.classList.contains("wiki-miss") && isRendered(steam)) {
+      steam.classList.add("wiki-hit");
+      total += 1;
+    }
+    var active = document.querySelector("main .view.active");
+    if (active && !active.classList.contains("has-match")) {
+      var first = null;
+      views.some(function (view) {
+        if (view.classList.contains("has-match")) { first = view; return true; }
+        return false;
+      });
+      if (first) activate(first, null, false);
+    }
+    count.textContent = total === 0 ? "Brak wyników" : resultPhrase(total);
+  }
+  function clearSearch() {
+    if (!input || !input.value.trim()) return;
+    input.value = "";
+    applySearch();
+  }
+  input.addEventListener("input", applySearch);
+
+  var expand = document.getElementById("wiki-expand");
+  var collapse = document.getElementById("wiki-collapse");
+  if (expand) {
+    expand.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, true); });
+    });
+  }
+  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, false); });
+    });
+  }
+})();
+</script>
+
+<nav class="croc-bar croc-bar-end" aria-label="Linki Croc">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
+</body>
+</html>

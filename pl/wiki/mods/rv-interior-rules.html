@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zasady wnętrz RV: dodawanie pomieszczenia do auta lub ciężarówki | CrocProPlayer</title>
+  <meta name="description" content="Jak wnętrza RV są przypinane do aut i ciężarówek i co może zmienić admin.">
+  <link rel="alternate" hreflang="en" href="../../../wiki/mods/rv-interior-rules.html">
+  <link rel="alternate" hreflang="pl" href="rv-interior-rules.html">
+  <link rel="alternate" hreflang="x-default" href="../../../wiki/mods/rv-interior-rules.html">
+  <link rel="icon" type="image/png" href="../../../assets/croc-logo.png">
+  <link rel="stylesheet" href="../../../assets/wiki-nav.css">
+  <link rel="stylesheet" href="../../../wiki/mods/mod-wiki.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="mod-wiki-page">
+<nav class="croc-bar croc-bar-top" aria-label="Croc">
+<img src="../../../assets/croc-logo.png" width="28" height="28" alt="">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+<a href="../../../wiki/mods/rv-interior-rules.html" hreflang="en" lang="en">EN</a> <span aria-current="true" lang="pl">PL</span>
+</nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="promo-bar">
+      <div class="promo-copy">
+        <span class="promo-badge">Darmowe wiki</span>
+        <strong>CrocProPlayer</strong>
+        <span class="muted">Transmisje Project Zomboid Build 42, szczegółowe testy i własne mody w Steam Workshop.</span>
+      </div>
+      <div class="promo-links">
+        <a class="promo-btn twitch" href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Oglądaj na Twitchu
+        </a>
+        <a class="promo-btn steam" href="https://steamcommunity.com/id/croc7047/myworkshopfiles?appid=108600" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524c2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.852L.436 15.172A11.981 11.981 0 0 0 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.888-.935 2.545 2.545 0 0 0-2.54-2.541c-.288 0-.564.05-.823.137l1.522.63a1.87 1.87 0 0 1-1.43 3.457l-.144-.138zm8.4-6.774a3.02 3.02 0 0 0 3.018-3.018 3.02 3.02 0 0 0-3.018-3.018 3.02 3.02 0 0 0-3.018 3.018 3.02 3.02 0 0 0 3.018 3.018zm0-4.53a1.514 1.514 0 0 1 1.513 1.512 1.514 1.514 0 0 1-1.513 1.513 1.514 1.514 0 0 1-1.512-1.513 1.514 1.514 0 0 1 1.512-1.512z"/></svg>
+          Mody PZ w Workshopie
+        </a>
+      </div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🚐</div>
+        <div>
+          <h1>Zasady wnętrz RV: dodawanie pomieszczenia do auta lub ciężarówki</h1>
+          <div class="sub">Jak wnętrza RV są przypinane do aut i ciężarówek i co może zmienić admin.</div>
+          <p class="wiki-published">Opublikowano: <time datetime="2026-10-04">4 października 2026</time></p>
+        </div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">[B42]Project RV Interior</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Główne sekcje">
+      <button class="tab-btn active" data-tab="przeglad" role="tab" type="button" aria-selected="true">1. Przegląd</button>
+      <button class="tab-btn" data-tab="konfiguracja" role="tab" type="button" aria-selected="false">2. Konfiguracja</button>
+      <button class="tab-btn" data-tab="admin" role="tab" type="button" aria-selected="false">3. Admin</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <p class="wiki-steam">Steam Workshop: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3543229299" target="_blank" rel="noopener noreferrer">[B42]Project RV Interior</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3618427553" target="_blank" rel="noopener noreferrer">RV Interior Expansion [B42]</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3622163276" target="_blank" rel="noopener noreferrer">RV Interior Expansion Part 2 [B42]</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3704055215" target="_blank" rel="noopener noreferrer">RV Interior Manager</a></p>
+  <div class="controls-bar page-search">
+    <label for="wiki-search">Szukaj na tej stronie</label>
+    <input id="wiki-search" class="input search-input" type="search" placeholder="Szukaj na tej stronie">
+    <span id="wiki-search-count" aria-live="polite"></span>
+  </div>
+  <section class="view active" data-view="przeglad" id="view-przeglad"><nav aria-label="W tej zakładce" class="section-nav"><a href="#overview">Przegląd</a><a href="#co-moze-dostac-wnetrze">Co może dostać wnętrze</a></nav><div class="card"><p>Sprawdzone 4.10.2026 na stronach Workshop i w oficjalnym pliku integracji Mickey Knoxa.</p><p>Te cztery mody tworzą jeden system. Pierwsze trzy tworzą pomieszczenia i listy pojazdów. RV Interior Manager to narzędzie admina, które przypisuje, przenosi i zwalnia te pomieszczenia.</p><h3>Jak działa mod</h3><p>Wnętrze to osobne pomieszczenie na ukrytej części mapy. Wejście teleportuje cię do tego pomieszczenia. Wyjście teleportuje cię z powrotem do pojazdu.</p><p>Żeby wejść, na niektórych pojazdach stań za bagażnikiem, a na innych usiądź na siedzeniu. Naciśnij V, żeby otworzyć menu radialne, i wybierz "Get In To RV". Gdy wchodzisz przez bagażnik, bagażnik nie może być zamknięty.</p><p>Żeby wyjść, kliknij prawym przyciskiem i wybierz "Get Out From RV" na dole menu. Jeśli wszedłeś z siedzenia, przy wyjściu wracasz na to siedzenie.</p><p>Prąd: generator na dachu zasila wnętrze i zależy od akumulatora pojazdu. Przyczepa szuka pobliskiego pojazdu z akumulatorem, żeby dostać prąd.</p><p>Woda: beczki na deszczówkę na dachu RV napełniają się, gdy pada. Wnętrze ze zlewem ma na dachu kolektor deszczówki, który można podłączyć do instalacji.</p><p>Każdy typ wnętrza ma stałą liczbę miejsc na pomieszczenia. W podstawowym modzie każdy z 7 typów ma 38 miejsc. Pojazd dostaje wolne miejsce swojego typu. Opcja wejścia nie jest oferowana, gdy ten pojazd nie ma pomieszczenia, a wszystkie miejsca jego typu są już zajęte. W RV Interior Manager przypisanie kończy się komunikatem "No free rooms", gdy żadne nie jest wolne.</p><p>Admin może użyć Dissociate na pojeździe w RV Interior Manager, co zwalnia jego pomieszczenie. Opcja sandboxa Auto-Dissociate After Idle Days startuje od 0, czyli jest wyłączona. Ustawiona powyżej 0 zwalnia pomieszczenia, do których nikt nie wchodził przez tyle rzeczywistych dni. Sprawdzenie uruchamia się przy wczytaniu świata i mniej więcej co 60 minut. Jeśli gracz rozbiera pojazd palnikiem, albo admin usuwa pojazd, jego pomieszczenie też zostaje zwolnione, ale zawartość pomieszczenia zostaje. Zwolnione pomieszczenie może samo połączyć się z innym pojazdem, gdy gracz wchodzi do pojazdu bez pomieszczenia, jeśli Require Admin to Associate Rooms jest wyłączone. Admin może też połączyć je ręcznie przez Associate, losowym pomieszczeniem albo wybranym.</p><p>Ponieważ wnętrze jest pomieszczeniem, gra od czasu do czasu tworzy w środku losowe zombie. To rzadkie, ale się zdarza. Gdy wychodzisz, mod usuwa zombie stojące w odległości do 5 kratek tuż na zewnątrz wnętrza oraz ciała w nim i wokół niego.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Mod z Workshopu w tym zestawie.">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Id Steam Workshop, używane w linii WorkshopItems.">Workshop ID<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Id używane w linii Mods.">Mod ID<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Folder używany w linii Map. None znaczy, że ten mod nie dodaje folderu mapy.">Map folder<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co ten mod robi w zestawie i jakiego innego moda potrzebuje.">Role<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mod">[B42]Project RV Interior</td>
+<td data-label="Workshop ID">3543229299</td>
+<td data-label="Mod ID"><code>PROJECTRVInterior42</code></td>
+<td data-label="Map folder"><code>map_distanciado</code></td>
+<td data-label="Role">Podstawowe wnętrza. Wymagany.</td>
+</tr>
+<tr>
+<td data-label="Mod">RV Interior Expansion [B42]</td>
+<td data-label="Workshop ID">3618427553</td>
+<td data-label="Mod ID"><code>RVInteriorExpansion</code></td>
+<td data-label="Map folder"><code>rvupdate</code></td>
+<td data-label="Role">Dodatkowe pomieszczenia dla zwykłych i specjalnych pojazdów. Wymaga podstawowego moda. Part 2 nie jest wymagany.</td>
+</tr>
+<tr>
+<td data-label="Mod">RV Interior Expansion Part 2 [B42]</td>
+<td data-label="Workshop ID">3622163276</td>
+<td data-label="Mod ID"><code>RVInteriorExpansionPart2</code></td>
+<td data-label="Map folder"><code>rv2</code></td>
+<td data-label="Role">Kolejne pomieszczenia, wydzielone z powodu limitów Lua. Wymaga podstawowego moda.</td>
+</tr>
+<tr>
+<td data-label="Mod">RV Interior Manager</td>
+<td data-label="Workshop ID">3704055215</td>
+<td data-label="Mod ID"><code>rvinteriormanager</code></td>
+<td data-label="Map folder">none</td>
+<td data-label="Role">Panel admina. Wymaga podstawowego moda. Rozpoznaje oba rozszerzenia i RV Military Addon.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Mod</dt><dd>Mod z Workshopu w tym zestawie.</dd><dt>Workshop ID</dt><dd>Id Steam Workshop, używane w linii WorkshopItems.</dd><dt>Mod ID</dt><dd>Id używane w linii Mods.</dd><dt>Map folder</dt><dd>Folder używany w linii Map. None znaczy, że ten mod nie dodaje folderu mapy.</dd><dt>Role</dt><dd>Co ten mod robi w zestawie i jakiego innego moda potrzebuje.</dd></dl></div><p>Wersja Managera na stronie: 0.6, Build 42.17+. Testowane na dedykowanym serwerze Linux, 42.16+.</p><div class="card-header"><div><h2 class="card-title" id="overview">Przegląd</h2></div></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="co-moze-dostac-wnetrze">Co może dostać wnętrze</h2></div></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Z którego moda jest zasada: podstawowy mod, rozszerzenie albo manager.">Source<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jakim pojazdom ten mod może dać wnętrze, albo co zamiast tego robi manager.">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Source">Podstawowy mod</td>
+<td data-label="Rule">Wszystkie ciężarówki i vany z dwoma siedzeniami. Ponad 200 wnętrz. Zwykłe auta nie są objęte, chyba że przypisze je wymieniony dodatek albo rozszerzenie.</td>
+</tr>
+<tr>
+<td data-label="Source">Rozszerzenie 1</td>
+<td data-label="Rule">Dodaje wnętrza zwykłym i specjalnym pojazdom. Wymienia pojazdy vanilla, KI5, Containers!, Trailers!, przyczepy i autobus Autotsar, W900, Petyarbuilt 379, Unimog, pojazdy ratunkowe FRUC, kilka vanów, Winnebago, Motorious Zone i inne.</td>
+</tr>
+<tr>
+<td data-label="Source">Rozszerzenie 2</td>
+<td data-label="Rule">Wymienia 1993 American Vehicle Pack. PZK VLC jest oznaczony jako "Shortly" (wkrótce).</td>
+</tr>
+<tr>
+<td data-label="Source">Manager</td>
+<td data-label="Rule">Nie tworzy pomieszczeń. Tylko łączy skrypt pojazdu z typem, a pojazd w świecie z wolnym miejscem na pomieszczenie.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Source</dt><dd>Z którego moda jest zasada: podstawowy mod, rozszerzenie albo manager.</dd><dt>Rule</dt><dd>Jakim pojazdom ten mod może dać wnętrze, albo co zamiast tego robi manager.</dd></dl></div><p>Pojazd dostaje wnętrze tylko wtedy, gdy nazwa jego skryptu jest na liście jakiegoś typu. To, że jest ciężarówką, nie wystarczy, jeśli skrypt nigdy nie został zarejestrowany.</p></div></section>
+<section class="view" data-view="konfiguracja" id="view-konfiguracja"><nav aria-label="W tej zakładce" class="section-nav"><a href="#kolejnosc-adowania-i-linie-serwera">Kolejność ładowania i linie serwera</a><a href="#jak-pomieszczenie-zostaje-przypiete">Jak pomieszczenie zostaje przypięte</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="kolejnosc-adowania-i-linie-serwera">Kolejność ładowania i linie serwera</h2></div></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Zasada kolejności ładowania albo instalacji.">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co się psuje albo co wpisać w linie serwera, jeśli ją pominiesz.">Detail<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Rule">Najpierw podstawowy mod</td>
+<td data-label="Detail">PROJECT RV Interior musi być pierwszy w kolejności ładowania modów.</td>
+</tr>
+<tr>
+<td data-label="Rule">Rozszerzenia pod podstawowym modem</td>
+<td data-label="Detail">Strona rozszerzenia: umieść je pod <code>[B42]Project RV Interior</code>. Przy złej kolejności wnętrza się nie wczytują.</td>
+</tr>
+<tr>
+<td data-label="Rule">Brak zgodności</td>
+<td data-label="Detail">Oba rozszerzenia podają, że nie są zgodne z innymi modami własnych wnętrz. Nie uruchamiaj drugiego systemu wnętrz (stary RV Interior, Arcadia, inna przeróbka) w tym samym zapisie.</td>
+</tr>
+<tr>
+<td data-label="Rule">Mapy wyzwań</td>
+<td data-label="Detail">Podstawowy mod nie obsługuje trybów wyzwań.</td>
+</tr>
+<tr>
+<td data-label="Rule">W trakcie zapisu</td>
+<td data-label="Detail">Podstawowy mod: postępuj według ich poradnika, inaczej wylądujesz w Howling Forest. Oba rozszerzenia: nie dodawaj ich w trakcie zapisu. Manager: można bezpiecznie dodać w trakcie gry, istniejące przypisania się pojawią. Daty Linked At nie da się odzyskać dla pomieszczeń przypisanych przed instalacją Managera.</td>
+</tr>
+<tr>
+<td data-label="Rule">Przepakowanie</td>
+<td data-label="Detail">Podstawowy mod: przepakowywanie jest niedozwolone. Manager: zapytaj o zgodę; bez paczek modów i bez rozpowszechniania jako jednego pliku do pobrania.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Rule</dt><dd>Zasada kolejności ładowania albo instalacji.</dd><dt>Detail</dt><dd>Co się psuje albo co wpisać w linie serwera, jeśli ją pominiesz.</dd></dl></div><p>Podstawowe linie multiplayer ze strony Workshop:</p><pre><code>Mods=PROJECTRVInterior42
+Map=map_distanciado;Muldraugh, KY
+DoLuaChecksum=false
+SaveWorldEveryMinutes=15
+WorkshopItems=3543229299
+</code></pre><p>Z oboma rozszerzeniami linia mapy musi zawierać ich foldery przed podstawową mapą, a linia modów musi zawierać ich Mod ID po podstawowym modzie. Zapytanie na żywo serwera WildGaming podawało <code>map_distanciado;rvupdate;rv2;WI</code> oraz Mod ID <code>PROJECTRVInterior42</code>, <code>RVInteriorExpansion</code>, <code>RVInteriorExpansionPart2</code>.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="jak-pomieszczenie-zostaje-przypiete">Jak pomieszczenie zostaje przypięte</h2></div></div><p>To dwa różne kroki. Ich pomylenie to zwykła przyczyna problemów.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Jeden z dwóch kroków, które przypinają pomieszczenie. Rejestracja typu i powiązanie pomieszczenia to różne rzeczy.">Step<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Kto wykonuje ten krok: autor moda, admin albo gracz.">Who<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co krok zmienia. Rejestracja sprawia, że pojazd może dostać wnętrze. Powiązanie łączy ten pojazd z wolnym pomieszczeniem.">What it does<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step">1. Rejestracja typu</td>
+<td data-label="Who">Autor moda albo admin w Managerze</td>
+<td data-label="What it does">Umieszcza <code>Base.ScriptName</code> w typie wnętrza. To sprawia, że pojazd <em>może</em> dostać wnętrze.</td>
+</tr>
+<tr>
+<td data-label="Step">2. Przypisanie pomieszczenia</td>
+<td data-label="Who">Gracz przy pierwszym wejściu albo admin</td>
+<td data-label="What it does">Wybiera wolne miejsce tego typu i łączy ID tego pojazdu z tym pomieszczeniem. To sprawia, że <em>do tego</em> auta można wejść.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Step</dt><dd>Jeden z dwóch kroków, które przypinają pomieszczenie. Rejestracja typu i powiązanie pomieszczenia to różne rzeczy.</dd><dt>Who</dt><dd>Kto wykonuje ten krok: autor moda, admin albo gracz.</dd><dt>What it does</dt><dd>Co krok zmienia. Rejestracja sprawia, że pojazd może dostać wnętrze. Powiązanie łączy ten pojazd z wolnym pomieszczeniem.</dd></dl></div><p>Wejście gracza, według podstawowego moda:</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Jak wejść, według podstawowego moda. Część pojazdów: stań za bagażnikiem, naciśnij V i wybierz Enter. Inne: najpierw usiądź na siedzeniu.">Entry<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Jak wyjść i uwaga o zamku. Kliknij prawym przyciskiem w ziemię. Wyjście jest na dole. Bagażnik można zamknąć, żeby zablokować wejście.">Exit<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Entry">Niektóre pojazdy: stań za bagażnikiem, naciśnij V, menu radialne, Enter.</td>
+<td data-label="Exit">Kliknij prawym przyciskiem ziemię. Wyjście jest na dole.</td>
+</tr>
+<tr>
+<td data-label="Entry">Inne: usiądź na siedzeniu, naciśnij V, menu radialne, Enter.</td>
+<td data-label="Exit">Bagażnik można zamknąć na klucz, żeby zablokować wejście.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Entry</dt><dd>Jak wejść, według podstawowego moda. Część pojazdów: stań za bagażnikiem, naciśnij V i wybierz Enter. Inne: najpierw usiądź na siedzeniu.</dd><dt>Exit</dt><dd>Jak wyjść i uwaga o zamku. Kliknij prawym przyciskiem w ziemię. Wyjście jest na dole. Bagażnik można zamknąć, żeby zablokować wejście.</dd></dl></div><p>Zasilanie zależy od akumulatora auta. Wnętrze ze zlewem ma na dachu kolektor deszczówki, który można podłączyć do instalacji. Niektóre przyczepy nie mają akumulatora i potrzebują podłączenia do innego pojazdu, żeby mieć prąd.</p><p>Oficjalne typy wnętrz z pliku integracji (format skryptu to <code>Base.ScriptName</code>):</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Nazwa typu wnętrza w pliku integracji.">Type key<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Przykładowa nazwa skryptu dla tego typu. Format skryptu to Base.ScriptName.">Example in the file<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Type key"><code>normal</code></td>
+<td data-label="Example in the file"><code>Base.ExampleNormal</code></td>
+</tr>
+<tr>
+<td data-label="Type key"><code>bus</code></td>
+<td data-label="Example in the file"><code>Base.ExampleBus</code></td>
+</tr>
+<tr>
+<td data-label="Type key"><code>small</code></td>
+<td data-label="Example in the file"><code>Base.ExampleSmall</code></td>
+</tr>
+<tr>
+<td data-label="Type key"><code>3x2caravan</code></td>
+<td data-label="Example in the file"><code>Base.Example3x2caravan</code></td>
+</tr>
+<tr>
+<td data-label="Type key"><code>3x6caravan</code></td>
+<td data-label="Example in the file"><code>Base.Example3x6caravan</code></td>
+</tr>
+<tr>
+<td data-label="Type key"><code>3x7empty</code></td>
+<td data-label="Example in the file"><code>Base.ExampleTruck</code></td>
+</tr>
+<tr>
+<td data-label="Type key"><code>4x12colossal</code></td>
+<td data-label="Example in the file"><code>Base.ExampleMegaTruck</code></td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Type key</dt><dd>Nazwa typu wnętrza w pliku integracji.</dd><dt>Example in the file</dt><dd>Przykładowa nazwa skryptu dla tego typu. Format skryptu to Base.ScriptName.</dd></dl></div><p>Zasada integracji: skrypt jest usuwany z każdej listy typów, zanim zostanie wpisany do nowej. Jeden pojazd, jeden typ. Plik trafia do <code>media/lua/shared</code> i uruchamia się przy <code>OnInitWorld</code>.</p></div></section>
+<section class="view" data-view="admin" id="view-admin"><nav aria-label="W tej zakładce" class="section-nav"><a href="#co-moze-zrobic-admin">Co może zrobić admin</a><a href="#lista-kontrolna-admina-dla-nowego-auta-lub-ciezarowki">Lista kontrolna admina dla nowego auta lub ciężarówki</a><a href="#zroda">Źródła</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="co-moze-zrobic-admin">Co może zrobić admin</h2></div></div><p>Panel otwiera się przyciskiem Admin Panel. Tylko admini i moderatorzy.</p><h3 id="zakadka-room-types-kto-moze-miec-wnetrze">Zakładka Room Types: kto może mieć wnętrze</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Kontrolka na zakładce Room Types.">Action<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Kiedy tej kontrolki można użyć i co wolno nią zmienić.">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Action">Dodanie skryptu</td>
+<td data-label="Rule">Wpisz <code>Base.ScriptName</code>, kliknij Add. Od razu. Bez restartu.</td>
+</tr>
+<tr>
+<td data-label="Action">Usunięcie skryptu</td>
+<td data-label="Rule">Przycisk ×. Od razu.</td>
+</tr>
+<tr>
+<td data-label="Action">Status</td>
+<td data-label="Rule">Zielony = mod, który dostarcza pojazd, jest zainstalowany. Pomarańczowy = skrypt jest na liście, ale brakuje moda; gracze nie mogą go użyć.</td>
+</tr>
+<tr>
+<td data-label="Action">Wyszukiwanie między typami</td>
+<td data-label="Rule">Część nazwy skryptu pokazuje każdy typ, do którego należy.</td>
+</tr>
+<tr>
+<td data-label="Action">Restore Default</td>
+<td data-label="Rule">Kasuje zmiany typów i przywraca pierwotne listy modów.</td>
+</tr>
+<tr>
+<td data-label="Action">Miejsce zapisu</td>
+<td data-label="Rule"><code>~/Zomboid/Lua/vehicles_type_changes.lua</code>. Poza zapisem świata. Przetrwa wyczyszczenie świata.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Action</dt><dd>Kontrolka na zakładce Room Types.</dd><dt>Rule</dt><dd>Kiedy tej kontrolki można użyć i co wolno nią zmienić.</dd></dl></div><p>Twarda zasada: jeśli pojazd zostanie usunięty z każdej listy typów, a nadal ma pomieszczenie, gracze nie mogą już wejść do tego RV. Pomieszczenie pozostaje zarezerwowane, dopóki admin nie użyje Dissociate. Żeby znów działało, skrypt trzeba ponownie dodać do typu, a pojazd ponownie przypisać.</p><h3 id="menu-kontekstowe-poaczenie-tego-auta-z-pomieszczeniem">Menu kontekstowe: połączenie tego auta z pomieszczeniem</h3><p>Kliknij prawym przyciskiem obsługiwany pojazd z zewnątrz. Admini i moderatorzy.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Akcja z prawego przycisku na pojeździe.">Action<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Kiedy ta akcja jest w menu.">When it shows<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co robi z pomieszczeniem pojazdu.">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Action">Associate → Random room</td>
+<td data-label="When it shows">Brak przypisanego pomieszczenia</td>
+<td data-label="Effect">Następne wolne miejsce</td>
+</tr>
+<tr>
+<td data-label="Action">Associate → Choose room…</td>
+<td data-label="When it shows">Brak przypisanego pomieszczenia</td>
+<td data-label="Effect">Filtruj według regionu (Main / Update 1 / Update 2), szukaj współrzędnych, wybierz ponumerowane pomieszczenie</td>
+</tr>
+<tr>
+<td data-label="Action">Dissociate</td>
+<td data-label="When it shows">Pomieszczenie już przypisane</td>
+<td data-label="Effect">Zwalnia miejsce</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Action</dt><dd>Akcja z prawego przycisku na pojeździe.</dd><dt>When it shows</dt><dd>Kiedy ta akcja jest w menu.</dd><dt>Effect</dt><dd>Co robi z pomieszczeniem pojazdu.</dd></dl></div><p>Znany problem: w istniejącym wcześniej świecie pierwsze kliknięcie prawym przyciskiem może pokazać Associate na pojeździe, który już ma pomieszczenie, jeśli ta część mapy nie była wczytana od instalacji Managera. Drugie kliknięcie pokazuje Dissociate. Żadne dane nie giną.</p><h3 id="zakadka-linked-vehicles-co-jest-juz-poaczone">Zakładka Linked Vehicles: co jest już połączone</h3><p>Kolumny: Vehicle ID, Name, Vehicle Position, RV Type, Room Position, Linked At, Last Enter, Last Exit. Można je sortować. Podpowiedź pokazuje pełną wartość.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Przycisk na zakładce Linked Vehicles.">Button<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co ten przycisk robi z wybranym powiązaniem.">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Button">Teleport to Vehicle</td>
+<td data-label="Effect">Admin przenosi się na ostatnią znaną pozycję w świecie</td>
+</tr>
+<tr>
+<td data-label="Button">Teleport to Room</td>
+<td data-label="Effect">Admin przenosi się do wnętrza</td>
+</tr>
+<tr>
+<td data-label="Button">Dissociate</td>
+<td data-label="Effect">Zwalnia pomieszczenie</td>
+</tr>
+<tr>
+<td data-label="Button">Force Idle Check</td>
+<td data-label="Effect">Uruchamia czyszczenie nieużywanych pomieszczeń teraz, zamiast czekać na cykl godzinowy</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Button</dt><dd>Przycisk na zakładce Linked Vehicles.</dd><dt>Effect</dt><dd>Co ten przycisk robi z wybranym powiązaniem.</dd></dl></div><p>Filtr dopasowuje nazwę, ID pojazdu, typ, pozycję pomieszczenia, pozycję pojazdu i trzy daty. Wpisz <code>-</code>, żeby znaleźć puste pola (nigdy nie odwiedzane).</p><h3 id="przeaczniki-piaskownicy">Przełączniki piaskownicy</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th class="sortable" title="Opcja sandboxa dla RV Interior Manager.">Option<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Wartość, gdy nic nie zmieniasz. 0 przy Auto-Dissociate After Idle Days oznacza wyłączenie.">Default<span aria-hidden="true" class="sort-arrow"></span></th>
+<th class="sortable" title="Co opcja zmienia: kto może wiązać pomieszczenia i kiedy bezczynne pomieszczenie jest zwalniane.">Effect<span aria-hidden="true" class="sort-arrow"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Option">Require Admin to Associate Rooms</td>
+<td data-label="Default">OFF</td>
+<td data-label="Effect">ON: tylko admini i moderatorzy mogą przypisywać pomieszczenia. Gracz, który próbuje wejść do RV bez pomieszczenia, jest zatrzymywany przed teleportacją i dostaje komunikat na ekranie. Zostaje w świecie, dopóki admin go nie połączy.</td>
+</tr>
+<tr>
+<td data-label="Option">Idle Cleanup Days</td>
+<td data-label="Default">0 (wyłączone)</td>
+<td data-label="Effect">Odpina pomieszczenia, do których nikt nie wszedł przez tyle dni rzeczywistych. Używa Last Enter albo Linked At, jeśli nikt nigdy nie wszedł. Działa przy wczytaniu świata i mniej więcej co 60 minut.</td>
+</tr>
+</tbody>
+</table></div><div class="column-guide"><h3>Objaśnienie kolumn</h3><dl><dt>Option</dt><dd>Opcja sandboxa dla RV Interior Manager.</dd><dt>Default</dt><dd>Wartość, gdy nic nie zmieniasz. 0 przy Auto-Dissociate After Idle Days oznacza wyłączenie.</dd><dt>Effect</dt><dd>Co opcja zmienia: kto może wiązać pomieszczenia i kiedy bezczynne pomieszczenie jest zwalniane.</dd></dl></div><p>Każde odpięcie, automatyczne lub ręczne, jest zapisywane w <code>~/Zomboid/Lua/RVM/idle_YYYY-MM-DD_HH-MM-SS.txt</code>. Jeden plik na sesję serwera. Log zawiera ID pojazdu, nazwę, typ, pozycję pomieszczenia, pozycję pojazdu i daty.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="lista-kontrolna-admina-dla-nowego-auta-lub-ciezarowki">Lista kontrolna admina dla nowego auta lub ciężarówki</h2></div></div><ol>
+<li>Sprawdź, czy mod pojazdu jest na serwerze. Pomarańczowa plakietka oznacza, że skrypt nie zadziała.</li>
+<li>Dodaj <code>Base.ScriptName</code> tylko do jednego typu. Wybierz typ odpowiadający rozmiarowi pomieszczenia, jaki chcesz.</li>
+<li>Nie usuwaj go później z tego typu, chyba że użyjesz też Dissociate na każdym działającym pomieszczeniu.</li>
+<li>Jeśli Require Admin to Associate jest ON, kliknij prawym przyciskiem pojawiający się pojazd i wybierz Associate (losowe albo wybrane miejsce). Jeśli jest OFF, robi to pierwsze wejście gracza.</li>
+<li>Sprawdź Linked Vehicles. Użyj Teleport to Room, jeśli chcesz potwierdzić miejsce.</li>
+<li>Żeby zabrać wnętrze: Dissociate. Samo usunięcie skryptu zostawia pomieszczenie zarezerwowane i blokuje wejście.</li>
+</ol></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="zroda">Źródła</h2></div></div><ul>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3543229299" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3543229299</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3618427553" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3618427553</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3622163276" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3622163276</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3704055215" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3704055215</a></li>
+<li><a href="https://github.com/M1ckeyKnox/B42-RV-Interior-Integration-Code/blob/main/RVIntegrationCode.lua" rel="noopener noreferrer" target="_blank">https://github.com/M1ckeyKnox/B42-RV-Interior-Integration-Code/blob/main/RVIntegrationCode.lua</a></li>
+</ul></div></section>
+</main>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var views = Array.prototype.slice.call(document.querySelectorAll("main .view"));
+  function viewFor(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    if (el.classList.contains("view")) return el;
+    return el.closest ? el.closest(".view") : null;
+  }
+  function activate(view, hash, scroll) {
+    if (!view) return;
+    var tabId = view.getAttribute("data-view");
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === tabId;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    views.forEach(function (item) {
+      item.classList.toggle("active", item === view);
+    });
+    if (hash) {
+      var next = "#" + hash;
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    if (scroll) {
+      var target = document.getElementById(hash);
+      if (target) scrollToEl(target);
+    }
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    var bar = document.querySelector(".topbar");
+    var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo(0, Math.max(0, top));
+  }
+  function setOpen(item, open) {
+    item.classList.toggle("open", open);
+    var head = item.querySelector(".wiki-head");
+    if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var view = document.getElementById("view-" + btn.getAttribute("data-tab"));
+      if (document.body.classList.contains("searching")) {
+        if (!view || !view.classList.contains("has-match")) return;
+        scrollToEl(view.querySelector(".search-group"));
+        return;
+      }
+      clearSearch();
+      var heading = view ? view.querySelector(".card-title") : null;
+      var hash = heading && heading.id ? heading.id : btn.getAttribute("data-tab");
+      activate(view, hash, false);
+    });
+  });
+  function revealTarget(el) {
+    if (!el) return;
+    var item = el.closest ? el.closest(".wiki-item") : null;
+    if (item) setOpen(item, true);
+  }
+  function openHash(scroll) {
+    if (!location.hash || location.hash.length < 2) return;
+    clearSearch();
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = document.getElementById(id);
+    var view = viewFor(id);
+    if (!view) return;
+    revealTarget(el);
+    activate(view, id, scroll);
+  }
+  document.addEventListener("click", function (event) {
+    var head = event.target.closest ? event.target.closest("button.wiki-head") : null;
+    if (head) {
+      var item = head.closest(".wiki-item");
+      if (item) setOpen(item, !item.classList.contains("open"));
+      return;
+    }
+    var anchor = event.target.closest ? event.target.closest("a[href^='#']") : null;
+    if (!anchor) return;
+    var id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+    if (!viewFor(id)) return;
+    if (document.body.classList.contains("searching") && anchor.closest(".section-nav")) {
+      event.preventDefault();
+      var section = document.getElementById(id);
+      var group = viewFor(id);
+      if (!section || !group || !group.classList.contains("has-match")) return;
+      if (section.closest(".wiki-miss")) return;
+      revealTarget(section);
+      scrollToEl(section);
+      return;
+    }
+    event.preventDefault();
+    clearSearch();
+    revealTarget(document.getElementById(id));
+    activate(viewFor(id), id, true);
+  });
+  openHash(true);
+  window.addEventListener("hashchange", function () { openHash(true); });
+
+  function cellText(row, index) {
+    var cell = row.cells[index];
+    return cell ? cell.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  document.querySelectorAll("th.sortable").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var table = th.closest("table");
+      var tbody = table && table.tBodies[0];
+      if (!tbody) return;
+      var index = th.cellIndex;
+      var rows = Array.prototype.slice.call(tbody.rows);
+      var numeric = rows.length > 0 && rows.every(function (row) {
+        return /^-?\d+(?:\.\d+)?$/.test(cellText(row, index));
+      });
+      var desc = th.classList.contains("sort-asc");
+      table.querySelectorAll("th.sortable").forEach(function (other) {
+        other.classList.remove("sort-asc", "sort-desc");
+        other.removeAttribute("aria-sort");
+        var arrow = other.querySelector(".sort-arrow");
+        if (arrow) arrow.textContent = "";
+      });
+      th.classList.add(desc ? "sort-desc" : "sort-asc");
+      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      var mark = th.querySelector(".sort-arrow");
+      if (mark) mark.textContent = desc ? "\u25bc" : "\u25b2";
+      rows.sort(function (a, b) {
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });
+      rows.forEach(function (row) { tbody.appendChild(row); });
+    });
+  });
+
+  function resultPhrase(n) {
+    var n10 = n % 10;
+    var n100 = n % 100;
+    var word = "wyników";
+    if (n === 1) word = "wynik";
+    else if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) word = "wyniki";
+    return n + " " + word;
+  }
+  function foldText(value) {
+    return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ł/g, "l");
+  }
+  function stemsOf(word) {
+    var list = [word];
+    function add(stem) {
+      if (stem && stem.length >= 3 && list.indexOf(stem) === -1) list.push(stem);
+    }
+    if (word.length >= 5 && word.slice(-3) === "ies") add(word.slice(0, -3) + "y");
+    if (word.length >= 4 && word.slice(-2) === "es") add(word.slice(0, -2));
+    if (word.length >= 4 && word.slice(-1) === "s" && word.slice(-2) !== "ss") add(word.slice(0, -1));
+    if (word.length >= 4 && word.slice(-1) === "y" && "aeiou".indexOf(word.charAt(word.length - 2)) === -1) {
+      add(word.slice(0, -1) + "ies");
+    }
+    if (word.length >= 5) {
+      var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
+      for (var pe = 0; pe < plEnds.length; pe++) {
+        var plEnd = plEnds[pe];
+        if (word.slice(-plEnd.length) === plEnd) {
+          var plStem = word.slice(0, -plEnd.length);
+          if (plStem.length >= 4) add(plStem);
+        }
+      }
+    }
+    return list;
+  }
+  function queryWords(raw) {
+    var folded = foldText(raw.trim());
+    if (!folded) return [];
+    return folded.split(/\s+/).filter(Boolean);
+  }
+  function textMatches(text, words) {
+    if (!words.length) return true;
+    var folded = foldText(text);
+    for (var i = 0; i < words.length; i++) {
+      var stems = stemsOf(words[i]);
+      var ok = false;
+      for (var j = 0; j < stems.length; j++) {
+        if (folded.indexOf(stems[j]) !== -1) { ok = true; break; }
+      }
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function foldMap(text) {
+    var folded = "";
+    var map = [];
+    var i = 0;
+    while (i < text.length) {
+      var cp = text.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      var nfd = ch.normalize("NFD");
+      var j = 0;
+      while (j < nfd.length) {
+        var dcp = nfd.codePointAt(j);
+        var piece = String.fromCodePoint(dcp);
+        if (!/\p{M}/u.test(piece)) {
+          var low = piece.toLowerCase();
+          if (low === "ł") low = "l";
+          folded += low;
+          map.push(i);
+        }
+        j += dcp > 65535 ? 2 : 1;
+      }
+      i += cp > 65535 ? 2 : 1;
+    }
+    return { folded: folded, map: map };
+  }
+  function matchRanges(text, words) {
+    var fm = foldMap(text);
+    var ranges = [];
+    words.forEach(function (word) {
+      stemsOf(word).forEach(function (stem) {
+        var from = 0;
+        while (stem && from < fm.folded.length) {
+          var at = fm.folded.indexOf(stem, from);
+          if (at < 0) break;
+          var start = fm.map[at];
+          var last = fm.map[at + stem.length - 1];
+          var endCp = text.codePointAt(last);
+          var end = last + (endCp > 65535 ? 2 : 1);
+          ranges.push([start, end]);
+          from = at + stem.length;
+        }
+      });
+    });
+    ranges.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    ranges.forEach(function (range) {
+      if (!merged.length || range[0] >= merged[merged.length - 1][1]) merged.push(range);
+      else if (range[1] > merged[merged.length - 1][1]) merged[merged.length - 1][1] = range[1];
+    });
+    return merged;
+  }
+  function clearMarks(scope) {
+    (scope || document).querySelectorAll("mark.hl").forEach(function (mark) {
+      var parent = mark.parentNode;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+      parent.normalize();
+    });
+  }
+  function paintText(node, words) {
+    var text = node.nodeValue;
+    var ranges = matchRanges(text, words);
+    if (!ranges.length) return;
+    var frag = document.createDocumentFragment();
+    var cursor = 0;
+    ranges.forEach(function (range) {
+      if (range[0] > cursor) frag.appendChild(document.createTextNode(text.slice(cursor, range[0])));
+      var mark = document.createElement("mark");
+      mark.className = "hl";
+      mark.textContent = text.slice(range[0], range[1]);
+      frag.appendChild(mark);
+      cursor = range[1];
+    });
+    if (cursor < text.length) frag.appendChild(document.createTextNode(text.slice(cursor)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function highlightWithin(root, words) {
+    if (!root || !words.length) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !/\S/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentNode;
+        if (!parent || !parent.closest) return NodeFilter.FILTER_REJECT;
+        var tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return NodeFilter.FILTER_REJECT;
+        if (parent.closest("mark")) return NodeFilter.FILTER_REJECT;
+        if (parent.closest(".wiki-miss")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) { paintText(node, words); });
+  }
+  function clearMisses(scope) {
+    (scope || document).querySelectorAll(".wiki-miss").forEach(function (el) {
+      el.classList.remove("wiki-miss");
+    });
+  }
+  function entryNodes(scope) {
+    var out = [];
+    scope.querySelectorAll(".wiki-item, p, li, pre, tbody tr").forEach(function (el) {
+      if (el.closest(".column-guide")) return;
+      if (el.classList.contains("wiki-item")) { out.push(el); return; }
+      if (el.closest(".wiki-item")) return;
+      if (el.tagName === "TR") {
+        if (el.closest("thead")) return;
+        out.push(el);
+        return;
+      }
+      if (el.closest("table")) return;
+      if (el.tagName === "P" && el.closest("li")) return;
+      out.push(el);
+    });
+    return out;
+  }
+  function byPosition(a, b) {
+    if (a === b) return 0;
+    var pos = a.compareDocumentPosition(b);
+    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  }
+
+  document.querySelectorAll(".table-filter").forEach(function (field) {
+    field.addEventListener("input", function () {
+      var bar = field.closest(".controls-bar");
+      var wrap = bar ? bar.nextElementSibling : null;
+      var table = wrap ? wrap.querySelector("table") : null;
+      if (!table || !table.tBodies[0]) return;
+      var words = queryWords(field.value);
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = words.length > 0 && !textMatches(row.textContent, words);
+      });
+    });
+  });
+
+  var input = document.getElementById("wiki-search");
+  var count = document.getElementById("wiki-search-count");
+  var savedOpen = null;
+  var savedViewId = null;
+  function removeSearchChrome() {
+    document.querySelectorAll(".search-group").forEach(function (el) { el.remove(); });
+    document.querySelectorAll(".wiki-hit").forEach(function (el) { el.classList.remove("wiki-hit"); });
+    document.querySelectorAll(".tab-count").forEach(function (el) { el.remove(); });
+    tabs.forEach(function (btn) { btn.classList.remove("tab-empty"); });
+  }
+  function tabTitle(btn) {
+    var text = "";
+    Array.prototype.forEach.call(btn.childNodes, function (node) {
+      if (node.nodeType === Node.TEXT_NODE) text += node.nodeValue;
+    });
+    return text.replace(/^\s*\d+\.\s*/, "").trim();
+  }
+  function isRendered(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.getClientRects().length === 0) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true })) return false;
+    return true;
+  }
+  function outermostOf(list) {
+    return list.filter(function (el) {
+      return !list.some(function (other) { return other !== el && other.contains(el); });
+    });
+  }
+  function restoreSearchState() {
+    removeSearchChrome();
+    clearMarks(document);
+    clearMisses(document);
+    if (savedOpen) {
+      savedOpen.forEach(function (open, item) { setOpen(item, open); });
+      savedOpen = null;
+    }
+    if (savedViewId) {
+      var previous = document.getElementById(savedViewId);
+      savedViewId = null;
+      if (previous) activate(previous, null, false);
+    }
+  }
+  function applySearch() {
+    var words = queryWords(input.value);
+    removeSearchChrome();
+    clearMarks(document);
+    clearMisses(document);
+    views.forEach(function (view) { view.classList.remove("has-match"); });
+    if (!words.length) {
+      document.body.classList.remove("searching");
+      restoreSearchState();
+      count.textContent = "";
+      return;
+    }
+    if (!savedOpen) {
+      savedOpen = new Map();
+      document.querySelectorAll(".wiki-item").forEach(function (item) {
+        savedOpen.set(item, item.classList.contains("open"));
+      });
+      var activeNow = document.querySelector("main .view.active");
+      savedViewId = activeNow ? activeNow.id : null;
+    }
+    var pending = new Map();
+    views.forEach(function (view) {
+      var bucket = [];
+      view.querySelectorAll(".card").forEach(function (card) {
+        var entries = entryNodes(card);
+        var subheads = Array.prototype.filter.call(card.querySelectorAll("h3, h4"), function (el) {
+          return !el.closest(".wiki-item");
+        });
+        var title = card.querySelector("h2.card-title, h3.card-title");
+        var shownHeads = new Set();
+        var matchingEntries = [];
+        entries.forEach(function (entry) {
+          var ok = textMatches(entry.textContent, words);
+          entry.classList.toggle("wiki-miss", !ok);
+          if (!ok) return;
+          matchingEntries.push(entry);
+          if (entry.classList.contains("wiki-item")) setOpen(entry, true);
+        });
+        var countedEntries = outermostOf(matchingEntries);
+        var ordered = subheads.map(function (el) { return { kind: "h", el: el, hit: false }; });
+        entries.forEach(function (el) {
+          if (!el.classList.contains("wiki-miss")) ordered.push({ kind: "e", el: el });
+        });
+        ordered.sort(function (a, b) { return byPosition(a.el, b.el); });
+        var stack = [];
+        ordered.forEach(function (node) {
+          if (node.kind === "h") {
+            var level = parseInt(node.el.tagName.slice(1), 10);
+            while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
+            node.self = textMatches(node.el.textContent, words);
+            stack.push({ level: level, node: node });
+            if (node.self) shownHeads.add(node.el);
+          } else {
+            stack.forEach(function (item) { item.node.hit = true; shownHeads.add(item.node.el); });
+          }
+        });
+        subheads.forEach(function (head) {
+          var keep = shownHeads.has(head);
+          head.classList.toggle("wiki-miss", !keep);
+          if (keep && textMatches(head.textContent, words) && entries.every(function (entry) {
+            return entry.classList.contains("wiki-miss") || byPosition(entry, head) < 0;
+          }) && !countedEntries.some(function (entry) { return entry.contains(head); })) {
+            countedEntries.push(head);
+          }
+        });
+        card.querySelectorAll(".table-wrap").forEach(function (wrap) {
+          var rows = wrap.querySelectorAll("tbody tr");
+          var anyRow = false;
+          rows.forEach(function (row) {
+            if (!row.classList.contains("wiki-miss")) anyRow = true;
+          });
+          if (!rows.length) anyRow = textMatches(wrap.textContent, words);
+          wrap.classList.toggle("wiki-miss", !anyRow);
+          var bar = wrap.previousElementSibling;
+          if (bar && bar.classList.contains("controls-bar")) bar.classList.toggle("wiki-miss", !anyRow);
+          var guide = wrap.nextElementSibling;
+          if (guide && guide.classList.contains("column-guide")) guide.classList.toggle("wiki-miss", !anyRow);
+        });
+        var keepCard = entries.some(function (entry) { return !entry.classList.contains("wiki-miss"); });
+        subheads.forEach(function (head) {
+          if (!head.classList.contains("wiki-miss")) keepCard = true;
+        });
+        if (title) {
+          var titleHit = textMatches(title.textContent, words);
+          title.classList.toggle("wiki-miss", !(titleHit || keepCard));
+          if (titleHit && !keepCard) countedEntries.push(title);
+          if (titleHit) keepCard = true;
+        }
+        countedEntries.forEach(function (el) { bucket.push(el); });
+        card.classList.toggle("wiki-miss", !keepCard);
+        if (keepCard) {
+          if (title && !title.classList.contains("wiki-miss")) highlightWithin(title, words);
+          entries.forEach(function (entry) {
+            if (!entry.classList.contains("wiki-miss")) highlightWithin(entry, words);
+          });
+          subheads.forEach(function (head) {
+            if (!head.classList.contains("wiki-miss")) highlightWithin(head, words);
+          });
+        }
+      });
+      view.querySelectorAll(".section-nav a").forEach(function (link) {
+        var id = decodeURIComponent((link.getAttribute("href") || "").slice(1));
+        var target = id ? document.getElementById(id) : null;
+        var miss = !target || !!target.closest(".wiki-miss");
+        link.classList.toggle("wiki-miss", miss);
+      });
+      var nav = view.querySelector(".section-nav");
+      if (nav) {
+        var live = nav.querySelector("a:not(.wiki-miss)");
+        nav.classList.toggle("wiki-miss", !live);
+      }
+      var viewHit = false;
+      view.querySelectorAll(".card").forEach(function (card) {
+        if (!card.classList.contains("wiki-miss")) viewHit = true;
+      });
+      view.classList.toggle("has-match", viewHit);
+      pending.set(view, bucket);
+    });
+    var steam = document.querySelector(".wiki-steam");
+    if (steam) {
+      var steamHit = textMatches(steam.textContent, words);
+      steam.classList.toggle("wiki-miss", !steamHit);
+      if (steamHit) highlightWithin(steam, words);
+    }
+    document.body.classList.add("searching");
+    var total = 0;
+    views.forEach(function (view) {
+      var seen = [];
+      (pending.get(view) || []).forEach(function (el) {
+        if (seen.indexOf(el) !== -1) return;
+        if (seen.some(function (other) { return other.contains(el); })) return;
+        if (!isRendered(el)) return;
+        seen.push(el);
+      });
+      var btn = null;
+      tabs.forEach(function (tab) {
+        if (tab.getAttribute("data-tab") === view.getAttribute("data-view")) btn = tab;
+      });
+      if (!seen.length) view.classList.remove("has-match");
+      else view.classList.add("has-match");
+      seen.forEach(function (el) { el.classList.add("wiki-hit"); });
+      if (seen.length) {
+        var header = document.createElement("div");
+        header.className = "search-group";
+        var label = btn ? tabTitle(btn) : "";
+        header.textContent = label + ": " + resultPhrase(seen.length);
+        view.insertBefore(header, view.firstChild);
+      }
+      if (btn) {
+        var span = document.createElement("span");
+        span.className = "tab-count";
+        span.textContent = " (" + seen.length + ")";
+        btn.appendChild(span);
+        btn.classList.toggle("tab-empty", seen.length === 0);
+      }
+      total += seen.length;
+    });
+    if (steam && !steam.classList.contains("wiki-miss") && isRendered(steam)) {
+      steam.classList.add("wiki-hit");
+      total += 1;
+    }
+    var active = document.querySelector("main .view.active");
+    if (active && !active.classList.contains("has-match")) {
+      var first = null;
+      views.some(function (view) {
+        if (view.classList.contains("has-match")) { first = view; return true; }
+        return false;
+      });
+      if (first) activate(first, null, false);
+    }
+    count.textContent = total === 0 ? "Brak wyników" : resultPhrase(total);
+  }
+  function clearSearch() {
+    if (!input || !input.value.trim()) return;
+    input.value = "";
+    applySearch();
+  }
+  input.addEventListener("input", applySearch);
+
+  var expand = document.getElementById("wiki-expand");
+  var collapse = document.getElementById("wiki-collapse");
+  if (expand) {
+    expand.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, true); });
+    });
+  }
+  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, false); });
+    });
+  }
+})();
+</script>
+
+<nav class="croc-bar croc-bar-end" aria-label="Linki Croc">
+<a href="../../project-zomboid.html">← Project Zomboid</a>
+<a href="../../index.html">Strona główna</a>
+<a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+</nav>
+</body>
+</html>
