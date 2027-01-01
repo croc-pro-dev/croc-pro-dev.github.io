@@ -2034,6 +2034,79 @@ def mapped_guide(soup, table, lang):
     return guide
 
 
+RV_PL_HEADERS = {
+    "Mod": "Mod",
+    "Workshop ID": "ID w Workshop",
+    "Mod ID": "ID moda",
+    "Map folder": "Folder mapy",
+    "Role": "Rola",
+    "Source": "Źródło",
+    "Rule": "Zasada",
+    "Detail": "Szczegóły",
+    "Step": "Krok",
+    "Who": "Kto",
+    "What it does": "Co się dzieje",
+    "Entry": "Wejście",
+    "Exit": "Wyjście",
+    "Type key": "Klucz typu",
+    "Example in the file": "Przykład w pliku",
+    "Action": "Akcja",
+    "When it shows": "Kiedy się pojawia",
+    "Effect": "Efekt",
+    "Button": "Przycisk",
+    "Option": "Opcja",
+    "Default": "Wartość domyślna",
+}
+
+RV_PL_NONE_GUIDE = "Folder używany w linii Map. None znaczy, że ten mod nie dodaje folderu mapy."
+RV_PL_BRAK_GUIDE = "Folder używany w linii Map. Brak znaczy, że ten mod nie dodaje folderu mapy."
+
+
+def translate_rv_pl_table_headers(root):
+    for table_index, table in enumerate(root.find_all("table")):
+        for th in table.find_all("th"):
+            for child in list(th.children):
+                if not isinstance(child, NavigableString):
+                    continue
+                raw = str(child)
+                key = raw.strip()
+                if key in RV_PL_HEADERS:
+                    child.replace_with(raw.replace(key, RV_PL_HEADERS[key], 1))
+            if th.get("title") == RV_PL_NONE_GUIDE:
+                th["title"] = RV_PL_BRAK_GUIDE
+        for cell in table.find_all("td"):
+            label = cell.get("data-label")
+            if label in RV_PL_HEADERS:
+                cell["data-label"] = RV_PL_HEADERS[label]
+            if table_index == 0 and cell.find(True) is None and cell.get_text(strip=True) == "none":
+                for child in list(cell.children):
+                    if isinstance(child, NavigableString) and str(child).strip() == "none":
+                        child.replace_with(str(child).replace("none", "brak", 1))
+        wrap = table.find_parent("div", class_="table-wrap")
+        guide = wrap.find_next_sibling("div", class_="column-guide") if wrap is not None else None
+        if guide is None:
+            continue
+        for dt in guide.find_all("dt"):
+            key = dt.get_text(strip=True)
+            if key in RV_PL_HEADERS and dt.string is not None:
+                dt.string.replace_with(RV_PL_HEADERS[key])
+        for dd in guide.find_all("dd"):
+            if dd.get_text(strip=True) == RV_PL_NONE_GUIDE and dd.string is not None:
+                dd.string.replace_with(RV_PL_BRAK_GUIDE)
+
+
+def rv_pl_source_without_translated_headers(source_text):
+    kept = []
+    for line in source_text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("|"):
+            cells = [cell.strip().strip("`") for cell in stripped.strip("|").split("|")]
+            if cells and all(not cell or cell in RV_PL_HEADERS for cell in cells):
+                continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
 def enhance_tables(root, soup, lang):
     tables = root.find_all("table")
     filter_label = "Filter table" if lang == "en" else "Filtruj tabelę"
@@ -3022,13 +3095,18 @@ def build_one(page, lang):
     if page["strip_first_paragraph"]:
         strip_intro_paragraph(root, page["intro"])
     enhance_tables(root, soup, lang)
+    if page["slug"] == "rv-interior-rules" and lang == "pl":
+        translate_rv_pl_table_headers(root)
     preamble, sections = take_nodes(root)
     views, buttons = build_views(soup, preamble, sections, page, lang)
     views_html = "\n".join(str(view) for view in views)
     page_html = render_page(page, views_html, buttons, h1_text, lang)
     if lang == "pl":
         page_html = fix_fragment_links(page_html)
-    assert_faithful(page["slug"], replaced, page_html)
+    faithful_source = replaced
+    if page["slug"] == "rv-interior-rules" and lang == "pl":
+        faithful_source = rv_pl_source_without_translated_headers(replaced)
+    assert_faithful(page["slug"], faithful_source, page_html)
     if page["strip_first_paragraph"]:
         assert_faithful(page["slug"], page["intro"], page_html)
     if page_html.count("<h1") != 1:
