@@ -1074,3 +1074,45 @@ body.mod-wiki-page .search-input {
 .mod-body p.wiki-tile-date time {
   font-weight: 700;
 }
+
+body.mod-wiki-page #rv-vehicle-filters {
+  max-width: 100%;
+}
+
+body.mod-wiki-page #rv-vehicle-filters .chips {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+body.mod-wiki-page #rv-vehicle-count {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.mod-wiki-page .table-wrap:has(#rv-vehicles) {
+  overflow-x: hidden;
+}
+
+body.mod-wiki-page #rv-vehicles {
+  table-layout: fixed;
+  width: 100%;
+}
+
+body.mod-wiki-page #rv-vehicles th,
+body.mod-wiki-page #rv-vehicles td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+body.mod-wiki-page #rv-vehicles code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+body.mod-wiki-page #rv-vehicles tr[hidden] {
+  display: none !important;
+}

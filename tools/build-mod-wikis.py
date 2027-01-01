@@ -119,6 +119,7 @@ PAGES = [
         "groups": [
             {"label": "Overview", "sections": ["What can get an interior"]},
             {"label": "Setup", "sections": ["Load order and server lines", "How a room gets attached"]},
+            {"label": "Vehicles", "sections": ["Vehicles with an interior"]},
             {
                 "label": "Admin",
                 "sections": [
@@ -955,9 +956,179 @@ def _replace_once(text, old, new, label):
     return text.replace(old, new, 1)
 
 
-def page_js(lang):
+RV_VEHICLE_FILTER_JS = """
+  function rvRefreshVehicleCount() {
+    var table = document.getElementById("rv-vehicles");
+    var countEl = document.getElementById("rv-vehicle-count");
+    if (!table || !table.tBodies[0] || !countEl) return;
+    var total = table.tBodies[0].rows.length;
+    var shown = 0;
+    Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+      if (row.hidden || row.classList.contains("wiki-miss")) return;
+      shown++;
+    });
+    countEl.textContent = shown + " of " + total + " vehicles";
+  }
+  var rvGroupFilter = "all";
+  var rvSizeFilter = "all";
+  function rvApplyVehicleFilters() {
+    var table = document.getElementById("rv-vehicles");
+    if (!table || !table.tBodies[0]) return;
+    Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+      var groupOk = rvGroupFilter === "all" || row.getAttribute("data-group") === rvGroupFilter;
+      var sizeOk = rvSizeFilter === "all" || row.getAttribute("data-size") === rvSizeFilter;
+      row.hidden = !(groupOk && sizeOk);
+    });
+  }
+  function rvPressChips(selector, chosen) {
+    document.querySelectorAll(selector).forEach(function (other) {
+      var on = other === chosen;
+      other.classList.toggle("active", on);
+      other.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-rv-group]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rvGroupFilter = btn.getAttribute("data-rv-group");
+      rvPressChips("[data-rv-group]", btn);
+      rvApplyVehicleFilters();
+      applySearch();
+    });
+  });
+  document.querySelectorAll("[data-rv-size]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rvSizeFilter = btn.getAttribute("data-rv-size");
+      rvPressChips("[data-rv-size]", btn);
+      rvApplyVehicleFilters();
+      applySearch();
+    });
+  });
+"""
+
+
+def rv_interior_page_js(script):
+    script = _replace_once(
+        script,
+        'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase();',
+        'return value.normalize("NFD").replace(/\\p{M}/gu, "").toLowerCase().replace(/[^\\p{L}\\p{N}\\s]+/gu, "");',
+        "rv foldText",
+    )
+    script = _replace_once(
+        script,
+        """        if (!/\\p{M}/u.test(piece)) {
+          folded += piece.toLowerCase();
+          map.push(i);
+        }""",
+        """        if (!/\\p{M}/u.test(piece)) {
+          var low = piece.toLowerCase();
+          if (/[^\\p{L}\\p{N}\\s]/u.test(low)) {
+            j += dcp > 65535 ? 2 : 1;
+            continue;
+          }
+          folded += low;
+          map.push(i);
+        }""",
+        "rv foldMap",
+    )
+    script = _replace_once(
+        script,
+        """      rows.sort(function (a, b) {
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });""",
+        """      rows.sort(function (a, b) {
+        if (table.id === "rv-vehicles" && th.getAttribute("data-sort") === "size") {
+          var aa = parseFloat(a.getAttribute("data-area")) || 0;
+          var ba = parseFloat(b.getAttribute("data-area")) || 0;
+          if (aa !== ba) return desc ? ba - aa : aa - ba;
+          var aw = parseFloat(a.getAttribute("data-width")) || 0;
+          var bw = parseFloat(b.getAttribute("data-width")) || 0;
+          if (aw !== bw) return desc ? bw - aw : aw - bw;
+          var cmpName = cellText(a, 0).localeCompare(cellText(b, 0), undefined, { sensitivity: "base" });
+          return desc ? -cmpName : cmpName;
+        }
+        var av = cellText(a, index);
+        var bv = cellText(b, index);
+        if (numeric) {
+          var an = parseFloat(av);
+          var bn = parseFloat(bv);
+          return desc ? bn - an : an - bn;
+        }
+        var cmp = av.localeCompare(bv, undefined, { sensitivity: "base" });
+        return desc ? -cmp : cmp;
+      });""",
+        "rv size sort",
+    )
+    script = _replace_once(
+        script,
+        """      if (el.closest(".column-guide")) return;""",
+        """      if (el.closest(".column-guide")) return;
+      if (el.id === "rv-vehicle-count") return;""",
+        "rv count entry",
+    )
+    script = _replace_once(
+        script,
+        """          var ok = textMatches(entry.textContent, words);
+          entry.classList.toggle("wiki-miss", !ok);""",
+        """          var ok = textMatches(entry.textContent, words);
+          if (entry.hidden) ok = false;
+          entry.classList.toggle("wiki-miss", !ok);""",
+        "rv hidden rows",
+    )
+    script = _replace_once(
+        script,
+        """      count.textContent = "";
+      return;""",
+        """      count.textContent = "";
+      rvRefreshVehicleCount();
+      return;""",
+        "rv count on clear",
+    )
+    script = _replace_once(
+        script,
+        """    count.textContent = total === 0 ? "No results" : (total + (total === 1 ? " result" : " results"));
+  }""",
+        """    count.textContent = total === 0 ? "No results" : (total + (total === 1 ? " result" : " results"));
+    rvRefreshVehicleCount();
+  }""",
+        "rv count on search",
+    )
+    script = _replace_once(
+        script,
+        """  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, false); });
+    });
+  }
+})();
+""",
+        """  if (collapse) {
+    collapse.addEventListener("click", function () {
+      document.querySelectorAll(".wiki-item").forEach(function (item) { setOpen(item, false); });
+    });
+  }
+"""
+        + RV_VEHICLE_FILTER_JS
+        + """})();
+""",
+        "rv vehicle filters",
+    )
+    return script
+
+
+def page_js(lang, slug=None):
     if lang == "en":
-        return PAGE_JS
+        script = PAGE_JS
+        if slug == "rv-interior-rules":
+            script = rv_interior_page_js(script)
+        return script
     if lang != "pl":
         raise SystemExit(f"unknown lang {lang}")
     script = PAGE_JS
@@ -1259,6 +1430,14 @@ COLUMN_GUIDES = {
         ("Option", "Sandbox option for RV Interior Manager."),
         ("Default", "Value when you change nothing. 0 on Auto-Dissociate After Idle Days means off."),
         ("Effect", "What the option changes for who may link rooms, and when an idle room is freed."),
+    ),
+    ("Name", "Mod", "Group", "Room size", "Alone", "Script"): (
+        ("Name", "The name the game shows for that vehicle. Profession copies without their own name use the body name, such as Franklin Valuline."),
+        ("Mod", "Where the vehicle comes from: Vanilla, or the mod that adds it, linked to its Steam Workshop page."),
+        ("Group", "Vanilla, KI5, or Other mod for the 4 x 12 vehicles from mods outside vanilla and KI5."),
+        ("Room size", "The interior room in tiles, width by length. Sorting goes by area, then by width."),
+        ("Alone", "How you get in when playing alone. Sit inside means you get into a seat first. Rear door means you use the back, or a seat."),
+        ("Script", "The vehicle script name, as used in the sandbox box and by the admin spawn."),
     ),
     ("What", "At the start", "What you get from it"): (
         ("What", "A part of Wounds Overhaul, or a group of items."),
@@ -1752,7 +1931,7 @@ def enhance_tables(root, soup, lang):
         wrap = soup.new_tag("div")
         wrap["class"] = ["table-wrap"]
         table.wrap(wrap)
-        if len(rows) > 8:
+        if len(rows) > 8 and table.get("id") != "rv-vehicles":
             bar = soup.new_tag("div")
             bar["class"] = ["controls-bar"]
             field_id = f"table-filter-{index}"
@@ -2186,7 +2365,7 @@ def render_page(page, views_html, buttons, h1_text, lang):
   </div>
   @@VIEWS@@
 </main>
-{page_js(lang)}
+{page_js(lang, page["slug"])}
 <nav class="croc-bar croc-bar-end" aria-label="{end_label}">
 <a href="../../project-zomboid.html">\u2190 Project Zomboid</a>
 <a href="../../index.html">{home_label}</a>
@@ -2286,6 +2465,287 @@ RV_HOW_HTML_PL = """
 """
 
 
+RV_VEHICLE_SRC = SRC / "rv-vehicles.en.md"
+# Chip order is width then length, the sequence named for the Vehicles tab.
+# The table and the Room size header sort by area, then width, then name.
+RV_SIZE_CHIPS = (
+    "2 x 2",
+    "2 x 3",
+    "2 x 4",
+    "3 x 2",
+    "3 x 3",
+    "3 x 4",
+    "3 x 5",
+    "3 x 7",
+    "4 x 5",
+    "4 x 6",
+    "4 x 7",
+    "4 x 8",
+    "4 x 11",
+    "4 x 12",
+)
+RV_GROUP_CHIPS = ("Vanilla", "KI5", "Other mod")
+RV_GROUP_COUNTS = {"Other mod": 8, "Vanilla": 98, "KI5": 57}
+RV_KI5_PROFILE = "https://steamcommunity.com/id/KI5/myworkshopfiles/?appid=108600"
+RV_LINK_RE = re.compile(r"^\[(.*)\]\((https?://[^)\s]+)\)$")
+RV_RULE_RE = re.compile(r":?-{3,}:?")
+
+
+def load_rv_vehicles():
+    path = RV_VEHICLE_SRC
+    if not path.is_file():
+        raise SystemExit(f"rv vehicles: missing {path}")
+    group = None
+    size = None
+    width = None
+    length = None
+    rows = []
+    seen_header = False
+    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if line.startswith("## "):
+            title = line[3:].strip()
+            seen_header = False
+            if title == "4 x 12":
+                group = "Other mod"
+                width, length = 4, 12
+                size = "4 x 12"
+            elif title == "Vanilla":
+                group = "Vanilla"
+                size = None
+                width = length = None
+            elif title == "KI5":
+                group = "KI5"
+                size = None
+                width = length = None
+            else:
+                raise SystemExit(f"rv vehicles: unknown section {title!r} line {line_no}")
+            continue
+        if line.startswith("### "):
+            title = line[4:].strip()
+            if group not in ("Vanilla", "KI5"):
+                raise SystemExit(f"rv vehicles: size heading outside Vanilla/KI5 line {line_no}")
+            match = re.fullmatch(r"(\d+)\s*x\s*(\d+)", title)
+            if not match:
+                raise SystemExit(f"rv vehicles: bad size heading {title!r} line {line_no}")
+            width = int(match.group(1))
+            length = int(match.group(2))
+            size = f"{width} x {length}"
+            seen_header = False
+            continue
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if cells and all(RV_RULE_RE.fullmatch(cell) for cell in cells):
+            continue
+        if cells and cells[0] == "Name":
+            if cells != ["Name", "Mod", "Alone", "Script"]:
+                raise SystemExit(f"rv vehicles: unexpected header {cells!r} line {line_no}")
+            if size is None:
+                raise SystemExit(f"rv vehicles: table before a size line {line_no}")
+            seen_header = True
+            continue
+        if not seen_header:
+            raise SystemExit(f"rv vehicles: row before header line {line_no}")
+        if group is None or size is None or width is None or length is None:
+            raise SystemExit(f"rv vehicles: row without group or size line {line_no}")
+        if len(cells) != 4:
+            raise SystemExit(f"rv vehicles: expected 4 cells, got {len(cells)} line {line_no}")
+        name, mod_cell, alone, script_cell = cells
+        if not name or not alone:
+            raise SystemExit(f"rv vehicles: empty name or alone line {line_no}")
+        script_match = re.fullmatch(r"`([^`]+)`", script_cell)
+        if not script_match:
+            raise SystemExit(f"rv vehicles: script not in backticks line {line_no}: {script_cell!r}")
+        script = script_match.group(1)
+        if mod_cell == "Vanilla":
+            mod_name, mod_url = "Vanilla", None
+        else:
+            link = RV_LINK_RE.fullmatch(mod_cell)
+            if not link:
+                raise SystemExit(f"rv vehicles: bad mod cell line {line_no}: {mod_cell!r}")
+            mod_name = link.group(1)
+            if mod_name.startswith("[["):
+                mod_name = mod_name[1:]
+            mod_url = link.group(2)
+            if not mod_name:
+                raise SystemExit(f"rv vehicles: empty mod name line {line_no}")
+        rows.append(
+            {
+                "name": name,
+                "mod": mod_name,
+                "url": mod_url,
+                "group": group,
+                "size": size,
+                "width": width,
+                "length": length,
+                "area": width * length,
+                "alone": alone,
+                "script": script,
+            }
+        )
+    counts = {}
+    scripts = []
+    sizes = set()
+    seen = set()
+    dupes = []
+    for row in rows:
+        counts[row["group"]] = counts.get(row["group"], 0) + 1
+        sizes.add(row["size"])
+        script = row["script"]
+        scripts.append(script)
+        if script in seen:
+            dupes.append(script)
+        seen.add(script)
+    if counts != RV_GROUP_COUNTS:
+        raise SystemExit(f"rv vehicles: group counts {counts}, expected {RV_GROUP_COUNTS}")
+    if dupes or len(scripts) != len(seen):
+        raise SystemExit(f"rv vehicles: duplicate scripts: {dupes}")
+    if sizes != set(RV_SIZE_CHIPS):
+        missing = [label for label in RV_SIZE_CHIPS if label not in sizes]
+        extra = sorted(sizes - set(RV_SIZE_CHIPS))
+        raise SystemExit(f"rv vehicles: size mismatch missing={missing} extra={extra}")
+    for row in rows:
+        if row["script"] == "Base.ArmoredMotorhome" and row["mod"] != "[B42] Doomsday MotorHome":
+            raise SystemExit(f"rv vehicles: Doomsday mod text {row['mod']!r}")
+    rows.sort(key=lambda row: (row["area"], row["width"], row["name"].casefold(), row["script"]))
+    return rows
+
+
+def _rv_paragraph(soup, text):
+    para = soup.new_tag("p")
+    para.string = text
+    return para
+
+
+def _rv_chip(soup, label, attr, value, pressed):
+    button = soup.new_tag("button")
+    button["type"] = "button"
+    classes = ["chip", "active"] if pressed else ["chip"]
+    button["class"] = classes
+    button["aria-pressed"] = "true" if pressed else "false"
+    button[attr] = value
+    button.string = label
+    return button
+
+
+def _rv_external(soup, href, text):
+    anchor = soup.new_tag("a", href=href)
+    anchor["target"] = "_blank"
+    anchor["rel"] = "noopener noreferrer"
+    anchor.string = text
+    return anchor
+
+
+def inject_rv_vehicles(root, soup):
+    rows = load_rv_vehicles()
+    target = None
+    for heading in root.find_all("h2"):
+        if heading.get_text(" ", strip=True) == "What an admin can do":
+            target = heading
+            break
+    if target is None:
+        raise SystemExit("rv-interior-rules: missing heading What an admin can do")
+    nodes = []
+    heading = soup.new_tag("h2")
+    heading.string = "Vehicles with an interior"
+    nodes.append(heading)
+    nodes.append(
+        _rv_paragraph(
+            soup,
+            "The name is the specific text the game has for that script. When a profession copy has no text of its own, the name is the body you see on it, such as Franklin Valuline or Chevalier Step Van. The script is the name the sandbox box and admin spawn use.",
+        )
+    )
+    nodes.append(
+        _rv_paragraph(
+            soup,
+            "The 4 x 12 room is the largest. No vanilla vehicle uses it, and no KI5 vehicle in this list uses it. The vehicles that do are trailers and a motorhome from other mods, shown with the group Other mod. The base RV mod also lists the '88 Navistar box trucks and the '88 W900 on this size, and Expansion Part 2 moves those onto a 3 x 11 room. Those two KI5 packs are not part of this list.",
+        )
+    )
+    ki5 = soup.new_tag("p")
+    ki5.append("Each KI5 mod name links to its Steam page. All of KI5's Project Zomboid workshop items are on ")
+    ki5.append(_rv_external(soup, RV_KI5_PROFILE, "that profile"))
+    ki5.append(".")
+    nodes.append(ki5)
+    filters = soup.new_tag("div")
+    filters["id"] = "rv-vehicle-filters"
+    group_row = soup.new_tag("div")
+    group_row["class"] = ["chips"]
+    group_row["role"] = "group"
+    group_row["aria-label"] = "Group"
+    group_row.append(_rv_chip(soup, "All", "data-rv-group", "all", True))
+    for label in RV_GROUP_CHIPS:
+        group_row.append(_rv_chip(soup, label, "data-rv-group", label, False))
+    filters.append(group_row)
+    size_row = soup.new_tag("div")
+    size_row["class"] = ["chips"]
+    size_row["role"] = "group"
+    size_row["aria-label"] = "Room size"
+    size_row.append(_rv_chip(soup, "All", "data-rv-size", "all", True))
+    for label in RV_SIZE_CHIPS:
+        size_row.append(_rv_chip(soup, label, "data-rv-size", label, False))
+    filters.append(size_row)
+    count = soup.new_tag("p")
+    count["id"] = "rv-vehicle-count"
+    count["aria-live"] = "polite"
+    count.string = f"{len(rows)} of {len(rows)} vehicles"
+    filters.append(count)
+    nodes.append(filters)
+    table = soup.new_tag("table")
+    table["id"] = "rv-vehicles"
+    thead = soup.new_tag("thead")
+    head_row = soup.new_tag("tr")
+    for label, sort_key in (
+        ("Name", None),
+        ("Mod", None),
+        ("Group", None),
+        ("Room size", "size"),
+        ("Alone", None),
+        ("Script", None),
+    ):
+        cell = soup.new_tag("th")
+        cell.string = label
+        if sort_key:
+            cell["data-sort"] = sort_key
+        head_row.append(cell)
+    thead.append(head_row)
+    table.append(thead)
+    tbody = soup.new_tag("tbody")
+    for row in rows:
+        tr = soup.new_tag("tr")
+        tr["data-group"] = row["group"]
+        tr["data-size"] = row["size"]
+        tr["data-area"] = str(row["area"])
+        tr["data-width"] = str(row["width"])
+        name_td = soup.new_tag("td")
+        name_td.string = row["name"]
+        tr.append(name_td)
+        mod_td = soup.new_tag("td")
+        if row["url"]:
+            mod_td.append(_rv_external(soup, row["url"], row["mod"]))
+        else:
+            mod_td.string = row["mod"]
+        tr.append(mod_td)
+        group_td = soup.new_tag("td")
+        group_td.string = row["group"]
+        tr.append(group_td)
+        size_td = soup.new_tag("td")
+        size_td.string = row["size"]
+        tr.append(size_td)
+        alone_td = soup.new_tag("td")
+        alone_td.string = row["alone"]
+        tr.append(alone_td)
+        script_td = soup.new_tag("td")
+        code = soup.new_tag("code")
+        code.string = row["script"]
+        script_td.append(code)
+        tr.append(script_td)
+        tbody.append(tr)
+    table.append(tbody)
+    nodes.append(table)
+    for node in nodes:
+        target.insert_before(node)
+
+
 def inject_rv_how(root, lang):
     html_text = RV_HOW_HTML if lang == "en" else RV_HOW_HTML_PL
     wrapper = BeautifulSoup('<div id="rv-how">' + html_text + "</div>", "html.parser")
@@ -2327,6 +2787,8 @@ def build_one(page, lang):
     mark_warnings(root)
     if page["slug"] == "rv-interior-rules":
         inject_rv_how(root, lang)
+        if lang == "en":
+            inject_rv_vehicles(root, soup)
     h1_text = None
     for child in list(root.children):
         if getattr(child, "name", None) == "h1":
