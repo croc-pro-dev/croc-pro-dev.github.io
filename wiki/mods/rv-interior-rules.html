@@ -54,12 +54,8 @@
     </div>
     <nav class="tabs" role="tablist" aria-label="Primary sections">
       <button class="tab-btn active" data-tab="overview" role="tab" type="button" aria-selected="true">1. Overview</button>
-      <button class="tab-btn" data-tab="what-can-get-an-interior" role="tab" type="button" aria-selected="false">2. What can get an interior</button>
-      <button class="tab-btn" data-tab="load-order-and-server-lines" role="tab" type="button" aria-selected="false">3. Load order and server lines</button>
-      <button class="tab-btn" data-tab="how-a-room-gets-attached" role="tab" type="button" aria-selected="false">4. How a room gets attached</button>
-      <button class="tab-btn" data-tab="what-an-admin-can-do" role="tab" type="button" aria-selected="false">5. What an admin can do</button>
-      <button class="tab-btn" data-tab="admin-checklist-for-a-new-car-or-truck" role="tab" type="button" aria-selected="false">6. Admin checklist for a new car or truck</button>
-      <button class="tab-btn" data-tab="sources" role="tab" type="button" aria-selected="false">7. Sources</button>
+      <button class="tab-btn" data-tab="setup" role="tab" type="button" aria-selected="false">2. Setup</button>
+      <button class="tab-btn" data-tab="admin" role="tab" type="button" aria-selected="false">3. Admin</button>
     </nav>
   </div>
 </header>
@@ -70,7 +66,7 @@
     <input id="wiki-search" class="input search-input" type="search" placeholder="Search this page">
     <span id="wiki-search-count" aria-live="polite"></span>
   </div>
-  <section class="view active" data-view="overview" id="view-overview"><div class="card"><div class="card-header"><div><h2 class="card-title" id="overview">Overview</h2></div></div><p>Checked 2026-10-04 from the Workshop pages and Mickey Knox's official integration file.</p><p>These four mods are one system. The first three create the rooms and the vehicle lists. RV Interior Manager is the admin tool that assigns, moves, and frees those rooms.</p><div class="table-wrap"><table>
+  <section class="view active" data-view="overview" id="view-overview"><nav aria-label="In this tab" class="section-nav"><a href="#overview">Overview</a><a href="#what-can-get-an-interior">What can get an interior</a></nav><div class="card"><p>Checked 2026-10-04 from the Workshop pages and Mickey Knox's official integration file.</p><p>These four mods are one system. The first three create the rooms and the vehicle lists. RV Interior Manager is the admin tool that assigns, moves, and frees those rooms.</p><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -110,8 +106,7 @@
 <td>Admin panel. Needs the base mod. Recognises both expansions and RV Military Addon.</td>
 </tr>
 </tbody>
-</table></div><p>Manager version on the page: 0.6, Build 42.17+. Tested on a Linux dedicated server, 42.16+.</p></div></section>
-<section class="view" data-view="what-can-get-an-interior" id="view-what-can-get-an-interior"><div class="card"><div class="card-header"><div><h2 class="card-title" id="what-can-get-an-interior">What can get an interior</h2></div></div><div class="table-wrap"><table>
+</table></div><p>Manager version on the page: 0.6, Build 42.17+. Tested on a Linux dedicated server, 42.16+.</p><div class="card-header"><div><h2 class="card-title" id="overview">Overview</h2></div></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="what-can-get-an-interior">What can get an interior</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Source<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -137,7 +132,7 @@
 </tr>
 </tbody>
 </table></div><p>A vehicle only gets an interior if its script name is on a type list. Being a truck is not enough if the script was never registered.</p></div></section>
-<section class="view" data-view="load-order-and-server-lines" id="view-load-order-and-server-lines"><div class="card"><div class="card-header"><div><h2 class="card-title" id="load-order-and-server-lines">Load order and server lines</h2></div></div><div class="table-wrap"><table>
+<section class="view" data-view="setup" id="view-setup"><nav aria-label="In this tab" class="section-nav"><a href="#load-order-and-server-lines">Load order and server lines</a><a href="#how-a-room-gets-attached">How a room gets attached</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="load-order-and-server-lines">Load order and server lines</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Rule<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -175,8 +170,7 @@ Map=map_distanciado;Muldraugh, KY
 DoLuaChecksum=false
 SaveWorldEveryMinutes=15
 WorkshopItems=3543229299
-</code></pre><p>With both expansions the map line has to include their folders before the base map, and the mod line has to include their Mod IDs after the base mod. WildGaming's live query advertised <code>map_distanciado;rvupdate;rv2;WI</code> and the mod IDs <code>PROJECTRVInterior42</code>, <code>RVInteriorExpansion</code>, <code>RVInteriorExpansionPart2</code>.</p></div></section>
-<section class="view" data-view="how-a-room-gets-attached" id="view-how-a-room-gets-attached"><div class="card"><div class="card-header"><div><h2 class="card-title" id="how-a-room-gets-attached">How a room gets attached</h2></div></div><p>Two different steps. Mixing them up is the usual break.</p><div class="table-wrap"><table>
+</code></pre><p>With both expansions the map line has to include their folders before the base map, and the mod line has to include their Mod IDs after the base mod. WildGaming's live query advertised <code>map_distanciado;rvupdate;rv2;WI</code> and the mod IDs <code>PROJECTRVInterior42</code>, <code>RVInteriorExpansion</code>, <code>RVInteriorExpansionPart2</code>.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="how-a-room-gets-attached">How a room gets attached</h2></div></div><p>Two different steps. Mixing them up is the usual break.</p><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Step<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -251,7 +245,7 @@ WorkshopItems=3543229299
 </tr>
 </tbody>
 </table></div><p>Integration rule: a script is removed from every type list before it is inserted into the new one. One vehicle, one type. File goes in <code>media/lua/shared</code> and runs on <code>OnInitWorld</code>.</p></div></section>
-<section class="view" data-view="what-an-admin-can-do" id="view-what-an-admin-can-do"><div class="card"><div class="card-header"><div><h2 class="card-title" id="what-an-admin-can-do">What an admin can do</h2></div></div><p>Panel opens from the Admin Panel button. Admins and moderators only.</p><h3 id="room-types-tab-who-is-allowed-an-interior">Room Types tab: who is allowed an interior</h3><div class="table-wrap"><table>
+<section class="view" data-view="admin" id="view-admin"><nav aria-label="In this tab" class="section-nav"><a href="#what-an-admin-can-do">What an admin can do</a><a href="#admin-checklist-for-a-new-car-or-truck">Admin checklist for a new car or truck</a><a href="#sources">Sources</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="what-an-admin-can-do">What an admin can do</h2></div></div><p>Panel opens from the Admin Panel button. Admins and moderators only.</p><h3 id="room-types-tab-who-is-allowed-an-interior">Room Types tab: who is allowed an interior</h3><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Action<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -354,16 +348,14 @@ WorkshopItems=3543229299
 <td>Dissociates rooms not entered for that many real-world days. Uses Last Enter, or Linked At if never entered. Runs on world load and about every 60 minutes.</td>
 </tr>
 </tbody>
-</table></div><p>Every dissociation, idle or manual, is logged to <code>~/Zomboid/Lua/RVM/idle_YYYY-MM-DD_HH-MM-SS.txt</code>. One file per server session. Log has vehicle ID, name, type, room position, vehicle position, and dates.</p></div></section>
-<section class="view" data-view="admin-checklist-for-a-new-car-or-truck" id="view-admin-checklist-for-a-new-car-or-truck"><div class="card"><div class="card-header"><div><h2 class="card-title" id="admin-checklist-for-a-new-car-or-truck">Admin checklist for a new car or truck</h2></div></div><ol>
+</table></div><p>Every dissociation, idle or manual, is logged to <code>~/Zomboid/Lua/RVM/idle_YYYY-MM-DD_HH-MM-SS.txt</code>. One file per server session. Log has vehicle ID, name, type, room position, vehicle position, and dates.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="admin-checklist-for-a-new-car-or-truck">Admin checklist for a new car or truck</h2></div></div><ol>
 <li>Confirm the vehicle mod is on the server. Orange badge means the script will not work.</li>
 <li>Add <code>Base.ScriptName</code> to one type only. Pick the type that matches the room size you want.</li>
 <li>Do not remove it from that type later unless you also Dissociate any live room.</li>
 <li>If Require Admin to Associate is ON, right-click the spawned vehicle and Associate (random or a chosen slot). If it is OFF, the first player enter does this.</li>
 <li>Check Linked Vehicles. Teleport to Room if you need to confirm the slot.</li>
 <li>To take the interior away: Dissociate. Removing the script alone leaves the room reserved and blocks entry.</li>
-</ol></div></section>
-<section class="view" data-view="sources" id="view-sources"><div class="card"><div class="card-header"><div><h2 class="card-title" id="sources">Sources</h2></div></div><ul>
+</ol></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="sources">Sources</h2></div></div><ul>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3543229299" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3543229299</a></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3618427553" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3618427553</a></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3622163276" rel="noopener noreferrer" target="_blank">https://steamcommunity.com/sharedfiles/filedetails/?id=3622163276</a></li>
@@ -398,7 +390,12 @@ WorkshopItems=3543229299
     }
     if (scroll) {
       var target = document.getElementById(hash);
-      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+      if (target) {
+        var bar = document.querySelector(".topbar");
+        var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo(0, Math.max(0, top));
+      }
     }
   }
   tabs.forEach(function (btn) {

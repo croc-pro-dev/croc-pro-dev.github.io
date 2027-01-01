@@ -54,18 +54,10 @@
     </div>
     <nav class="tabs" role="tablist" aria-label="Primary sections">
       <button class="tab-btn active" data-tab="overview" role="tab" type="button" aria-selected="true">1. Overview</button>
-      <button class="tab-btn" data-tab="mods" role="tab" type="button" aria-selected="false">2. Mods</button>
-      <button class="tab-btn" data-tab="getting-a-dog" role="tab" type="button" aria-selected="false">3. Getting a dog</button>
-      <button class="tab-btn" data-tab="daily-care" role="tab" type="button" aria-selected="false">4. Daily care</button>
-      <button class="tab-btn" data-tab="orders" role="tab" type="button" aria-selected="false">5. Orders</button>
-      <button class="tab-btn" data-tab="skills" role="tab" type="button" aria-selected="false">6. Skills</button>
-      <button class="tab-btn" data-tab="breeds" role="tab" type="button" aria-selected="false">7. Breeds</button>
-      <button class="tab-btn" data-tab="wolves" role="tab" type="button" aria-selected="false">8. Wolves</button>
-      <button class="tab-btn" data-tab="breeding" role="tab" type="button" aria-selected="false">9. Breeding</button>
-      <button class="tab-btn" data-tab="gear" role="tab" type="button" aria-selected="false">10. Gear</button>
-      <button class="tab-btn" data-tab="vet-care" role="tab" type="button" aria-selected="false">11. Vet care</button>
-      <button class="tab-btn" data-tab="sandbox" role="tab" type="button" aria-selected="false">12. Sandbox</button>
-      <button class="tab-btn" data-tab="a-short-way-to-start" role="tab" type="button" aria-selected="false">13. A short way to start</button>
+      <button class="tab-btn" data-tab="care-and-orders" role="tab" type="button" aria-selected="false">2. Care and orders</button>
+      <button class="tab-btn" data-tab="breeds-and-breeding" role="tab" type="button" aria-selected="false">3. Breeds and breeding</button>
+      <button class="tab-btn" data-tab="vet-care" role="tab" type="button" aria-selected="false">4. Vet care</button>
+      <button class="tab-btn" data-tab="sandbox-and-start" role="tab" type="button" aria-selected="false">5. Sandbox and start</button>
     </nav>
   </div>
 </header>
@@ -76,8 +68,7 @@
     <input id="wiki-search" class="input search-input" type="search" placeholder="Search this page">
     <span id="wiki-search-count" aria-live="polite"></span>
   </div>
-  <section class="view active" data-view="overview" id="view-overview"><div class="card"><div class="card-header"><div><h2 class="card-title" id="overview">Overview</h2></div></div><p>A player guide for Companion Dogs and its breed add-ons. Turn on the base mod, then any breed packs you want. The dogs follow you, warn you, fight, hunt, and need care. Every advantage has a cost.</p><p>The set works in single player, co-op, and on a dedicated server, and it is safe to add to a save you already have. In co-op, the host turns the mods on from the main-menu Mods list. Turning them on only inside the co-op game leaves the dog without its body. On a dedicated server, each player enables the mods on their own game.</p><p class="warning-banner">Leave a breed pack enabled if that breed is still alive in the save. Taking it off strands those dogs.</p></div></section>
-<section class="view" data-view="mods" id="view-mods"><div class="card"><div class="card-header"><div><h2 class="card-title" id="mods">Mods</h2></div></div><div class="table-wrap"><table>
+  <section class="view active" data-view="overview" id="view-overview"><nav aria-label="In this tab" class="section-nav"><a href="#overview">Overview</a><a href="#mods">Mods</a><a href="#getting-a-dog">Getting a dog</a></nav><div class="card"><p>A player guide for Companion Dogs and its breed add-ons. Turn on the base mod, then any breed packs you want. The dogs follow you, warn you, fight, hunt, and need care. Every advantage has a cost.</p><p>The set works in single player, co-op, and on a dedicated server, and it is safe to add to a save you already have. In co-op, the host turns the mods on from the main-menu Mods list. Turning them on only inside the co-op game leaves the dog without its body. On a dedicated server, each player enables the mods on their own game.</p><p class="warning-banner">Leave a breed pack enabled if that breed is still alive in the save. Taking it off strands those dogs.</p><div class="card-header"><div><h2 class="card-title" id="overview">Overview</h2></div></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="mods">Mods</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -110,8 +101,7 @@
 <td>A house dog. Common in homes, pet shops, and clinics.</td>
 </tr>
 </tbody>
-</table></div><p>The breed packs need the base mod. Enable the base mod first.</p></div></section>
-<section class="view" data-view="getting-a-dog" id="view-getting-a-dog"><div class="card"><div class="card-header"><div><h2 class="card-title" id="getting-a-dog">Getting a dog</h2></div></div><p>Feed a stray until it trusts you. Trust starts empty and fills as you feed it. At the default setting it tames at a full bar of trust. Right-click the dog to feed it, water it, and, once it is yours, to give orders.</p><p>A wolf is the exception while Aggressive animals is on. It will not take food until you have beaten it and waited out the bandage. That path is under Wolves.</p><p>There is no limit on how many companions you can keep, unless you set one in the sandbox.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-2">Filter table</label><input class="input search-input table-filter" id="table-filter-2" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
+</table></div><p>The breed packs need the base mod. Enable the base mod first.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="getting-a-dog">Getting a dog</h2></div></div><p>Feed a stray until it trusts you. Trust starts empty and fills as you feed it. At the default setting it tames at a full bar of trust. Right-click the dog to feed it, water it, and, once it is yours, to give orders.</p><p>A wolf is the exception while Aggressive animals is on. It will not take food until you have beaten it and waited out the bandage. That path is under Wolves.</p><p>There is no limit on how many companions you can keep, unless you set one in the sandbox.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-2">Filter table</label><input class="input search-input table-filter" id="table-filter-2" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Breed<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -165,8 +155,7 @@
 </tr>
 </tbody>
 </table></div><p>A sandbox slider scales how often animals appear. Set it to zero and no new strays appear. Dogs already with you stay.</p></div></section>
-<section class="view" data-view="daily-care" id="view-daily-care"><div class="card"><div class="card-header"><div><h2 class="card-title" id="daily-care">Daily care</h2></div></div><p>A dog gets hungry, thirsty, and lonely. Loyalty falls through the day, and it falls faster if the dog is hungry or thirsty. Feed it and spend time with it. A Pug is the exception: its bond does not fade on its own, so a long absence does not cost you that dog.</p><p>Dogs need meat or other protein every few days. Skip that and the dog becomes Weak: it hits softer and obeys less.</p><p>Barking warns you and can draw zombies. You can trip over a dog if you run into it. Name tags over their heads can be turned off.</p><p>Petting, and sleeping beside the dog, eases boredom. After a night with the dog nearby you can wake Well Rested: panic, stress, sadness, and boredom fade for a couple of hours, and you tire more slowly.</p><p>If the dog dies, you grieve. The weight fades with time.</p></div></section>
-<section class="view" data-view="orders" id="view-orders"><div class="card"><div class="card-header"><div><h2 class="card-title" id="orders">Orders</h2></div></div><p>Open the dog's menu, or bind the orders in the mod's settings. Nothing is bound until you pick the keys.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-3">Filter table</label><input class="input search-input table-filter" id="table-filter-3" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
+<section class="view" data-view="care-and-orders" id="view-care-and-orders"><nav aria-label="In this tab" class="section-nav"><a href="#daily-care">Daily care</a><a href="#orders">Orders</a><a href="#skills">Skills</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="daily-care">Daily care</h2></div></div><p>A dog gets hungry, thirsty, and lonely. Loyalty falls through the day, and it falls faster if the dog is hungry or thirsty. Feed it and spend time with it. A Pug is the exception: its bond does not fade on its own, so a long absence does not cost you that dog.</p><p>Dogs need meat or other protein every few days. Skip that and the dog becomes Weak: it hits softer and obeys less.</p><p>Barking warns you and can draw zombies. You can trip over a dog if you run into it. Name tags over their heads can be turned off.</p><p>Petting, and sleeping beside the dog, eases boredom. After a night with the dog nearby you can wake Well Rested: panic, stress, sadness, and boredom fade for a couple of hours, and you tire more slowly.</p><p>If the dog dies, you grieve. The weight fades with time.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="orders">Orders</h2></div></div><p>Open the dog's menu, or bind the orders in the mod's settings. Nothing is bound until you pick the keys.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-3">Filter table</label><input class="input search-input table-filter" id="table-filter-3" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Order<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -227,8 +216,7 @@
 <td>Pet the dog.</td>
 </tr>
 </tbody>
-</table></div><p>A Pug is stuck on Alert. Quiet and Silent are not available for it, and its bark is louder than the other breeds, so it warns you and the dead.</p><p>An untrained dog can ignore an order. That gets rarer as Obedience rises. The sandbox can turn that refusal off by turning skills or tricks off.</p></div></section>
-<section class="view" data-view="skills" id="view-skills"><div class="card"><div class="card-header"><div><h2 class="card-title" id="skills">Skills</h2></div></div><p>Each skill runs from 0 to 10. The sandbox skill rate starts at half speed, so training takes a while. A breed learns some skills faster than others. The table in Breeds says which.</p><div class="table-wrap"><table>
+</table></div><p>A Pug is stuck on Alert. Quiet and Silent are not available for it, and its bark is louder than the other breeds, so it warns you and the dead.</p><p>An untrained dog can ignore an order. That gets rarer as Obedience rises. The sandbox can turn that refusal off by turning skills or tricks off.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="skills">Skills</h2></div></div><p>Each skill runs from 0 to 10. The sandbox skill rate starts at half speed, so training takes a while. A breed learns some skills faster than others. The table in Breeds says which.</p><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Skill<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -309,7 +297,7 @@
 </tr>
 </tbody>
 </table></div></div></section>
-<section class="view" data-view="breeds" id="view-breeds"><div class="card"><div class="card-header"><div><h2 class="card-title" id="breeds">Breeds</h2></div></div><p>Stay close, keep the dog fed and loyal, and its moodle appears. Let it go hungry, thirsty, or disloyal and the bonus stops. Most breed bonuses also stop if the dog is sick. The bonus lingers a short while after the dog walks out of reach.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-7">Filter table</label><input class="input search-input table-filter" id="table-filter-7" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
+<section class="view" data-view="breeds-and-breeding" id="view-breeds-and-breeding"><nav aria-label="In this tab" class="section-nav"><a href="#breeds">Breeds</a><a href="#wolves">Wolves</a><a href="#breeding">Breeding</a><a href="#gear">Gear</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="breeds">Breeds</h2></div></div><p>Stay close, keep the dog fed and loyal, and its moodle appears. Let it go hungry, thirsty, or disloyal and the bonus stops. Most breed bonuses also stop if the dog is sick. The bonus lingers a short while after the dog walks out of reach.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-7">Filter table</label><input class="input search-input table-filter" id="table-filter-7" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Breed<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -386,8 +374,7 @@
 <td>Your Shadow. Unhappiness, boredom, and stress fade faster than with any other dog. A panting Pug in the heat gives no comfort until it cools down.</td>
 </tr>
 </tbody>
-</table></div><p>The Caramelo is the default dog when a breed is not named. Wolves and dogs do not breed with each other.</p></div></section>
-<section class="view" data-view="wolves" id="view-wolves"><div class="card"><div class="card-header"><div><h2 class="card-title" id="wolves">Wolves</h2></div></div><p>Gray Wolves live in forests, in a pack of one to three. With Aggressive animals on, a wild wolf growls and then attacks. The right-click name says Hostile, and Feed is not on that menu. Turn Aggressive animals off and a wolf is just another stray: feed it until the trust bar fills.</p><h3 id="how-to-tame-one">How to tame one</h3><ol>
+</table></div><p>The Caramelo is the default dog when a breed is not named. Wolves and dogs do not breed with each other.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="wolves">Wolves</h2></div></div><p>Gray Wolves live in forests, in a pack of one to three. With Aggressive animals on, a wild wolf growls and then attacks. The right-click name says Hostile, and Feed is not on that menu. Turn Aggressive animals off and a wolf is just another stray: feed it until the trust bar fills.</p><h3 id="how-to-tame-one">How to tame one</h3><ol>
 <li>Fight it. About one in ten falls alive instead of dying. The name changes to Downed. The rest die, and that wolf is gone. The sandbox chance is 10%.</li>
 <li>Stand next to it and choose Treat wound, then a bandage. Finish off on the same menu kills it. Leave it with no bandage and it bleeds out.</li>
 <li>Wait. The name says Recovering, and it still will not eat. A sterile bandage, or a clean bandage used with disinfectant, is the short wait. A plain bandage is the normal one. A dirty bandage is the long one.</li>
@@ -418,9 +405,7 @@
 <td>Dies in 6 hours</td>
 </tr>
 </tbody>
-</table></div><p>Those hours are the sandbox settings for a beaten wolf. Raise the chance it falls alive if the one-in-ten roll is too harsh.</p><p>Forest packs come back about a month after the last wolf there is dead or taken in. The sandbox can make that sooner, later, or never. Set the pack frequency to zero and no new packs appear.</p><h3 id="how-it-compares-with-a-dog">How it compares with a dog</h3><p>A tamed wolf is a fighter and a hunter in one animal. It is a poor student. It never herds, and it never has pups.</p><p>The bite matches a German Shepherd and a Rottweiler, and it learns Combat as fast as they do. It stays in a long fight, and it is usually a little stronger, so the hit often lands harder than theirs. A Doberman starts softer and, fully trained, catches a Shepherd. A strong wolf still hits harder. A Rottweiler is as hard to rattle, and your own swings cost less while it fights beside you.</p><p>It learns Hunting as fast as a Golden Retriever or a Labrador. Small game comes at Hunting 3. Deer, and bringing the body back, come at 6. A Labrador brings every kill home from the first hunt. A Retriever also helps you forage.</p><p>The nose is better than a house dog's. A Husky or a Belgian Malinois learns it faster, and the Malinois marks a zombie you cannot see.</p><p>Obedience is the slow skill. It ignores orders longer than any dog, so the tricks come late. A Pug learns obedience twice as fast as any other breed. A Shepherd, a Collie, or a Doberman is quick.</p><p>Saddlebags are the ordinary ones. The wolf is strong, so they hold a fair load. A Husky carries more.</p><p>It does not breed, with wolves or with your dogs. A Caramelo has the bigger litters.</p><p>Pack Bond is the reason to keep one. While it is fed, loyal, and close, wild wolves leave you alone unless you attack them. Panic eases a little, and Running and Lightfooted come faster, at the same pace a Retriever speeds your foraging. A Shepherd eases panic more. No dog keeps a wild pack off you.</p><p>Take a wolf when you want the fight and the hunt together, and you will spend the bandage wait to get it. Take a Shepherd or a Rottweiler when you want that fight from an animal that already trusts food, and that listens. Take a Labrador when the hunt is the whole point.</p></div></section>
-<section class="view" data-view="breeding" id="view-breeding"><div class="card"><div class="card-header"><div><h2 class="card-title" id="breeding">Breeding</h2></div></div><p>Two adult dogs with the same owner can breed if both are fed, loyal, healthy, and not on cooldown, and you still have room for a puppy. They roll the chance about once a day while they are loaded near you. At the default that chance is small, a pregnancy lasts a few days, and a puppy takes about three months to grow up.</p><p>You can also start a breeding from the menu when the same conditions are met. Litters are small. A Caramelo's litter is a little larger. The wolf does not breed.</p></div></section>
-<section class="view" data-view="gear" id="view-gear"><div class="card"><div class="card-header"><div><h2 class="card-title" id="gear">Gear</h2></div></div><div class="table-wrap"><table>
+</table></div><p>Those hours are the sandbox settings for a beaten wolf. Raise the chance it falls alive if the one-in-ten roll is too harsh.</p><p>Forest packs come back about a month after the last wolf there is dead or taken in. The sandbox can make that sooner, later, or never. Set the pack frequency to zero and no new packs appear.</p><h3 id="how-it-compares-with-a-dog">How it compares with a dog</h3><p>A tamed wolf is a fighter and a hunter in one animal. It is a poor student. It never herds, and it never has pups.</p><p>The bite matches a German Shepherd and a Rottweiler, and it learns Combat as fast as they do. It stays in a long fight, and it is usually a little stronger, so the hit often lands harder than theirs. A Doberman starts softer and, fully trained, catches a Shepherd. A strong wolf still hits harder. A Rottweiler is as hard to rattle, and your own swings cost less while it fights beside you.</p><p>It learns Hunting as fast as a Golden Retriever or a Labrador. Small game comes at Hunting 3. Deer, and bringing the body back, come at 6. A Labrador brings every kill home from the first hunt. A Retriever also helps you forage.</p><p>The nose is better than a house dog's. A Husky or a Belgian Malinois learns it faster, and the Malinois marks a zombie you cannot see.</p><p>Obedience is the slow skill. It ignores orders longer than any dog, so the tricks come late. A Pug learns obedience twice as fast as any other breed. A Shepherd, a Collie, or a Doberman is quick.</p><p>Saddlebags are the ordinary ones. The wolf is strong, so they hold a fair load. A Husky carries more.</p><p>It does not breed, with wolves or with your dogs. A Caramelo has the bigger litters.</p><p>Pack Bond is the reason to keep one. While it is fed, loyal, and close, wild wolves leave you alone unless you attack them. Panic eases a little, and Running and Lightfooted come faster, at the same pace a Retriever speeds your foraging. A Shepherd eases panic more. No dog keeps a wild pack off you.</p><p>Take a wolf when you want the fight and the hunt together, and you will spend the bandage wait to get it. Take a Shepherd or a Rottweiler when you want that fight from an animal that already trusts food, and that listens. Take a Labrador when the hunt is the whole point.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="breeding">Breeding</h2></div></div><p>Two adult dogs with the same owner can breed if both are fed, loyal, healthy, and not on cooldown, and you still have room for a puppy. They roll the chance about once a day while they are loaded near you. At the default that chance is small, a pregnancy lasts a few days, and a puppy takes about three months to grow up.</p><p>You can also start a breeding from the menu when the same conditions are met. Litters are small. A Caramelo's litter is a little larger. The wolf does not breed.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="gear">Gear</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Item<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -673,7 +658,7 @@
 </tr>
 </tbody>
 </table></div><p>Herbs themselves turn up with spices, homestead stores, farm crates, and dry goods in kitchens. Aloe, rose geranium, and eucalyptus also show up in gardening crates. Aloe can be in vegetable stands and fridges.</p></div></section>
-<section class="view" data-view="sandbox" id="view-sandbox"><div class="card"><div class="card-header"><div><h2 class="card-title" id="sandbox">Sandbox</h2></div></div><p>All of these sit on the Companion Dogs page. The starting value is what you get if you change nothing.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-13">Filter table</label><input class="input search-input table-filter" id="table-filter-13" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
+<section class="view" data-view="sandbox-and-start" id="view-sandbox-and-start"><nav aria-label="In this tab" class="section-nav"><a href="#sandbox">Sandbox</a><a href="#a-short-way-to-start">A short way to start</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="sandbox">Sandbox</h2></div></div><p>All of these sit on the Companion Dogs page. The starting value is what you get if you change nothing.</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-13">Filter table</label><input class="input search-input table-filter" id="table-filter-13" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Setting<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -863,8 +848,7 @@
 <td>Each has its own chance if you want a harsher or gentler vet.</td>
 </tr>
 </tbody>
-</table></div></div></section>
-<section class="view" data-view="a-short-way-to-start" id="view-a-short-way-to-start"><div class="card"><div class="card-header"><div><h2 class="card-title" id="a-short-way-to-start">A short way to start</h2></div></div><ol>
+</table></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="a-short-way-to-start">A short way to start</h2></div></div><ol>
 <li>Enable Companion Dogs, plus the breed packs you want.</li>
 <li>Find a stray in a house, or a Shepherd at a police station if you want a fighter.</li>
 <li>Feed it until it trusts you.</li>
@@ -901,7 +885,12 @@
     }
     if (scroll) {
       var target = document.getElementById(hash);
-      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+      if (target) {
+        var bar = document.querySelector(".topbar");
+        var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo(0, Math.max(0, top));
+      }
     }
   }
   tabs.forEach(function (btn) {

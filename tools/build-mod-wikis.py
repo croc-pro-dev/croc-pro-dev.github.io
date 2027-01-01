@@ -26,6 +26,35 @@ PAGES = [
         "strip_first_paragraph": False,
         "icon": "\U0001f50b",
         "published": ("2026-11-11", "11 Nov 2026"),
+        "groups": [
+            {"label": "Overview", "sections": ["Skill & Condition", "How to Craft"]},
+            {
+                "label": "Crafting recipes",
+                "sections": [
+                    "Make 400Ah Deep Cycle Battery",
+                    "Make 200Ah Deep Cycle Battery",
+                    "Make Sport Car Battery",
+                    "Make Heavy-Duty Car Battery",
+                    "Make Standard Car Battery",
+                ],
+            },
+            {
+                "label": "Repairs",
+                "sections": [
+                    "Repair Deep Cycle Battery (Full)",
+                    "Light Repair Deep Cycle Battery",
+                    "Car Battery Repairs",
+                ],
+            },
+            {
+                "label": "Electrical wire",
+                "sections": [
+                    "Make Electrical Wire from Rubber Gloves",
+                    "Put Wire in Roasting Pan",
+                    "Take Electrical Wire from Pan",
+                ],
+            },
+        ],
     },
     {
         "slug": "animal-tracking-overhaul",
@@ -38,6 +67,12 @@ PAGES = [
         "strip_first_paragraph": True,
         "icon": "\U0001f43e",
         "published": ("2026-12-28", "28 Dec 2026"),
+        "groups": [
+            {"label": "Overview", "sections": ["The mod", "How a find works"]},
+            {"label": "Animals", "sections": ["Animals"]},
+            {"label": "Sandbox", "sections": ["Sandbox"]},
+            {"label": "Tips", "sections": ["If the line never comes", "A short way to start"]},
+        ],
     },
     {
         "slug": "companion-dogs",
@@ -57,6 +92,13 @@ PAGES = [
         "strip_first_paragraph": False,
         "icon": "\U0001f415",
         "published": ("2026-11-15", "15 Nov 2026"),
+        "groups": [
+            {"label": "Overview", "sections": ["Mods", "Getting a dog"]},
+            {"label": "Care and orders", "sections": ["Daily care", "Orders", "Skills"]},
+            {"label": "Breeds and breeding", "sections": ["Breeds", "Wolves", "Breeding", "Gear"]},
+            {"label": "Vet care", "sections": ["Vet care"]},
+            {"label": "Sandbox and start", "sections": ["Sandbox", "A short way to start"]},
+        ],
     },
     {
         "slug": "rv-interior-rules",
@@ -74,6 +116,18 @@ PAGES = [
         "strip_first_paragraph": False,
         "icon": "\U0001f690",
         "published": ("2026-10-04", "4 Oct 2026"),
+        "groups": [
+            {"label": "Overview", "sections": ["What can get an interior"]},
+            {"label": "Setup", "sections": ["Load order and server lines", "How a room gets attached"]},
+            {
+                "label": "Admin",
+                "sections": [
+                    "What an admin can do",
+                    "Admin checklist for a new car or truck",
+                    "Sources",
+                ],
+            },
+        ],
     },
     {
         "slug": "vanilla-foods-expanded",
@@ -86,6 +140,51 @@ PAGES = [
         "strip_first_paragraph": False,
         "icon": "\U0001f372",
         "published": ("2026-12-19", "19 Dec 2026"),
+        "group_match": "alias",
+        "groups": [
+            {
+                "label": "Overview",
+                "sections": [
+                    ["How to read", "Jak czytać"],
+                    ["Contents", "Spis"],
+                    ["Magazines", "Magazyny"],
+                ],
+            },
+            {
+                "label": "Cooking",
+                "sections": [
+                    ["Cooking", "Gotowanie"],
+                    ["Meat", "Mięso"],
+                    ["Seasonings", "Przyprawy"],
+                    ["Assembled dishes", "Dania składane"],
+                ],
+            },
+            {
+                "label": "Baking and dairy",
+                "sections": [
+                    ["Baking", "Pieczenie"],
+                    ["Dairy and cheese", "Nabiał i sery"],
+                    ["Toaster", "Toster"],
+                    ["Drying", "Suszenie"],
+                ],
+            },
+            {
+                "label": "Drinks and fermentation",
+                "sections": [
+                    ["Fermentation", "Fermentacja", "Fermentacja, piwo i wino"],
+                    ["Drinks", "Napoje"],
+                ],
+            },
+            {
+                "label": "Other recipes",
+                "sections": [
+                    ["Opening, cutting and plating", "Otwieranie, krojenie i nakładanie"],
+                    ["Vessels and workshop", "Naczynia i warsztat"],
+                    ["Game recipes the mod extends", "Przepisy gry, które mod rozszerza"],
+                    ["Dishes you add food to", "Dania, do których dokładasz jedzenie"],
+                ],
+            },
+        ],
     },
     {
         "slug": "wounds-overhaul",
@@ -98,6 +197,29 @@ PAGES = [
         "strip_first_paragraph": False,
         "icon": "\U0001fa79",
         "published": ("2026-12-28", "28 Dec 2026"),
+        "groups": [
+            {
+                "label": "Overview",
+                "sections": [
+                    "What is on from the start",
+                    "How to look and treat",
+                    "Where it is",
+                ],
+            },
+            {"label": "Bleeding and sepsis", "sections": ["Bleeding", "Sepsis"]},
+            {"label": "Injuries", "sections": ["Fractures", "Stitching, glass and a bullet"]},
+            {
+                "label": "Burns, frostbite and more",
+                "sections": [
+                    "Burns",
+                    "Frostbite and fingers",
+                    "Drugs, liver, kidneys",
+                    "Fainting",
+                    "Blood for transfusion",
+                ],
+            },
+            {"label": "Settings and start", "sections": ["Settings", "Where to start"]},
+        ],
     },
 ]
 
@@ -147,7 +269,12 @@ PAGE_JS = r"""<script>
     }
     if (scroll) {
       var target = document.getElementById(hash);
-      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+      if (target) {
+        var bar = document.querySelector(".topbar");
+        var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo(0, Math.max(0, top));
+      }
     }
   }
   tabs.forEach(function (btn) {
@@ -578,7 +705,135 @@ def take_nodes(root):
     return preamble, sections
 
 
-def build_views(soup, preamble, sections, collapsible):
+def heading_text(section):
+    return section["heading"].get_text(" ", strip=True)
+
+
+def norm_heading(text):
+    return " ".join(text.split()).casefold()
+
+
+def group_aliases(entry):
+    if isinstance(entry, str):
+        return [entry]
+    return [str(name) for name in entry]
+
+
+def fail_group_match(slug, message, expected, actual):
+    exp = "\n".join(expected)
+    act = "\n".join(actual)
+    raise SystemExit(f"{slug}: {message}\nexpected:\n{exp}\nactual:\n{act}")
+
+
+def assign_sections(slug, sections, groups, mode):
+    if len(groups) > 5:
+        raise SystemExit(f"{slug}: tab config has {len(groups)} groups; the maximum is 5")
+    titles = [heading_text(section) for section in sections]
+    if mode == "exact":
+        expected = []
+        for group in groups:
+            if not group["sections"]:
+                raise SystemExit(f"{slug}: group {group['label']!r} has no sections")
+            for entry in group["sections"]:
+                if not isinstance(entry, str):
+                    raise SystemExit(f"{slug}: exact tab groups need heading strings")
+                expected.append(entry)
+        if titles != expected:
+            fail_group_match(slug, "h2 list does not match the tab config", expected, titles)
+        assigned = []
+        cursor = 0
+        for group in groups:
+            count = len(group["sections"])
+            chunk = sections[cursor:cursor + count]
+            cursor += count
+            assigned.append((group["label"], chunk))
+        return assigned
+    if mode != "alias":
+        raise SystemExit(f"{slug}: unknown group_match {mode!r}")
+    slots = []
+    for group_index, group in enumerate(groups):
+        if not group["sections"]:
+            raise SystemExit(f"{slug}: group {group['label']!r} has no sections")
+        for entry in group["sections"]:
+            names = group_aliases(entry)
+            if not names or any(not name.strip() for name in names):
+                raise SystemExit(f"{slug}: empty heading alias in {group['label']!r}")
+            slots.append({
+                "group": group_index,
+                "aliases": [norm_heading(name) for name in names],
+                "primary": names[0],
+                "section": None,
+            })
+    alias_map = {}
+    for slot_index, slot in enumerate(slots):
+        for alias in slot["aliases"]:
+            if alias in alias_map:
+                raise SystemExit(f"{slug}: duplicate heading alias {alias!r}")
+            alias_map[alias] = slot_index
+    extras = []
+    for section in sections:
+        slot_index = alias_map.get(norm_heading(heading_text(section)))
+        if slot_index is None:
+            extras.append(section)
+            continue
+        slot = slots[slot_index]
+        if slot["section"] is not None:
+            raise SystemExit(f"{slug}: repeated heading {heading_text(section)!r}")
+        slot["section"] = section
+    open_slots = [slot for slot in slots if slot["section"] is None]
+    if open_slots and len(open_slots) == len(extras):
+        for slot, section in zip(open_slots, extras):
+            slot["section"] = section
+        extras = []
+        open_slots = []
+    if open_slots:
+        missing = [slot["primary"] for slot in open_slots]
+        fail_group_match(
+            slug,
+            "h2 list does not match the tab config",
+            missing,
+            titles,
+        )
+    order = {id(section): index for index, section in enumerate(sections)}
+    buckets = [[] for _ in groups]
+    for slot in slots:
+        buckets[slot["group"]].append(slot["section"])
+    if extras:
+        buckets[-1].extend(extras)
+    assigned = []
+    for group, chunk in zip(groups, buckets):
+        chunk.sort(key=lambda section: order[id(section)])
+        if not chunk:
+            raise SystemExit(f"{slug}: group {group['label']!r} is empty")
+        assigned.append((group["label"], chunk))
+    return assigned
+
+
+def mark_card_title(heading):
+    classes = list(heading.get("class") or [])
+    if "card-title" not in classes:
+        classes.append("card-title")
+    heading["class"] = classes
+
+
+def make_card(soup, heading, lead, rest):
+    card = soup.new_tag("div")
+    card["class"] = ["card"]
+    for node in lead:
+        card.append(node)
+    header = soup.new_tag("div")
+    header["class"] = ["card-header"]
+    holder = soup.new_tag("div")
+    holder.append(heading)
+    header.append(holder)
+    card.append(header)
+    for node in rest:
+        card.append(node)
+    return card
+
+
+def build_views(soup, preamble, sections, page):
+    collapsible = page["collapsible"]
     used = set()
     long = bool(preamble) and preamble_is_long(preamble)
     if long or not sections:
@@ -593,46 +848,56 @@ def build_views(soup, preamble, sections, collapsible):
     if collapsible:
         for sec in sections:
             sec["rest"] = wrap_recipes(soup, sec["rest"])
-    tabs = []
-    if preamble and (long or not sections):
-        heading = soup.new_tag("h2")
-        heading["id"] = "overview"
-        heading["class"] = ["card-title"]
-        heading.string = "Overview"
-        tabs.append(("overview", "Overview", heading, [], preamble))
-    for sec in sections:
-        heading = sec["heading"]
-        classes = list(heading.get("class") or [])
-        if "card-title" not in classes:
-            classes.append("card-title")
-        heading["class"] = classes
-        lead = preamble if (sec is sections[0] and preamble and not long) else []
-        tabs.append((heading["id"], heading.get_text(" ", strip=True), heading, lead, sec["rest"]))
+    assigned = assign_sections(
+        page["slug"],
+        sections,
+        page["groups"],
+        page.get("group_match", "exact"),
+    )
     views = []
     buttons = []
-    for index, (hid, title, heading, lead, rest) in enumerate(tabs, 1):
+    used_tabs = set()
+    for index, (label, chunk) in enumerate(assigned, 1):
+        tab_id = unique_id(slugify(label) or "tab", used_tabs)
         section = soup.new_tag("section")
         classes = ["view"]
         if index == 1:
             classes.append("active")
         section["class"] = classes
-        section["id"] = "view-" + hid
-        section["data-view"] = hid
-        card = soup.new_tag("div")
-        card["class"] = ["card"]
-        for node in lead:
-            card.append(node)
-        header = soup.new_tag("div")
-        header["class"] = ["card-header"]
-        holder = soup.new_tag("div")
-        holder.append(heading)
-        header.append(holder)
-        card.append(header)
-        for node in rest:
-            card.append(node)
-        section.append(card)
+        section["id"] = "view-" + tab_id
+        section["data-view"] = tab_id
+        cards = []
+        tab_headings = []
+        if index == 1 and preamble and (long or not chunk):
+            heading = soup.new_tag("h2")
+            heading["id"] = "overview"
+            heading["class"] = ["card-title"]
+            heading.string = "Overview"
+            cards.append(make_card(soup, heading, preamble, []))
+            tab_headings.append(heading)
+        for sec_index, sec in enumerate(chunk):
+            heading = sec["heading"]
+            mark_card_title(heading)
+            lead = []
+            if index == 1 and sec_index == 0 and preamble and not long and chunk:
+                lead = preamble
+            cards.append(make_card(soup, heading, lead, sec["rest"]))
+            tab_headings.append(heading)
+        if len(tab_headings) >= 2:
+            nav = soup.new_tag("nav")
+            nav["class"] = ["section-nav"]
+            nav["aria-label"] = "In this tab"
+            for heading in tab_headings:
+                link = soup.new_tag("a", href="#" + heading["id"])
+                link.string = heading.get_text(" ", strip=True)
+                nav.append(link)
+            section.append(nav)
+        for card in cards:
+            section.append(card)
         views.append(section)
-        buttons.append((hid, f"{index}. {title}", index == 1))
+        buttons.append((tab_id, f"{index}. {label}", index == 1))
+    if len(buttons) > 5:
+        raise SystemExit(f"{page['slug']}: built {len(buttons)} tabs; the maximum is 5")
     return views, buttons
 
 
@@ -829,7 +1094,7 @@ def build_one(page):
         strip_intro_paragraph(root, page["intro"])
     enhance_tables(root, soup)
     preamble, sections = take_nodes(root)
-    views, buttons = build_views(soup, preamble, sections, page["collapsible"])
+    views, buttons = build_views(soup, preamble, sections, page)
     views_html = "\n".join(str(view) for view in views)
     page_html = render_page(page, views_html, buttons, h1_text)
     assert_faithful(page["slug"], replaced, page_html)

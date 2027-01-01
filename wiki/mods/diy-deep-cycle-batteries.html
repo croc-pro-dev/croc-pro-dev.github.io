@@ -53,19 +53,10 @@
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Primary sections">
-      <button class="tab-btn active" data-tab="skill-condition" role="tab" type="button" aria-selected="true">1. Skill &amp; Condition</button>
-      <button class="tab-btn" data-tab="how-to-craft" role="tab" type="button" aria-selected="false">2. How to Craft</button>
-      <button class="tab-btn" data-tab="make-400ah-deep-cycle-battery" role="tab" type="button" aria-selected="false">3. Make 400Ah Deep Cycle Battery</button>
-      <button class="tab-btn" data-tab="make-200ah-deep-cycle-battery" role="tab" type="button" aria-selected="false">4. Make 200Ah Deep Cycle Battery</button>
-      <button class="tab-btn" data-tab="make-sport-car-battery" role="tab" type="button" aria-selected="false">5. Make Sport Car Battery</button>
-      <button class="tab-btn" data-tab="make-heavy-duty-car-battery" role="tab" type="button" aria-selected="false">6. Make Heavy-Duty Car Battery</button>
-      <button class="tab-btn" data-tab="make-standard-car-battery" role="tab" type="button" aria-selected="false">7. Make Standard Car Battery</button>
-      <button class="tab-btn" data-tab="repair-deep-cycle-battery-full" role="tab" type="button" aria-selected="false">8. Repair Deep Cycle Battery (Full)</button>
-      <button class="tab-btn" data-tab="light-repair-deep-cycle-battery" role="tab" type="button" aria-selected="false">9. Light Repair Deep Cycle Battery</button>
-      <button class="tab-btn" data-tab="car-battery-repairs" role="tab" type="button" aria-selected="false">10. Car Battery Repairs</button>
-      <button class="tab-btn" data-tab="make-electrical-wire-from-rubber-gloves" role="tab" type="button" aria-selected="false">11. Make Electrical Wire from Rubber Gloves</button>
-      <button class="tab-btn" data-tab="put-wire-in-roasting-pan" role="tab" type="button" aria-selected="false">12. Put Wire in Roasting Pan</button>
-      <button class="tab-btn" data-tab="take-electrical-wire-from-pan" role="tab" type="button" aria-selected="false">13. Take Electrical Wire from Pan</button>
+      <button class="tab-btn active" data-tab="overview" role="tab" type="button" aria-selected="true">1. Overview</button>
+      <button class="tab-btn" data-tab="crafting-recipes" role="tab" type="button" aria-selected="false">2. Crafting recipes</button>
+      <button class="tab-btn" data-tab="repairs" role="tab" type="button" aria-selected="false">3. Repairs</button>
+      <button class="tab-btn" data-tab="electrical-wire" role="tab" type="button" aria-selected="false">4. Electrical wire</button>
     </nav>
   </div>
 </header>
@@ -76,7 +67,7 @@
     <input id="wiki-search" class="input search-input" type="search" placeholder="Search this page">
     <span id="wiki-search-count" aria-live="polite"></span>
   </div>
-  <section class="view active" data-view="skill-condition" id="view-skill-condition"><div class="card"><p><strong>Requires:</strong> Damn Library + Immersive Solar Arrays<br/>
+  <section class="view active" data-view="overview" id="view-overview"><nav aria-label="In this tab" class="section-nav"><a href="#skill-condition">Skill &amp; Condition</a><a href="#how-to-craft">How to Craft</a></nav><div class="card"><p><strong>Requires:</strong> Damn Library + Immersive Solar Arrays<br/>
 <strong>Build:</strong> 42.22+</p><p>New batteries come out <strong>empty</strong>. Charge them after crafting.<br/>
 Condition is rolled from your Electrical skill. Repairs only raise condition (charge stays the same).</p><hr/><div class="card-header"><div><h2 class="card-title" id="skill-condition">Skill &amp; Condition</h2></div></div><p><strong>New battery condition</strong> (only on make):</p><ul>
 <li>Electrical 10 → always 100%</li>
@@ -115,13 +106,12 @@ Condition is rolled from your Electrical skill. Repairs only raise condition (ch
 </tr>
 </tbody>
 </table></div><p><strong>Repair gain</strong> (light): <code>10 + level</code><br/>
-<strong>Full repair</strong> = 2× light gain (then capped at 100)</p><hr/></div></section>
-<section class="view" data-view="how-to-craft" id="view-how-to-craft"><div class="card"><div class="card-header"><div><h2 class="card-title" id="how-to-craft">How to Craft</h2></div></div><ol>
+<strong>Full repair</strong> = 2× light gain (then capped at 100)</p><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="how-to-craft">How to Craft</h2></div></div><ol>
 <li>Open crafting menu on any surface (Electrical category)</li>
 <li>Learn the recipe by right-clicking <strong>Research Craft</strong> on the finished item, or it auto-learns one level above the requirement</li>
 <li>Tools are kept. Nothing wears them</li>
 </ol><hr/></div></section>
-<section class="view" data-view="make-400ah-deep-cycle-battery" id="view-make-400ah-deep-cycle-battery"><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-400ah-deep-cycle-battery">Make 400Ah Deep Cycle Battery</h2></div></div><p><strong>Skill:</strong> Electrical 8 (auto-learns at 9)<br/>
+<section class="view" data-view="crafting-recipes" id="view-crafting-recipes"><nav aria-label="In this tab" class="section-nav"><a href="#make-400ah-deep-cycle-battery">Make 400Ah Deep Cycle Battery</a><a href="#make-200ah-deep-cycle-battery">Make 200Ah Deep Cycle Battery</a><a href="#make-sport-car-battery">Make Sport Car Battery</a><a href="#make-heavy-duty-car-battery">Make Heavy-Duty Car Battery</a><a href="#make-standard-car-battery">Make Standard Car Battery</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-400ah-deep-cycle-battery">Make 400Ah Deep Cycle Battery</h2></div></div><p><strong>Skill:</strong> Electrical 8 (auto-learns at 9)<br/>
 <strong>Result:</strong> ISA.SuperBattery (400Ah)</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-2">Filter table</label><input class="input search-input table-filter" id="table-filter-2" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -222,8 +212,7 @@ Condition is rolled from your Electrical skill. Repairs only raise condition (ch
 <td></td>
 </tr>
 </tbody>
-</table></div><hr/></div></section>
-<section class="view" data-view="make-200ah-deep-cycle-battery" id="view-make-200ah-deep-cycle-battery"><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-200ah-deep-cycle-battery">Make 200Ah Deep Cycle Battery</h2></div></div><p><strong>Skill:</strong> Electrical 6 (auto-learns at 7)<br/>
+</table></div><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-200ah-deep-cycle-battery">Make 200Ah Deep Cycle Battery</h2></div></div><p><strong>Skill:</strong> Electrical 6 (auto-learns at 7)<br/>
 <strong>Result:</strong> ISA.DeepCycleBattery (200Ah)</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-3">Filter table</label><input class="input search-input table-filter" id="table-filter-3" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -319,8 +308,7 @@ Condition is rolled from your Electrical skill. Repairs only raise condition (ch
 <td></td>
 </tr>
 </tbody>
-</table></div><hr/></div></section>
-<section class="view" data-view="make-sport-car-battery" id="view-make-sport-car-battery"><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-sport-car-battery">Make Sport Car Battery</h2></div></div><p><strong>Skill:</strong> Electrical 5 (auto-learns at 6)<br/>
+</table></div><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-sport-car-battery">Make Sport Car Battery</h2></div></div><p><strong>Skill:</strong> Electrical 5 (auto-learns at 6)<br/>
 <strong>Result:</strong> Base.CarBattery3</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-4">Filter table</label><input class="input search-input table-filter" id="table-filter-4" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -391,8 +379,7 @@ Condition is rolled from your Electrical skill. Repairs only raise condition (ch
 <td></td>
 </tr>
 </tbody>
-</table></div><hr/></div></section>
-<section class="view" data-view="make-heavy-duty-car-battery" id="view-make-heavy-duty-car-battery"><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-heavy-duty-car-battery">Make Heavy-Duty Car Battery</h2></div></div><p><strong>Skill:</strong> Electrical 4 (auto-learns at 5)<br/>
+</table></div><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-heavy-duty-car-battery">Make Heavy-Duty Car Battery</h2></div></div><p><strong>Skill:</strong> Electrical 4 (auto-learns at 5)<br/>
 <strong>Result:</strong> Base.CarBattery2</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-5">Filter table</label><input class="input search-input table-filter" id="table-filter-5" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -453,8 +440,7 @@ Condition is rolled from your Electrical skill. Repairs only raise condition (ch
 <td></td>
 </tr>
 </tbody>
-</table></div><hr/></div></section>
-<section class="view" data-view="make-standard-car-battery" id="view-make-standard-car-battery"><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-standard-car-battery">Make Standard Car Battery</h2></div></div><p><strong>Skill:</strong> Electrical 3 (auto-learns at 4)<br/>
+</table></div><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-standard-car-battery">Make Standard Car Battery</h2></div></div><p><strong>Skill:</strong> Electrical 3 (auto-learns at 4)<br/>
 <strong>Result:</strong> Base.CarBattery1</p><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -506,7 +492,7 @@ Condition is rolled from your Electrical skill. Repairs only raise condition (ch
 </tr>
 </tbody>
 </table></div><hr/></div></section>
-<section class="view" data-view="repair-deep-cycle-battery-full" id="view-repair-deep-cycle-battery-full"><div class="card"><div class="card-header"><div><h2 class="card-title" id="repair-deep-cycle-battery-full">Repair Deep Cycle Battery (Full)</h2></div></div><p><strong>Skill:</strong> Electrical 5<br/>
+<section class="view" data-view="repairs" id="view-repairs"><nav aria-label="In this tab" class="section-nav"><a href="#repair-deep-cycle-battery-full">Repair Deep Cycle Battery (Full)</a><a href="#light-repair-deep-cycle-battery">Light Repair Deep Cycle Battery</a><a href="#car-battery-repairs">Car Battery Repairs</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="repair-deep-cycle-battery-full">Repair Deep Cycle Battery (Full)</h2></div></div><p><strong>Skill:</strong> Electrical 5<br/>
 Works on 200Ah or 400Ah</p><div class="controls-bar"><label class="table-filter-label" for="table-filter-7">Filter table</label><input class="input search-input table-filter" id="table-filter-7" placeholder="Filter this table" type="search"/></div><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -582,8 +568,7 @@ Works on 200Ah or 400Ah</p><div class="controls-bar"><label class="table-filter-
 <td></td>
 </tr>
 </tbody>
-</table></div><hr/></div></section>
-<section class="view" data-view="light-repair-deep-cycle-battery" id="view-light-repair-deep-cycle-battery"><div class="card"><div class="card-header"><div><h2 class="card-title" id="light-repair-deep-cycle-battery">Light Repair Deep Cycle Battery</h2></div></div><p><strong>Skill:</strong> Electrical 3<br/>
+</table></div><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="light-repair-deep-cycle-battery">Light Repair Deep Cycle Battery</h2></div></div><p><strong>Skill:</strong> Electrical 3<br/>
 Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -629,8 +614,7 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
 <td></td>
 </tr>
 </tbody>
-</table></div><hr/></div></section>
-<section class="view" data-view="car-battery-repairs" id="view-car-battery-repairs"><div class="card"><div class="card-header"><div><h2 class="card-title" id="car-battery-repairs">Car Battery Repairs</h2></div></div><p>Light = Electrical 3 | Full = Electrical 5<br/>
+</table></div><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="car-battery-repairs">Car Battery Repairs</h2></div></div><p>Light = Electrical 3 | Full = Electrical 5<br/>
 (Battery is kept, condition rises, charge stays)</p><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -672,7 +656,7 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
 </tr>
 </tbody>
 </table></div><hr/></div></section>
-<section class="view" data-view="make-electrical-wire-from-rubber-gloves" id="view-make-electrical-wire-from-rubber-gloves"><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-electrical-wire-from-rubber-gloves">Make Electrical Wire from Rubber Gloves</h2></div></div><p><strong>Skill:</strong> Electrical 2 (auto-learns at 3)<br/>
+<section class="view" data-view="electrical-wire" id="view-electrical-wire"><nav aria-label="In this tab" class="section-nav"><a href="#make-electrical-wire-from-rubber-gloves">Make Electrical Wire from Rubber Gloves</a><a href="#put-wire-in-roasting-pan">Put Wire in Roasting Pan</a><a href="#take-electrical-wire-from-pan">Take Electrical Wire from Pan</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="make-electrical-wire-from-rubber-gloves">Make Electrical Wire from Rubber Gloves</h2></div></div><p><strong>Skill:</strong> Electrical 2 (auto-learns at 3)<br/>
 <strong>Result:</strong> 10× Electrical Wire</p><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -703,8 +687,7 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
 <td>One full spool</td>
 </tr>
 </tbody>
-</table></div><hr/></div></section>
-<section class="view" data-view="put-wire-in-roasting-pan" id="view-put-wire-in-roasting-pan"><div class="card"><div class="card-header"><div><h2 class="card-title" id="put-wire-in-roasting-pan">Put Wire in Roasting Pan</h2></div></div><p><strong>Skill:</strong> Electrical 2<br/>
+</table></div><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="put-wire-in-roasting-pan">Put Wire in Roasting Pan</h2></div></div><p><strong>Skill:</strong> Electrical 2<br/>
 <strong>Result:</strong> Roasting Pan with Wire (bake in oven)</p><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -735,8 +718,7 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
 <td></td>
 </tr>
 </tbody>
-</table></div><p>Bake in a powered oven (10 game minutes). Then use the recipe below.</p><hr/></div></section>
-<section class="view" data-view="take-electrical-wire-from-pan" id="view-take-electrical-wire-from-pan"><div class="card"><div class="card-header"><div><h2 class="card-title" id="take-electrical-wire-from-pan">Take Electrical Wire from Pan</h2></div></div><p><strong>Skill:</strong> None (already known)<br/>
+</table></div><p>Bake in a powered oven (10 game minutes). Then use the recipe below.</p><hr/></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="take-electrical-wire-from-pan">Take Electrical Wire from Pan</h2></div></div><p><strong>Skill:</strong> None (already known)<br/>
 <strong>Result:</strong> 10× Electrical Wire + empty Roasting Pan</p><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -791,7 +773,12 @@ Works on 200Ah or 400Ah</p><div class="table-wrap"><table>
     }
     if (scroll) {
       var target = document.getElementById(hash);
-      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+      if (target) {
+        var bar = document.querySelector(".topbar");
+        var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo(0, Math.max(0, top));
+      }
     }
   }
   tabs.forEach(function (btn) {

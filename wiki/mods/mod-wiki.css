@@ -261,9 +261,11 @@
 
   body.mod-wiki-page .tabs{
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
-    overflow-x: auto;
-    scrollbar-width: thin;
+    max-width: 100%;
+    overflow-x: visible;
+    overflow-y: visible;
   }
 
   body.mod-wiki-page .tab-btn{
@@ -277,7 +279,9 @@
     padding: 9px 14px;
     border-bottom: 2px solid transparent;
     cursor: pointer;
-    white-space: nowrap;
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
     transition: color 0.15s, border-color 0.15s, background 0.15s;
   }
 
@@ -829,6 +833,13 @@ body.mod-wiki-page .card a {
   color: var(--accent-bright);
 }
 
+body.mod-wiki-page main,
+body.mod-wiki-page .card,
+body.mod-wiki-page .card a,
+body.mod-wiki-page .section-nav a {
+  overflow-wrap: anywhere;
+}
+
 body.mod-wiki-page .brand {
   min-width: 0;
   flex: 1 1 16rem;
@@ -877,6 +888,32 @@ body.mod-wiki-page .wiki-head h3 {
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
+}
+
+body.mod-wiki-page .section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  max-width: 100%;
+}
+
+body.mod-wiki-page .section-nav a {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  text-decoration: none;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+body.mod-wiki-page .section-nav a:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
 }
 
 body.mod-wiki-page .page-search {

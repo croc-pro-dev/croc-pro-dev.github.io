@@ -53,12 +53,10 @@
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Primary sections">
-      <button class="tab-btn active" data-tab="the-mod" role="tab" type="button" aria-selected="true">1. The mod</button>
-      <button class="tab-btn" data-tab="how-a-find-works" role="tab" type="button" aria-selected="false">2. How a find works</button>
-      <button class="tab-btn" data-tab="animals" role="tab" type="button" aria-selected="false">3. Animals</button>
-      <button class="tab-btn" data-tab="sandbox" role="tab" type="button" aria-selected="false">4. Sandbox</button>
-      <button class="tab-btn" data-tab="if-the-line-never-comes" role="tab" type="button" aria-selected="false">5. If the line never comes</button>
-      <button class="tab-btn" data-tab="a-short-way-to-start" role="tab" type="button" aria-selected="false">6. A short way to start</button>
+      <button class="tab-btn active" data-tab="overview" role="tab" type="button" aria-selected="true">1. Overview</button>
+      <button class="tab-btn" data-tab="animals" role="tab" type="button" aria-selected="false">2. Animals</button>
+      <button class="tab-btn" data-tab="sandbox" role="tab" type="button" aria-selected="false">3. Sandbox</button>
+      <button class="tab-btn" data-tab="tips" role="tab" type="button" aria-selected="false">4. Tips</button>
     </nav>
   </div>
 </header>
@@ -69,7 +67,7 @@
     <input id="wiki-search" class="input search-input" type="search" placeholder="Search this page">
     <span id="wiki-search-count" aria-live="polite"></span>
   </div>
-  <section class="view active" data-view="the-mod" id="view-the-mod"><div class="card"><p>It is safe to add to a save you already have. On a server, the host turns it on from the main-menu Mods list, and each player turns it on too, so the direction line appears.</p><div class="card-header"><div><h2 class="card-title" id="the-mod">The mod</h2></div></div><div class="table-wrap"><table>
+  <section class="view active" data-view="overview" id="view-overview"><nav aria-label="In this tab" class="section-nav"><a href="#the-mod">The mod</a><a href="#how-a-find-works">How a find works</a></nav><div class="card"><p>It is safe to add to a save you already have. On a server, the host turns it on from the main-menu Mods list, and each player turns it on too, so the direction line appears.</p><div class="card-header"><div><h2 class="card-title" id="the-mod">The mod</h2></div></div><div class="table-wrap"><table>
 <thead>
 <tr>
 <th class="sortable">Mod<span aria-hidden="true" class="sort-arrow"></span></th>
@@ -82,8 +80,7 @@
 <td>Wild Dung in the foraging search, one nearby animal when you take it, and a spoken direction.</td>
 </tr>
 </tbody>
-</table></div></div></section>
-<section class="view" data-view="how-a-find-works" id="view-how-a-find-works"><div class="card"><div class="card-header"><div><h2 class="card-title" id="how-a-find-works">How a find works</h2></div></div><p>Turn on search mode in woods, deep woods, fields, or on a farm. Wild Dung is an animal find. You need no foraging level, and it can show in any month and any weather. It only appears outdoors.</p><p>Take it from the ground during that search. One animal is placed on the same floor you are standing on. Your character says a line such as "The scent trails northeast." The line is only a direction: east, west, north, south, or one of the four diagonals. It does not name the animal or the distance.</p><p>The animal is already there when the line is spoken. In multiplayer, other people can see the animal. The direction is said for the player who picked up the dung.</p><p>Moving that dung between bags later does not call another animal. One dung, one try.</p><p>The walk is never a few steps. The animal sits at least fifteen tiles off your east-west line and at least fifteen tiles off your north-south line, so the shortest walk is about twenty tiles. The sandbox number is the farthest it can sit on either of those lines. A diagonal walk is longer than that number. At the starting value of 80, a long diagonal is a little over a hundred tiles.</p></div></section>
+</table></div></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="how-a-find-works">How a find works</h2></div></div><p>Turn on search mode in woods, deep woods, fields, or on a farm. Wild Dung is an animal find. You need no foraging level, and it can show in any month and any weather. It only appears outdoors.</p><p>Take it from the ground during that search. One animal is placed on the same floor you are standing on. Your character says a line such as "The scent trails northeast." The line is only a direction: east, west, north, south, or one of the four diagonals. It does not name the animal or the distance.</p><p>The animal is already there when the line is spoken. In multiplayer, other people can see the animal. The direction is said for the player who picked up the dung.</p><p>Moving that dung between bags later does not call another animal. One dung, one try.</p><p>The walk is never a few steps. The animal sits at least fifteen tiles off your east-west line and at least fifteen tiles off your north-south line, so the shortest walk is about twenty tiles. The sandbox number is the farthest it can sit on either of those lines. A diagonal walk is longer than that number. At the starting value of 80, a long diagonal is a little over a hundred tiles.</p></div></section>
 <section class="view" data-view="animals" id="view-animals"><div class="card"><div class="card-header"><div><h2 class="card-title" id="animals">Animals</h2></div></div><p>Each of the eight animals is equally likely. For that animal, each life stage is equally likely, and then each breed on its row is equally likely.</p><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -165,8 +162,7 @@
 </tr>
 </tbody>
 </table></div></div></section>
-<section class="view" data-view="if-the-line-never-comes" id="view-if-the-line-never-comes"><div class="card"><div class="card-header"><div><h2 class="card-title" id="if-the-line-never-comes">If the line never comes</h2></div></div><p>You still keep the dung. The animal is skipped when the chosen square is a solid wall, or when the map has not loaded that far. A search from a roof or an upper floor often ends this way, because the animal is placed on that same floor.</p><p>Forage on the ground. If your character stays quiet, that dung will not try again.</p></div></section>
-<section class="view" data-view="a-short-way-to-start" id="view-a-short-way-to-start"><div class="card"><div class="card-header"><div><h2 class="card-title" id="a-short-way-to-start">A short way to start</h2></div></div><ol>
+<section class="view" data-view="tips" id="view-tips"><nav aria-label="In this tab" class="section-nav"><a href="#if-the-line-never-comes">If the line never comes</a><a href="#a-short-way-to-start">A short way to start</a></nav><div class="card"><div class="card-header"><div><h2 class="card-title" id="if-the-line-never-comes">If the line never comes</h2></div></div><p>You still keep the dung. The animal is skipped when the chosen square is a solid wall, or when the map has not loaded that far. A search from a roof or an upper floor often ends this way, because the animal is placed on that same floor.</p><p>Forage on the ground. If your character stays quiet, that dung will not try again.</p></div><div class="card"><div class="card-header"><div><h2 class="card-title" id="a-short-way-to-start">A short way to start</h2></div></div><ol>
 <li>Turn the mod on. On a server, the host turns it on, and you turn it on locally.</li>
 <li>Leave the range at 80 and the dung at Normal, or set them before you play.</li>
 <li>Search woods, deep woods, fields, or a farm, outdoors, on the ground floor.</li>
@@ -201,7 +197,12 @@
     }
     if (scroll) {
       var target = document.getElementById(hash);
-      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+      if (target) {
+        var bar = document.querySelector(".topbar");
+        var offset = bar ? bar.getBoundingClientRect().height + 8 : 0;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo(0, Math.max(0, top));
+      }
     }
   }
   tabs.forEach(function (btn) {
