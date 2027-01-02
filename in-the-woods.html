@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In The Woods Challenge | CrocProPlayer</title>
+  <meta name="description" content="Tips, recommended mods and wikis for the In The Woods challenge in Project Zomboid Build 42.23.0.">
+  <link rel="icon" type="image/png" href="assets/croc-logo.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="wiki/mods/mod-wiki.css">
+  <style>
+    .itw-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0 0 1.2rem; }
+    .itw-tips { margin: 0; padding-left: 1.2rem; }
+    .itw-tips li { margin: 0 0 0.55rem; }
+    .itw-filters { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin: 0.6rem 0 0.4rem; }
+    .itw-filters label { font-weight: 700; }
+    .itw-filters input { min-width: 0; flex: 1 1 16rem; max-width: 28rem; padding: 0.45rem 0.7rem; border-radius: 0.5rem; border: 1px solid var(--line); background: var(--bg-card); color: var(--text); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.4rem 0 0.6rem; }
+    .chip { appearance: none; background: var(--bg-card); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 11px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .chip.active { border-color: var(--mint); color: var(--text); }
+    #itw-mod-count { font-weight: 700; margin: 0.2rem 0 0.8rem; }
+    .itw-group-block { margin: 0 0 1.2rem; }
+    .itw-group-block h3 { margin: 0 0 0.6rem; }
+    .itw-meta { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.92rem; }
+    .itw-cat { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .mods h3 a { color: inherit; }
+    .itw-mod[hidden], .itw-group-block[hidden] { display: none !important; }
+    .wiki-badge { display: inline-block; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html">
+        <img src="assets/croc-logo.png" width="36" height="36" alt="">
+        CrocProPlayer
+      </a>
+      <nav class="primary" aria-label="Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="project-zomboid.html">Project Zomboid</a></li>
+          <li><a href="oxygen-not-included.html">Oxygen Not Included</a></li>
+          <li><a href="obs-tts.html">OBS TTS</a></li>
+          <li class="ext"><a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a></li>
+        </ul>
+      </nav>
+      <nav class="lang" aria-label="Language">
+        <span aria-current="true" lang="en">EN</span>
+        <a href="pl/project-zomboid.html" hreflang="pl" lang="pl">PL</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <p class="itw-nav"><a href="project-zomboid.html">&larr; Project Zomboid</a></p>
+      <h1>In The Woods Challenge</h1>
+      <p>In The Woods is a vanilla challenge in Project Zomboid Build 42.23.0. This page collects tips, recommended mods, and wikis for it. The default world settings and the starting gear are on the <a href="wiki/in-the-woods-settings.html">Default World Settings</a> wiki.</p>
+      <nav class="itw-nav" aria-label="On this page">
+        <a href="#tips">Tips</a>
+        <a href="#recommended-mods">Recommended mods</a>
+        <a href="#additional-wikis">Additional wikis</a>
+      </nav>
+
+      <section id="tips">
+        <h2>Tips</h2>
+        <p>These notes come from the default challenge settings. More tips can be added here later.</p>
+        <ul class="itw-tips">
+          <li>A new challenge copies the Apocalypse preset, then sets the start hour to 7 AM. Everything else in the default settings is Apocalypse.</li>
+          <li>You still choose a profession, appearance and traits. Profession clothes and items are added on top of the starting kit. The sandbox starter kit is off.</li>
+          <li>Every profession starts at the same point: Muldraugh, KY, tile 28870, 24000, floor 0.</li>
+          <li>On a brand-new run, if you have survived 0 hours and the world is at most 2 hours old, the game deletes zombies already loaded in the current cell. It does not do that again on a later load.</li>
+          <li>Water and power shut off after a fixed 14 days. This challenge does not roll a day inside the menu ranges. House alarms do roll: each alarmed building picks its own day from 0 to 30 days.</li>
+          <li>You start with a Hiking Backpack on your back and a packed Cheap Sleeping Bag on the bedroll slot. The backpack holds a tent, a flashlight, a pocket knife, a radio, a cooler with food, a tacklebox with tools and a Muldraugh map, a laundry bag with clothes, and a garbage bag with two tin cans. Two canteens and a camping first aid kit are in the inventory, outside the backpack.</li>
+          <li>An existing save keeps the sandbox stored in that save. Mods can add their own sandbox options, and those are not part of this challenge.</li>
+        </ul>
+      </section>
+
+      <section id="recommended-mods">
+        <h2>Recommended mods</h2>
+        <p>Mods recommended for In The Woods, grouped by what they do. Titles open the Steam Workshop page.</p>
+        <div class="itw-filters">
+          <label for="itw-mod-search">Search mods</label>
+          <input id="itw-mod-search" type="search" placeholder="Title, author, description or category">
+        </div>
+        <div class="chips" role="group" aria-label="Mod category">
+          <button type="button" class="chip active" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-cat="Fixes" aria-pressed="false">Fixes (1)</button>
+          <button type="button" class="chip" data-cat="Vision" aria-pressed="false">Vision (2)</button>
+          <button type="button" class="chip" data-cat="QoL &amp; interface" aria-pressed="false">QoL &amp; interface (9)</button>
+          <button type="button" class="chip" data-cat="Wilderness &amp; survival" aria-pressed="false">Wilderness &amp; survival (5)</button>
+          <button type="button" class="chip" data-cat="Food, crafting &amp; storage" aria-pressed="false">Food, crafting &amp; storage (6)</button>
+          <button type="button" class="chip" data-cat="mine" aria-pressed="false">My mods (2)</button>
+        </div>
+        <p id="itw-mod-count" aria-live="polite">23 of 23 mods</p>
+        <section class="itw-group-block" data-group="Fixes"><h3>Fixes</h3><ul class="mods"><li class="itw-mod" data-cat="Fixes" data-mine="0" data-search="Rooms Fix DTechno Fixes Fixes player-built rooms in Build 42 that the game does not recognize as indoors, so rain and temperature can treat a closed, roofed room as outside. It rechecks the area after building or removal, and a hammer tool can recheck a room built before the mod was installed. "><img src="assets/mods/3815618777.webp" width="96" height="96" loading="lazy" decoding="async" alt="Rooms Fix Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3815618777" target="_blank" rel="noopener noreferrer">Rooms Fix</a></h3><p class="itw-meta">Author: DTechno <span class="itw-cat">Fixes</span></p><p>Fixes player-built rooms in Build 42 that the game does not recognize as indoors, so rain and temperature can treat a closed, roofed room as outside. It rechecks the area after building or removal, and a hammer tool can recheck a room built before the mod was installed.</p></div></li></ul></section>
+        <section class="itw-group-block" data-group="Vision"><h3>Vision</h3><ul class="mods"><li class="itw-mod" data-cat="Vision" data-mine="0" data-search="Sub-Tile Vision (B42) Randy Vision Draws a zombie as soon as any part of its body is in your line of sight, instead of hiding it when its tile is out of sight. Solid objects block sight only where their sprite actually is. Requires ZombieBuddy 2.3.0 or later. "><img src="assets/mods/3848437316.webp" width="96" height="96" loading="lazy" decoding="async" alt="Sub-Tile Vision (B42) Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848437316" target="_blank" rel="noopener noreferrer">Sub-Tile Vision (B42)</a></h3><p class="itw-meta">Author: Randy <span class="itw-cat">Vision</span></p><p>Draws a zombie as soon as any part of its body is in your line of sight, instead of hiding it when its tile is out of sight. Solid objects block sight only where their sprite actually is. Requires ZombieBuddy 2.3.0 or later.</p></div></li>
+<li class="itw-mod" data-cat="Vision" data-mine="0" data-search="[B42.21] Peek a View armaku Vision Draws what the game already counts as seen but keeps hidden: walls cut away at a greater distance, trees fade, and the upper floor draws while you climb. Line of sight still decides what is visible. Requires ZombieBuddy. "><img src="assets/mods/3710281407.webp" width="96" height="96" loading="lazy" decoding="async" alt="[B42.21] Peek a View Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3710281407" target="_blank" rel="noopener noreferrer">[B42.21] Peek a View</a></h3><p class="itw-meta">Author: armaku <span class="itw-cat">Vision</span></p><p>Draws what the game already counts as seen but keeps hidden: walls cut away at a greater distance, trees fade, and the upper floor draws while you climb. Line of sight still decides what is visible. Requires ZombieBuddy.</p></div></li></ul></section>
+        <section class="itw-group-block" data-group="QoL &amp; interface"><h3>QoL &amp; interface</h3><ul class="mods"><li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="Better Sorting ChthonicKnight QoL &amp; interface Overhauls item categories and tweaks some item names, including many modded items, so inventory sorting is clearer. It works with Build 42 and multiplayer, and can be added or removed from a saved game. "><img src="assets/mods/2313387159.webp" width="96" height="96" loading="lazy" decoding="async" alt="Better Sorting Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2313387159" target="_blank" rel="noopener noreferrer">Better Sorting</a></h3><p class="itw-meta">Author: ChthonicKnight <span class="itw-cat">QoL &amp; interface</span></p><p>Overhauls item categories and tweaks some item names, including many modded items, so inventory sorting is clearer. It works with Build 42 and multiplayer, and can be added or removed from a saved game.</p></div></li>
+<li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="TwisTonFire - Better Fishing TwisTonFire QoL &amp; interface Adds a movable fishing status UI and Reload Bait. With its sandbox settings left untouched, fishing stays vanilla. The page notes that sandbox values cannot be changed during challenges such as Rat Race. "><img src="assets/mods/3570485296.webp" width="96" height="96" loading="lazy" decoding="async" alt="TwisTonFire - Better Fishing Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3570485296" target="_blank" rel="noopener noreferrer">TwisTonFire - Better Fishing</a></h3><p class="itw-meta">Author: TwisTonFire <span class="itw-cat">QoL &amp; interface</span></p><p>Adds a movable fishing status UI and Reload Bait. With its sandbox settings left untouched, fishing stays vanilla. The page notes that sandbox values cannot be changed during challenges such as Rat Race.</p></div></li>
+<li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="Seed Season Indicator movin QoL &amp; interface Overlays markers on seed and seed packet icons to show whether the current month is the best month, in season, a risk month, or out of season. Markers appear only for seeds whose sowing season you have learned. "><img src="assets/mods/3734639991.webp" width="96" height="96" loading="lazy" decoding="async" alt="Seed Season Indicator Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3734639991" target="_blank" rel="noopener noreferrer">Seed Season Indicator</a></h3><p class="itw-meta">Author: movin <span class="itw-cat">QoL &amp; interface</span></p><p>Overlays markers on seed and seed packet icons to show whether the current month is the best month, in season, a risk month, or out of season. Markers appear only for seeds whose sowing season you have learned.</p></div></li>
+<li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="Clean HotBar [B42] Rocco QoL &amp; interface Enhances the hotbar and hand-equipped UI with item condition, firearm and battery indicators, drag and drop, auto-hide, and slot reordering. It needs no framework or other mod. "><img src="assets/mods/3461263912.webp" width="96" height="96" loading="lazy" decoding="async" alt="Clean HotBar [B42] Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3461263912" target="_blank" rel="noopener noreferrer">Clean HotBar [B42]</a></h3><p class="itw-meta">Author: Rocco <span class="itw-cat">QoL &amp; interface</span></p><p>Enhances the hotbar and hand-equipped UI with item condition, firearm and battery indicators, drag and drop, auto-hide, and slot reordering. It needs no framework or other mod.</p></div></li>
+<li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="[B42] eris food expiry Hx QoL &amp; interface Shows food expiration as an inventory bar and a tooltip, including exact best-before, use-by and after-opening times for packaged foods. Exact stale and rot timers need the Nutritionist trait, unless that requirement is turned off. "><img src="assets/mods/3392259028.webp" width="96" height="96" loading="lazy" decoding="async" alt="[B42] eris food expiry Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3392259028" target="_blank" rel="noopener noreferrer">[B42] eris food expiry</a></h3><p class="itw-meta">Author: Hx <span class="itw-cat">QoL &amp; interface</span></p><p>Shows food expiration as an inventory bar and a tooltip, including exact best-before, use-by and after-opening times for packaged foods. Exact stale and rot timers need the Nutritionist trait, unless that requirement is turned off.</p></div></li>
+<li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="TwisTonFire - DuffleBag TwisTonFire QoL &amp; interface Lets vanilla duffle bags be worn on a new Lower Back slot, so you can carry a backpack and a duffle bag at the same time. If you put on another backpack, the duffle bag moves to the lower back automatically. "><img src="assets/mods/3737772445.webp" width="96" height="96" loading="lazy" decoding="async" alt="TwisTonFire - DuffleBag Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3737772445" target="_blank" rel="noopener noreferrer">TwisTonFire - DuffleBag</a></h3><p class="itw-meta">Author: TwisTonFire <span class="itw-cat">QoL &amp; interface</span></p><p>Lets vanilla duffle bags be worn on a new Lower Back slot, so you can carry a backpack and a duffle bag at the same time. If you put on another backpack, the duffle bag moves to the lower back automatically.</p></div></li>
+<li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="CleanUI [B42] Rocco QoL &amp; interface Gives Inventory and Loot a cleaner, more compact and customizable interface while keeping the vanilla workflow. Requires NeatUI Framework, which must load before CleanUI. "><img src="assets/mods/3437629766.webp" width="96" height="96" loading="lazy" decoding="async" alt="CleanUI [B42] Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3437629766" target="_blank" rel="noopener noreferrer">CleanUI [B42]</a></h3><p class="itw-meta">Author: Rocco <span class="itw-cat">QoL &amp; interface</span></p><p>Gives Inventory and Loot a cleaner, more compact and customizable interface while keeping the vanilla workflow. Requires NeatUI Framework, which must load before CleanUI.</p></div></li>
+<li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="Neat Crafting &amp; Neat Building – XP &amp; Mod Display Afyrmo QoL &amp; interface Adds recipe XP, skill multipliers and recipe sources to the Neat Crafting and Neat Building interfaces. It only displays information and does not change the XP the game awards. It needs those base mods, which are not in this list, plus NeatUI Framework. "><img src="assets/mods/3540503606.webp" width="96" height="96" loading="lazy" decoding="async" alt="Neat Crafting &amp; Neat Building – XP &amp; Mod Display Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3540503606" target="_blank" rel="noopener noreferrer">Neat Crafting &amp; Neat Building – XP &amp; Mod Display</a></h3><p class="itw-meta">Author: Afyrmo <span class="itw-cat">QoL &amp; interface</span></p><p>Adds recipe XP, skill multipliers and recipe sources to the Neat Crafting and Neat Building interfaces. It only displays information and does not change the XP the game awards. It needs those base mods, which are not in this list, plus NeatUI Framework.</p></div></li>
+<li class="itw-mod" data-cat="QoL &amp; interface" data-mine="0" data-search="NeatUI Framework [B42] Rocco QoL &amp; interface A shared UI library for mod authors. On its own it does not change the vanilla interface or add gameplay content. CleanUI and Project Cook in this list require it, and it must load before them. "><img src="assets/mods/3508537032.webp" width="96" height="96" loading="lazy" decoding="async" alt="NeatUI Framework [B42] Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3508537032" target="_blank" rel="noopener noreferrer">NeatUI Framework [B42]</a></h3><p class="itw-meta">Author: Rocco <span class="itw-cat">QoL &amp; interface</span></p><p>A shared UI library for mod authors. On its own it does not change the vanilla interface or add gameplay content. CleanUI and Project Cook in this list require it, and it must load before them.</p></div></li></ul></section>
+        <section class="itw-group-block" data-group="Wilderness &amp; survival"><h3>Wilderness &amp; survival</h3><ul class="mods"><li class="itw-mod" data-cat="Wilderness &amp; survival" data-mine="1" data-search="Croc&#x27;s Wilderness Water Markers with Compass (B42) Croc Wilderness &amp; survival Marks ponds and lakes in the procedural wilderness, which are missing from the world map, and adds an optional compass. It marks only visited water in range, and the compass shows the distance and direction to the nearest marked water. my mod"><img src="assets/mods/3863526508.webp" width="96" height="96" loading="lazy" decoding="async" alt="Croc&#x27;s Wilderness Water Markers with Compass (B42) Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863526508" target="_blank" rel="noopener noreferrer">Croc&#x27;s Wilderness Water Markers with Compass (B42)</a></h3><p class="itw-meta">Author: Croc <span class="itw-cat">Wilderness &amp; survival</span></p><span class="wiki-badge">my mod</span><p>Marks ponds and lakes in the procedural wilderness, which are missing from the world map, and adds an optional compass. It marks only visited water in range, and the compass shows the distance and direction to the nearest marked water.</p></div></li>
+<li class="itw-mod" data-cat="Wilderness &amp; survival" data-mine="1" data-search="Croc&#x27;s Primitive Trash Disposal (B42 SP/MP) Croc Wilderness &amp; survival Adds a primitive trash pit of lashed sticks, built over a grave you dug yourself, for singleplayer and multiplayer. The Workshop page says it is good for the In The Woods challenge. An open pit holds 100 items, and you can empty it or bury it to return some materials. my mod"><img src="assets/mods/3868013531.webp" width="96" height="96" loading="lazy" decoding="async" alt="Croc&#x27;s Primitive Trash Disposal (B42 SP/MP) Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3868013531" target="_blank" rel="noopener noreferrer">Croc&#x27;s Primitive Trash Disposal (B42 SP/MP)</a></h3><p class="itw-meta">Author: Croc <span class="itw-cat">Wilderness &amp; survival</span></p><span class="wiki-badge">my mod</span><p>Adds a primitive trash pit of lashed sticks, built over a grave you dug yourself, for singleplayer and multiplayer. The Workshop page says it is good for the In The Woods challenge. An open pit holds 100 items, and you can empty it or bury it to return some materials.</p></div></li>
+<li class="itw-mod" data-cat="Wilderness &amp; survival" data-mine="0" data-search="Makeshift Torches by Endri (B42+, MP) Miniendri Wilderness &amp; survival Lets you craft handheld, standing and wall torches from branches, rags and alcohol or gasoline. Torches can be refueled, and the flame never spreads. No other mods are required. "><img src="assets/mods/3860561031.webp" width="96" height="96" loading="lazy" decoding="async" alt="Makeshift Torches by Endri (B42+, MP) Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3860561031" target="_blank" rel="noopener noreferrer">Makeshift Torches by Endri (B42+, MP)</a></h3><p class="itw-meta">Author: Miniendri <span class="itw-cat">Wilderness &amp; survival</span></p><p>Lets you craft handheld, standing and wall torches from branches, rags and alcohol or gasoline. Torches can be refueled, and the flame never spreads. No other mods are required.</p></div></li>
+<li class="itw-mod" data-cat="Wilderness &amp; survival" data-mine="0" data-search="Real Water Kaoeutsu Wilderness &amp; survival Overhauls water with swimming, waves, drowning, floating items and corpses, and vehicles that slow down or sink in deep water. Almost every feature can be toggled in the mod settings or sandbox settings. The page says multiplayer is untested. "><img src="assets/mods/3832474484.webp" width="96" height="96" loading="lazy" decoding="async" alt="Real Water Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832474484" target="_blank" rel="noopener noreferrer">Real Water</a></h3><p class="itw-meta">Author: Kaoeutsu <span class="itw-cat">Wilderness &amp; survival</span></p><p>Overhauls water with swimming, waves, drowning, floating items and corpses, and vehicles that slow down or sink in deep water. Almost every feature can be toggled in the mod settings or sandbox settings. The page says multiplayer is untested.</p></div></li>
+<li class="itw-mod" data-cat="Wilderness &amp; survival" data-mine="0" data-search="The Only Cure+ (Field Surgery) NEXCONKER Wilderness &amp; survival A Build 42 fork of The Only Cure: field surgery with real risk, and modular prostheses. It is standalone and needs no other mods. Do not enable the original The Only Cure at the same time. "><img src="assets/mods/3818733381.webp" width="96" height="96" loading="lazy" decoding="async" alt="The Only Cure+ (Field Surgery) Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3818733381" target="_blank" rel="noopener noreferrer">The Only Cure+ (Field Surgery)</a></h3><p class="itw-meta">Author: NEXCONKER <span class="itw-cat">Wilderness &amp; survival</span></p><p>A Build 42 fork of The Only Cure: field surgery with real risk, and modular prostheses. It is standalone and needs no other mods. Do not enable the original The Only Cure at the same time.</p></div></li></ul></section>
+        <section class="itw-group-block" data-group="Food, crafting &amp; storage"><h3>Food, crafting &amp; storage</h3><ul class="mods"><li class="itw-mod" data-cat="Food, crafting &amp; storage" data-mine="0" data-search="Root Cellar [B42] Three Food, crafting &amp; storage Lets you build small, large or primitive root cellars that store food and drinks without electricity. Their internal temperature and food preservation react to the weather. "><img src="assets/mods/3799755212.webp" width="96" height="96" loading="lazy" decoding="async" alt="Root Cellar [B42] Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3799755212" target="_blank" rel="noopener noreferrer">Root Cellar [B42]</a></h3><p class="itw-meta">Author: Three <span class="itw-cat">Food, crafting &amp; storage</span></p><p>Lets you build small, large or primitive root cellars that store food and drinks without electricity. Their internal temperature and food preservation react to the weather.</p></div></li>
+<li class="itw-mod" data-cat="Food, crafting &amp; storage" data-mine="0" data-search="DJG&#x27;s Bound Materials JD Valentine Food, crafting &amp; storage Lets you bind building materials such as planks, branches, sheet metal and pipes with rope or sheet rope. Bound materials weigh about 60% less, and crafting them needs no skills or magazines. "><img src="assets/mods/3479505015.webp" width="96" height="96" loading="lazy" decoding="async" alt="DJG&#x27;s Bound Materials Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3479505015" target="_blank" rel="noopener noreferrer">DJG&#x27;s Bound Materials</a></h3><p class="itw-meta">Author: JD Valentine <span class="itw-cat">Food, crafting &amp; storage</span></p><p>Lets you bind building materials such as planks, branches, sheet metal and pipes with rope or sheet rope. Bound materials weigh about 60% less, and crafting them needs no skills or magazines.</p></div></li>
+<li class="itw-mod" data-cat="Food, crafting &amp; storage" data-mine="0" data-search="Home Brewing (B42) 화가많은사람 Food, crafting &amp; storage Lets you brew alcohol from crops: ferment in a barrel over in-game days, distill spirits, age Korean damgeumju, and refine biofuel. Finished vanilla drinks are the actual vanilla items. "><img src="assets/mods/3782769048.webp" width="96" height="96" loading="lazy" decoding="async" alt="Home Brewing (B42) Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3782769048" target="_blank" rel="noopener noreferrer">Home Brewing (B42)</a></h3><p class="itw-meta">Author: 화가많은사람 <span class="itw-cat">Food, crafting &amp; storage</span></p><p>Lets you brew alcohol from crops: ferment in a barrel over in-game days, distill spirits, age Korean damgeumju, and refine biofuel. Finished vanilla drinks are the actual vanilla items.</p></div></li>
+<li class="itw-mod" data-cat="Food, crafting &amp; storage" data-mine="0" data-search="Useful Pallets Zennara Food, crafting &amp; storage Turns construction and military pallets into material storage. A pallet holds one type of item, its look changes with the load, and stored materials can be used for crafting without unloading them first. "><img src="assets/mods/3813053718.webp" width="96" height="96" loading="lazy" decoding="async" alt="Useful Pallets Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3813053718" target="_blank" rel="noopener noreferrer">Useful Pallets</a></h3><p class="itw-meta">Author: Zennara <span class="itw-cat">Food, crafting &amp; storage</span></p><p>Turns construction and military pallets into material storage. A pallet holds one type of item, its look changes with the load, and stored materials can be used for crafting without unloading them first.</p></div></li>
+<li class="itw-mod" data-cat="Food, crafting &amp; storage" data-mine="0" data-search="Project Cook [B42] Rocco Food, crafting &amp; storage Brings vanilla-style cooking into a dedicated interface for evolved recipes, nearby appliances and regular cooking recipes, while keeping vanilla cooking rules. Requires NeatUI Framework. "><img src="assets/mods/3490188370.webp" width="96" height="96" loading="lazy" decoding="async" alt="Project Cook [B42] Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3490188370" target="_blank" rel="noopener noreferrer">Project Cook [B42]</a></h3><p class="itw-meta">Author: Rocco <span class="itw-cat">Food, crafting &amp; storage</span></p><p>Brings vanilla-style cooking into a dedicated interface for evolved recipes, nearby appliances and regular cooking recipes, while keeping vanilla cooking rules. Requires NeatUI Framework.</p></div></li>
+<li class="itw-mod" data-cat="Food, crafting &amp; storage" data-mine="0" data-search="Long Term Preservation Extended [42.23+] [NKD] SyCO PRiNCESS Food, crafting &amp; storage Extends and overhauls Long Term Preservation by Skittles. It keeps features such as pemmican, cured meat, salt rock and jam, and adds drying, jarring, boxing preserved food and more recipes. "><img src="assets/mods/3597673472.webp" width="96" height="96" loading="lazy" decoding="async" alt="Long Term Preservation Extended [42.23+] Steam Workshop icon"><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3597673472" target="_blank" rel="noopener noreferrer">Long Term Preservation Extended [42.23+]</a></h3><p class="itw-meta">Author: [NKD] SyCO PRiNCESS <span class="itw-cat">Food, crafting &amp; storage</span></p><p>Extends and overhauls Long Term Preservation by Skittles. It keeps features such as pemmican, cured meat, salt rock and jam, and adds drying, jarring, boxing preserved food and more recipes.</p></div></li></ul></section>
+      </section>
+
+      <section id="additional-wikis">
+        <h2>Additional wikis</h2>
+        <ul class="cards cards-2">
+          <li>
+            <a class="card" href="wiki/in-the-woods-settings.html">
+              <h3>In The Woods: Default World Settings</h3>
+              <p>Every default sandbox setting, the stored values the menu does not show, and the starting gear.</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="wiki/project-zomboid-animals.html">
+              <h3>Vanilla Animals: Breeding &amp; Weight</h3>
+              <p>30 animals, Build 42.23.0.</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="wiki/project-zomboid-crops.html">
+              <h3>Vanilla Crops Reference &amp; Planner</h3>
+              <p>55 crops, Build 42.23.0.</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="wiki/mods/animal-tracking-overhaul.html">
+              <h3>Animal Tracking Overhaul</h3>
+              <p>Find Wild Dung while foraging and follow the scent to a nearby animal.</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="wiki/mods/wounds-overhaul.html">
+              <h3>Wounds Overhaul</h3>
+              <p>Sepsis, bleeding, fractures, stitches and burns, and how to treat them.</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="wiki/mods/vanilla-foods-expanded.html">
+              <h3>Vanilla Foods Expanded</h3>
+              <p>Every recipe the mod adds, from sourdough and cheese to beer and wine.</p>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="wiki/mods/diy-deep-cycle-batteries.html">
+              <h3>DIY Deep Cycle Batteries</h3>
+              <p>Recipes for new batteries, repairs and electrical wire.</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+<footer class="site-footer">
+    <div class="container">
+      <p>CrocProPlayer</p>
+      <nav class="channels" aria-label="Channels">
+        <a href="https://www.youtube.com/@crocproplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.twitch.tv/crocproplayer" target="_blank" rel="noopener noreferrer">Twitch</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+
+  <script>
+  (function () {
+    var input = document.getElementById("itw-mod-search");
+    var count = document.getElementById("itw-mod-count");
+    var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-cat]"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".itw-mod"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".itw-group-block"));
+    var cat = "all";
+    function fold(value) {
+      return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\s+/g, " ").trim();
+    }
+    function apply() {
+      var words = fold(input.value).split(" ").filter(Boolean);
+      var shown = 0;
+      cards.forEach(function (card) {
+        var hay = fold(card.getAttribute("data-search") || "");
+        var textOk = words.every(function (w) { return hay.indexOf(w) !== -1; });
+        var catOk = cat === "all" || (cat === "mine" ? card.getAttribute("data-mine") === "1" : card.getAttribute("data-cat") === cat);
+        var ok = textOk && catOk;
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      groups.forEach(function (group) {
+        var any = Array.prototype.some.call(group.querySelectorAll(".itw-mod"), function (card) { return !card.hidden; });
+        group.hidden = !any;
+      });
+      count.textContent = shown + " of " + cards.length + " mods";
+    }
+    chips.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        cat = btn.getAttribute("data-cat");
+        chips.forEach(function (other) {
+          var on = other === btn;
+          other.classList.toggle("active", on);
+          other.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        apply();
+      });
+    });
+    input.addEventListener("input", apply);
+  })();
+  </script>
+</body>
+</html>
