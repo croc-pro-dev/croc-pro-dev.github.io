@@ -206,7 +206,7 @@
         if (stem && stem.length >= 3 && list.indexOf(stem) === -1) list.push(stem);
       }
       if (word.length >= 4) {
-        var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
+        var plEnds = ["ych", "ich", "ego", "emu", "iej", "ami", "ach", "owi", "ymi", "imi", "ow", "om", "em", "ie", "ia", "im", "ym", "y", "i", "e", "a", "u", "ą", "ę"];
         for (var pe = 0; pe < plEnds.length; pe++) {
           var plEnd = plEnds[pe];
           if (word.slice(-plEnd.length) === plEnd) {

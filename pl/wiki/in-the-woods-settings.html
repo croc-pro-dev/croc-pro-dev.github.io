@@ -73,59 +73,59 @@
 <p>Istniejący zapis zachowuje piaskownicę zapisaną w tym zapisie. Mody mogą dodawać własne opcje piaskownicy. Nie są one częścią tego wyzwania.</p>
 </div>
 <div class="card"><div class="card-header"><div><h2 class="card-title" id="starting-gear">Ekwipunek startowy</h2></div></div>
-<p>Na plecach: Hiking Backpack.</p>
-<p>W slocie posłania: Cheap Sleeping Bag (Packed).</p>
+<p>Na plecach: plecak turystyczny (Hiking Backpack).</p>
+<p>W slocie posłania: tani śpiwór, spakowany (Cheap Sleeping Bag (Packed)).</p>
 <p>W ekwipunku postaci, poza plecakiem:</p>
 <ul>
-<li>Canteen x2</li>
-<li>First Aid Kit - Camping, zawiera:
+<li>manierka (Canteen) x2</li>
+<li>apteczka kempingowa (First Aid Kit - Camping), zawiera:
 <ul>
-<li>Alcohol Wipes x3</li>
-<li>Bandage - Adhesive x3</li>
-<li>Tongue Depressor</li>
-<li>Tweezers</li>
+<li>chusteczki nasączone alkoholem (Alcohol Wipes) x3</li>
+<li>plaster (Bandage - Adhesive) x3</li>
+<li>szpatułka (Tongue Depressor)</li>
+<li>pęseta (Tweezers)</li>
 </ul></li>
 </ul>
 <p>Wewnątrz plecaka turystycznego:</p>
 <ul>
-<li>Paperback</li>
-<li>Flashlight</li>
-<li>Pocketwatch</li>
-<li>Pocket Knife</li>
-<li>Tent (Packed)</li>
-<li>ValuTech Radio</li>
-<li>Cooler (lodówka), zawiera:
+<li>książka w miękkiej oprawie (Paperback)</li>
+<li>latarka (Flashlight)</li>
+<li>zegarek kieszonkowy (Pocketwatch)</li>
+<li>scyzoryk (Pocket Knife)</li>
+<li>namiot, spakowany (Tent (Packed))</li>
+<li>radio ValuTech (ValuTech Radio)</li>
+<li>lodówka turystyczna (Cooler), zawiera:
 <ul>
-<li>Apricots (Dried)</li>
-<li>Beef Jerky</li>
-<li>Canned Chili</li>
-<li>Mint Candy</li>
+<li>suszone morele (Apricots (Dried))</li>
+<li>suszona wołowina (Beef Jerky)</li>
+<li>chili w puszce (Canned Chili)</li>
+<li>miętówka (Mint Candy)</li>
 </ul></li>
-<li>Tacklebox, zawiera:
+<li>skrzynka wędkarska (Tacklebox), zawiera:
 <ul>
-<li>Compass</li>
-<li>Insect Repellent</li>
-<li>Plastic Spork</li>
-<li>Water Purification Tablets</li>
-<li>Map: Muldraugh</li>
-<li>P38 Can Opener</li>
-<li>Matchbox</li>
-<li>Pencil</li>
-<li>Whistle</li>
-<li>Playing Cards</li>
-<li>Candle</li>
-<li>Notebook</li>
+<li>kompas (Compass)</li>
+<li>środek na owady (Insect Repellent)</li>
+<li>plastikowy spork (Plastic Spork)</li>
+<li>tabletki do uzdatniania wody (Water Purification Tablets)</li>
+<li>mapa: Muldraugh (Map: Muldraugh)</li>
+<li>otwieracz do konserw P38 (P38 Can Opener)</li>
+<li>pudełko zapałek (Matchbox)</li>
+<li>ołówek (Pencil)</li>
+<li>gwizdek (Whistle)</li>
+<li>karty do gry (Playing Cards)</li>
+<li>świeca (Candle)</li>
+<li>notes (Notebook)</li>
 </ul></li>
-<li>Laundry Bag, zawiera:
+<li>worek na pranie (Laundry Bag), zawiera:
 <ul>
-<li>Beanie</li>
-<li>Long Socks</li>
-<li>Poncho</li>
-<li>Shell Suit Jacket</li>
+<li>czapka (Beanie)</li>
+<li>długie skarpetki (Long Socks)</li>
+<li>ponczo (Poncho)</li>
+<li>kurtka dresowa (Shell Suit Jacket)</li>
 </ul></li>
-<li>Garbage Bag (worek na śmieci), zawiera:
+<li>worek na śmieci (Garbage Bag), zawiera:
 <ul>
-<li>Tin Can x2</li>
+<li>puszka (Tin Can) x2</li>
 </ul></li>
 </ul>
 </div>
@@ -695,7 +695,7 @@
       add(word.slice(0, -1) + "ies");
     }
     if (word.length >= 4) {
-      var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
+      var plEnds = ["ych", "ich", "ego", "emu", "iej", "ami", "ach", "owi", "ymi", "imi", "ow", "om", "em", "ie", "ia", "im", "ym", "y", "i", "e", "a", "u", "ą", "ę"];
       for (var pe = 0; pe < plEnds.length; pe++) {
         var plEnd = plEnds[pe];
         if (word.slice(-plEnd.length) === plEnd) {
