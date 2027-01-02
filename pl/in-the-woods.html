@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>In The Woods Challenge | CrocProPlayer</title>
+<meta content="Porady, polecane mody i wiki do wyzwania In The Woods w Project Zomboid Build 42.23.0." name="description"/>
+<link href="../in-the-woods.html" hreflang="en" rel="alternate"/><link href="in-the-woods.html" hreflang="pl" rel="alternate"/><link href="../in-the-woods.html" hreflang="x-default" rel="alternate"/><link href="../assets/croc-logo.png" rel="icon" type="image/png"/>
+<link href="../assets/styles.css" rel="stylesheet"/>
+<link href="../wiki/mods/mod-wiki.css" rel="stylesheet"/>
+<style>
+    .itw-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0 0 1.2rem; }
+    .itw-tips { margin: 0; padding-left: 1.2rem; }
+    .itw-tips li { margin: 0 0 0.55rem; }
+    .itw-filters { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin: 0.6rem 0 0.4rem; }
+    .itw-filters label { font-weight: 700; }
+    .itw-filters input { min-width: 0; flex: 1 1 16rem; max-width: 28rem; padding: 0.45rem 0.7rem; border-radius: 0.5rem; border: 1px solid var(--line); background: var(--bg-card); color: var(--text); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.4rem 0 0.6rem; }
+    .chip { appearance: none; background: var(--bg-card); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 11px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .chip.active { border-color: var(--mint); color: var(--text); }
+    #itw-mod-count { font-weight: 700; margin: 0.2rem 0 0.8rem; }
+    .itw-group-block { margin: 0 0 1.2rem; }
+    .itw-group-block h3 { margin: 0 0 0.6rem; }
+    .itw-meta { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.92rem; }
+    .itw-cat { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .mods h3 a { color: inherit; }
+    .itw-mod[hidden], .itw-group-block[hidden] { display: none !important; }
+    .wiki-badge { display: inline-block; }
+    .itw-required { margin: 0 0 0.35rem; color: var(--text); font-size: 0.92rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+<div class="container bar">
+<a class="brand" href="index.html">
+<img alt="" height="36" src="../assets/croc-logo.png" width="36"/>
+        CrocProPlayer
+      </a>
+<nav aria-label="Nawigacja" class="primary">
+<ul>
+<li><a href="index.html">Strona główna</a></li>
+<li><a href="project-zomboid.html">Project Zomboid</a></li>
+<li><a href="oxygen-not-included.html">Oxygen Not Included</a></li>
+<li><a href="obs-tts.html">OBS TTS</a></li>
+<li class="ext"><a href="https://www.youtube.com/@crocproplayer" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+<li><a href="https://www.twitch.tv/crocproplayer" rel="noopener noreferrer" target="_blank">Twitch</a></li>
+</ul>
+</nav>
+<nav aria-label="Język" class="lang"><a href="../in-the-woods.html" hreflang="en" lang="en">EN</a>
+<span aria-current="true" lang="pl">PL</span></nav>
+</div>
+</header>
+<main id="main">
+<div class="container">
+<p class="itw-nav"><a href="project-zomboid.html">← Project Zomboid</a></p>
+<h1>In The Woods Challenge</h1>
+<p>In The Woods to wyzwanie z podstawowej gry Project Zomboid Build 42.23.0. Ta strona zbiera porady, polecane mody oraz wiki do tego wyzwania. Domyślne ustawienia świata i ekwipunek startowy są w wiki <a href="wiki/in-the-woods-settings.html">Domyślne ustawienia świata</a>.</p>
+<nav aria-label="Na tej stronie" class="itw-nav">
+<a href="#tips">Porady</a>
+<a href="#recommended-mods">Polecane mody</a>
+<a href="#additional-wikis">Dodatkowe wiki i narzędzia</a>
+</nav>
+<section id="tips">
+<h2>Porady</h2>
+<p>Te notatki pochodzą z domyślnych ustawień wyzwania i z plików gry. Później można tu dodać kolejne porady.</p>
+<ul class="itw-tips">
+<li>Nowe wyzwanie kopiuje preset Apocalypse, a potem ustawia godzinę startu na 7:00. Cała reszta domyślnych ustawień to Apocalypse.</li>
+<li>Nadal wybierasz profesję, wygląd i cechy. Ubrania i przedmioty profesji są dodawane do zestawu startowego. Zestaw startowy z piaskownicy jest wyłączony.</li>
+<li>Każda profesja zaczyna w tym samym punkcie: Muldraugh, KY, kafelek 28870, 24000, piętro 0. Polecam <a href="https://pzmap.org/" rel="noopener noreferrer" target="_blank">PZmap</a>, nieoficjalną mapę Project Zomboid.</li>
+<li><strong>Gdzie jest punkt startowy:</strong> Ten punkt leży w proceduralnie generowanej dziczy, na południowy wschód od ręcznie zbudowanej mapy Knox County, w komórce 112, 93 (każda komórka ma 256 × 256 kafelków). Ręcznie zbudowana mapa kończy się na X 19968 od wschodu i Y 16128 od południa: punkt startowy jest 8902 kafelki na wschód od wschodniej krawędzi i 7872 kafelki na południe od południowej krawędzi. Najbliższy punkt ręcznie zbudowanej mapy to jej południowo-wschodni róg, około 11883 kafelków w linii prostej. Domyślnie cały świat, razem z generowaną dziczą, obejmuje komórki od -250 do 250 na obu osiach. Jego wschodnia i południowa krawędź są na współrzędnej 64256. Najbliższa zewnętrzna krawędź to wschodnia, oddalona o 35386 kafelków; południowa jest oddalona o 40256 kafelków. <a href="wiki/in-the-woods-settings.html#about-these-settings">Ustawienia świata</a></li>
+<li>Na zupełnie nowym przebiegu, jeśli przeżyłeś 0 godzin, a świat ma najwyżej 2 godziny, gra usuwa zombie już wczytane w bieżącej komórce. Przy późniejszym wczytaniu już tego nie robi.</li>
+<li>Woda i prąd wyłączają się po stałych 14 dniach. To wyzwanie nie losuje dnia z zakresów w menu. Alarmy domowe są losowane: każdy budynek z alarmem wybiera własny dzień z zakresu od 0 do 30 dni.</li>
+<li>Zaczynasz z plecakiem turystycznym na plecach i spakowanym tanim śpiworem w slocie posłania. W plecaku są namiot, latarka, scyzoryk, radio, lodówka z jedzeniem, skrzynka wędkarska z narzędziami i mapą Muldraugh, worek na pranie z ubraniami oraz worek na śmieci z dwiema puszkami. Dwie manierki i kempingowa apteczka są w ekwipunku, poza plecakiem.</li>
+<li>Istniejący zapis zachowuje piaskownicę zapisaną w tym zapisie. Mody mogą dodawać własne opcje piaskownicy i nie są częścią tego wyzwania.</li>
+</ul>
+</section>
+<section id="recommended-mods">
+<h2>Polecane mody</h2>
+<p>26 modów polecanych do In The Woods, razem z wymaganymi zależnościami, pogrupowanych według przeznaczenia. Tytuły otwierają stronę Steam Workshop.</p>
+<div class="itw-filters">
+<label for="itw-mod-search">Szukaj modów</label>
+<input id="itw-mod-search" placeholder="Tytuł, autor, opis lub kategoria" type="search"/>
+</div>
+<div aria-label="Kategoria modów" class="chips" role="group">
+<button aria-pressed="true" class="chip active" data-cat="all" type="button">Wszystkie</button>
+<button aria-pressed="false" class="chip" data-cat="Poprawki" type="button">Poprawki (1)</button>
+<button aria-pressed="false" class="chip" data-cat="Widzenie" type="button">Widzenie (2)</button>
+<button aria-pressed="false" class="chip" data-cat="Wygoda i interfejs" type="button">Wygoda i interfejs (8)</button>
+<button aria-pressed="false" class="chip" data-cat="Dzicz i przetrwanie" type="button">Dzicz i przetrwanie (5)</button>
+<button aria-pressed="false" class="chip" data-cat="Jedzenie, wytwarzanie i przechowywanie" type="button">Jedzenie, wytwarzanie i przechowywanie (6)</button>
+<button aria-pressed="false" class="chip" data-cat="Zależności / biblioteki" type="button">Zależności / biblioteki (4)</button>
+<button aria-pressed="false" class="chip" data-cat="mine" type="button">Moje mody (2)</button>
+</div>
+<p aria-live="polite" id="itw-mod-count">26 z 26 modów</p>
+<section class="itw-group-block" data-group="Poprawki"><h3>Poprawki</h3><ul class="mods"><li class="itw-mod" data-cat="Poprawki" data-mine="0" data-search="Rooms Fix Autor: DTechno Poprawki Naprawia pokoje zbudowane przez gracza w Build 42, których gra nie uznaje za wnętrze, przez co deszcz i temperatura mogą traktować zamknięty, zadaszony pokój jak teren na zewnątrz. Ponownie sprawdza obszar po budowie lub usunięciu, a narzędzie młotka może ponownie sprawdzić pokój zbudowany przed instalacją moda."><img alt="Rooms Fix ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3815618777.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3815618777" rel="noopener noreferrer" target="_blank">Rooms Fix</a></h3><p class="itw-meta">Autor: DTechno <span class="itw-cat">Poprawki</span></p><p>Naprawia pokoje zbudowane przez gracza w Build 42, których gra nie uznaje za wnętrze, przez co deszcz i temperatura mogą traktować zamknięty, zadaszony pokój jak teren na zewnątrz. Ponownie sprawdza obszar po budowie lub usunięciu, a narzędzie młotka może ponownie sprawdzić pokój zbudowany przed instalacją moda.</p></div></li></ul></section>
+<section class="itw-group-block" data-group="Widzenie"><h3>Widzenie</h3><ul class="mods"><li class="itw-mod" data-cat="Widzenie" data-mine="0" data-search="Sub-Tile Vision (B42) Autor: Randy Widzenie Rysuje zombie, gdy tylko dowolna część jego ciała jest w polu widzenia, zamiast ukrywać je, gdy jego kafelek jest poza widokiem. Stałe obiekty zasłaniają widok tylko tam, gdzie faktycznie jest ich sprite. Wymaga ZombieBuddy 2.3.0 lub nowszego."><img alt="Sub-Tile Vision (B42) ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3848437316.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848437316" rel="noopener noreferrer" target="_blank">Sub-Tile Vision (B42)</a></h3><p class="itw-meta">Autor: Randy <span class="itw-cat">Widzenie</span></p><p>Rysuje zombie, gdy tylko dowolna część jego ciała jest w polu widzenia, zamiast ukrywać je, gdy jego kafelek jest poza widokiem. Stałe obiekty zasłaniają widok tylko tam, gdzie faktycznie jest ich sprite. Wymaga ZombieBuddy 2.3.0 lub nowszego.</p></div></li>
+<li class="itw-mod" data-cat="Widzenie" data-mine="0" data-search="[B42.21] Peek a View Autor: armaku Widzenie Rysuje to, co gra już uznaje za widziane, ale nadal ukrywa: ściany są wycinane z większej odległości, drzewa bledną, a wyższe piętro rysuje się podczas wchodzenia. O tym, co jest widoczne, nadal decyduje linia wzroku. Wymaga ZombieBuddy."><img alt="[B42.21] Peek a View ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3710281407.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3710281407" rel="noopener noreferrer" target="_blank">[B42.21] Peek a View</a></h3><p class="itw-meta">Autor: armaku <span class="itw-cat">Widzenie</span></p><p>Rysuje to, co gra już uznaje za widziane, ale nadal ukrywa: ściany są wycinane z większej odległości, drzewa bledną, a wyższe piętro rysuje się podczas wchodzenia. O tym, co jest widoczne, nadal decyduje linia wzroku. Wymaga ZombieBuddy.</p></div></li></ul></section>
+<section class="itw-group-block" data-group="Wygoda i interfejs"><h3>Wygoda i interfejs</h3><ul class="mods"><li class="itw-mod" data-cat="Wygoda i interfejs" data-mine="0" data-search="Better Sorting Autor: ChthonicKnight Wygoda i interfejs Przebudowuje kategorie przedmiotów i poprawia niektóre nazwy, w tym wiele przedmiotów z modów, żeby sortowanie ekwipunku było czytelniejsze. Działa z Build 42 i trybem wieloosobowym, można go dodać do zapisanego świata albo z niego usunąć."><img alt="Better Sorting ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/2313387159.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2313387159" rel="noopener noreferrer" target="_blank">Better Sorting</a></h3><p class="itw-meta">Autor: ChthonicKnight <span class="itw-cat">Wygoda i interfejs</span></p><p>Przebudowuje kategorie przedmiotów i poprawia niektóre nazwy, w tym wiele przedmiotów z modów, żeby sortowanie ekwipunku było czytelniejsze. Działa z Build 42 i trybem wieloosobowym, można go dodać do zapisanego świata albo z niego usunąć.</p></div></li>
+<li class="itw-mod" data-cat="Wygoda i interfejs" data-mine="0" data-search="TwisTonFire - Better Fishing Autor: TwisTonFire Wygoda i interfejs Dodaje przesuwalny interfejs stanu łowienia i Reload Bait. Przy nietkniętych ustawieniach piaskownicy łowienie pozostaje takie jak w podstawowej grze. Strona zaznacza, że wartości piaskownicy nie da się zmieniać podczas wyzwań takich jak Rat Race."><img alt="TwisTonFire - Better Fishing ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3570485296.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3570485296" rel="noopener noreferrer" target="_blank">TwisTonFire - Better Fishing</a></h3><p class="itw-meta">Autor: TwisTonFire <span class="itw-cat">Wygoda i interfejs</span></p><p>Dodaje przesuwalny interfejs stanu łowienia i Reload Bait. Przy nietkniętych ustawieniach piaskownicy łowienie pozostaje takie jak w podstawowej grze. Strona zaznacza, że wartości piaskownicy nie da się zmieniać podczas wyzwań takich jak Rat Race.</p></div></li>
+<li class="itw-mod" data-cat="Wygoda i interfejs" data-mine="0" data-search="Seed Season Indicator Autor: movin Wygoda i interfejs Nakłada znaczniki na ikony nasion i paczek nasion, pokazując, czy bieżący miesiąc jest najlepszym miesiącem, jest w sezonie, jest miesiącem ryzyka czy jest poza sezonem. Znaczniki pojawiają się tylko przy nasionach, których sezon siewu już poznałeś."><img alt="Seed Season Indicator ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3734639991.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3734639991" rel="noopener noreferrer" target="_blank">Seed Season Indicator</a></h3><p class="itw-meta">Autor: movin <span class="itw-cat">Wygoda i interfejs</span></p><p>Nakłada znaczniki na ikony nasion i paczek nasion, pokazując, czy bieżący miesiąc jest najlepszym miesiącem, jest w sezonie, jest miesiącem ryzyka czy jest poza sezonem. Znaczniki pojawiają się tylko przy nasionach, których sezon siewu już poznałeś.</p></div></li>
+<li class="itw-mod" data-cat="Wygoda i interfejs" data-mine="0" data-search="Clean HotBar [B42] Autor: Rocco Wygoda i interfejs Ulepsza pasek szybkiego dostępu i interfejs przedmiotów w rękach: stan przedmiotu, wskaźniki broni palnej i baterii, przeciąganie, automatyczne ukrywanie i zmianę kolejności slotów. Nie wymaga frameworka ani innego moda."><img alt="Clean HotBar [B42] ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3461263912.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3461263912" rel="noopener noreferrer" target="_blank">Clean HotBar [B42]</a></h3><p class="itw-meta">Autor: Rocco <span class="itw-cat">Wygoda i interfejs</span></p><p>Ulepsza pasek szybkiego dostępu i interfejs przedmiotów w rękach: stan przedmiotu, wskaźniki broni palnej i baterii, przeciąganie, automatyczne ukrywanie i zmianę kolejności slotów. Nie wymaga frameworka ani innego moda.</p></div></li>
+<li class="itw-mod" data-cat="Wygoda i interfejs" data-mine="0" data-search="[B42] eris food expiry Autor: Hx Wygoda i interfejs Pokazuje termin przydatności jedzenia jako pasek w ekwipunku i podpowiedź, w tym dokładny czas najlepiej spożyć przed, spożyć do i czas po otwarciu dla pakowanego jedzenia. Dokładne czasy czerstwienia i gnicia wymagają cechy Nutritionist, chyba że ten wymóg jest wyłączony."><img alt="[B42] eris food expiry ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3392259028.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3392259028" rel="noopener noreferrer" target="_blank">[B42] eris food expiry</a></h3><p class="itw-meta">Autor: Hx <span class="itw-cat">Wygoda i interfejs</span></p><p>Pokazuje termin przydatności jedzenia jako pasek w ekwipunku i podpowiedź, w tym dokładny czas najlepiej spożyć przed, spożyć do i czas po otwarciu dla pakowanego jedzenia. Dokładne czasy czerstwienia i gnicia wymagają cechy Nutritionist, chyba że ten wymóg jest wyłączony.</p></div></li>
+<li class="itw-mod" data-cat="Wygoda i interfejs" data-mine="0" data-search="TwisTonFire - DuffleBag Autor: TwisTonFire Wygoda i interfejs Pozwala nosić torby sportowe z podstawowej gry w nowym slocie na dolnej części pleców, więc można jednocześnie nosić plecak i torbę sportową. Jeśli założysz inny plecak, torba sama przenosi się na dolną część pleców."><img alt="TwisTonFire - DuffleBag ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3737772445.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3737772445" rel="noopener noreferrer" target="_blank">TwisTonFire - DuffleBag</a></h3><p class="itw-meta">Autor: TwisTonFire <span class="itw-cat">Wygoda i interfejs</span></p><p>Pozwala nosić torby sportowe z podstawowej gry w nowym slocie na dolnej części pleców, więc można jednocześnie nosić plecak i torbę sportową. Jeśli założysz inny plecak, torba sama przenosi się na dolną część pleców.</p></div></li>
+<li class="itw-mod" data-cat="Wygoda i interfejs" data-mine="0" data-search="CleanUI [B42] Autor: Rocco Wygoda i interfejs Daje ekwipunkowi i łupom czytelniejszy, bardziej zwarty i konfigurowalny interfejs, zachowując sposób działania z podstawowej gry. Wymaga NeatUI Framework, który musi się załadować przed CleanUI."><img alt="CleanUI [B42] ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3437629766.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3437629766" rel="noopener noreferrer" target="_blank">CleanUI [B42]</a></h3><p class="itw-meta">Autor: Rocco <span class="itw-cat">Wygoda i interfejs</span></p><p>Daje ekwipunkowi i łupom czytelniejszy, bardziej zwarty i konfigurowalny interfejs, zachowując sposób działania z podstawowej gry. Wymaga NeatUI Framework, który musi się załadować przed CleanUI.</p></div></li>
+<li class="itw-mod" data-cat="Wygoda i interfejs" data-mine="0" data-search="Neat Crafting &amp; Neat Building – XP &amp; Mod Display Autor: Afyrmo Wygoda i interfejs Dodaje PD z receptur, mnożniki umiejętności i źródła receptur do interfejsów Neat Crafting i Neat Building. Tylko wyświetla informacje i nie zmienia PD przyznawanych przez grę. Potrzebuje tych modów bazowych i NeatUI Framework, wymienionych w Zależności / biblioteki."><img alt="Neat Crafting &amp; Neat Building – XP &amp; Mod Display ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3540503606.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3540503606" rel="noopener noreferrer" target="_blank">Neat Crafting &amp; Neat Building – XP &amp; Mod Display</a></h3><p class="itw-meta">Autor: Afyrmo <span class="itw-cat">Wygoda i interfejs</span></p><p>Dodaje PD z receptur, mnożniki umiejętności i źródła receptur do interfejsów Neat Crafting i Neat Building. Tylko wyświetla informacje i nie zmienia PD przyznawanych przez grę. Potrzebuje tych modów bazowych i NeatUI Framework, wymienionych w Zależności / biblioteki.</p></div></li>
+</ul></section>
+<section class="itw-group-block" data-group="Dzicz i przetrwanie"><h3>Dzicz i przetrwanie</h3><ul class="mods"><li class="itw-mod" data-cat="Dzicz i przetrwanie" data-mine="1" data-search="Croc's Wilderness Water Markers with Compass (B42) Autor: Croc Dzicz i przetrwanie Oznacza stawy i jeziora w proceduralnej dziczy, których nie ma na mapie świata, i dodaje opcjonalny kompas. Oznacza tylko odwiedzoną wodę w zasięgu, a kompas pokazuje odległość i kierunek do najbliższej oznaczonej wody. mój mod"><img alt="Croc's Wilderness Water Markers with Compass (B42) ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3863526508.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863526508" rel="noopener noreferrer" target="_blank">Croc's Wilderness Water Markers with Compass (B42)</a></h3><p class="itw-meta">Autor: Croc <span class="itw-cat">Dzicz i przetrwanie</span></p><span class="wiki-badge">mój mod</span><p>Oznacza stawy i jeziora w proceduralnej dziczy, których nie ma na mapie świata, i dodaje opcjonalny kompas. Oznacza tylko odwiedzoną wodę w zasięgu, a kompas pokazuje odległość i kierunek do najbliższej oznaczonej wody.</p></div></li>
+<li class="itw-mod" data-cat="Dzicz i przetrwanie" data-mine="1" data-search="Croc's Primitive Trash Disposal (B42 SP/MP) Autor: Croc Dzicz i przetrwanie Dodaje prymitywny dół na śmieci z powiązanych patyków, zbudowany nad grobem, który sam wykopałeś, do gry jednoosobowej i wieloosobowej. Strona Workshop mówi, że dobrze pasuje do wyzwania In The Woods. Otwarty dół mieści 100 przedmiotów, można go opróżnić albo zakopać, żeby odzyskać część materiałów. mój mod"><img alt="Croc's Primitive Trash Disposal (B42 SP/MP) ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3868013531.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3868013531" rel="noopener noreferrer" target="_blank">Croc's Primitive Trash Disposal (B42 SP/MP)</a></h3><p class="itw-meta">Autor: Croc <span class="itw-cat">Dzicz i przetrwanie</span></p><span class="wiki-badge">mój mod</span><p>Dodaje prymitywny dół na śmieci z powiązanych patyków, zbudowany nad grobem, który sam wykopałeś, do gry jednoosobowej i wieloosobowej. Strona Workshop mówi, że dobrze pasuje do wyzwania In The Woods. Otwarty dół mieści 100 przedmiotów, można go opróżnić albo zakopać, żeby odzyskać część materiałów.</p></div></li>
+<li class="itw-mod" data-cat="Dzicz i przetrwanie" data-mine="0" data-search="Makeshift Torches by Endri (B42+, MP) Autor: Miniendri Dzicz i przetrwanie Pozwala wytwarzać pochodnie ręczne, stojące i ścienne z gałęzi, szmat i alkoholu albo benzyny. Pochodnie można uzupełniać paliwem, a płomień nigdy się nie rozprzestrzenia. Nie wymaga innych modów."><img alt="Makeshift Torches by Endri (B42+, MP) ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3860561031.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3860561031" rel="noopener noreferrer" target="_blank">Makeshift Torches by Endri (B42+, MP)</a></h3><p class="itw-meta">Autor: Miniendri <span class="itw-cat">Dzicz i przetrwanie</span></p><p>Pozwala wytwarzać pochodnie ręczne, stojące i ścienne z gałęzi, szmat i alkoholu albo benzyny. Pochodnie można uzupełniać paliwem, a płomień nigdy się nie rozprzestrzenia. Nie wymaga innych modów.</p></div></li>
+<li class="itw-mod" data-cat="Dzicz i przetrwanie" data-mine="0" data-search="Real Water Autor: Kaoeutsu Dzicz i przetrwanie Przebudowuje wodę: pływanie, fale, tonięcie, unoszące się przedmioty i zwłoki oraz pojazdy, które zwalniają albo toną w głębokiej wodzie. Prawie każdą funkcję można włączyć lub wyłączyć w ustawieniach moda albo piaskownicy. Strona podaje, że tryb wieloosobowy nie był testowany. Wymaga ZombieBuddy."><img alt="Real Water ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3832474484.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832474484" rel="noopener noreferrer" target="_blank">Real Water</a></h3><p class="itw-meta">Autor: Kaoeutsu <span class="itw-cat">Dzicz i przetrwanie</span></p><p>Przebudowuje wodę: pływanie, fale, tonięcie, unoszące się przedmioty i zwłoki oraz pojazdy, które zwalniają albo toną w głębokiej wodzie. Prawie każdą funkcję można włączyć lub wyłączyć w ustawieniach moda albo piaskownicy. Strona podaje, że tryb wieloosobowy nie był testowany. Wymaga ZombieBuddy.</p></div></li>
+<li class="itw-mod" data-cat="Dzicz i przetrwanie" data-mine="0" data-search="The Only Cure+ (Field Surgery) Autor: NEXCONKER Dzicz i przetrwanie Fork The Only Cure na Build 42: chirurgia polowa z prawdziwym ryzykiem i modułowe protezy. Jest samodzielny i nie wymaga innych modów. Nie włączaj jednocześnie oryginalnego The Only Cure."><img alt="The Only Cure+ (Field Surgery) ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3818733381.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3818733381" rel="noopener noreferrer" target="_blank">The Only Cure+ (Field Surgery)</a></h3><p class="itw-meta">Autor: NEXCONKER <span class="itw-cat">Dzicz i przetrwanie</span></p><p>Fork The Only Cure na Build 42: chirurgia polowa z prawdziwym ryzykiem i modułowe protezy. Jest samodzielny i nie wymaga innych modów. Nie włączaj jednocześnie oryginalnego The Only Cure.</p></div></li></ul></section>
+<section class="itw-group-block" data-group="Jedzenie, wytwarzanie i przechowywanie"><h3>Jedzenie, wytwarzanie i przechowywanie</h3><ul class="mods"><li class="itw-mod" data-cat="Jedzenie, wytwarzanie i przechowywanie" data-mine="0" data-search="Root Cellar [B42] Autor: Three Jedzenie, wytwarzanie i przechowywanie Pozwala budować małe, duże albo prymitywne piwniczki, które przechowują jedzenie i napoje bez prądu. Ich temperatura wewnętrzna i konserwacja jedzenia reagują na pogodę."><img alt="Root Cellar [B42] ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3799755212.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3799755212" rel="noopener noreferrer" target="_blank">Root Cellar [B42]</a></h3><p class="itw-meta">Autor: Three <span class="itw-cat">Jedzenie, wytwarzanie i przechowywanie</span></p><p>Pozwala budować małe, duże albo prymitywne piwniczki, które przechowują jedzenie i napoje bez prądu. Ich temperatura wewnętrzna i konserwacja jedzenia reagują na pogodę.</p></div></li>
+<li class="itw-mod" data-cat="Jedzenie, wytwarzanie i przechowywanie" data-mine="0" data-search="DJG's Bound Materials Autor: JD Valentine Jedzenie, wytwarzanie i przechowywanie Pozwala wiązać materiały budowlane, takie jak deski, gałęzie, blacha i rury, liną albo liną z prześcieradeł. Związane materiały ważą około 60% mniej, a ich wytworzenie nie wymaga umiejętności ani czasopism."><img alt="DJG's Bound Materials ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3479505015.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3479505015" rel="noopener noreferrer" target="_blank">DJG's Bound Materials</a></h3><p class="itw-meta">Autor: JD Valentine <span class="itw-cat">Jedzenie, wytwarzanie i przechowywanie</span></p><p>Pozwala wiązać materiały budowlane, takie jak deski, gałęzie, blacha i rury, liną albo liną z prześcieradeł. Związane materiały ważą około 60% mniej, a ich wytworzenie nie wymaga umiejętności ani czasopism.</p></div></li>
+<li class="itw-mod" data-cat="Jedzenie, wytwarzanie i przechowywanie" data-mine="0" data-search="Home Brewing (B42) Autor: 화가많은사람 Jedzenie, wytwarzanie i przechowywanie Pozwala warzyć alkohol z upraw: fermentacja w beczce przez dni w grze, destylacja mocnych alkoholi, dojrzewanie koreańskiego damgeumju i rafinacja biopaliwa. Gotowe napoje z podstawowej gry to faktyczne przedmioty z podstawowej gry."><img alt="Home Brewing (B42) ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3782769048.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3782769048" rel="noopener noreferrer" target="_blank">Home Brewing (B42)</a></h3><p class="itw-meta">Autor: 화가많은사람 <span class="itw-cat">Jedzenie, wytwarzanie i przechowywanie</span></p><p>Pozwala warzyć alkohol z upraw: fermentacja w beczce przez dni w grze, destylacja mocnych alkoholi, dojrzewanie koreańskiego damgeumju i rafinacja biopaliwa. Gotowe napoje z podstawowej gry to faktyczne przedmioty z podstawowej gry.</p></div></li>
+<li class="itw-mod" data-cat="Jedzenie, wytwarzanie i przechowywanie" data-mine="0" data-search="Useful Pallets Autor: Zennara Jedzenie, wytwarzanie i przechowywanie Zamienia palety budowlane i wojskowe w magazyn materiałów. Paleta mieści jeden rodzaj przedmiotu, jej wygląd zmienia się wraz z ładunkiem, a przechowywanych materiałów można używać do wytwarzania bez wcześniejszego rozładowania."><img alt="Useful Pallets ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3813053718.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3813053718" rel="noopener noreferrer" target="_blank">Useful Pallets</a></h3><p class="itw-meta">Autor: Zennara <span class="itw-cat">Jedzenie, wytwarzanie i przechowywanie</span></p><p>Zamienia palety budowlane i wojskowe w magazyn materiałów. Paleta mieści jeden rodzaj przedmiotu, jej wygląd zmienia się wraz z ładunkiem, a przechowywanych materiałów można używać do wytwarzania bez wcześniejszego rozładowania.</p></div></li>
+<li class="itw-mod" data-cat="Jedzenie, wytwarzanie i przechowywanie" data-mine="0" data-search="Project Cook [B42] Autor: Rocco Jedzenie, wytwarzanie i przechowywanie Przenosi gotowanie w stylu podstawowej gry do osobnego interfejsu dla receptur złożonych, pobliskich urządzeń i zwykłych receptur gotowania, zachowując zasady gotowania z podstawowej gry. Wymaga NeatUI Framework."><img alt="Project Cook [B42] ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3490188370.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3490188370" rel="noopener noreferrer" target="_blank">Project Cook [B42]</a></h3><p class="itw-meta">Autor: Rocco <span class="itw-cat">Jedzenie, wytwarzanie i przechowywanie</span></p><p>Przenosi gotowanie w stylu podstawowej gry do osobnego interfejsu dla receptur złożonych, pobliskich urządzeń i zwykłych receptur gotowania, zachowując zasady gotowania z podstawowej gry. Wymaga NeatUI Framework.</p></div></li>
+<li class="itw-mod" data-cat="Jedzenie, wytwarzanie i przechowywanie" data-mine="0" data-search="Long Term Preservation Extended [42.23+] Autor: [NKD] SyCO PRiNCESS Jedzenie, wytwarzanie i przechowywanie Rozszerza i przebudowuje Long Term Preservation od Skittles. Zachowuje funkcje takie jak pemmikan, mięso peklowane, sól kamienna i dżem, a dodaje suszenie, wekowanie, pakowanie zakonserwowanego jedzenia i więcej receptur."><img alt="Long Term Preservation Extended [42.23+] ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3597673472.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3597673472" rel="noopener noreferrer" target="_blank">Long Term Preservation Extended [42.23+]</a></h3><p class="itw-meta">Autor: [NKD] SyCO PRiNCESS <span class="itw-cat">Jedzenie, wytwarzanie i przechowywanie</span></p><p>Rozszerza i przebudowuje Long Term Preservation od Skittles. Zachowuje funkcje takie jak pemmikan, mięso peklowane, sól kamienna i dżem, a dodaje suszenie, wekowanie, pakowanie zakonserwowanego jedzenia i więcej receptur.</p></div></li></ul></section>
+<section class="itw-group-block" data-group="Zależności / biblioteki"><h3>Zależności / biblioteki</h3><ul class="mods"><li class="itw-mod" data-cat="Zależności / biblioteki" data-mine="0" data-search="NeatUI Framework [B42] Autor: Rocco Zależności / biblioteki Wspólna biblioteka interfejsu dla autorów modów. Sama nie zmienia interfejsu podstawowej gry ani nie dodaje zawartości rozgrywki. Załaduj ją przed modami, które jej wymagają. Wymagany przez: CleanUI [B42], Project Cook [B42], Neat Crafting [B42], Neat Building [B42], Neat Crafting &amp; Neat Building – XP &amp; Mod Display wymagana zależność"><img alt="NeatUI Framework [B42] ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3508537032.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3508537032" rel="noopener noreferrer" target="_blank">NeatUI Framework [B42]</a></h3><p class="itw-meta">Autor: Rocco <span class="itw-cat">Zależności / biblioteki</span></p><span class="wiki-badge">wymagana zależność</span><p class="itw-required">Wymagany przez: CleanUI [B42], Project Cook [B42], Neat Crafting [B42], Neat Building [B42], Neat Crafting &amp; Neat Building – XP &amp; Mod Display</p><p>Wspólna biblioteka interfejsu dla autorów modów. Sama nie zmienia interfejsu podstawowej gry ani nie dodaje zawartości rozgrywki. Załaduj ją przed modami, które jej wymagają.</p></div></li>
+<li class="itw-mod" data-cat="Zależności / biblioteki" data-mine="0" data-search="ZombieBuddy Autor: Zed Zależności / biblioteki Framework, który umożliwia zaawansowane mody Java dla Project Zomboid. Wymaga jednorazowej instalacji, opisanej na stronie Workshop. Wymagany przez: Real Water, Sub-Tile Vision (B42), [B42.21] Peek a View wymagana zależność"><img alt="ZombieBuddy ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3619862853.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853" rel="noopener noreferrer" target="_blank">ZombieBuddy</a></h3><p class="itw-meta">Autor: Zed <span class="itw-cat">Zależności / biblioteki</span></p><span class="wiki-badge">wymagana zależność</span><p class="itw-required">Wymagany przez: Real Water, Sub-Tile Vision (B42), [B42.21] Peek a View</p><p>Framework, który umożliwia zaawansowane mody Java dla Project Zomboid. Wymaga jednorazowej instalacji, opisanej na stronie Workshop.</p></div></li>
+<li class="itw-mod" data-cat="Zależności / biblioteki" data-mine="0" data-search="Neat Crafting [B42] Autor: Rocco Zależności / biblioteki Zastępuje interfejs wytwarzania w Build 42 konfigurowalną przeglądarką receptur do znajdowania receptur, wybierania składników i kolejkowania wytwarzania. Wymaga NeatUI Framework, załadowanego przed nim. Wymagany przez: Neat Crafting &amp; Neat Building – XP &amp; Mod Display wymagana zależność"><img alt="Neat Crafting [B42] ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3502080466.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3502080466" rel="noopener noreferrer" target="_blank">Neat Crafting [B42]</a></h3><p class="itw-meta">Autor: Rocco <span class="itw-cat">Zależności / biblioteki</span></p><span class="wiki-badge">wymagana zależność</span><p class="itw-required">Wymagany przez: Neat Crafting &amp; Neat Building – XP &amp; Mod Display</p><p>Zastępuje interfejs wytwarzania w Build 42 konfigurowalną przeglądarką receptur do znajdowania receptur, wybierania składników i kolejkowania wytwarzania. Wymaga NeatUI Framework, załadowanego przed nim.</p></div></li>
+<li class="itw-mod" data-cat="Zależności / biblioteki" data-mine="0" data-search="Neat Building [B42] Autor: Rocco Zależności / biblioteki Daje menu budowania czytelniejszy, bardziej zwarty i konfigurowalny interfejs, zachowując dostęp do oryginalnego menu budowania. Wymaga NeatUI Framework, załadowanego przed nim. Wymagany przez: Neat Crafting &amp; Neat Building – XP &amp; Mod Display wymagana zależność"><img alt="Neat Building [B42] ikona Steam Workshop" decoding="async" height="96" loading="lazy" src="../assets/mods/3536052310.webp" width="96"/><div class="mod-body"><h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3536052310" rel="noopener noreferrer" target="_blank">Neat Building [B42]</a></h3><p class="itw-meta">Autor: Rocco <span class="itw-cat">Zależności / biblioteki</span></p><span class="wiki-badge">wymagana zależność</span><p class="itw-required">Wymagany przez: Neat Crafting &amp; Neat Building – XP &amp; Mod Display</p><p>Daje menu budowania czytelniejszy, bardziej zwarty i konfigurowalny interfejs, zachowując dostęp do oryginalnego menu budowania. Wymaga NeatUI Framework, załadowanego przed nim.</p></div></li></ul></section>
+</section>
+<section id="additional-wikis">
+<h2>Dodatkowe wiki i narzędzia</h2>
+<ul class="cards cards-2">
+<li>
+<a class="card" href="wiki/in-the-woods-settings.html">
+<h3>In The Woods: domyślne ustawienia świata</h3>
+<p>Każde domyślne ustawienie piaskownicy, zapisane wartości, których menu nie pokazuje, oraz ekwipunek startowy.</p>
+</a>
+</li>
+<li>
+<a class="card" href="https://pzmap.org/" rel="noopener noreferrer" target="_blank">
+<h3>PZmap: nieoficjalna mapa Project Zomboid</h3>
+<p>Polecam PZmap, darmową interaktywną mapę świata Project Zomboid dla Build 42 i Build 41. Można na niej szukać miast, budynków i przedmiotów oraz mierzyć odległości.</p>
+<span class="count">Otwórz pzmap.org</span>
+</a>
+</li>
+<li>
+<a class="card" href="wiki/project-zomboid-animals.html">
+<h3>Zwierzęta (Vanilla): hodowla i waga</h3>
+<p>30 zwierząt, Build 42.23.0.</p>
+</a>
+</li>
+<li>
+<a class="card" href="wiki/project-zomboid-crops.html">
+<h3>Uprawy (Vanilla): kompendium i planer</h3>
+<p>55 upraw, Build 42.23.0.</p>
+</a>
+</li>
+<li>
+<a class="card" href="wiki/mods/animal-tracking-overhaul.html">
+<h3>Animal Tracking Overhaul</h3>
+<p>Znajdź Wild Dung podczas zbieractwa i idź za zapachem do pobliskiego zwierzęcia.</p>
+</a>
+</li>
+<li>
+<a class="card" href="wiki/mods/wounds-overhaul.html">
+<h3>Wounds Overhaul</h3>
+<p>Sepsa, krwotok, złamania, szwy i oparzenia oraz jak je leczyć.</p>
+</a>
+</li>
+<li>
+<a class="card" href="wiki/mods/vanilla-foods-expanded.html">
+<h3>Vanilla Foods Expanded</h3>
+<p>Wszystkie przepisy, które dodaje mod, od zakwasu i sera po piwo i wino.</p>
+</a>
+</li>
+<li>
+<a class="card" href="wiki/mods/diy-deep-cycle-batteries.html">
+<h3>DIY Deep Cycle Batteries</h3>
+<p>Przepisy na nowe akumulatory, naprawy i przewód elektryczny.</p>
+</a>
+</li>
+</ul>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p>CrocProPlayer</p>
+<nav aria-label="Kanały" class="channels">
+<a href="https://www.youtube.com/@crocproplayer" rel="noopener noreferrer" target="_blank">YouTube</a>
+<a href="https://www.twitch.tv/crocproplayer" rel="noopener noreferrer" target="_blank">Twitch</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
+<script>
+  (function () {
+    var input = document.getElementById("itw-mod-search");
+    var count = document.getElementById("itw-mod-count");
+    var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-cat]"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".itw-mod"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".itw-group-block"));
+    var cat = "all";
+    function fold(value) {
+      return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ł/g, "l").replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\s+/g, " ").trim();
+    }
+    function stemsOf(word) {
+      var list = [word];
+      function add(stem) {
+        if (stem && stem.length >= 3 && list.indexOf(stem) === -1) list.push(stem);
+      }
+      if (word.length >= 4) {
+        var plEnds = ["ami", "ach", "owi", "ow", "om", "em", "ie", "ia", "y", "i", "e", "a", "u"];
+        for (var pe = 0; pe < plEnds.length; pe++) {
+          var plEnd = plEnds[pe];
+          if (word.slice(-plEnd.length) === plEnd) {
+            var plStem = word.slice(0, -plEnd.length);
+            if (plStem.length >= 3) add(plStem);
+          }
+        }
+      }
+      return list;
+    }
+    function wordOk(hay, word) {
+      var stems = stemsOf(word);
+      for (var j = 0; j < stems.length; j++) {
+        if (hay.indexOf(stems[j]) !== -1) return true;
+      }
+      return false;
+    }
+    function pluralMods(n) {
+      if (n === 1) return "mod";
+      var mod10 = n % 10, mod100 = n % 100;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "mody";
+      return "modów";
+    }
+    function apply() {
+      var words = fold(input.value).split(" ").filter(Boolean);
+      var shown = 0;
+      cards.forEach(function (card) {
+        var hay = fold(card.getAttribute("data-search") || "");
+        var textOk = words.every(function (w) { return wordOk(hay, w); });
+        var catOk = cat === "all" || (cat === "mine" ? card.getAttribute("data-mine") === "1" : card.getAttribute("data-cat") === cat);
+        var ok = textOk && catOk;
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      groups.forEach(function (group) {
+        var any = Array.prototype.some.call(group.querySelectorAll(".itw-mod"), function (card) { return !card.hidden; });
+        group.hidden = !any;
+      });
+      count.textContent = shown + " z " + cards.length + " modów";
+    }
+    chips.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        cat = btn.getAttribute("data-cat");
+        chips.forEach(function (other) {
+          var on = other === btn;
+          other.classList.toggle("active", on);
+          other.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        apply();
+      });
+    });
+    input.addEventListener("input", apply);
+  })();
+  </script>
